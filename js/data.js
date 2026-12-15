@@ -138,7 +138,28 @@
           ch(5, 'Calcul littéral : distributivité simple et double'),
           ch(6, 'Trigonométrie'),
           ch(7, 'Statistiques'),
-          ch(8, 'Repérage dans l’espace'),
+          ch(8, 'Repérage dans l’espace', {
+            theme: 'globe',
+            univers: 'Les Globe-Trotteurs',
+            accroche: 'Trois nombres pour livrer un colis en drone, deux angles pour faire le tour du monde : en route, explorateur !',
+            cours: {
+              titre: 'Chapitre 8 · Se repérer dans l’espace',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1mNnrylBrXC3fagiAfCYJqxOcoS3s25ND/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer dans un pavé droit', genre: 'Partie I', resume: 'Abscisse, ordonnée, altitude : lis et écris les coordonnées des sommets, des milieux et du centre d’un pavé.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Se repérer sur la Terre', genre: 'Partie II', resume: 'Équateur, méridiens, parallèles : lis une latitude et une longitude, calcule la longueur de l’équateur.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du globe-trotteur', genre: 'Glisser-associer', resume: 'Coordonnées, nom du point, figure, ville sur la carte : accroche les dominos qui désignent le même endroit.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le courrier des quatre coins du monde', genre: 'Glisser-déposer', resume: 'Glisse chaque carte postale dans la boîte de son quart de globe : Nord-Est, Nord-Ouest, Sud-Est ou Sud-Ouest.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons-sondes', genre: 'Jeu de tir', resume: 'Une question sur les coordonnées s’affiche : vise le ballon qui porte la bonne réponse avant qu’il s’envole.' },
+              { id: 'drone', type: 'drone', groupe: 'B', nom: 'Le drone livreur', genre: 'Partie I', resume: 'Pilote le drone dans l’entrepôt jusqu’à l’adresse (x ; y ; z) et livre le colis. Aide-toi de son ombre au sol !' },
+              { id: 'entrepot', type: 'entrepot', groupe: 'B', nom: 'L’entrepôt des colis', genre: 'Partie I', resume: 'Un colis sur un sommet, un milieu ou un centre : retrouve vite ses coordonnées. Gare à l’ordre des nombres !' },
+              { id: 'sauvetage', type: 'sauvetage', groupe: 'B', nom: 'Mission sauvetage', genre: 'Partie II', resume: 'Un bateau envoie un SOS avec sa latitude et sa longitude : clique sur le planisphère pour envoyer l’hélicoptère.' },
+              { id: 'vigie', type: 'vigie', groupe: 'B', nom: 'Le globe de la vigie', genre: 'Partie II', resume: 'Le globe tourne et s’arrête sur un point : lis sa latitude et sa longitude sur les parallèles et les méridiens.' },
+              { id: 'navigateur', type: 'navigateur', groupe: 'B', nom: 'Le carnet de bord', genre: 'Déplacements', resume: '40° vers le sud, puis 30° vers l’est : où arrive le voilier ? Attention à l’équateur et à Greenwich !' }
+            ]
+          }),
           ch(9, 'Fonctions affines et linéaires', {
             theme: 'espace',
             univers: 'La base spatiale Affine',

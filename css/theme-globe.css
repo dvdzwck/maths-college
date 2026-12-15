@@ -1,0 +1,156 @@
+/* Univers « Les Globe-Trotteurs » (3e · chapitre 8 Se repérer dans l'espace) */
+body[data-theme="globe"] {
+  --t-bg: #cfeefa;
+  --t-bg2: #fff4d8;
+  --t-accent: #1d6fa3;
+  --t-accent-ink: #fff;
+  --t-accent2: #e8892b;
+  --t-card: #fffdf6;
+  --t-title: #1e3a4c;
+}
+body[data-theme="globe"] .game-card,
+body[data-theme="globe"] .stage { border: 3px solid #1e3a4c; }
+body[data-theme="globe"] .btn { background: #1d6fa3; }
+body[data-theme="globe"] .btn.ghost { background: #fffdf6; color: #1e3a4c; box-shadow: 0 5px 0 #1e3a4c33; }
+body[data-theme="globe"] .chap-hero { background: #7cc8f0; }
+body[data-theme="globe"] .chap-hero .overlay h1, body[data-theme="globe"] .chap-hero .overlay p { color: #1e3a4c; text-shadow: 0 0 6px #fff, 0 2px 0 #ffffffcc; }
+body[data-theme="globe"] .carnet-card-img { transform: rotate(-8deg); }
+body[data-theme="globe"] .carnet-livre { background: #fffaf0; border-color: #1e3a4c; }
+body[data-theme="globe"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="globe"] .carnet-tabs button:nth-child(1) { --tab: #e8892b; }
+body[data-theme="globe"] .carnet-tabs button:nth-child(2) { --tab: #1d6fa3; }
+
+/* Lettres des coordonnées en italique arrondi, pour ne pas confondre x et × */
+.g-var { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; padding: 0 .04em; }
+.g-x { color: #e5484d; } .g-y { color: #1d6fa3; } .g-z { color: #2f9a5a; }
+
+/* Animations de la scène */
+.g-nuages { animation: g-derive 30s linear infinite alternate; }
+@keyframes g-derive { to { transform: translateX(40px); } }
+.g-biplan { animation: g-vol 14s linear infinite; }
+@keyframes g-vol { 0% { transform: translate(-700px, 30px); } 100% { transform: translate(700px, -20px); } }
+.g-montgolfiere { animation: g-flotte 5s ease-in-out infinite; }
+.g-drone { animation: g-flotte 2.4s ease-in-out infinite; }
+@keyframes g-flotte { 50% { transform: translateY(-10px); } }
+.g-route { animation: g-pointilles 1.4s linear infinite; }
+@keyframes g-pointilles { to { stroke-dashoffset: -36; } }
+.g-flash { animation: g-flash .6s; }
+@keyframes g-flash { 30% { transform: scale(1.05); background: #fff3c4; } }
+@media (prefers-reduced-motion: reduce) { .g-nuages, .g-biplan, .g-montgolfiere, .g-drone, .g-route, .g-flash { animation: none; } }
+
+/* Figures du carnet et des exercices */
+.g-fig { flex: none; width: min(320px, 48%); }
+.g-fig svg { width: 100%; height: auto; display: block; }
+.g-fig-ligne { display: flex; align-items: center; gap: 16px; }
+.g-fig-ligne ul { margin: 6px 0; padding-left: 1.2em; line-height: 1.6; }
+.c-bloc > div > .g-fig { width: min(520px, 100%); margin: 8px auto; }
+.g-svg { border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.g-legende { font-size: .92rem; }
+.g-coords { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-weight: 800; color: #1e3a4c; }
+.g-coords span { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 3px 8px; text-align: center; }
+.g-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; }
+.g-tab th, .g-tab td { border: 2px solid #1e3a4c; padding: 4px 12px; text-align: center; }
+.g-tab th { background: #cfeefa; }
+@media (max-width: 640px) { .g-fig-ligne { flex-direction: column; align-items: stretch; } .g-fig { width: 100%; max-width: 340px; margin: 0 auto; } }
+.q-pave { display: block; width: min(320px, 100%); height: auto; margin: 0 auto 4px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.q-carte { display: block; width: min(460px, 100%); height: auto; margin: 0 auto 4px; border: 2px solid #1e3a4c; border-radius: 8px; }
+body[data-theme="globe"] .exo-board { background: linear-gradient(#cfeefa, #fff4d8); }
+
+/* Dominos */
+body[data-theme="globe"] .dom-board { background: linear-gradient(#7cc8f0, #cfeefa 60%, #fff4d8); }
+body[data-theme="globe"] .dom-half { color: #1e3a4c; }
+.g-dom { font-family: var(--font-title); font-size: clamp(.8rem, 1.7vw, 1rem); line-height: 1.2; color: #e8892b; }
+.g-dom-txt { font-size: clamp(.7rem, 1.45vw, .88rem); line-height: 1.2; color: #1d6fa3; font-weight: 800; }
+.g-mini { width: 96%; height: auto; }
+.g-mini-carte { width: 98%; height: auto; border: 1.5px solid #1e3a4c; border-radius: 4px; }
+
+/* Tri : les cartes postales vont dans les boîtes aux lettres */
+body[data-theme="globe"] .tri-board { background: linear-gradient(#7cc8f0, #cfeefa 45%, #9fd36f 45%, #7fbf55); }
+body[data-theme="globe"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 640px) { body[data-theme="globe"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body[data-theme="globe"] .tri-coin { width: 138px; min-height: 82px; height: auto; border-radius: 6px; background: #fff; border: 3px solid #1e3a4c; box-shadow: 0 5px 0 #0004; padding: 6px; display: grid; place-items: center; text-align: center;
+  background-image: repeating-linear-gradient(-45deg, #e5484d 0 6px, #fff 6px 12px, #1d6fa3 12px 18px, #fff 18px 24px); background-size: 100% 6px; background-repeat: no-repeat; padding-top: 10px; }
+body[data-theme="globe"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.g-carte-txt { font-family: var(--font-title); font-weight: 800; font-size: .98rem; line-height: 1.15; color: #1e3a4c; }
+.tri-coin .g-mini-carte { width: 122px; }
+.g-boite { position: relative; width: 100%; max-width: 170px; margin: 0 auto; transition: transform .2s; }
+.g-boite svg { width: 100%; height: auto; display: block; }
+.g-plaque { position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%); background: #fff4d8; border: 3px solid #1e3a4c; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.75rem, 1.6vw, 1rem); color: #1e3a4c; white-space: nowrap; }
+body[data-theme="globe"] .tri-chest.over .g-boite { transform: translateY(-6px) scale(1.04); }
+body[data-theme="globe"] .tri-chest .count, body[data-theme="globe"] .tri-chest .hint { color: #1e3a4c; }
+
+/* Ballons-sondes */
+body[data-theme="globe"] .bul-question { background: #fffdf6; border-color: #1e3a4c; color: #1e3a4c; line-height: 1.15; }
+body[data-theme="globe"] .bul-question small { font-size: .7em; color: #1d6fa3; }
+body[data-theme="globe"] .bul-bubble { border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0 8%, #ffb35c 9%, #e8892b 70%, #b8611a); border: 3px solid #1e3a4c; color: #fff; text-shadow: 0 2px 0 #1e3a4c; font-size: 1.15rem; line-height: 1.05; padding: 4px; text-align: center; overflow: visible; }
+body[data-theme="globe"] .bul-bubble:nth-child(odd) { background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.85) 0 8%, #a48bff 9%, #7048e8 70%, #4b2fb0); }
+body[data-theme="globe"] .bul-bubble::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; background: #1e3a4c; }
+.g-bul3 { font-size: .82rem; white-space: nowrap; }
+body[data-theme="globe"] .bul-ball { width: 14px; height: 14px; background: #e5484d; box-shadow: 0 0 0 3px #fff; }
+
+/* Mini-jeux : commun */
+.g-stage { background: #fffdf6; }
+.g-stage button:disabled { cursor: default; }
+.g-choix-btn, .ent-btn, .vg-btn, .nv-btn { min-height: 52px; border: 3px solid #1e3a4c; border-radius: 14px; background: #fffdf6; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: #1e3a4c; cursor: pointer; box-shadow: 0 4px 0 #1e3a4c55; padding: 6px 10px; }
+.ent-btn:hover:not(:disabled), .vg-btn:hover:not(:disabled), .nv-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.ent-btn.bonne, .vg-btn.bonne, .nv-btn.bonne { background: #bff0cf; }
+.ent-btn.mauvaise, .vg-btn.mauvaise, .nv-btn.mauvaise { background: #ffc9cb; animation: shake .35s; }
+
+/* Le drone livreur */
+.dr-board { padding: 14px; background: linear-gradient(#cfeefa, #fff4d8); }
+.dr-adresse { text-align: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.7rem); color: #1e3a4c; background: #fffdf6; border: 3px solid #1e3a4c; border-radius: 14px; padding: 4px 14px; width: fit-content; margin: 0 auto 10px; }
+.dr-adresse strong { color: #e8892b; }
+.dr-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: 14px; align-items: center; }
+.dr-zone svg { width: 100%; height: auto; display: block; max-height: 60vh; }
+.dr-manette { display: grid; gap: 10px; background: #fffdf6; border: 3px solid #1e3a4c; border-radius: 16px; padding: 12px; }
+.dr-axe { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; font-weight: 800; }
+.dr-x > span { color: #e5484d; } .dr-y > span { color: #1d6fa3; } .dr-z > span { color: #2f9a5a; }
+.dr-btn { width: 52px; height: 48px; border-radius: 12px; border: 3px solid #1e3a4c; background: #fff; font-size: 1.3rem; font-weight: 800; color: #1e3a4c; cursor: pointer; box-shadow: 0 4px 0 #1e3a4c55; }
+.dr-x .dr-btn { background: #ffe1e2; } .dr-y .dr-btn { background: #dcecfa; } .dr-z .dr-btn { background: #dcf5e4; }
+.dr-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e3a4c55; }
+.dr-livrer { width: 100%; background: #e8892b !important; }
+.dr-clavier { margin: 0; font-size: .78rem; color: var(--ink-soft, #555); }
+@media (max-width: 700px) { .dr-haut { grid-template-columns: 1fr; } }
+
+/* L'entrepôt des colis */
+.ent-board { padding: 14px; background: linear-gradient(#fff4d8, #f3e2bd); }
+.ent-haut { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.ent-fig svg { width: 100%; height: auto; display: block; max-height: 58vh; background: #fff; border: 2px solid var(--line); border-radius: 14px; }
+.ent-colis { animation: g-flotte 1.6s ease-in-out infinite; }
+.ent-panneau { display: grid; gap: 12px; }
+.ent-enonce { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.3rem); font-weight: 700; text-align: center; color: #1e3a4c; }
+.ent-choix, .vg-choix, .nv-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 700px) { .ent-haut { grid-template-columns: 1fr; } }
+
+/* Mission sauvetage */
+.sv-board { padding: 12px; background: #1e3a4c; }
+.sv-message { text-align: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 2.8vw, 1.6rem); color: #1e3a4c; background: #fffdf6; border: 3px solid #e5484d; border-radius: 14px; padding: 4px 14px; width: fit-content; margin: 0 auto 10px; }
+.sv-message strong { color: #e5484d; }
+.sv-carte { position: relative; }
+.sv-svg { width: 100%; height: auto; display: block; cursor: crosshair; border-radius: 8px; touch-action: manipulation; user-select: none; }
+.sv-helico { position: absolute; width: clamp(44px, 8%, 70px); height: auto; transform: translate(-50%, -70%); pointer-events: none; filter: drop-shadow(0 4px 3px #0006); }
+
+/* Le globe de la vigie */
+.vg-board { padding: 14px; background: radial-gradient(circle at 30% 30%, #cfeefa, #7cc8f0 75%); }
+.vg-haut { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+.vg-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.vg-panneau { display: grid; gap: 10px; }
+.vg-deco { width: 120px; height: auto; margin: 0 auto -4px; display: block; }
+.vg-consigne { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; color: #1e3a4c; text-align: center; }
+.vg-legende { margin: 0; font-size: .85rem; font-weight: 700; text-align: center; line-height: 1.8; }
+.vg-legende span { display: inline-block; width: 22px; height: 5px; border-radius: 3px; vertical-align: middle; margin: 0 4px 0 10px; }
+.vg-l1 { background: #1d6fa3; } .vg-l2 { background: #7048e8; } .vg-l3 { background: #e5484d; } .vg-l4 { background: #2f9a5a; }
+@media (max-width: 700px) { .vg-haut { grid-template-columns: 1fr; } }
+
+/* Le carnet de bord */
+.nv-board { padding: 14px; background: linear-gradient(#fff4d8, #f3e2bd); }
+.nv-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; align-items: center; }
+.nv-carnet { display: flex; gap: 12px; align-items: center; background: #fffdf6; border: 3px solid #1e3a4c; border-radius: 6px 16px 16px 6px; border-left-width: 10px; padding: 10px 14px; margin-bottom: 12px; }
+.nv-carnet small { font-weight: 800; color: #c98a2b; text-transform: uppercase; letter-spacing: .04em; }
+.nv-carnet p { margin: 4px 0; font-size: 1.08rem; }
+.nv-boussole { width: 70px; height: 70px; flex: none; animation: nv-tourne 6s ease-in-out infinite; }
+@keyframes nv-tourne { 50% { transform: rotate(20deg); } }
+.nv-svg { width: 100%; height: auto; display: block; border: 3px solid #1e3a4c; border-radius: 8px; }
+.nv-route { animation: g-pointilles 1.2s linear infinite; }
+@media (max-width: 760px) { .nv-haut { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ent-colis, .nv-boussole, .nv-route { animation: none; } }

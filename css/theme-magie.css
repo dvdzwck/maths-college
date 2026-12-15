@@ -1,0 +1,184 @@
+/* Univers « L'Académie des formules magiques » (5e · chapitre 6 Utiliser le calcul littéral) */
+body[data-theme="magie"] {
+  --t-bg: #d3f0e4;
+  --t-bg2: #fff1d0;
+  --t-accent: #13806b;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc93c;
+  --t-card: #fffdf6;
+  --t-title: #2d1846;
+}
+body[data-theme="magie"] .game-card,
+body[data-theme="magie"] .stage { border: 3px solid #2d1846; }
+body[data-theme="magie"] .btn { background: #13806b; }
+body[data-theme="magie"] .btn.ghost { background: #fffdf6; color: #2d1846; box-shadow: 0 5px 0 #2d184633; }
+body[data-theme="magie"] .chap-hero { background: #1d4d45; }
+body[data-theme="magie"] .carnet-card-img { transform: rotate(-6deg); }
+
+/* Animations de la scène */
+.m-etoile { animation: m-scintille 2.4s ease-in-out infinite alternate; }
+@keyframes m-scintille { to { opacity: .25; } }
+.m-lettre { animation: m-monte 5s ease-in-out infinite; }
+@keyframes m-monte { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-16px); opacity: .75; } }
+.m-chaudron { animation: m-bulle 2.6s ease-in-out infinite; transform-origin: 650px 400px; transform-box: view-box; }
+@keyframes m-bulle { 50% { transform: scale(1.03, .98); } }
+@media (prefers-reduced-motion: reduce) { .m-etoile, .m-lettre, .m-chaudron { animation: none; } }
+
+/* Carnet : programme de calcul, formules, motifs */
+.m-fleche { display: inline-flex; flex-direction: column; align-items: center; margin: 0 6px; color: #13806b; font-weight: 800; line-height: 1; vertical-align: middle; }
+.m-fleche small { font-size: .75em; }
+.m-formules span { font-weight: 700; text-align: center; }
+.m-etapes { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; justify-content: center; margin: 6px 0 10px; }
+.m-etapes figure, .mot-etape4 figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.m-etapes figcaption, .mot-etape4 figcaption { font-weight: 800; font-size: .85rem; color: #2d1846; }
+.m-motif { max-width: 100%; height: auto; }
+.q-corps .m-etapes { font-size: .9rem; }
+
+/* Expressions dans les jeux d'association */
+.m-expr { font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; color: #2d1846; line-height: 1.15; }
+.m-dom { font-family: var(--font-title); font-size: clamp(.85rem, 1.9vw, 1.15rem); line-height: 1.15; color: #7b4cc2; }
+.m-dom-txt { font-family: var(--font-body, Nunito, sans-serif); font-size: clamp(.72rem, 1.5vw, .9rem); color: #13806b; }
+body[data-theme="magie"] .dom-half { color: #7b4cc2; }
+body[data-theme="magie"] .dom-board { background: radial-gradient(circle at 20% 10%, #2c5e3f, #0d2a2a 75%); }
+body[data-theme="magie"] .dom-label { color: #fff; }
+
+/* Tri : les ingrédients vont dans les chaudrons */
+body[data-theme="magie"] .tri-board { background: linear-gradient(#0d2a2a, #1d4d45 55%, #2c5e3f); }
+body[data-theme="magie"] .tri-coin { width: 132px; min-height: 80px; height: auto; border-radius: 14px; background: #fff4d6; border: 4px solid #2d1846; box-shadow: 0 5px 0 #0008; padding: 8px; display: grid; place-items: center; text-align: center; }
+body[data-theme="magie"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.m-chaudron-tri { position: relative; width: 100%; max-width: 220px; margin: 0 auto; transition: transform .2s; }
+.m-chaudron-tri svg { width: 100%; height: auto; display: block; }
+.m-plaque { display: inline-block; background: #ffc93c; border: 3px solid #2d1846; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.85rem, 2vw, 1.15rem); color: #2d1846; white-space: nowrap; }
+.m-chaudron-tri .m-plaque { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); }
+body[data-theme="magie"] .tri-chest.over .m-chaudron-tri { transform: translateY(-6px) scale(1.04); }
+body[data-theme="magie"] .tri-chest .count, body[data-theme="magie"] .tri-chest .hint { color: #fff; }
+
+/* Bulles du chaudron */
+body[data-theme="magie"] .bul-question { background: #fff4d6; border-color: #2d1846; color: #2d1846; line-height: 1.15; }
+body[data-theme="magie"] .bul-bubble { background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 9%, rgba(214,255,190,.7) 10%, rgba(150,240,120,.45) 70%, rgba(19,128,107,.5)); border-color: #b6ff8a; color: #fff; text-shadow: 0 2px 0 #2d1846; }
+body[data-theme="magie"] .bul-ball { background: #ffc93c; box-shadow: 0 0 14px #ffc93c; }
+
+/* ---------- Mini-jeux : commun ---------- */
+.m-stage { background: #fffdf6; }
+
+/* Les parchemins volants */
+.parch-board { height: min(70vh, 560px); min-height: 460px; display: flex; flex-direction: column; background: linear-gradient(#0d2a2a, #1d4d45 70%, #2c5e3f); }
+.parch-ciel { position: relative; flex: 1; }
+.parch-rouleau { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: min(340px, 80%); min-height: 70px; display: grid; place-items: center; padding: 10px 18px; text-align: center;
+  background: #fff4d6; border: 3px solid #2d1846; border-radius: 6px; box-shadow: 0 6px 0 #0006; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.35rem); color: #2d1846; }
+.parch-rouleau::before, .parch-rouleau::after { content: ''; position: absolute; left: -10px; right: -10px; height: 12px; border-radius: 8px; background: #b9814a; border: 3px solid #2d1846; }
+.parch-rouleau::before { top: -10px; } .parch-rouleau::after { bottom: -10px; }
+.parch-entre { animation: parch-entre .4s ease-out; }
+@keyframes parch-entre { from { opacity: 0; transform: translateX(-50%) scale(.6); } }
+.parch-chaudrons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 10px 12px; background: #244f35; border-top: 4px solid #2d1846; }
+.parch-chaudron { position: relative; border: 0; background: none; padding: 0; display: grid; justify-items: center; gap: 2px; cursor: pointer; }
+.parch-chaudron img { width: min(110px, 100%); height: auto; transition: transform .15s; }
+.parch-chaudron:hover img { transform: translateY(-4px) scale(1.05); }
+.parch-chaudron .m-plaque { margin-top: -10px; }
+.parch-chaudron.juste .m-plaque { background: #8ff0b0; }
+.parch-chaudron.faux .m-plaque { background: #ffc9cb; }
+.parch-chaudron.faux { animation: shake .35s; }
+
+/* Les motifs magiques */
+.mot-board { padding: 18px; background: linear-gradient(#efe6ff, #fff4d6); }
+.mot-carte { max-width: 760px; margin: 0 auto; background: #fffdf6; border: 3px solid #2d1846; border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; }
+.mot-nom { margin: 0; color: #7b4cc2; }
+.mot-etape4 { display: flex; justify-content: center; padding: 6px; border: 2px dashed #b98cff; border-radius: 12px; }
+.mot-question { font-size: clamp(1.05rem, 2.4vw, 1.25rem); font-weight: 700; margin: 0; }
+
+/* Les × invisibles */
+.fois-board { padding: 24px 16px; min-height: 360px; display: grid; gap: 14px; justify-items: center; align-content: center; background: linear-gradient(#fff4d6, #efe6ff); }
+.fois-chapeau { width: 90px; height: auto; }
+.fois-consigne { margin: 0; font-weight: 700; text-align: center; }
+.fois-formule { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.6rem); color: #2d1846; background: #fffdf6; border: 3px solid #2d1846; border-radius: 18px; padding: 12px 18px; }
+.fois-f.n { color: #13806b; }
+.fois-op { margin: 0 8px; }
+.fois-x { font: inherit; color: #e5484d; background: #ffe3e4; border: 3px solid #e5484d; border-radius: 12px; min-width: 48px; min-height: 48px; cursor: pointer; line-height: 1; padding: 0 6px; }
+.fois-x:hover:not(:disabled) { transform: scale(1.1) rotate(-6deg); }
+.fois-x.pouf { animation: fois-pouf .35s forwards; }
+@keyframes fois-pouf { 60% { transform: scale(1.5) rotate(20deg); opacity: .5; } 100% { transform: scale(0); opacity: 0; min-width: 0; width: 0; padding: 0; border-width: 0; margin: 0; } }
+.fois-resultat { margin: 0; min-height: 1.6em; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 3.4vw, 1.7rem); color: #13806b; }
+
+/* La potion exacte */
+.pot-board { padding: 14px; display: grid; gap: 14px; background: linear-gradient(#0d2a2a, #1d4d45); }
+.pot-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+.pot-commande { background: #fff4d6; border: 3px solid #2d1846; border-radius: 16px; padding: 14px; text-align: center; display: grid; gap: 4px; }
+.pot-commande small { font-weight: 800; color: #7b4cc2; }
+.pot-commande strong { font-family: var(--font-title); font-size: clamp(1.8rem, 5vw, 2.6rem); color: #2d1846; }
+.pot-centre { display: grid; justify-items: center; gap: 8px; }
+.pot-chaudron { position: relative; width: min(220px, 100%); }
+.pot-chaudron img { width: 100%; height: auto; display: block; }
+.pot-dedans { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); background: #fffdf6; border: 3px solid #2d1846; border-radius: 10px; padding: 2px 10px; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; color: #2d1846; white-space: nowrap; }
+.pot-chaudron.reussi .pot-dedans { background: #8ff0b0; }
+.pot-chaudron.deborde { animation: shake .4s; }
+.pot-chaudron.deborde .pot-dedans { background: #ffc9cb; }
+.pot-etagere { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; background: #8a5a2b; border: 4px solid #2d1846; border-radius: 12px; padding: 10px; }
+.pot-fiole { border: 0; background: none; display: grid; justify-items: center; gap: 2px; cursor: pointer; padding: 0; }
+.pot-fiole img { width: 56px; height: 72px; object-fit: contain; transition: transform .15s; }
+.pot-fiole:hover:not(:disabled) img { transform: translateY(-4px) rotate(-6deg); }
+.pot-fiole span { background: #fffdf6; border: 2px solid #2d1846; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; color: #2d1846; }
+.pot-fiole.versee { opacity: .25; }
+@media (max-width: 640px) { .pot-haut { grid-template-columns: 1fr; } }
+
+/* Le crapaud sauteur */
+.nen-board { padding: 14px; min-height: 440px; display: grid; gap: 16px; align-content: space-between; background: linear-gradient(#cfeaf7, #7cc3d9 60%, #4f9fb8); }
+.nen-haut { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.nen-boule { position: relative; width: 120px; flex: none; }
+.nen-boule img { width: 100%; height: auto; display: block; }
+.nen-boule strong { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); font-family: var(--font-title); font-size: 1.35rem; color: #2d1846; background: #fffdf6cc; border-radius: 10px; padding: 0 6px; white-space: nowrap; }
+.nen-flash { animation: nen-flash .8s; }
+@keyframes nen-flash { 40% { transform: scale(1.12); filter: drop-shadow(0 0 16px #ffc93c); } }
+.nen-cible { background: #fffdf6; border: 3px solid #2d1846; border-radius: 16px; padding: 10px 16px; font-weight: 700; font-size: clamp(1.05rem, 2.6vw, 1.3rem); }
+.nen-cible strong { font-family: var(--font-title); font-size: 1.6em; color: #13806b; }
+.nen-pads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.nen-pad { position: relative; border: 4px solid #2d1846; border-radius: 50%; aspect-ratio: 2 / 1; background: radial-gradient(circle at 40% 35%, #6fd38a, #3fa05a 70%); cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 0 #2e6b8099; }
+.nen-pad::after { content: ''; position: absolute; right: 8%; top: 44%; width: 26%; height: 12%; background: #7cc3d9; transform: rotate(-12deg); border-radius: 4px; }
+.nen-pad span { position: relative; z-index: 1; background: #fffdf6; border: 2px solid #2d1846; border-radius: 10px; padding: 2px 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.45rem); color: #2d1846; }
+.nen-pad:hover { transform: translateY(-3px); }
+.nen-pad.juste { background: radial-gradient(circle at 40% 35%, #b6ff8a, #4fbf6a 70%); }
+.nen-pad.faux { animation: shake .35s; filter: saturate(.3); }
+.nen-rive { display: flex; justify-content: center; }
+.nen-crapaud { width: 96px; height: auto; transition: transform .2s; }
+.nen-crapaud.saute { animation: nen-saut .6s ease-out forwards; }
+@keyframes nen-saut { 50% { transform: translate(calc(var(--dx, 0px) / 2), -150px) scale(1.1); } 100% { transform: translate(var(--dx, 0px), -120px); opacity: 0; } }
+.nen-crapaud.plouf { animation: nen-plouf .9s forwards; }
+@keyframes nen-plouf { 40% { transform: translate(calc(var(--dx, 0px) / 2), -120px); } 100% { transform: translate(var(--dx, 0px), -60px) scale(.3); opacity: 0; } }
+
+/* La balance de vérité */
+.bal-board { padding: 14px; display: grid; gap: 12px; justify-items: center; background: linear-gradient(#efe6ff, #fff4d6); }
+.bal-haut { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.bal-boule { width: 100px; }
+.bal-egalite { margin: 0; font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.2rem); text-align: center; }
+.bal-egalite strong { font-family: var(--font-title); font-size: 1.25em; color: #7b4cc2; white-space: nowrap; }
+.bal-balance { position: relative; width: min(620px, 100%); height: 230px; }
+.bal-fleau { position: absolute; left: 6%; right: 6%; top: 34px; height: 10px; background: #2d1846; border-radius: 6px; transition: transform .8s cubic-bezier(.3, 1.6, .5, 1); display: flex; justify-content: space-between; }
+.bal-fleau::before { content: ''; position: absolute; left: 50%; top: -14px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #b98cff; border: 4px solid #2d1846; }
+.bal-hesite { animation: bal-hesite 2.4s ease-in-out infinite; }
+@keyframes bal-hesite { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+.bal-bras { position: relative; width: 0; display: grid; justify-items: center; }
+.bal-bras::before { content: ''; position: absolute; top: 6px; width: 3px; height: 70px; background: #2d1846; }
+.bal-plateau { position: absolute; top: 74px; transform: translateX(-50%); left: 0; min-width: 150px; text-align: center; background: #ffc93c; border: 4px solid #2d1846; border-radius: 0 0 60px 60px; padding: 10px 12px 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.5rem); color: #2d1846; white-space: nowrap; }
+.bal-val { position: absolute; top: 140px; transform: translateX(-50%); left: 0; white-space: nowrap; font-weight: 800; color: #13806b; background: #fffdf6; border-radius: 8px; padding: 0 6px; }
+.bal-val:empty { display: none; }
+.bal-pied { position: absolute; left: 50%; top: 40px; bottom: 0; width: 14px; margin-left: -7px; background: #2d1846; border-radius: 6px; }
+.bal-pied::after { content: ''; position: absolute; bottom: 0; left: -60px; width: 134px; height: 16px; background: #2d1846; border-radius: 8px; }
+.bal-choix-ligne { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.bal-choix { font-size: 1rem; }
+
+/* Le miroir menteur */
+.mir-board { padding: 18px; background: radial-gradient(circle at 50% 20%, #efe6ff, #d3f0e4 75%); }
+.mir-carte { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+.mir-miroir { display: flex; gap: 14px; align-items: center; justify-content: center; background: #cfeaf7; border: 8px solid #c9952b; border-radius: 50% / 40%; padding: 26px 30px; box-shadow: inset 0 0 30px #fff; }
+.mir-sorcier { width: 90px; height: auto; flex: none; }
+.mir-dit { margin: 0; font-size: clamp(1.05rem, 2.6vw, 1.3rem); font-weight: 700; text-align: center; }
+.mir-dit strong { font-family: var(--font-title); font-size: 1.5em; color: #7b4cc2; white-space: nowrap; }
+.mir-boutons { justify-content: center; flex-wrap: wrap; }
+.mir-contre p { margin: 0; font-weight: 700; text-align: center; }
+@media (max-width: 560px) { .mir-miroir { flex-direction: column; } }
+.mir-board [hidden], .pot-board [hidden] { display: none !important; }
+@media (max-width: 560px) {
+  .bal-fleau { left: 18%; right: 18%; }
+  .bal-plateau { min-width: 96px; font-size: 1rem; padding: 8px 8px 12px; }
+  .bal-val { font-size: .8rem; }
+  .nen-pad::after { display: none; }
+}

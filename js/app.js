@@ -136,7 +136,7 @@
       ...blocs,
       h('section', { class: 'credits-bloc' },
         h('h2', {}, 'Polices de caractères'),
-        h('p', {}, 'Baloo 2 et Nunito, via ', h('a', { href: 'https://fonts.google.com/', target: '_blank', rel: 'noopener' }, 'Google Fonts'), ', sous licence SIL Open Font License 1.1.')),
+        h('p', {}, 'Baloo 2, Nunito et STIX Two Text (lettres des formules), via ', h('a', { href: 'https://fonts.google.com/', target: '_blank', rel: 'noopener' }, 'Google Fonts'), ', sous licence SIL Open Font License 1.1.')),
       h('p', {}, h('a', { class: 'btn ghost', href: '#/' }, 'Retour à l’accueil')));
   }
 

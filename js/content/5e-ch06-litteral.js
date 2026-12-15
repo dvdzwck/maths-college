@@ -412,6 +412,65 @@
     feu: '🪄 Abracadabra !', perdu: 'Ta baguette s’est éteinte !', fini: 'Fin de la potion !'
   };
 
+  /* Lettres des formules en italique « mathématique » (x ≠ ×) — chapitre magie */
+  (function () {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const SAUT = /^(INPUT|TEXTAREA|SCRIPT|STYLE|SVG|svg|OPTION|SELECT|TITLE)$/;
+    const LET = 'abcnxyzr';
+    const OPS = '+−-×÷=()/<>≠²³';
+    const PUR = /^[\d\s+\-−×÷=().,²³\/<>≠abcnxyzπr]+$/;
+    const estLettre = ch => /[A-Za-zÀ-ÿ’'_]/.test(ch || '');
+    function aEnvelopper(t, i) {
+      const ch = t[i];
+      if (estLettre(t[i - 1]) || estLettre(t[i + 1])) return false;
+      if (PUR.test(t.trim()) && /[\d+\-−×÷=]/.test(t)) return true;
+      if (ch === 'x' || t.trim().length === 1) return true;
+      const d = t[i + 1];
+      if (d && /[\d²³]/.test(d)) return true;
+      let g = i - 1; while (g >= 0 && t[g] === ' ') g--;
+      let r = i + 1; while (r < t.length && t[r] === ' ') r++;
+      const G = t[g], R = t[r];
+      if (G && (/\d/.test(G) || OPS.includes(G))) return true;
+      if (R && OPS.includes(R) && R !== '(' ) return true;
+      return false;
+    }
+    function traiter(noeud) {
+      const t = noeud.nodeValue;
+      if (!t || !/[abcnxyzr]/.test(t)) return;
+      const parts = []; let dern = 0;
+      for (let i = 0; i < t.length; i++) {
+        if (LET.includes(t[i]) && aEnvelopper(t, i)) { parts.push([dern, i]); dern = i + 1; }
+      }
+      if (!parts.length) return;
+      const frag = document.createDocumentFragment(); let k = 0;
+      parts.forEach(([a, i]) => {
+        if (i > a) frag.appendChild(document.createTextNode(t.slice(a, i)));
+        const e = document.createElement('i'); e.className = 'm-var'; e.textContent = t[i];
+        frag.appendChild(e); k = i + 1;
+      });
+      if (k < t.length) frag.appendChild(document.createTextNode(t.slice(k)));
+      noeud.parentNode.replaceChild(frag, noeud);
+    }
+    function parcourir(racine) {
+      if (document.body.dataset.theme !== 'magie') return;
+      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,svg,input,textarea')) traiter(racine); return; }
+      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,svg')) return;
+      const w = document.createTreeWalker(racine, 4, null); const liste = [];
+      while (w.nextNode()) liste.push(w.currentNode);
+      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,svg,input,textarea')) traiter(n); });
+    }
+    let enCours = false;
+    function demarrer() {
+      new MutationObserver(muts => {
+        if (enCours) return; enCours = true;
+        try { muts.forEach(m => { if (m.type === 'characterData') parcourir(m.target); else m.addedNodes.forEach(parcourir); }); }
+        finally { enCours = false; }
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      parcourir(document.body);
+    }
+    if (document.body) demarrer(); else document.addEventListener('DOMContentLoaded', demarrer);
+  })();
+
   MJ.CONTENT = MJ.CONTENT || {};
   MJ.CONTENT['5e/ch06'] = C;
 })(window.MJ);

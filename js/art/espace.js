@@ -117,7 +117,20 @@
       <path d="M16 84 V14 M10 78 H92" stroke="${O}" stroke-width="3"/>
       <path d="M16 78 L88 20" stroke="#e5484d" stroke-width="4"/><path d="M16 54 L88 38" stroke="#1d6fa3" stroke-width="4"/>
       <circle cx="54" cy="47" r="6" fill="#ffd84a" stroke="${O}" stroke-width="2.5"/>
-      <text x="80" y="16" font-family="Baloo 2" font-weight="800" font-size="16" fill="#e5484d">A</text><text x="84" y="56" font-family="Baloo 2" font-weight="800" font-size="16" fill="#1d6fa3">B</text></svg>`
+      <text x="80" y="16" font-family="Baloo 2" font-weight="800" font-size="16" fill="#e5484d">A</text><text x="84" y="56" font-family="Baloo 2" font-weight="800" font-size="16" fill="#1d6fa3">B</text></svg>`,
+    /* Écran du décodeur : un tableau de valeurs capté par une antenne */
+    decodeur: () => `<svg viewBox="0 0 100 100">${fond('#2b2470')}
+      <path d="M50 30 L50 14 M40 10 q10 -8 20 0 M34 6 q16 -12 32 0" stroke="#9fe6ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="12" y="34" width="76" height="46" rx="8" fill="#0f3b2e" stroke="#9fe6ff" stroke-width="3"/>
+      <path d="M12 57 H88 M31 34 V80 M50 34 V80 M69 34 V80" stroke="#9fe6ff" stroke-width="2"/>
+      <g font-family="Baloo 2" font-weight="800" font-size="13" text-anchor="middle" fill="#ffd84a"><text x="40" y="51">1</text><text x="59" y="51">2</text><text x="78" y="51">3</text>
+      <text x="40" y="74">5</text><text x="59" y="74">7</text><text x="78" y="74">9</text></g>
+      <text x="21" y="51" font-family="Baloo 2" font-weight="800" font-size="13" text-anchor="middle" fill="#fff">x</text><text x="21" y="73" font-family="Baloo 2" font-weight="800" font-size="10" text-anchor="middle" fill="#fff">f(x)</text></svg>`,
+    /* Fusée à côté d'une jauge de carburant */
+    carburant: () => `<svg viewBox="0 0 100 100">${fond('#e7e4ff')}
+      <rect x="62" y="16" width="22" height="70" rx="8" fill="#fff" stroke="${O}" stroke-width="4"/><rect x="66" y="44" width="14" height="38" rx="4" fill="#2fb36b"/>
+      <text x="73" y="38" font-family="Baloo 2" font-weight="800" font-size="13" text-anchor="middle" fill="${O}">%</text>
+      <image href="${ART.img.fusee}" x="6" y="12" width="54" height="78"/></svg>`
   };
 
   /* Module de la station (pour le jeu de tri), avec sa plaque */

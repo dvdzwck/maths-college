@@ -30,7 +30,9 @@
               { id: 'deductions', type: 'deductions', groupe: 'B', nom: 'Le train des déductions', genre: 'Partie III', resume: 'À chaque wagon, déduis ⊥ ou // et choisis la propriété du cours qui le justifie.' },
               { id: 'controleur', type: 'controleur', groupe: 'B', nom: 'Le contrôleur', genre: 'Partie IV', resume: 'Tamponne les billets : c’est sûr (codé), ça semble seulement, ou c’est faux ?' },
               { id: 'angles', type: 'angles', groupe: 'B', nom: 'La chasse aux angles droits', genre: 'Jeu de rapidité', resume: 'Les fenêtres du train défilent : touche seulement les vraies perpendiculaires. Gare aux pièges à 80° !' },
-              { id: 'plangare', type: 'plangare', groupe: 'B', nom: 'Le plan de la gare', genre: 'Quadrillage', resume: 'Trace les voies sur le quadrillage en respectant le cahier des charges : parallèle à…, perpendiculaire à…, passant par…' }
+              { id: 'plangare', type: 'plangare', groupe: 'B', nom: 'Le plan de la gare', genre: 'Quadrillage', resume: 'Trace les voies sur le quadrillage en respectant le cahier des charges : parallèle à…, perpendiculaire à…, passant par…' },
+              { id: 'plaque', type: 'plaque', groupe: 'B', nom: 'La plaque tournante', genre: 'Parties I et II', resume: 'Fais tourner la plaque du dépôt pour que la locomotive parte parallèlement ou perpendiculairement à la voie demandée.' },
+              { id: 'panneaux', type: 'panneaux', groupe: 'B', nom: 'Les panneaux du chantier', genre: 'Notations', resume: 'Segment [AB], demi-droite [AB) ou droite (AB) ? Plante le bon panneau à côté de chaque voie posée.' }
             ]
           }),
           ch(5, 'Heures et durées'),
@@ -83,7 +85,8 @@
               { id: 'course', type: 'course', groupe: 'B', nom: 'La course des navires', genre: 'Partie III', resume: 'Joue la carte qui fait avancer ton navire le plus loin et bats le Kraken à la course.' },
               { id: 'chemin', type: 'chemin', groupe: 'B', nom: 'Le chemin du trésor', genre: 'Partie II', resume: 'Traverse l’île en ne marchant que sur les cases égales au nombre du jour. Les autres cachent des trappes !' },
               { id: 'cuistot', type: 'cuistot', groupe: 'B', nom: 'Le cuistot du bord', genre: 'Parties I et II', resume: 'Les commandes arrivent : coupe la pizza, garnis la bonne fraction et sers avant que le client parte.' },
-              { id: 'bataille', type: 'bataille', groupe: 'B', nom: 'La bataille navale', genre: 'Repérage', resume: 'Tire aux coordonnées annoncées par la vigie, ou donne celles des navires ennemis.' }
+              { id: 'bataille', type: 'bataille', groupe: 'B', nom: 'La bataille navale', genre: 'Repérage', resume: 'Tire aux coordonnées annoncées par la vigie, ou donne celles des navires ennemis.' },
+              { id: 'combinaison', type: 'combinaison', groupe: 'B', nom: 'Le coffre à combinaison', genre: 'Partie III', resume: 'Touche les fractions dans l’ordre croissant ou décroissant pour ouvrir le coffre du capitaine. Chaque erreur coûte 5 secondes !' }
             ]
           }),
           ch(8, 'Calculer des longueurs et des aires'),
@@ -132,7 +135,9 @@
               { id: 'trajectoire', type: 'trajectoire', groupe: 'B', nom: 'Le plan de vol', genre: 'Représentation graphique', resume: 'Place deux points de la droite f(x) = ax + b sur le quadrillage, puis lance la fusée sur sa trajectoire.' },
               { id: 'teleporteur', type: 'teleporteur', groupe: 'B', nom: 'Le téléporteur', genre: 'Images et antécédents', resume: 'Calcule le numéro de sortie f(x) des astronautes, ou retrouve leur numéro d’entrée quand la machine s’inverse.' },
               { id: 'amarrage', type: 'amarrage', groupe: 'B', nom: 'L’amarrage', genre: 'Déterminer f', resume: 'Règle a et b de la navette pour passer par les deux balises de la station.' },
-              { id: 'marche', type: 'marche', groupe: 'B', nom: 'Le marché galactique', genre: 'Partie III', resume: 'Deux offres, des clients pressés : conseille l’offre la moins chère, avec ou sans graphique.' }
+              { id: 'marche', type: 'marche', groupe: 'B', nom: 'Le marché galactique', genre: 'Partie III', resume: 'Deux offres, des clients pressés : conseille l’offre la moins chère, avec ou sans graphique.' },
+              { id: 'decodeur', type: 'decodeur', groupe: 'B', nom: 'Le décodeur de signaux', genre: 'Tableau de valeurs', resume: 'Une soucoupe envoie un tableau de valeurs : retrouve la fonction affine f(x) = ax + b qui code le signal.' },
+              { id: 'carburant', type: 'carburant', groupe: 'B', nom: 'Le ravitaillement', genre: 'Pourcentages', resume: 'Hausse de 20 %, baisse de 15 % : trouve le bon coefficient pour remplir le réservoir et faire décoller la fusée.' }
             ]
           }),
           ch(10, 'Équations, équation produit nul et factorisation'),

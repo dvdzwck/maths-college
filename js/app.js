@@ -90,7 +90,7 @@
         h('div', { class: 'carnet-card-tabs' }, contenu.carnet.map(p =>
           h('button', { class: 'btn ghost small', onclick: () => MJ.Carnet.open(c, p.id) }, h('b', {}, p.num), ' ', p.court)))),
       art.img && (art.img.guide || art.img.pirate) ? h('img', { class: 'course-pirate', src: art.img.guide || art.img.pirate, alt: '' }) : null) : null;
-    const bloc = (titre, sous, cartes) => cartes.length ? [h('h2', {}, titre), h('p', { class: 'sous' }, sous), h('div', { class: 'games' }, cartes)] : [];
+    const bloc = (titre, sous, cartes, classe = '') => cartes.length ? [h('h2', {}, titre), h('p', { class: 'sous' }, sous), h('div', { class: 'games' + classe }, cartes)] : [];
     const B = groupe('B');
     app.append(
       h('section', { class: 'chap-hero' },
@@ -103,7 +103,7 @@
       carnet,
       ...bloc('S’entraîner sur le cours', 'Un exercice par grande partie du cours : complète avec les étiquettes ou tape ta réponse.', groupe('A')),
       ...bloc('Associer et ranger', 'Un même nombre peut s’écrire de plusieurs façons : à toi de les relier.', groupe('assoc')),
-      ...bloc('Mini-jeux', 'Pour réviser en s’amusant.', B)
+      ...bloc('Mini-jeux', 'Pour réviser en s’amusant.', B, ' mini')
     );
   }
 

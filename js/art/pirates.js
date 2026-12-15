@@ -111,6 +111,13 @@
     chemin: () => `<img src="${ART.img.carte}" alt="">`,
     cuistot: () => MJ.U.disque(3, 2),
     bataille: () => `<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="10" fill="#1aa6c8" stroke="${O}" stroke-width="4"/><path d="M27 4 v92 M50 4 v92 M73 4 v92 M4 27 h92 M4 50 h92 M4 73 h92" stroke="#fff" stroke-width="2" opacity=".6"/><image href="${ART.img.navireCoule}" x="56" y="40" width="26" height="44" transform="rotate(-90 69 62)"/><image href="${ART.img.explosion[0]}" x="14" y="14" width="34" height="34"/></svg>`,
+    /* Coffre à combinaison : trois serrures et des fractions rangées */
+    combinaison: () => `<svg viewBox="0 0 100 100"><image href="${ART.img.coffre}" x="6" y="30" width="88" height="66"/>
+      <rect x="8" y="6" width="84" height="30" rx="8" fill="#fff6e0" stroke="${O}" stroke-width="3.5"/>
+      <g font-family="Baloo 2" font-weight="800" font-size="13" text-anchor="middle" fill="#c23a2b">
+        <text x="20" y="18">1</text><text x="20" y="32">4</text><text x="50" y="18">1</text><text x="50" y="32">2</text><text x="80" y="18">3</text><text x="80" y="32">4</text></g>
+      <path d="M14 21 h12 M44 21 h12 M74 21 h12" stroke="#c23a2b" stroke-width="2"/>
+      <g font-family="Baloo 2" font-weight="800" font-size="16" text-anchor="middle" fill="${O}"><text x="35" y="27">&lt;</text><text x="65" y="27">&lt;</text></g></svg>`,
     bientot: () => `<svg viewBox="0 0 100 100">${jolly(5, 22)}<text x="80" y="88" font-family="Baloo 2" font-weight="800" font-size="34" text-anchor="middle" fill="#c23a2b">?</text></svg>`,
     tri: () => `<svg viewBox="0 0 100 100">
       <path d="M14 46 Q 50 6 86 46 Z" fill="#c97b35" stroke="${O}" stroke-width="4" transform="rotate(-18 14 46)"/>

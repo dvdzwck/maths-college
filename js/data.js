@@ -36,7 +36,28 @@
             ]
           }),
           ch(5, 'Heures et durées'),
-          ch(6, 'Notion de proportionnalité'),
+          ch(6, 'Notion de proportionnalité', {
+            theme: 'patisserie',
+            univers: 'La Pâtisserie des proportions',
+            accroche: 'Deux fois plus de cookies, deux fois plus de farine : adapte les recettes, rends la monnaie et traque les étiquettes ratées, apprenti pâtissier !',
+            cours: {
+              titre: 'Chapitre 6 · Notion de proportionnalité',
+              url: 'https://drive.google.com/file/d/1RDJfSPgroGPyKNMPSCf_LFK_9aB4HFlP/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Deux grandeurs proportionnelles', genre: 'Partie I', resume: 'Définition, prix au kilo, pages par minute, crêpes : proportionnel ou non ? Gare au taxi et à la taille de Léo !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Résoudre un problème', genre: 'Partie II', resume: 'Croissants, jus d’orange, robinet qui fuit : linéarité multiplicative, additive ou retour à l’unité.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Représenter par un tableau', genre: 'Partie III', resume: 'Le marché, les cahiers, la piscine : compléter un tableau de proportionnalité ou reconnaître qu’il n’en est pas un.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du pâtissier', genre: 'Glisser-associer', resume: 'Prix au kilo, pesée, petit tableau : accroche les dominos qui donnent le même tarif.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Ranger les commandes', genre: 'Glisser-déposer', resume: 'Glisse chaque situation ou tableau dans la bonne boîte : proportionnel ou pas ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de limonade', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la poche à douille la bulle qui porte la bonne réponse.' },
+              { id: 'tapis', type: 'tapis', groupe: 'B', nom: 'Le tapis roulant', genre: 'Partie I', resume: 'Les boîtes défilent : touche celles dont le prix respecte le tarif du jour, laisse passer les autres.' },
+              { id: 'recette', type: 'recette', groupe: 'B', nom: 'La recette pour tous', genre: 'Partie II', resume: 'La recette est pour 4, la commande pour 10 : calcule la bonne quantité avant la fermeture.' },
+              { id: 'limonade', type: 'limonade', groupe: 'B', nom: 'La limonade parfaite', genre: 'Partie II', resume: 'Verse le bon nombre de doses d’eau pour garder exactement le goût (et la couleur) de la recette.' },
+              { id: 'caisse', type: 'caisse', groupe: 'B', nom: 'La caisse du marché', genre: 'Partie II', resume: 'Trouve le prix d’un seul article, puis celui de la nouvelle commande : le retour à l’unité.' },
+              { id: 'vitrine', type: 'vitrine', groupe: 'B', nom: 'L’étiquette ratée', genre: 'Partie III', resume: 'Une étiquette de la vitrine n’est pas proportionnelle aux autres : trouve-la !' }
+            ]
+          }),
           ch(7, 'Distance, cercle et triangles'),
           ch(8, 'Fractions décimales et nombres décimaux'),
           ch(9, 'Les angles'),

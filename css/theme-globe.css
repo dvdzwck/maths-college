@@ -53,7 +53,7 @@ body[data-theme="globe"] .carnet-tabs button:nth-child(2) { --tab: #1d6fa3; }
 .g-tab th { background: #cfeefa; }
 @media (max-width: 640px) { .g-fig-ligne { flex-direction: column; align-items: stretch; } .g-fig { width: 100%; max-width: 340px; margin: 0 auto; } }
 .q-pave { display: block; width: min(320px, 100%); height: auto; margin: 0 auto 4px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
-.q-carte { display: block; width: min(460px, 100%); height: auto; margin: 0 auto 4px; border: 2px solid #1e3a4c; border-radius: 8px; }
+svg.q-carte { display: block; width: min(460px, 100%); height: auto; margin: 0 auto 4px; border: 2px solid #1e3a4c; border-radius: 8px; }
 body[data-theme="globe"] .exo-board { background: linear-gradient(#cfeefa, #fff4d8); }
 
 /* Dominos */

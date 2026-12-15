@@ -101,7 +101,7 @@ body[data-theme="pirates"] .carnet-tabs button:nth-child(4) { --tab: #d98a1c; }
 .dom-board { background: linear-gradient(#9fe2f5 0 55%, #f5d48a 55%); }
 
 /* --- Le coffre à combinaison --- */
-.comb-board { padding: 18px; display: grid; gap: 14px; justify-items: center; background: linear-gradient(#bfe9f5, #f3d9a4 70%); min-height: 420px; }
+.comb-board { min-height: 440px; padding: 18px; display: grid; gap: 14px; justify-items: center; background: linear-gradient(#bfe9f5, #f3d9a4 70%); min-height: 420px; }
 .comb-consigne { margin: 0; font-size: clamp(1.1rem, 2.6vw, 1.4rem); font-weight: 700; text-align: center; }
 .comb-coffre { position: relative; width: min(520px, 100%); display: grid; justify-items: center; }
 .comb-coffre img { width: 170px; height: auto; transition: transform .3s; }

@@ -1,0 +1,126 @@
+/* Univers « Chemin de fer » (6e · chapitre 4 Droites parallèles et perpendiculaires) */
+body[data-theme="rails"] {
+  --t-bg: #d4f0ff;
+  --t-bg2: #e9f5d9;
+  --t-accent: #e8590c;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd43b;
+  --t-card: #fffdf6;
+  --t-title: #24324a;
+}
+body[data-theme="rails"] .game-card,
+body[data-theme="rails"] .stage { border: 3px solid #24324a; }
+body[data-theme="rails"] .btn { background: #e8590c; }
+body[data-theme="rails"] .btn.ghost { background: #fffdf6; color: #24324a; box-shadow: 0 5px 0 #24324a33; }
+body[data-theme="rails"] .carnet-card-img { transform: rotate(-12deg); }
+
+/* Animations de la scène */
+.r-train { animation: r-roule 14s linear infinite; }
+@keyframes r-roule { from { transform: translateX(-180px); } to { transform: translateX(1240px); } }
+.r-cloud { animation: r-cloud 40s linear infinite alternate; }
+@keyframes r-cloud { to { transform: translateX(-160px); } }
+.r-sun { animation: r-sun 5s ease-in-out infinite; transform-origin: 1110px 72px; }
+@keyframes r-sun { 50% { transform: scale(1.06); } }
+.r-feu { animation: r-feu 1.6s steps(2) infinite; }
+@keyframes r-feu { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .r-train, .r-cloud, .r-sun, .r-feu { animation: none; } }
+
+/* Figures de géométrie (exercices, carnet, dominos, tri) */
+.q-geo { display: block; width: min(340px, 100%); height: auto; margin: 0 auto 4px; border: 2px solid var(--line); border-radius: 12px; }
+.c-geo { flex: none; width: min(240px, 45%); }
+.c-geo-svg { width: 100%; height: auto; display: block; border: 2px solid var(--line); border-radius: 12px; }
+.c-nota span { min-width: 150px; text-align: center; }
+.c-nota b { font-size: 1.15rem; color: #e8590c; }
+@media (max-width: 600px) { body[data-theme="rails"] .c-fig { flex-direction: column; align-items: stretch; } .c-geo { width: 100%; max-width: 280px; margin: 0 auto; } }
+
+/* Dominos : figures et phrases */
+body[data-theme="rails"] .dom-half { color: #24324a; }
+.dom-half .dom-geo { width: 100%; height: 100%; }
+.dom-half.pic { padding: 2px; }
+.dom-txt { font-family: var(--font-body, Nunito, sans-serif); font-size: .78rem; line-height: 1.15; font-weight: 800; }
+.dom-nota { font-size: clamp(.95rem, 2vw, 1.2rem); line-height: 1.25; }
+
+/* Tri : les figures sont des billets, les coffres sont des wagons */
+body[data-theme="rails"] .tri-board { background: linear-gradient(#c9efff 0 52%, #b9b2a5 52% 56%, #8fd16a 56%); }
+body[data-theme="rails"] .tri-coin { width: 110px; height: 110px; border-radius: 14px; background: #fff; border: 4px solid #24324a; box-shadow: 0 5px 0 #24324a55; padding: 3px; }
+body[data-theme="rails"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.tri-geo { width: 100%; height: 100%; display: block; pointer-events: none; }
+.r-wagon { position: relative; width: 100%; max-width: 220px; margin: 0 auto; transition: transform .2s; }
+.r-wagon svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 5px 2px rgba(36,50,74,.3)); }
+.r-plaque {
+  position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%);
+  background: #fffdf6; border: 3px solid #24324a; border-radius: 8px; padding: 0 8px;
+  font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2vw, 1.15rem); color: #24324a; white-space: nowrap;
+}
+body[data-theme="rails"] .tri-chest.over .r-wagon { transform: translateY(-6px) scale(1.04); }
+body[data-theme="rails"] .tri-chest .count, body[data-theme="rails"] .tri-chest .hint { color: #24324a; }
+
+/* ================= Mini-jeux de l'univers chemin de fer ================= */
+.r-stage { background: #e9f5d9; }
+.r-svg { display: block; width: 100%; height: auto; max-height: 70vh; touch-action: none; user-select: none; }
+.r-consigne { padding: 10px 16px; background: #24324a; color: #fff; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.45rem); text-align: center; }
+.r-consigne .rouge { color: #ff8fb3; }
+.r-consigne strong { color: #ffd43b; }
+.r-choix { cursor: pointer; outline: none; }
+.r-choix:hover line:not(.r-hit), .r-choix:focus-visible line:not(.r-hit) { filter: drop-shadow(0 0 4px #ffd43b); }
+.r-choix.ok { animation: r-clign .4s 4 alternate; } .r-choix.ok line[stroke="#c9d3df"] { stroke: #45d06b; }
+.r-choix.ko line[stroke="#c9d3df"] { stroke: #ff5b4a; }
+@keyframes r-clign { to { opacity: .35; } }
+.r-equerre { cursor: grab; } .r-eq-poignee { cursor: alias; }
+.r-outils { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; background: #fffdf6; border-top: 3px solid #24324a; }
+
+/* Le train des déductions */
+.ded-board { padding: 16px; background: linear-gradient(#d4f0ff 0 70%, #b9b2a5 70% 74%, #8fd16a 74%); }
+.ded-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 14px; align-items: start; }
+.ded-donnees { background: #fffdf6; border: 3px solid #24324a; border-radius: 14px; padding: 10px 14px; }
+.ded-donnees h3 { margin: 0 0 4px; font-size: 1.1rem; } .ded-donnees p { font-size: 1.25rem; font-weight: 800; margin: 0; line-height: 1.7; }
+.ded-svg { width: 100%; height: auto; display: block; border: 3px solid #24324a; border-radius: 14px; background: #fff; }
+.ded-legende { margin: 2px 0 0; font-size: .85rem; text-align: center; color: var(--ink-soft); }
+.ded-convoi { display: flex; align-items: flex-end; gap: 6px; min-height: 64px; margin: 12px 0; flex-wrap: wrap; }
+.ded-loco { font-size: 2.6rem; line-height: 1; transform: scaleX(-1); }
+.ded-wagon { background: #e8590c; color: #fff; border: 3px solid #24324a; border-radius: 8px; padding: 6px 10px; font-weight: 800; position: relative; animation: pop .3s; }
+.ded-wagon::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -10px; height: 8px; background: radial-gradient(circle, #2b2f3a 5px, transparent 6px) 0 0 / 50% 100% repeat-x; }
+.ded-poste { background: #fffdf6; border: 3px solid #24324a; border-radius: 16px; padding: 14px; }
+.ded-question { font-size: clamp(1.05rem, 2.4vw, 1.35rem); font-weight: 700; margin: 0 0 10px; line-height: 1.6; }
+.ded-trou { display: inline-block; min-width: 2.2em; text-align: center; border: 3px dashed #e8590c; border-radius: 8px; font-weight: 800; }
+.ded-rels { display: flex; gap: 12px; } .ded-rel { font-size: 1.5rem; min-width: 80px; justify-content: center; cursor: pointer; }
+.ded-sous { margin: 12px 0 6px; font-weight: 700; color: var(--ink-soft); }
+.ded-props { display: grid; gap: 8px; }
+.ded-prop { text-align: left; padding: 10px 14px; border: 3px solid #24324a; border-radius: 12px; background: #fff; font: inherit; font-weight: 600; min-height: 44px; cursor: pointer; }
+.ded-prop:disabled { opacity: .55; cursor: default; }
+.ded-prop.bonne { background: #bff0cf; opacity: 1; } .ded-prop.mauvaise { background: #ffc9cb; }
+@media (max-width: 700px) { .ded-haut { grid-template-columns: 1fr; } }
+
+/* Le contrôleur */
+.ctl-board { padding: 18px; background: repeating-linear-gradient(90deg, #f3ecd8 0 40px, #efe6cc 40px 80px); display: grid; gap: 16px; justify-items: center; }
+.ctl-guichet { width: min(460px, 100%); }
+.ctl-billet { position: relative; background: #fff4d6; border: 4px solid #24324a; border-radius: 16px; padding: 12px 16px; box-shadow: 0 6px 0 #24324a33; }
+.ctl-entete { font-family: var(--font-title); font-weight: 800; color: #e8590c; border-bottom: 2px dashed #24324a; margin-bottom: 8px; }
+.ctl-svg { width: 100%; height: auto; display: block; border-radius: 10px; border: 2px solid var(--line); }
+.ctl-aff { font-size: clamp(1.05rem, 2.5vw, 1.3rem); margin-top: 8px; text-align: center; }
+.ctl-billet[data-tampon]::after { content: attr(data-tampon); position: absolute; right: 14px; top: 34%; transform: rotate(-14deg); font-family: var(--font-title); font-weight: 800; font-size: 2rem; padding: 0 12px; border: 5px solid; border-radius: 10px; background: rgba(255,255,255,.7); animation: pop .25s; }
+.ctl-billet.ctl-ok::after { color: #1b8a4c; } .ctl-billet.ctl-ko::after { color: #c92a2a; }
+.ctl-tampons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ctl-tampon { min-height: 54px; padding: 8px 18px; border: 3px solid #24324a; border-radius: 14px; font: inherit; font-weight: 800; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 0 #24324a44; }
+.ctl-tampon:disabled { opacity: .5; cursor: default; }
+.ctl-sur { background: #bff0cf; } .ctl-semble { background: #fff3bf; } .ctl-faux { background: #ffc9cb; }
+
+/* La chasse aux angles droits */
+.ang-stage { height: 340px; background: #c9efff; }
+.ang-ciel { position: absolute; inset: 0 0 auto 0; height: 70px; background: linear-gradient(#5cc3f2, #c9efff); }
+.ang-piste { position: absolute; left: 0; right: 0; top: 70px; height: 200px; background: #e8590c; border-block: 6px solid #24324a; overflow: hidden; }
+.ang-rails { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: repeating-linear-gradient(90deg, #8a5a2b 0 12px, transparent 12px 30px), #b9b2a5; border-top: 6px solid #24324a; }
+.ang-fenetre { position: absolute; left: 0; top: 20px; width: 150px; height: 150px; padding: 12px; border: 5px solid #24324a; border-radius: 18px; background: #fff; cursor: crosshair; }
+.ang-svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.ang-fenetre.ok { background: #bff0cf; } .ang-fenetre.ko { background: #ffc9cb; }
+.ang-badge { position: absolute; right: -8px; top: -12px; background: #24324a; color: #fff; font-weight: 800; border-radius: 10px; padding: 0 8px; }
+
+/* Le plan de la gare */
+.gare-board { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 14px; padding: 14px; background: #e9f5d9; align-items: start; }
+.gare-cote { background: #fffdf6; border: 3px solid #24324a; border-radius: 14px; padding: 12px; }
+.gare-cote h3 { margin: 0 0 6px; }
+.gare-liste { padding-left: 1.2em; margin: 0 0 10px; display: grid; gap: 8px; }
+.gare-liste li { line-height: 1.4; } .gare-liste li.actif { background: #fff3bf; border-radius: 8px; padding: 4px; }
+.gare-liste li.fait { opacity: .6; text-decoration: line-through; }
+.gare-svg { border: 3px solid #24324a; border-radius: 12px; background: #fff; cursor: crosshair; }
+@media (max-width: 760px) { .gare-board { grid-template-columns: 1fr; } }

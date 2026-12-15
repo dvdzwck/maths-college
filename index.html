@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths en jeux · Collège</title>
+  <meta name="claude:search" content="Site de mini-jeux de mathématiques pour le collège, classé par niveau puis par chapitre. Chaque chapitre a son univers illustré, ici des pirates pour les fractions de 5e, le chemin de fer pour les droites parallèles et perpendiculaires de 6e et une base spatiale pour les fonctions affines et linéaires de 3e. Chaque chapitre a un carnet de cours à onglets, un exercice à trous par partie du cours, des dominos, un jeu de tri par glisser-déposer et des mini-jeux : canon à bulles, aiguillage de trains, pose de rails à l’équerre, chasse aux angles droits. Une page de crédits liste les images libres de droits utilisées.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218%22 fill=%22%23ffcf4a%22/%3E%3Ctext x=%2220%22 y=%2228%22 text-anchor=%22middle%22 font-size=%2222%22 font-weight=%22bold%22 fill=%22%232b2250%22%3Eπ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-pirates.css">
+  <link rel="stylesheet" href="css/theme-rails.css">
+  <link rel="stylesheet" href="css/theme-espace.css">
+</head>
+<body data-theme="accueil">
+  <header class="topbar">
+    <a class="logo" href="#/">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffcf4a"/><text x="20" y="27" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#2b2250">π</text></svg>
+      </span>
+      <span>Maths en jeux</span>
+    </a>
+    <nav class="crumbs" id="crumbs"></nav>
+    <div class="topbar-right">
+      <button class="icon-btn" id="btn-son" title="Couper ou remettre le son" aria-label="Son">🔊</button>
+      <button class="pseudo-chip" id="pseudo-chip" title="Changer de pseudo"></button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot">
+    Site de mini-jeux de mathématiques pour le collège · aucune donnée envoyée : les scores restent sur cet appareil. · <a href="#/credits">Crédits des images</a>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art/pirates.js"></script>
+  <script src="js/art/rails.js"></script>
+  <script src="js/art/espace.js"></script>
+  <script src="js/content/5e-ch07-fractions.js"></script>
+  <script src="js/content/5e-ch07-carnet.js"></script>
+  <script src="js/content/5e-ch07-exos.js"></script>
+  <script src="js/content/6e-ch04-droites.js"></script>
+  <script src="js/content/6e-ch04-carnet.js"></script>
+  <script src="js/content/6e-ch04-exos.js"></script>
+  <script src="js/content/3e-ch09-fonctions.js"></script>
+  <script src="js/content/3e-ch09-carnet.js"></script>
+  <script src="js/content/3e-ch09-exos.js"></script>
+  <script src="js/carnet.js"></script>
+  <script src="js/games/exo.js"></script>
+  <script src="js/games/dominos.js"></script>
+  <script src="js/games/tri.js"></script>
+  <script src="js/games/bulles.js"></script>
+  <script src="js/games/butin.js"></script>
+  <script src="js/games/planche.js"></script>
+  <script src="js/games/course.js"></script>
+  <script src="js/games/chemin.js"></script>
+  <script src="js/games/cuistot.js"></script>
+  <script src="js/games/bataille.js"></script>
+  <script src="js/games/rails-outils.js"></script>
+  <script src="js/games/aiguilleur.js"></script>
+  <script src="js/games/poserails.js"></script>
+  <script src="js/games/deductions.js"></script>
+  <script src="js/games/controleur.js"></script>
+  <script src="js/games/angles.js"></script>
+  <script src="js/games/plangare.js"></script>
+  <script src="js/games/radar.js"></script>
+  <script src="js/games/trajectoire.js"></script>
+  <script src="js/games/teleporteur.js"></script>
+  <script src="js/games/amarrage.js"></script>
+  <script src="js/games/marche.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

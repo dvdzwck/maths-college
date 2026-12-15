@@ -1,0 +1,101 @@
+/* Univers « Pirates » (5e · chapitre 7 Fractions) */
+body[data-theme="pirates"] {
+  --t-bg: #bfeefc;
+  --t-bg2: #f8e6bd;
+  --t-accent: #c23a2b;
+  --t-accent-ink: #fff8e6;
+  --t-accent2: #ffcf3f;
+  --t-card: #fffaf0;
+  --t-title: #3b2a1a;
+}
+body[data-theme="pirates"] h1,
+body[data-theme="pirates"] h2 { letter-spacing: .01em; }
+body[data-theme="pirates"] .game-card,
+body[data-theme="pirates"] .stage { border: 3px solid #3b2a1a; }
+body[data-theme="pirates"] .btn { background: #c23a2b; }
+body[data-theme="pirates"] .btn.ghost { background: #fffaf0; color: #3b2a1a; box-shadow: 0 5px 0 #3b2a1a33; }
+
+/* Animations de la scène */
+.p-ship { animation: p-bob 3.2s ease-in-out infinite; transform-origin: 655px 330px; }
+@keyframes p-bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(8px) rotate(1.5deg); } }
+.p-waves { animation: p-wave 6s linear infinite; }
+@keyframes p-wave { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+.p-cloud { animation: p-cloud 40s linear infinite alternate; }
+@keyframes p-cloud { to { transform: translateX(-160px); } }
+.p-palm { animation: p-palm 4s ease-in-out infinite; transform-origin: 850px 290px; transform-box: view-box; }
+@keyframes p-palm { 50% { transform: rotate(2deg); } }
+.p-sun { animation: p-sun 5s ease-in-out infinite; transform-origin: 1120px 70px; }
+@keyframes p-sun { 50% { transform: scale(1.06); } }
+
+/* ---------- Tri dans les coffres ---------- */
+.tri-board { background: linear-gradient(#9fe2f5 0 40%, #f5d48a 40%); padding: 18px; min-height: 520px; display: flex; flex-direction: column; gap: 18px; touch-action: none; }
+.tri-pile { flex: 1; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-content: flex-start; min-height: 150px; }
+.tri-coin {
+  width: 86px; height: 86px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffcf3f 45%, #e0a21a);
+  border: 4px solid #3b2a1a; box-shadow: 0 5px 0 #3b2a1a55;
+  display: grid; place-items: center; font-family: var(--font-title); font-size: 1.7rem; color: #3b2a1a;
+  cursor: grab; user-select: none; touch-action: none;
+  transition: transform .15s;
+}
+.tri-coin:hover { transform: rotate(-6deg) scale(1.05); }
+.tri-coin.dragging { position: fixed; z-index: 50; cursor: grabbing; transform: scale(1.12) rotate(6deg); pointer-events: none; transition: none; }
+.tri-coin.placeholder { visibility: hidden; }
+.tri-chests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tri-chest { text-align: center; border-radius: 18px; padding: 6px; transition: transform .15s, background .15s; }
+.p-chest { position: relative; width: 100%; max-width: 200px; margin: 0 auto; transition: transform .2s; }
+.p-chest img { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 3px rgba(59,42,26,.3)); pointer-events: none; }
+.p-plaque {
+  position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
+  background: #fff6e0; border: 4px solid #3b2a1a; border-radius: 10px; padding: 0 10px;
+  font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 2.6vw, 1.6rem); color: #3b2a1a; white-space: nowrap;
+}
+.tri-chest.over { background: rgba(255,255,255,.5); transform: scale(1.04); }
+.tri-chest.over .p-chest { transform: rotate(-4deg) scale(1.05); }
+.tri-chest .count { font-weight: 800; color: #3b2a1a; }
+.tri-chest .hint { font-size: .9rem; color: #3b2a1a; font-weight: 700; }
+
+/* ---------- Canon à bulles ---------- */
+.bul-stage { height: min(68vh, 560px); min-height: 420px; cursor: crosshair; touch-action: manipulation; user-select: none; }
+.bul-question {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+  background: #fffaf0; border: 4px solid #3b2a1a; border-radius: 16px; padding: 8px 18px;
+  font-family: var(--font-title); font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 800; color: #3b2a1a;
+  box-shadow: 0 5px 0 #3b2a1a55; white-space: nowrap; text-align: center;
+}
+.bul-bubble {
+  position: absolute; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 9%, rgba(210,245,255,.75) 10%, rgba(120,210,240,.55) 70%, rgba(29,111,163,.5));
+  border: 3px solid rgba(29,111,163,.8);
+  font-family: var(--font-title); font-size: 1.5rem; font-weight: 800; color: #12385a;
+  box-shadow: inset -6px -8px 14px rgba(29,111,163,.25);
+  z-index: 3;
+}
+.bul-bubble.pop { animation: bul-pop .3s forwards; }
+.bul-bubble.wrong { animation: shake .35s; border-color: var(--bad); background: rgba(229,72,77,.35); }
+@keyframes bul-pop { to { transform: scale(1.6); opacity: 0; } }
+.bul-cannon { position: absolute; bottom: 4px; left: 50%; width: 130px; height: 130px; transform: translateX(-50%); z-index: 4; pointer-events: none; }
+.bul-cannon .barrel { transition: transform .08s; }
+.bul-ball { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: #1f1b2e; z-index: 4; pointer-events: none; }
+img.bul-ball { background: none; }
+.bul-boom { position: absolute; width: 120px; height: 120px; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; image-rendering: auto; }
+.bul-float { position: absolute; z-index: 6; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; pointer-events: none; animation: bul-up .9s forwards; }
+@keyframes bul-up { to { transform: translateY(-50px); opacity: 0; } }
+.bul-start { position: absolute; inset: 0; display: grid; place-items: center; z-index: 8; background: rgba(20,14,40,.25); }
+.bul-start .modal-card { cursor: default; }
+
+/* Mascotte sur la scène du chapitre */
+.hero-mascot { position: absolute; right: 3%; bottom: 4%; width: clamp(90px, 16%, 190px); height: auto; filter: drop-shadow(0 8px 4px rgba(0,0,0,.25)); animation: mascot-bob 2.6s ease-in-out infinite; }
+@media (max-width: 700px) { .hero-mascot { display: none; } }
+
+/* ---------- Carnet de cours (univers pirate) ---------- */
+body[data-theme="pirates"] .carnet-livre { background: #fbf0d6; border-color: #3b2a1a; }
+body[data-theme="pirates"] .carnet-tabs button[aria-selected="true"] { background: #fbf0d6; }
+body[data-theme="pirates"] .carnet-tabs button:nth-child(1) { --tab: #c23a2b; }
+body[data-theme="pirates"] .carnet-tabs button:nth-child(2) { --tab: #1d6fa3; }
+body[data-theme="pirates"] .carnet-tabs button:nth-child(3) { --tab: #2f9a5a; }
+body[data-theme="pirates"] .carnet-tabs button:nth-child(4) { --tab: #d98a1c; }
+
+/* ---------- Exercices et dominos ---------- */
+.exo-board { background: linear-gradient(#f8e6bd, #efd39a); }
+.dom-board { background: linear-gradient(#9fe2f5 0 55%, #f5d48a 55%); }

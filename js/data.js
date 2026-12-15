@@ -1,0 +1,156 @@
+/* Catalogue : niveaux, chapitres et jeux.
+   Pour ajouter un chapitre jouable : lui donner un "theme" et une liste "games".
+   Les titres et numéros reprennent le dossier « Mes cours de collège ». */
+(function (MJ) {
+  const ch = (num, titre, extra = {}) => ({ num, titre, id: `ch${String(num).padStart(2, '0')}`, ...extra });
+
+  MJ.DATA = {
+    niveaux: [
+      {
+        /* Progression de 6e : séquences du « Cahier de leçon 6e rentrée 2024 » (Drive « Mes cours de collège / 6eme ») */
+        id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
+        chapitres: [
+          ch(1, 'Les nombres entiers'),
+          ch(2, 'Points et droites'),
+          ch(3, 'Notion de multiple et de diviseur'),
+          ch(4, 'Droites parallèles et perpendiculaires', {
+            theme: 'rails',
+            univers: 'Le Grand Express des droites',
+            accroche: 'Rails parallèles, traverses perpendiculaires, aiguillages sécants : en voiture pour réviser le chapitre !',
+            cours: { titre: 'Chapitre 4 · Droites parallèles et perpendiculaires' },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Positions relatives', genre: 'Partie I', resume: 'Sécantes, perpendiculaires ou parallèles ? Reconnais-les sur une figure et complète les définitions.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Tracer à l’équerre', genre: 'Partie II', resume: 'Trouve la bonne droite sur le quadrillage et complète les méthodes de tracé.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les propriétés', genre: 'Partie III', resume: 'Complète les trois propriétés et déduis ⊥ ou // dans des chaînes de droites.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Notations et codage', genre: 'Partie IV', resume: 'Les symboles ⊥ et //, (AB), [AB] et [AB), le codage de l’angle droit : « sont » ou « semblent » ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos du chef de gare', genre: 'Glisser-associer', resume: 'Une notation, une phrase ou une figure : accroche les dominos qui décrivent les mêmes droites.' },
+              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Charger les wagons', genre: 'Glisser-déposer', resume: 'Glisse chaque figure dans le bon wagon : perpendiculaires, parallèles ou sécantes.' },
+              { id: 'aiguilleur', type: 'aiguilleur', groupe: 'B', nom: 'L’aiguilleur', genre: 'Partie I', resume: 'Un train fonce vers l’aiguillage : clique sur la voie parallèle ou perpendiculaire à la voie rouge avant qu’il arrive.' },
+              { id: 'poserails', type: 'poserails', groupe: 'B', nom: 'La pose des rails', genre: 'Partie II', resume: 'Fais glisser et tourner l’équerre, puis trace la voie perpendiculaire ou parallèle qui passe par la gare.' },
+              { id: 'deductions', type: 'deductions', groupe: 'B', nom: 'Le train des déductions', genre: 'Partie III', resume: 'À chaque wagon, déduis ⊥ ou // et choisis la propriété du cours qui le justifie.' },
+              { id: 'controleur', type: 'controleur', groupe: 'B', nom: 'Le contrôleur', genre: 'Partie IV', resume: 'Tamponne les billets : c’est sûr (codé), ça semble seulement, ou c’est faux ?' },
+              { id: 'angles', type: 'angles', groupe: 'B', nom: 'La chasse aux angles droits', genre: 'Jeu de rapidité', resume: 'Les fenêtres du train défilent : touche seulement les vraies perpendiculaires. Gare aux pièges à 80° !' },
+              { id: 'plangare', type: 'plangare', groupe: 'B', nom: 'Le plan de la gare', genre: 'Quadrillage', resume: 'Trace les voies sur le quadrillage en respectant le cahier des charges : parallèle à…, perpendiculaire à…, passant par…' }
+            ]
+          }),
+          ch(5, 'Heures et durées'),
+          ch(6, 'Notion de proportionnalité'),
+          ch(7, 'Distance, cercle et triangles'),
+          ch(8, 'Fractions décimales et nombres décimaux'),
+          ch(9, 'Les angles'),
+          ch(10, 'Opérations avec les nombres décimaux'),
+          ch(11, 'La médiatrice d’un segment'),
+          ch(12, 'Arrondi et valeur approchée d’un nombre'),
+          ch(13, 'Unités de longueur, de masse et de contenance'),
+          ch(14, 'Symétrie axiale'),
+          ch(15, 'Nombres en écriture fractionnaire'),
+          ch(16, 'Aires et périmètres'),
+          ch(17, 'Repérage sur une demi-droite graduée'),
+          ch(18, 'Proportionnalité et pourcentages'),
+          ch(19, 'Quadrilatères'),
+          ch(20, 'Pavé droit et volume')
+        ]
+      },
+      {
+        id: '5e', nom: '5e', couleur: 'linear-gradient(135deg,#ff8a3d,#e5484d)', ouvert: true,
+        chapitres: [
+          ch(1, 'Utiliser les nombres décimaux'),
+          ch(2, 'Utiliser les triangles'),
+          ch(3, 'Calculer avec les nombres décimaux'),
+          ch(4, 'Traiter des données statistiques'),
+          ch(5, 'Utiliser une symétrie'),
+          ch(6, 'Utiliser le calcul littéral'),
+          ch(7, 'Utiliser les fractions', {
+            theme: 'pirates',
+            univers: "L'île aux fractions",
+            accroche: "Partage le butin, ouvre les coffres et canonne les bonnes réponses, moussaillon !",
+            cours: {
+              titre: 'Chapitre 7 · Utiliser les fractions',
+              /* Lien vers le PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1Ey54Hb0HnouEJsetq8cEZZ3-Jmh5snaK/view'
+            },
+            /* groupe A : un exercice par grande partie du cours ; assoc : associer et ranger ; B : vrais mini-jeux */
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le quotient', genre: 'Partie I', resume: 'Vocabulaire, multiplications à trou, écritures décimales, pizzas et droite graduée.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les fractions égales', genre: 'Partie II', resume: 'Compléter des égalités, simplifier, passer d’un décimal à une fraction.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Comparer', genre: 'Partie III', resume: 'Placer le bon signe <, = ou >, et compléter les propriétés.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fraction d’une quantité', genre: 'Partie IV', resume: 'Calculer les a/b d’une quantité et résoudre des petits problèmes.' },
+              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos du capitaine', genre: 'Glisser-associer', resume: 'Raccroche les dominos : deux moitiés qui se touchent désignent le même nombre, écrit autrement.' },
+              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Ranger le butin', genre: 'Glisser-déposer', resume: 'Glisse chaque pièce dans le bon coffre : plus petite que 1, égale à 1 ou plus grande que 1.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Canon à bulles', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : tire au canon sur la bulle qui porte le bon résultat avant qu’elle s’envole.' },
+              { id: 'butin', type: 'butin', groupe: 'B', nom: 'Le partage du butin', genre: 'Partie IV', resume: 'Chaque pirate réclame sa fraction du coffre : donne-lui le bon nombre de pièces avant que l’équipage se fâche.' },
+              { id: 'planche', type: 'planche', groupe: 'B', nom: 'Le saut de la planche', genre: 'Partie I', resume: 'Fais atterrir le moussaillon pile sur la fraction demandée de la planche graduée. Attention aux requins !' },
+              { id: 'course', type: 'course', groupe: 'B', nom: 'La course des navires', genre: 'Partie III', resume: 'Joue la carte qui fait avancer ton navire le plus loin et bats le Kraken à la course.' },
+              { id: 'chemin', type: 'chemin', groupe: 'B', nom: 'Le chemin du trésor', genre: 'Partie II', resume: 'Traverse l’île en ne marchant que sur les cases égales au nombre du jour. Les autres cachent des trappes !' },
+              { id: 'cuistot', type: 'cuistot', groupe: 'B', nom: 'Le cuistot du bord', genre: 'Parties I et II', resume: 'Les commandes arrivent : coupe la pizza, garnis la bonne fraction et sers avant que le client parte.' },
+              { id: 'bataille', type: 'bataille', groupe: 'B', nom: 'La bataille navale', genre: 'Repérage', resume: 'Tire aux coordonnées annoncées par la vigie, ou donne celles des navires ennemis.' }
+            ]
+          }),
+          ch(8, 'Calculer des longueurs et des aires'),
+          ch(9, 'Utiliser les angles'),
+          ch(10, 'Calculer avec des fractions'),
+          ch(11, 'Étudier des situations de proportionnalité'),
+          ch(12, 'Utiliser la divisibilité et les nombres premiers'),
+          ch(13, 'Découvrir les nombres décimaux relatifs'),
+          ch(14, "Représenter l'espace"),
+          ch(15, 'Calculer des volumes'),
+          ch(16, 'Additionner et soustraire les nombres relatifs'),
+          ch(17, 'Connaître le parallélogramme'),
+          ch(18, "S'initier aux probabilités")
+        ]
+      },
+      { id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: false, chapitres: [] },
+      {
+        /* Progression de 3e : dossiers « Chapitre N - … » du Drive « Mes cours de collège » */
+        id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
+        chapitres: [
+          ch(1, 'Arithmétique et nombres premiers'),
+          ch(2, 'Théorème de Thalès'),
+          ch(3, 'Fonctions : image et antécédent'),
+          ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
+          ch(5, 'Calcul littéral : distributivité simple et double'),
+          ch(6, 'Trigonométrie'),
+          ch(7, 'Statistiques'),
+          ch(8, 'Repérage dans l’espace'),
+          ch(9, 'Fonctions affines et linéaires', {
+            theme: 'espace',
+            univers: 'La base spatiale Affine',
+            accroche: 'Rampe de lancement b, trajectoire de pente a : règle tes fusées et pilote les fonctions affines !',
+            cours: {
+              titre: 'Chapitre 9 · Fonctions affines et linéaires',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1Xm6Y4P6pHMmq0ZhAyLwSV2DrMlw8uxRj/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Fonctions linéaires', genre: 'Partie I', resume: 'Reconnaître une fonction linéaire, son coefficient, images, antécédents, pourcentages et lecture graphique.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Fonctions affines', genre: 'Partie II', resume: 'Trouver a et b, calculer images et antécédents, lire une droite, déterminer f à partir de deux points.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Modéliser et comparer', genre: 'Partie III', resume: 'Streaming, taxi, salle de sport : modéliser, calculer et choisir l’offre la moins chère.' },
+              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos de la station', genre: 'Glisser-associer', resume: 'Expression, droite, valeurs de a et b, images : accroche les dominos qui décrivent la même fonction.' },
+              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Ranger les cargaisons', genre: 'Glisser-déposer', resume: 'Expressions, droites, tableaux, situations : linéaire, affine, ou ni l’une ni l’autre ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Canon à bulles d’oxygène', genre: 'Jeu de tir', resume: 'Une question sur une fonction s’affiche : tire sur la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'radar', type: 'radar', groupe: 'B', nom: 'Le radar', genre: 'Lecture graphique', resume: 'Un astéroïde fonce en ligne droite : trouve l’équation de sa trajectoire, ou la trajectoire d’une équation.' },
+              { id: 'trajectoire', type: 'trajectoire', groupe: 'B', nom: 'Le plan de vol', genre: 'Représentation graphique', resume: 'Place deux points de la droite f(x) = ax + b sur le quadrillage, puis lance la fusée sur sa trajectoire.' },
+              { id: 'teleporteur', type: 'teleporteur', groupe: 'B', nom: 'Le téléporteur', genre: 'Images et antécédents', resume: 'Calcule le numéro de sortie f(x) des astronautes, ou retrouve leur numéro d’entrée quand la machine s’inverse.' },
+              { id: 'amarrage', type: 'amarrage', groupe: 'B', nom: 'L’amarrage', genre: 'Déterminer f', resume: 'Règle a et b de la navette pour passer par les deux balises de la station.' },
+              { id: 'marche', type: 'marche', groupe: 'B', nom: 'Le marché galactique', genre: 'Partie III', resume: 'Deux offres, des clients pressés : conseille l’offre la moins chère, avec ou sans graphique.' }
+            ]
+          }),
+          ch(10, 'Équations, équation produit nul et factorisation'),
+          ch(11, 'Réciproque de Thalès'),
+          ch(12, 'Homothéties'),
+          ch(13, 'Algorithmique : instructions conditionnelles'),
+          ch(14, 'Identités remarquables'),
+          ch(15, 'Probabilités'),
+          ch(16, 'Agrandissements, réductions et sections de solides'),
+          ch(17, 'Grandeurs composées : vitesses et débits'),
+          ch(18, 'Puissances et écriture scientifique'),
+          ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral'),
+          ch(20, 'Algorithmique : sujets DNB Scratch')
+        ]
+      }
+    ]
+  };
+
+  MJ.DATA.niveau = id => MJ.DATA.niveaux.find(n => n.id === id);
+  MJ.DATA.chapitre = (nid, cid) => (MJ.DATA.niveau(nid) || { chapitres: [] }).chapitres.find(c => c.id === cid);
+})(window.MJ);

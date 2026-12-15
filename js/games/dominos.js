@@ -1,0 +1,78 @@
+/* Jeu « Dominos » : raccrocher des dominos dont les moitiés qui se touchent désignent le même nombre,
+   écrit de deux façons différentes (fraction, fraction égale, décimal, pourcentage, pizza, quotient…).
+   On glisse un domino au bout de la chaîne, ou on le touche. Deux dominos intrus ne vont nulle part.
+   Données attendues : content.dominos(nb, intrus) -> { depart, main, aPoser }. */
+(function (MJ) {
+  const { h, sound, endScreen, glisser } = MJ.U;
+
+  const domino = d => h('div', { class: 'domino' },
+    h('div', { class: 'dom-half' + (d.g.pic ? ' pic' : ''), html: d.g.html }),
+    h('div', { class: 'dom-half' + (d.d.pic ? ' pic' : ''), html: d.d.html }));
+
+  function mount(root, { content, scoreId, backHref }) {
+    let timer = null;
+
+    function start() {
+      clearInterval(timer); timer = null;
+      const data = content.dominos(8, 2);
+      const T = Object.assign({ consigne: 'Accroche au bout de la chaîne le domino dont la moitié gauche vaut le même nombre.', faux: 'Les deux moitiés qui se touchent ne valent pas le même nombre.' }, content.dominosTextes);
+      let bout = data.depart.vd, poses = 0, erreurs = 0, secondes = 0;
+
+      const hudP = h('span', { class: 'pill' }, `Posés : 0 / ${data.aPoser}`);
+      const hudE = h('span', { class: 'pill' }, 'Erreurs : 0');
+      const hudT = h('span', { class: 'pill' }, '⏱ 0 s');
+      const info = h('p', { style: 'margin:0;font-weight:700;min-height:1.5em', 'aria-live': 'polite' }, T.consigne);
+      const slot = h('div', { class: 'dom-slot', 'aria-label': 'Bout de la chaîne' }, '?');
+      const chaine = h('div', { class: 'dom-chain' }, h('div', { class: 'dom-wrap first' }, domino(data.depart)), slot);
+      const main = h('div', { class: 'dom-hand' });
+
+      data.main.forEach(d => {
+        const el = h('div', { class: 'dom-wrap', tabindex: 0, role: 'button', 'aria-label': 'Domino' }, domino(d));
+        glisser(el, { cibles: () => [slot], poser: () => essayer(d, el), toucher: () => essayer(d, el) });
+        main.append(el);
+      });
+
+      function essayer(d, el) {
+        if (!timer) timer = setInterval(() => { secondes++; hudT.textContent = `⏱ ${secondes} s`; }, 1000);
+        if (d.vg === bout) {
+          sound('good');
+          el.classList.add('pose'); el.removeAttribute('tabindex');
+          chaine.insertBefore(el, slot);
+          const clone = el.cloneNode(true); el.replaceWith(clone);      // plus déplaçable une fois posé
+          bout = d.vd; poses++;
+          hudP.textContent = `Posés : ${poses} / ${data.aPoser}`;
+          info.textContent = poses < data.aPoser ? 'Bien accroché ! Cherche le suivant.' : '';
+          if (poses === data.aPoser) finir();
+        } else {
+          sound('bad');
+          erreurs++; hudE.textContent = `Erreurs : ${erreurs}`;
+          el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+          info.textContent = d.intrus ? 'Ce domino est un intrus : sa moitié gauche ne se raccroche nulle part…' : T.faux;
+        }
+      }
+
+      function finir() {
+        clearInterval(timer); timer = null;
+        slot.remove();
+        const score = Math.max(0, data.aPoser * 10 - erreurs * 5 + Math.max(0, 60 - secondes) / 2 | 0);
+        const best = MJ.Store.record(scoreId, score);
+        endScreen({
+          title: 'Chaîne complète !',
+          message: erreurs === 0 ? 'Aucune erreur, quel œil de lynx !' : `Tu as fait <strong>${erreurs} erreur${erreurs > 1 ? 's' : ''}</strong> en ${secondes} secondes.`,
+          score, best, stars: erreurs === 0 ? 3 : erreurs <= 2 ? 2 : 1, onReplay: start, backHref
+        });
+      }
+
+      root.innerHTML = '';
+      root.append(
+        h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudP, hudE, hudT)),
+        h('div', { class: 'stage dom-board' }, chaine, h('p', { class: 'dom-label' }, 'Ta pioche'), main));
+    }
+
+    start();
+    return () => clearInterval(timer);
+  }
+
+  MJ.GAMES = MJ.GAMES || {};
+  MJ.GAMES.dominos = mount;
+})(window.MJ);

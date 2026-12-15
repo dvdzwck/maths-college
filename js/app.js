@@ -134,6 +134,9 @@
       h('p', {}, 'Les illustrations dessinées pour le site sont originales. Les autres images viennent de banques d’images libres de droits, sous licence CC0 (domaine public) : on peut les utiliser et les modifier librement, même sans citer l’auteur. Nous les citons quand même pour les remercier.'),
       ...blocs,
       h('section', { class: 'credits-bloc' },
+        h('h2', {}, 'Données géographiques'),
+        h('p', {}, 'Les contours des continents du planisphère et des globes viennent de ', h('a', { href: 'https://www.naturalearthdata.com/', target: '_blank', rel: 'noopener' }, 'Natural Earth'), ' (échelle 1:110 000 000), dans le domaine public.')),
+      h('section', { class: 'credits-bloc' },
         h('h2', {}, 'Polices de caractères'),
         h('p', {}, 'Baloo 2, Nunito et STIX Two Text (lettres des formules), via ', h('a', { href: 'https://fonts.google.com/', target: '_blank', rel: 'noopener' }, 'Google Fonts'), ', sous licence SIL Open Font License 1.1.')),
       h('p', {}, h('a', { class: 'btn ghost', href: '#/' }, 'Retour à l’accueil')));

@@ -1,9 +1,9 @@
 /* Mini-jeu « Le coffre à combinaison » (5e · comparer des fractions, partie III du cours).
    Le coffre a quatre serrures : touche les fractions dans l'ordre demandé (croissant ou décroissant)
-   pour l'ouvrir. Une erreur fait perdre 5 secondes. Une partie dure 90 s. */
+   pour l'ouvrir. Une erreur fait perdre 5 secondes. Une partie dure 60 s. */
 (function (MJ) {
   const { h, frac: F, rand, pick, shuffle, gcd, sound, endScreen } = MJ.U;
-  const DUREE = 90, PENALITE = 5;
+  const DUREE = 60, PENALITE = 5;
 
   /* Quatre fractions distinctes, comparables avec une méthode du cours */
   function tirage(niveau) {
@@ -112,7 +112,7 @@
         endScreen({
           title: 'Fin du pillage !',
           message: `Tu as ouvert <strong>${coffres} coffre${coffres > 1 ? 's' : ''}</strong> avec ${erreurs} erreur${erreurs > 1 ? 's' : ''}.`,
-          score, best, stars: coffres >= 8 ? 3 : coffres >= 4 ? 2 : coffres > 0 ? 1 : 0, onReplay: start, backHref
+          score, best, stars: coffres >= 6 ? 3 : coffres >= 3 ? 2 : coffres > 0 ? 1 : 0, onReplay: start, backHref
         });
       }
     }

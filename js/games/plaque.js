@@ -1,11 +1,11 @@
 /* Mini-jeu « La plaque tournante » (6e · reconnaître et construire des droites parallèles ou perpendiculaires).
    Au dépôt, la locomotive est posée sur une plaque tournante. Fais tourner la plaque (boutons ou glisser)
    pour que sa voie soit parallèle ou perpendiculaire à la voie demandée, puis valide.
-   Une partie dure 90 s ; une erreur coûte 5 s. */
+   Une partie dure 60 s ; une erreur coûte 5 s. */
 (function (MJ) {
   const { h, rand, pick, sound, endScreen } = MJ.U;
   const { S, voie, LOCO, point, O } = MJ.Rails;
-  const DUREE = 90, PENALITE = 5, W = 480, H = 300, R = 62, PAS = 15;
+  const DUREE = 60, PENALITE = 5, W = 480, H = 300, R = 62, PAS = 15;
   const COUL = { d1: '#e03131', d2: '#1c7ed6' };
   const mod180 = x => ((x % 180) + 180) % 180;
   const rad = x => x * Math.PI / 180;
@@ -135,7 +135,7 @@
         endScreen({
           title: 'Le dépôt ferme !',
           message: `<strong>${reussis}</strong> locomotive${reussis > 1 ? 's' : ''} bien orientée${reussis > 1 ? 's' : ''} en ${total} essai${total > 1 ? 's' : ''}.`,
-          score, best, stars: reussis >= 10 ? 3 : reussis >= 5 ? 2 : reussis > 0 ? 1 : 0, onReplay: start, backHref
+          score, best, stars: reussis >= 7 ? 3 : reussis >= 4 ? 2 : reussis > 0 ? 1 : 0, onReplay: start, backHref
         });
       }
     }

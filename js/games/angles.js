@@ -1,11 +1,11 @@
 /* Mini-jeu « La chasse aux angles droits » (6e · reconnaître des droites perpendiculaires).
    Le train défile : derrière chaque fenêtre, deux droites se coupent. On ne touche que les fenêtres
    où elles sont vraiment perpendiculaires. Attention aux pièges, des angles proches de 90°.
-   Une partie dure 90 s, avec 3 vies ; les fenêtres défilent lentement. */
+   Une partie dure 60 s, avec 3 vies ; les fenêtres défilent lentement. */
 (function (MJ) {
   const { h, rand, pick, sound, endScreen } = MJ.U;
   const { fig } = MJ.Geo;
-  const DUREE = 90, VIES = 3, LARG = 150, ESPACE = 20;
+  const DUREE = 60, VIES = 3, LARG = 150, ESPACE = 20;
 
   function mount(root, { scoreId, backHref }) {
     let raf = 0, tick = 0, alive = true;
@@ -27,12 +27,12 @@
       function play() {
         let score = 0, vies = VIES, temps = DUREE, trouves = 0, serie = 0, fenetres = [], last = performance.now(), over = false, prochain = 0;
         tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
-        const vitesse = () => 44 + (DUREE - temps) * 0.25;   // px/s, lente au début
+        const vitesse = () => 44 + (DUREE - temps) * 0.37;   // px/s, lente au début
 
         function creer(x) {
           // un peu plus d'une fenêtre sur trois est un vrai angle droit ; les pièges se resserrent avec le temps
           const vrai = Math.random() < .4;
-          const piege = Math.max(5, 14 - (DUREE - temps) / 10);
+          const piege = Math.max(5, 14 - (DUREE - temps) / 7);
           const ecart = vrai ? 0 : pick([-1, 1]) * (piege + rand(0, 6));
           const a = rand(0, 179);
           const svg = fig({ w: 120, h: 120, droites: [{ x: 60, y: 60, a }, { x: 60 + rand(-14, 14), y: 60 + rand(-14, 14), a: a + 90 + ecart }], classe: 'ang-svg' });
@@ -81,7 +81,7 @@
           endScreen({
             title: vies <= 0 ? 'Trop de pièges !' : 'Terminus !',
             message: `Tu as repéré <strong>${trouves} angle${trouves > 1 ? 's' : ''} droit${trouves > 1 ? 's' : ''}</strong>.`,
-            score, best, stars: score >= 200 ? 3 : score >= 100 ? 2 : score > 0 ? 1 : 0, onReplay: setup, backHref
+            score, best, stars: score >= 140 ? 3 : score >= 70 ? 2 : score > 0 ? 1 : 0, onReplay: setup, backHref
           });
         }
         raf = requestAnimationFrame(t => { last = t; frame(t); });

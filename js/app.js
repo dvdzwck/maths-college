@@ -59,7 +59,7 @@
         h('div', { class: 'num', html: art ? art.chapIcon() : String(c.num) }),
         h('div', {},
           h('div', { class: 'title' }, `${c.num}. ${c.titre}`),
-          h('div', { class: 'meta' }, ok ? `${c.univers} · ${c.games.length} jeux` : 'Jeux bientôt disponibles')));
+          h('div', { class: 'meta' }, ok ? `${c.univers} · ${c.games.filter(g => g.groupe !== 'off').length} jeux` : 'Jeux bientôt disponibles')));
     });
     app.append(h('h1', {}, `Niveau ${n.nom}`), h('p', {}, 'Les chapitres suivent la progression de la classe.'), h('div', { class: 'chapters' }, cards));
   }
@@ -102,8 +102,7 @@
           h('p', {}, c.accroche))),
       carnet,
       ...bloc('S’entraîner sur le cours', 'Un exercice par grande partie du cours : complète avec les étiquettes ou tape ta réponse.', groupe('A')),
-      ...bloc('Associer et ranger', 'Un même nombre peut s’écrire de plusieurs façons : à toi de les relier.', groupe('assoc')),
-      ...bloc('Mini-jeux', 'Pour réviser en s’amusant.', B, ' mini')
+      ...bloc('Mini-jeux', 'Associer, ranger, viser, piloter : huit jeux pour réviser en s’amusant.', B, ' mini')
     );
   }
 

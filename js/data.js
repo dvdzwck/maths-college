@@ -61,7 +61,31 @@
           ch(3, 'Calculer avec les nombres décimaux'),
           ch(4, 'Traiter des données statistiques'),
           ch(5, 'Utiliser une symétrie'),
-          ch(6, 'Utiliser le calcul littéral'),
+          ch(6, 'Utiliser le calcul littéral', {
+            theme: 'magie',
+            univers: 'L’Académie des formules magiques',
+            accroche: 'Mélange les lettres dans le chaudron, fais disparaître les signes × et démasque le miroir menteur, jeune apprenti !',
+            cours: {
+              titre: 'Chapitre 6 · Utiliser le calcul littéral',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1zkfFyG2z0diFwBAuKmSgYXfMVtnu_NbH/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Produire une expression', genre: 'Partie I', resume: 'Double, carré, successeur, programmes de calcul, motifs qui grandissent : écris l’expression avec une lettre.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Simplifier et réduire', genre: 'Partie II', resume: 'Supprime les signes ×, écris a² et a³, regroupe les termes de la même famille.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Substituer et tester', genre: 'Partie III', resume: 'Calcule une expression pour une valeur, teste une égalité, trouve un contre-exemple.' },
+              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos du grimoire', genre: 'Glisser-associer', resume: 'Une phrase, une expression simplifiée ou développée : accroche les dominos qui désignent la même expression.' },
+              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Ranger les ingrédients', genre: 'Glisser-déposer', resume: 'Verse chaque ingrédient dans le bon chaudron : 6x, x + 6 ou 6x² ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du chaudron', genre: 'Jeu de tir', resume: 'Une formule s’affiche : vise avec ta baguette la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'parchemins', type: 'parchemins', groupe: 'B', nom: 'Les parchemins volants', genre: 'Partie I', resume: 'Un parchemin tombe avec une phrase : touche vite le chaudron qui porte la bonne expression.' },
+              { id: 'motifs', type: 'motifs', groupe: 'B', nom: 'Les motifs magiques', genre: 'Partie I', resume: 'Les carreaux magiques grandissent : combien à l’étape 4, à l’étape 12, à l’étape n ?' },
+              { id: 'fois', type: 'fois', groupe: 'B', nom: 'Les × invisibles', genre: 'Partie II', resume: 'Fais disparaître les signes × inutiles d’un coup de baguette… mais jamais entre deux nombres !' },
+              { id: 'potion', type: 'potion', groupe: 'B', nom: 'La potion exacte', genre: 'Partie II', resume: 'Verse les bonnes fioles (3x, 4x, 2…) pour obtenir exactement la potion réduite demandée.' },
+              { id: 'nenuphars', type: 'nenuphars', groupe: 'B', nom: 'Le crapaud sauteur', genre: 'Partie III', resume: 'La boule de cristal donne x : fais sauter le crapaud sur le nénuphar qui vaut le nombre magique.' },
+              { id: 'balance', type: 'balance', groupe: 'B', nom: 'La balance de vérité', genre: 'Partie III', resume: 'Calcule les deux membres d’une égalité : la balance penche-t-elle, ou l’égalité est-elle vraie ?' },
+              { id: 'miroir', type: 'miroir', groupe: 'B', nom: 'Le miroir menteur', genre: 'Contre-exemple', resume: 'Le miroir affirme des égalités : dit-il vrai ? S’il ment, prouve-le avec un contre-exemple.' }
+            ]
+          }),
           ch(7, 'Utiliser les fractions', {
             theme: 'pirates',
             univers: "L'île aux fractions",

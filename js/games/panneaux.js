@@ -57,7 +57,7 @@
       root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)), stage);
       MJ.Rails.accueil(stage, 'Les panneaux du chantier', [
         'Les ouvriers posent des voies entre deux points. Une voie peut <strong>s’arrêter</strong> à un point (butoir rose) ou <strong>continuer sans fin</strong>.',
-        'Segment [AB], demi-droite [AB) ou droite (AB) : choisis le bon panneau. Parfois, c’est le panneau qui est donné et tu dois trouver la bonne voie.',
+        'Segment [AB], demi-droite [AB) ou droite (AB) : choisis le bon panneau, ou la bonne voie pour un panneau donné.',
         `Tu as ${DUREE} secondes. Les bonnes réponses à la suite rapportent des bonus.`
       ], '🚧 Au chantier !', jouer);
 

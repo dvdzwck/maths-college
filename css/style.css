@@ -411,3 +411,7 @@ button.carte:hover:not(:disabled) { transform: translateY(-4px); }
 .games.mini .game-card .icon { width: 76px; height: 76px; }
 @media (max-width: 1060px) { .games.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .games.mini { grid-template-columns: 1fr; } }
+
+/* Les scènes des mini-jeux gardent une hauteur suffisante pour la carte d'accueil, même vides avant le départ */
+:where(.stage:has(> .bul-start)) { min-height: 440px; }
+.bul-start { overflow: auto; padding: 12px; }

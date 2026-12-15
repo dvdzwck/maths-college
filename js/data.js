@@ -23,15 +23,15 @@
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Tracer à l’équerre', genre: 'Partie II', resume: 'Trouve la bonne droite sur le quadrillage et complète les méthodes de tracé.' },
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les propriétés', genre: 'Partie III', resume: 'Complète les trois propriétés et déduis ⊥ ou // dans des chaînes de droites.' },
               { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Notations et codage', genre: 'Partie IV', resume: 'Les symboles ⊥ et //, (AB), [AB] et [AB), le codage de l’angle droit : « sont » ou « semblent » ?' },
-              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos du chef de gare', genre: 'Glisser-associer', resume: 'Une notation, une phrase ou une figure : accroche les dominos qui décrivent les mêmes droites.' },
-              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Charger les wagons', genre: 'Glisser-déposer', resume: 'Glisse chaque figure dans le bon wagon : perpendiculaires, parallèles ou sécantes.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du chef de gare', genre: 'Glisser-associer', resume: 'Une notation, une phrase ou une figure : accroche les dominos qui décrivent les mêmes droites.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Charger les wagons', genre: 'Glisser-déposer', resume: 'Glisse chaque figure dans le bon wagon : perpendiculaires, parallèles ou sécantes.' },
               { id: 'aiguilleur', type: 'aiguilleur', groupe: 'B', nom: 'L’aiguilleur', genre: 'Partie I', resume: 'Un train fonce vers l’aiguillage : clique sur la voie parallèle ou perpendiculaire à la voie rouge avant qu’il arrive.' },
               { id: 'poserails', type: 'poserails', groupe: 'B', nom: 'La pose des rails', genre: 'Partie II', resume: 'Fais glisser et tourner l’équerre, puis trace la voie perpendiculaire ou parallèle qui passe par la gare.' },
               { id: 'deductions', type: 'deductions', groupe: 'B', nom: 'Le train des déductions', genre: 'Partie III', resume: 'À chaque wagon, déduis ⊥ ou // et choisis la propriété du cours qui le justifie.' },
               { id: 'controleur', type: 'controleur', groupe: 'B', nom: 'Le contrôleur', genre: 'Partie IV', resume: 'Tamponne les billets : c’est sûr (codé), ça semble seulement, ou c’est faux ?' },
               { id: 'angles', type: 'angles', groupe: 'B', nom: 'La chasse aux angles droits', genre: 'Jeu de rapidité', resume: 'Les fenêtres du train défilent : touche seulement les vraies perpendiculaires. Gare aux pièges à 80° !' },
-              { id: 'plangare', type: 'plangare', groupe: 'B', nom: 'Le plan de la gare', genre: 'Quadrillage', resume: 'Trace les voies sur le quadrillage en respectant le cahier des charges : parallèle à…, perpendiculaire à…, passant par…' },
-              { id: 'plaque', type: 'plaque', groupe: 'B', nom: 'La plaque tournante', genre: 'Parties I et II', resume: 'Fais tourner la plaque du dépôt pour que la locomotive parte parallèlement ou perpendiculairement à la voie demandée.' },
+              { id: 'plangare', type: 'plangare', groupe: 'off', nom: 'Le plan de la gare', genre: 'Quadrillage', resume: 'Trace les voies sur le quadrillage en respectant le cahier des charges : parallèle à…, perpendiculaire à…, passant par…' },
+              { id: 'plaque', type: 'plaque', groupe: 'off', nom: 'La plaque tournante', genre: 'Parties I et II', resume: 'Fais tourner la plaque du dépôt pour que la locomotive parte parallèlement ou perpendiculairement à la voie demandée.' },
               { id: 'panneaux', type: 'panneaux', groupe: 'B', nom: 'Les panneaux du chantier', genre: 'Notations', resume: 'Segment [AB], demi-droite [AB) ou droite (AB) ? Plante le bon panneau à côté de chaque voie posée.' }
             ]
           }),
@@ -74,14 +74,14 @@
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Produire une expression', genre: 'Partie I', resume: 'Double, carré, successeur, programmes de calcul, motifs qui grandissent : écris l’expression avec une lettre.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Simplifier et réduire', genre: 'Partie II', resume: 'Supprime les signes ×, écris a² et a³, regroupe les termes de la même famille.' },
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Substituer et tester', genre: 'Partie III', resume: 'Calcule une expression pour une valeur, teste une égalité, trouve un contre-exemple.' },
-              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos du grimoire', genre: 'Glisser-associer', resume: 'Une phrase, une expression simplifiée ou développée : accroche les dominos qui désignent la même expression.' },
-              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Ranger les ingrédients', genre: 'Glisser-déposer', resume: 'Verse chaque ingrédient dans le bon chaudron : 6x, x + 6 ou 6x² ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du grimoire', genre: 'Glisser-associer', resume: 'Une phrase, une expression simplifiée ou développée : accroche les dominos qui désignent la même expression.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Ranger les ingrédients', genre: 'Glisser-déposer', resume: 'Verse chaque ingrédient dans le bon chaudron : 6x, x + 6 ou 6x² ?' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du chaudron', genre: 'Jeu de tir', resume: 'Une formule s’affiche : vise avec ta baguette la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
-              { id: 'parchemins', type: 'parchemins', groupe: 'B', nom: 'Les parchemins volants', genre: 'Partie I', resume: 'Un parchemin tombe avec une phrase : touche vite le chaudron qui porte la bonne expression.' },
+              { id: 'parchemins', type: 'parchemins', groupe: 'off', nom: 'Les parchemins volants', genre: 'Partie I', resume: 'Un parchemin tombe avec une phrase : touche vite le chaudron qui porte la bonne expression.' },
               { id: 'motifs', type: 'motifs', groupe: 'B', nom: 'Les motifs magiques', genre: 'Partie I', resume: 'Les carreaux magiques grandissent : combien à l’étape 4, à l’étape 12, à l’étape n ?' },
               { id: 'fois', type: 'fois', groupe: 'B', nom: 'Les × invisibles', genre: 'Partie II', resume: 'Fais disparaître les signes × inutiles d’un coup de baguette… mais jamais entre deux nombres !' },
               { id: 'potion', type: 'potion', groupe: 'B', nom: 'La potion exacte', genre: 'Partie II', resume: 'Verse les bonnes fioles (3x, 4x, 2…) pour obtenir exactement la potion réduite demandée.' },
-              { id: 'nenuphars', type: 'nenuphars', groupe: 'B', nom: 'Le crapaud sauteur', genre: 'Partie III', resume: 'La boule de cristal donne x : fais sauter le crapaud sur le nénuphar qui vaut le nombre magique.' },
+              { id: 'nenuphars', type: 'nenuphars', groupe: 'off', nom: 'Le crapaud sauteur', genre: 'Partie III', resume: 'La boule de cristal donne x : fais sauter le crapaud sur le nénuphar qui vaut le nombre magique.' },
               { id: 'balance', type: 'balance', groupe: 'B', nom: 'La balance de vérité', genre: 'Partie III', resume: 'Calcule les deux membres d’une égalité : la balance penche-t-elle, ou l’égalité est-elle vraie ?' },
               { id: 'miroir', type: 'miroir', groupe: 'B', nom: 'Le miroir menteur', genre: 'Contre-exemple', resume: 'Le miroir affirme des égalités : dit-il vrai ? S’il ment, prouve-le avec un contre-exemple.' }
             ]
@@ -95,21 +95,21 @@
               /* Lien vers le PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
               url: 'https://drive.google.com/file/d/1Ey54Hb0HnouEJsetq8cEZZ3-Jmh5snaK/view'
             },
-            /* groupe A : un exercice par grande partie du cours ; assoc : associer et ranger ; B : vrais mini-jeux */
+            /* groupe A : un exercice par grande partie du cours ; B : mini-jeux (8 affichés) ; off : jeu retiré de l'affichage, code conservé */
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le quotient', genre: 'Partie I', resume: 'Vocabulaire, multiplications à trou, écritures décimales, pizzas et droite graduée.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les fractions égales', genre: 'Partie II', resume: 'Compléter des égalités, simplifier, passer d’un décimal à une fraction.' },
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Comparer', genre: 'Partie III', resume: 'Placer le bon signe <, = ou >, et compléter les propriétés.' },
               { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fraction d’une quantité', genre: 'Partie IV', resume: 'Calculer les a/b d’une quantité et résoudre des petits problèmes.' },
-              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos du capitaine', genre: 'Glisser-associer', resume: 'Raccroche les dominos : deux moitiés qui se touchent désignent le même nombre, écrit autrement.' },
-              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Ranger le butin', genre: 'Glisser-déposer', resume: 'Glisse chaque pièce dans le bon coffre : plus petite que 1, égale à 1 ou plus grande que 1.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du capitaine', genre: 'Glisser-associer', resume: 'Raccroche les dominos : deux moitiés qui se touchent désignent le même nombre, écrit autrement.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Ranger le butin', genre: 'Glisser-déposer', resume: 'Glisse chaque pièce dans le bon coffre : plus petite que 1, égale à 1 ou plus grande que 1.' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Canon à bulles', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : tire au canon sur la bulle qui porte le bon résultat avant qu’elle s’envole.' },
               { id: 'butin', type: 'butin', groupe: 'B', nom: 'Le partage du butin', genre: 'Partie IV', resume: 'Chaque pirate réclame sa fraction du coffre : donne-lui le bon nombre de pièces avant que l’équipage se fâche.' },
               { id: 'planche', type: 'planche', groupe: 'B', nom: 'Le saut de la planche', genre: 'Partie I', resume: 'Fais atterrir le moussaillon pile sur la fraction demandée de la planche graduée. Attention aux requins !' },
-              { id: 'course', type: 'course', groupe: 'B', nom: 'La course des navires', genre: 'Partie III', resume: 'Joue la carte qui fait avancer ton navire le plus loin et bats le Kraken à la course.' },
+              { id: 'course', type: 'course', groupe: 'off', nom: 'La course des navires', genre: 'Partie III', resume: 'Joue la carte qui fait avancer ton navire le plus loin et bats le Kraken à la course.' },
               { id: 'chemin', type: 'chemin', groupe: 'B', nom: 'Le chemin du trésor', genre: 'Partie II', resume: 'Traverse l’île en ne marchant que sur les cases égales au nombre du jour. Les autres cachent des trappes !' },
               { id: 'cuistot', type: 'cuistot', groupe: 'B', nom: 'Le cuistot du bord', genre: 'Parties I et II', resume: 'Les commandes arrivent : coupe la pizza, garnis la bonne fraction et sers avant que le client parte.' },
-              { id: 'bataille', type: 'bataille', groupe: 'B', nom: 'La bataille navale', genre: 'Repérage', resume: 'Tire aux coordonnées annoncées par la vigie, ou donne celles des navires ennemis.' },
+              { id: 'bataille', type: 'bataille', groupe: 'off', nom: 'La bataille navale', genre: 'Repérage', resume: 'Tire aux coordonnées annoncées par la vigie, ou donne celles des navires ennemis.' },
               { id: 'combinaison', type: 'combinaison', groupe: 'B', nom: 'Le coffre à combinaison', genre: 'Partie III', resume: 'Touche les fractions dans l’ordre croissant ou décroissant pour ouvrir le coffre du capitaine. Chaque erreur coûte 5 secondes !' }
             ]
           }),
@@ -152,16 +152,16 @@
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Fonctions linéaires', genre: 'Partie I', resume: 'Reconnaître une fonction linéaire, son coefficient, images, antécédents, pourcentages et lecture graphique.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Fonctions affines', genre: 'Partie II', resume: 'Trouver a et b, calculer images et antécédents, lire une droite, déterminer f à partir de deux points.' },
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Modéliser et comparer', genre: 'Partie III', resume: 'Streaming, taxi, salle de sport : modéliser, calculer et choisir l’offre la moins chère.' },
-              { id: 'dominos', type: 'dominos', groupe: 'assoc', nom: 'Les dominos de la station', genre: 'Glisser-associer', resume: 'Expression, droite, valeurs de a et b, images : accroche les dominos qui décrivent la même fonction.' },
-              { id: 'tri', type: 'tri', groupe: 'assoc', nom: 'Ranger les cargaisons', genre: 'Glisser-déposer', resume: 'Expressions, droites, tableaux, situations : linéaire, affine, ou ni l’une ni l’autre ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la station', genre: 'Glisser-associer', resume: 'Expression, droite, valeurs de a et b, images : accroche les dominos qui décrivent la même fonction.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Ranger les cargaisons', genre: 'Glisser-déposer', resume: 'Expressions, droites, tableaux, situations : linéaire, affine, ou ni l’une ni l’autre ?' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Canon à bulles d’oxygène', genre: 'Jeu de tir', resume: 'Une question sur une fonction s’affiche : tire sur la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
               { id: 'radar', type: 'radar', groupe: 'B', nom: 'Le radar', genre: 'Lecture graphique', resume: 'Un astéroïde fonce en ligne droite : trouve l’équation de sa trajectoire, ou la trajectoire d’une équation.' },
               { id: 'trajectoire', type: 'trajectoire', groupe: 'B', nom: 'Le plan de vol', genre: 'Représentation graphique', resume: 'Place deux points de la droite f(x) = ax + b sur le quadrillage, puis lance la fusée sur sa trajectoire.' },
               { id: 'teleporteur', type: 'teleporteur', groupe: 'B', nom: 'Le téléporteur', genre: 'Images et antécédents', resume: 'Calcule le numéro de sortie f(x) des astronautes, ou retrouve leur numéro d’entrée quand la machine s’inverse.' },
-              { id: 'amarrage', type: 'amarrage', groupe: 'B', nom: 'L’amarrage', genre: 'Déterminer f', resume: 'Règle a et b de la navette pour passer par les deux balises de la station.' },
+              { id: 'amarrage', type: 'amarrage', groupe: 'off', nom: 'L’amarrage', genre: 'Déterminer f', resume: 'Règle a et b de la navette pour passer par les deux balises de la station.' },
               { id: 'marche', type: 'marche', groupe: 'B', nom: 'Le marché galactique', genre: 'Partie III', resume: 'Deux offres, des clients pressés : conseille l’offre la moins chère, avec ou sans graphique.' },
               { id: 'decodeur', type: 'decodeur', groupe: 'B', nom: 'Le décodeur de signaux', genre: 'Tableau de valeurs', resume: 'Une soucoupe envoie un tableau de valeurs : retrouve la fonction affine f(x) = ax + b qui code le signal.' },
-              { id: 'carburant', type: 'carburant', groupe: 'B', nom: 'Le ravitaillement', genre: 'Pourcentages', resume: 'Hausse de 20 %, baisse de 15 % : trouve le bon coefficient pour remplir le réservoir et faire décoller la fusée.' }
+              { id: 'carburant', type: 'carburant', groupe: 'off', nom: 'Le ravitaillement', genre: 'Pourcentages', resume: 'Hausse de 20 %, baisse de 15 % : trouve le bon coefficient pour remplir le réservoir et faire décoller la fusée.' }
             ]
           }),
           ch(10, 'Équations, équation produit nul et factorisation'),

@@ -99,3 +99,23 @@ body[data-theme="pirates"] .carnet-tabs button:nth-child(4) { --tab: #d98a1c; }
 /* ---------- Exercices et dominos ---------- */
 .exo-board { background: linear-gradient(#f8e6bd, #efd39a); }
 .dom-board { background: linear-gradient(#9fe2f5 0 55%, #f5d48a 55%); }
+
+/* --- Le coffre à combinaison --- */
+.comb-board { padding: 18px; display: grid; gap: 14px; justify-items: center; background: linear-gradient(#bfe9f5, #f3d9a4 70%); min-height: 420px; }
+.comb-consigne { margin: 0; font-size: clamp(1.1rem, 2.6vw, 1.4rem); font-weight: 700; text-align: center; }
+.comb-coffre { position: relative; width: min(520px, 100%); display: grid; justify-items: center; }
+.comb-coffre img { width: 170px; height: auto; transition: transform .3s; }
+.comb-coffre.ouvert img { animation: comb-ouvre .8s; }
+@keyframes comb-ouvre { 30% { transform: scale(1.15) rotate(-4deg); } 60% { transform: scale(1.1) rotate(4deg); } }
+.comb-serrures { display: flex; align-items: center; gap: 6px; margin-top: -8px; background: #6b4423; border: 4px solid #3b2a1a; border-radius: 16px; padding: 8px 10px; }
+.comb-serrure { width: 66px; height: 72px; display: grid; place-items: center; border-radius: 10px; background: #3b2a1a; color: #ffd43b; font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; border: 3px dashed #c9a46b; }
+.comb-serrure.pleine { background: #fffaf0; color: #1d6fa3; border: 3px solid #ffd43b; animation: comb-pop .3s; }
+@keyframes comb-pop { 50% { transform: scale(1.15); } }
+.comb-signe { color: #ffd43b; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; }
+.comb-pieces { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.comb-piece { width: 86px; height: 86px; border-radius: 50%; border: 4px solid #3b2a1a; background: radial-gradient(circle at 35% 30%, #ffe98a, #f2b12c 70%); font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; color: #3b2a1a; box-shadow: 0 5px 0 rgba(0,0,0,.25); cursor: pointer; transition: transform .15s; }
+.comb-piece:hover { transform: translateY(-3px) rotate(-4deg); }
+.comb-piece.pose { opacity: .25; cursor: default; transform: none; }
+.comb-piece.faux { animation: comb-faux .4s; }
+@keyframes comb-faux { 25% { transform: translateX(-8px); background: #ffb3b3; } 75% { transform: translateX(8px); background: #ffb3b3; } }
+@media (max-width: 520px) { .comb-serrure { width: 50px; height: 60px; font-size: 1.1rem; } .comb-piece { width: 70px; height: 70px; font-size: 1.3rem; } }

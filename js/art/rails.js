@@ -116,7 +116,20 @@
     plangare: () => `<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="12" fill="#fff" stroke="${O}" stroke-width="4"/>
       <path d="M24 4 V96 M44 4 V96 M64 4 V96 M84 4 V96 M4 24 H96 M4 44 H96 M4 64 H96 M4 84 H96" stroke="#a9c7e8" stroke-width="2"/>
       <path d="M4 84 L96 38 M4 44 L84 4" stroke="#24324a" stroke-width="4"/><path d="M44 4 L84 84" stroke="#d6336c" stroke-width="4"/>
-      <rect x="56" y="48" width="16" height="16" rx="3" fill="#ffd43b" stroke="${O}" stroke-width="2.5"/></svg>`
+      <rect x="56" y="48" width="16" height="16" rx="3" fill="#ffd43b" stroke="${O}" stroke-width="2.5"/></svg>`,
+    /* Panneau de chantier portant une notation */
+    panneaux: () => `<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="16" fill="#e9f5d9" stroke="${O}" stroke-width="4"/>
+      <path d="M50 56 V92" stroke="#8a5a2b" stroke-width="7"/>
+      <rect x="10" y="16" width="80" height="42" rx="8" fill="#ffd43b" stroke="${O}" stroke-width="4"/>
+      <text x="50" y="47" font-family="Baloo 2" font-weight="800" font-size="27" text-anchor="middle" fill="${O}">[AB)</text>
+      <path d="M8 84 H92" stroke="${O}" stroke-width="5"/><path d="M8 84 H92" stroke="#c9d3df" stroke-width="2"/></svg>`,
+    /* Plaque tournante avec sa locomotive */
+    plaque: () => `<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="16" fill="#e9f5d9" stroke="${O}" stroke-width="4"/>
+      <path d="M4 22 L96 22" stroke="#e03131" stroke-width="6"/>
+      <circle cx="50" cy="60" r="32" fill="#cdbb94" stroke="${O}" stroke-width="4"/>
+      <path d="M50 30 V90" stroke="${O}" stroke-width="8"/><path d="M50 30 V90" stroke="#ffd43b" stroke-width="3"/>
+      <g transform="translate(50 60) rotate(-90) scale(.75)">${window.MJ.Rails.LOCO}</g>
+      <path d="M72 18 a12 12 0 1 1 -2 14" fill="none" stroke="#1c7ed6" stroke-width="4" stroke-linecap="round"/><path d="M66 30 l6 4 l2 -7" fill="none" stroke="#1c7ed6" stroke-width="4" stroke-linecap="round"/></svg>`
   };
 
   /* Wagon (pour le jeu de tri), avec sa plaque */

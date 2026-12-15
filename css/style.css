@@ -403,3 +403,11 @@ button.carte:hover:not(:disabled) { transform: translateY(-4px); }
 .bat-mer .pt:hover { fill: rgba(255,207,63,.55); }
 .bat-choix { justify-content: center; }
 .bat-choix .etiquette { color: var(--ink); }
+
+/* --- Grille des mini-jeux : 2 rangées de 4 sur grand écran, 2 colonnes sur tablette, 1 sur téléphone --- */
+.games.mini { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.games.mini .game-card { padding: 16px; }
+.games.mini .game-card h3 { font-size: 1.25rem; }
+.games.mini .game-card .icon { width: 76px; height: 76px; }
+@media (max-width: 1060px) { .games.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .games.mini { grid-template-columns: 1fr; } }

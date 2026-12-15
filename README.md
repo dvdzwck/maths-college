@@ -13,7 +13,7 @@ Double-cliquer sur `index.html`, ou le publier tel quel sur GitHub Pages.
 - `js/content/<chapitre>-carnet.js` : le carnet de cours, un onglet par grande partie.
 - `js/content/<chapitre>-exos.js` : les exercices à trous (un par grande partie) et les dominos.
 - `js/carnet.js` : l'affichage du carnet de cours.
-- `js/games/` : les moteurs de jeux (exo, dominos, tri, bulles, butin, planche, course, chemin, cuistot, bataille ; pour les droites de 6e : aiguilleur, poserails, deductions, controleur, angles, plangare, avec `rails-outils.js` ; pour les fonctions de 3e : radar, trajectoire, teleporteur, amarrage, marche).
+- `js/games/` : les moteurs de jeux (exo, dominos, tri, bulles, butin, planche, course, chemin, cuistot, bataille, combinaison ; pour les droites de 6e : aiguilleur, poserails, deductions, controleur, angles, plangare, plaque, panneaux, avec `rails-outils.js` ; pour les fonctions de 3e : radar, trajectoire, teleporteur, amarrage, marche, decodeur, carburant). La section « Mini-jeux » de chaque chapitre compte 8 jeux, affichés en 2 rangées de 4 (classe `.games.mini`).
 - `js/content/3e-ch09-fonctions.js` : `MJ.Repere` (repère, droites, points) et `MJ.Aff` (écriture de ax + b et lecture des expressions tapées : 2x−1, −1+2x, x/4…), réutilisables pour d’autres chapitres de fonctions.
 
 Les consignes de David pour tous les chapitres sont dans `plan/consignes-david.md`.

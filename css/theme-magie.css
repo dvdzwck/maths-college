@@ -182,3 +182,6 @@ body[data-theme="magie"] .bul-ball { background: #ffc93c; box-shadow: 0 0 14px #
   .bal-val { font-size: .8rem; }
   .nen-pad::after { display: none; }
 }
+
+/* Lettres des formules : italique mathématique arrondi pour ne pas confondre x et × */
+.m-var{font-family:'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:1.15em;line-height:1;padding:0 .04em;letter-spacing:0}

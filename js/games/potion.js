@@ -17,7 +17,7 @@
   };
 
   function recette(niveau) {
-    const v = pick(['x', 'x', 'a', 'y']);
+    const v = pick(['x', 'x', 'y']);
     const a = rand(3, 9 + niveau * 2), b = rand(2, 8 + niveau * 2), c = niveau >= 2 && Math.random() < .5 ? rand(2, 4) : 0;
     const cible = { [v]: a, '': b };
     if (c) cible[v + '^2'] = c;

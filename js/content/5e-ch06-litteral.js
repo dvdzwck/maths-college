@@ -401,7 +401,7 @@
     () => { const x = rand(2, 9); return { q: `x = ${x}<br>x² = ?`, why: `x² = ${x} × ${x} = ${x * x} (et pas ${x} × 2).`, choices: choixNombres(x * x, [2 * x, x + 2, Number(`${x}2`)]) }; },
     () => { const x = rand(2, 5), a = rand(2, 4), b = rand(1, 6); return { q: `x = ${x}<br>${a}x² + ${b} = ?`, why: `${a} × ${x}² + ${b} = ${a} × ${x * x} + ${b} = ${a * x * x + b}. On calcule la puissance d’abord.`, choices: choixNombres(a * x * x + b, [(a * x) ** 2 + b, a * x * 2 + b, a * x + b]) }; },
     () => { const x = rand(3, 8), a = rand(2, 5), b = rand(1, 9); return { q: `x = ${x}<br>${a}(x + ${b}) = ?`, why: `${a} × (${x} + ${b}) = ${a} × ${x + b} = ${a * (x + b)}.`, choices: choixNombres(a * (x + b), [a * x + b, a + x + b, a * x * b]) }; },
-    () => { const [p, r, f] = pick([['le double de n', '2n', ['n²', 'n + 2', 'n ÷ 2']], ['le triple de n', '3n', ['n³', 'n + 3', '3 + n']], ['le carré de n', 'n²', ['2n', 'n + 2', 'n × 2']], ['le successeur de n', 'n + 1', ['n − 1', '2n', '1n']], ['la moitié de n', 'n ÷ 2', ['2n', 'n − 2', 'n²']], ['un nombre pair', '2n', ['2n + 1', 'n + 2', 'n²']], ['un nombre impair', '2n + 1', ['2n', 'n + 1', 'n²']]]); return { q: `Traduis<br>${p}`, why: `${p[0].toUpperCase() + p.slice(1)} s’écrit ${r}.`, choices: choixTextes(r, f) }; },
+    () => { const [p, r, f] = pick([['le double de x', '2x', ['x²', 'x + 2', 'x ÷ 2']], ['le triple de x', '3x', ['x³', 'x + 3', '3 + x']], ['le carré de x', 'x²', ['2x', 'x + 2', 'x × 2']], ['le successeur de x', 'x + 1', ['x − 1', '2x', '1x']], ['la moitié de x', 'x ÷ 2', ['2x', 'x − 2', 'x²']], ['un nombre pair', '2x', ['2x + 1', 'x + 2', 'x²']], ['un nombre impair', '2x + 1', ['2x', 'x + 1', 'x²']]]); return { q: `Traduis<br>${p}`, why: `${p[0].toUpperCase() + p.slice(1)} s’écrit ${r}.`, choices: choixTextes(r, f) }; },
     () => { const a = rand(2, 6), b = rand(2, 7), c = rand(2, 6), d = rand(1, 7); return { q: `Réduis<br>${a}x + ${b} + ${c}x + ${d}`, why: `${a}x + ${c}x = ${a + c}x et ${b} + ${d} = ${b + d} : ${a + c}x + ${b + d}.`, choices: choixTextes(`${a + c}x + ${b + d}`, [`${a + b + c + d}x`, `${a + c + b + d}`, `${a + c}x + ${b * d}`, `${a + c}x² + ${b + d}`]) }; },
     () => { const x = rand(2, 5), y = rand(2, 6), a = rand(2, 5), b = rand(2, 5); return { q: `x = ${x} et y = ${y}<br>${a}x + ${b}y = ?`, why: `${a} × ${x} + ${b} × ${y} = ${a * x} + ${b * y} = ${a * x + b * y}.`, choices: choixNombres(a * x + b * y, [(a + b) * (x + y), a + x + b + y, a * y + b * x]) }; }
   ];
@@ -411,6 +411,65 @@
     titre: 'Les bulles du chaudron', intro: 'Une formule apparaît en haut. Lance un sort avec ta baguette sur la bulle qui porte la bonne réponse.',
     feu: '🪄 Abracadabra !', perdu: 'Ta baguette s’est éteinte !', fini: 'Fin de la potion !'
   };
+
+  /* Lettres des formules en italique « mathématique » (x ≠ ×) — chapitre magie */
+  (function () {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const SAUT = /^(INPUT|TEXTAREA|SCRIPT|STYLE|SVG|svg|OPTION|SELECT|TITLE)$/;
+    const LET = 'abcnxyzr';
+    const OPS = '+−-×÷=()/<>≠²³';
+    const PUR = /^[\d\s+\-−×÷=().,²³\/<>≠abcnxyzπr]+$/;
+    const estLettre = ch => /[A-Za-zÀ-ÿ’'_]/.test(ch || '');
+    function aEnvelopper(t, i) {
+      const ch = t[i];
+      if (estLettre(t[i - 1]) || estLettre(t[i + 1])) return false;
+      if (PUR.test(t.trim()) && /[\d+\-−×÷=]/.test(t)) return true;
+      if (ch === 'x' || t.trim().length === 1) return true;
+      const d = t[i + 1];
+      if (d && /[\d²³]/.test(d)) return true;
+      let g = i - 1; while (g >= 0 && t[g] === ' ') g--;
+      let r = i + 1; while (r < t.length && t[r] === ' ') r++;
+      const G = t[g], R = t[r];
+      if (G && (/\d/.test(G) || OPS.includes(G))) return true;
+      if (R && OPS.includes(R) && R !== '(' ) return true;
+      return false;
+    }
+    function traiter(noeud) {
+      const t = noeud.nodeValue;
+      if (!t || !/[abcnxyzr]/.test(t)) return;
+      const parts = []; let dern = 0;
+      for (let i = 0; i < t.length; i++) {
+        if (LET.includes(t[i]) && aEnvelopper(t, i)) { parts.push([dern, i]); dern = i + 1; }
+      }
+      if (!parts.length) return;
+      const frag = document.createDocumentFragment(); let k = 0;
+      parts.forEach(([a, i]) => {
+        if (i > a) frag.appendChild(document.createTextNode(t.slice(a, i)));
+        const e = document.createElement('i'); e.className = 'm-var'; e.textContent = t[i];
+        frag.appendChild(e); k = i + 1;
+      });
+      if (k < t.length) frag.appendChild(document.createTextNode(t.slice(k)));
+      noeud.parentNode.replaceChild(frag, noeud);
+    }
+    function parcourir(racine) {
+      if (document.body.dataset.theme !== 'magie') return;
+      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,svg,input,textarea')) traiter(racine); return; }
+      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,svg')) return;
+      const w = document.createTreeWalker(racine, 4, null); const liste = [];
+      while (w.nextNode()) liste.push(w.currentNode);
+      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,svg,input,textarea')) traiter(n); });
+    }
+    let enCours = false;
+    function demarrer() {
+      new MutationObserver(muts => {
+        if (enCours) return; enCours = true;
+        try { muts.forEach(m => { if (m.type === 'characterData') parcourir(m.target); else m.addedNodes.forEach(parcourir); }); }
+        finally { enCours = false; }
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      parcourir(document.body);
+    }
+    if (document.body) demarrer(); else document.addEventListener('DOMContentLoaded', demarrer);
+  })();
 
   MJ.CONTENT = MJ.CONTENT || {};
   MJ.CONTENT['5e/ch06'] = C;

@@ -3,7 +3,7 @@
    Données attendues : content.bubbleQuestion() -> { q, why, choices:[{ html, good }] }. */
 (function (MJ) {
   const { h, sound, endScreen, shuffle } = MJ.U;
-  const DUREE = 90, VIES = 3, TAILLE = 96;
+  const DUREE = 60, VIES = 3, TAILLE = 96;
 
   function mount(root, { content, art, scoreId, backHref }) {
     let raf = 0, tick = 0, alive = true;
@@ -174,7 +174,7 @@
           over = true; clearInterval(tick); cancelAnimationFrame(raf);
           bubbles.forEach(b => b.el.remove());
           const best = MJ.Store.record(scoreId, score);
-          const stars = score >= 200 ? 3 : score >= 100 ? 2 : score > 0 ? 1 : 0;
+          const stars = score >= 140 ? 3 : score >= 70 ? 2 : score > 0 ? 1 : 0;
           endScreen({
             title: lives <= 0 ? T.perdu : T.fini,
             message: `Tu as trouvé <strong>${answered} bonne${answered > 1 ? 's' : ''} réponse${answered > 1 ? 's' : ''}</strong>.`,

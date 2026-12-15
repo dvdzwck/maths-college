@@ -1,11 +1,11 @@
 /* Mini-jeu « Le ravitaillement » (3e · fonctions linéaires et pourcentages, partie I du cours).
    Chaque bonne réponse remplit le réservoir de la fusée ; quand il est plein, elle décolle (bonus).
    Questions : coefficient multiplicateur d'une hausse ou d'une baisse, évolution lue sur x ↦ kx,
-   nouvelle quantité, quantité de départ. Une partie dure 90 s ; une erreur vide un peu le réservoir. */
+   nouvelle quantité, quantité de départ. Une partie dure 60 s ; une erreur vide un peu le réservoir. */
 (function (MJ) {
   const { h, pick, shuffle, sound, endScreen } = MJ.U;
   const { nb } = MJ.Aff;
-  const DUREE = 90, PLEIN = 5;
+  const DUREE = 60, PLEIN = 5;
   const TAUX = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75];
 
   /* Une question à trois réponses, avec les erreurs fréquentes comme pièges */
@@ -116,7 +116,7 @@
         endScreen({
           title: 'Fin du ravitaillement !',
           message: `<strong>${justes}</strong> bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${total}, et ${fusees} fusée${fusees > 1 ? 's' : ''} lancée${fusees > 1 ? 's' : ''}.`,
-          score, best, stars: fusees >= 3 ? 3 : fusees >= 1 ? 2 : justes > 0 ? 1 : 0, onReplay: start, backHref
+          score, best, stars: fusees >= 2 ? 3 : fusees >= 1 ? 2 : justes > 0 ? 1 : 0, onReplay: start, backHref
         });
       }
     }

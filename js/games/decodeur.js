@@ -1,11 +1,11 @@
 /* Mini-jeu « Le décodeur de signaux » (3e · déterminer une fonction affine à partir de valeurs).
    Une soucoupe envoie un tableau de valeurs codé par une fonction affine : retrouve f(x) = ax + b.
    Toutes les écritures correctes sont acceptées (2x − 1, −1 + 2x, x/2 + 3…).
-   Une partie dure 90 s ; chaque signal attend au plus 30 s. */
+   Une partie dure 60 s ; chaque signal attend au plus 25 s. */
 (function (MJ) {
   const { h, rand, pick, shuffle, sound, endScreen } = MJ.U;
   const { nb, par, expr, fonction } = MJ.Aff;
-  const DUREE = 90, ATTENTE = 30;
+  const DUREE = 60, ATTENTE = 25;
 
   /* Un signal : a, b et les abscisses du tableau, de plus en plus difficile */
   function signal(niveau) {
@@ -108,7 +108,7 @@
         endScreen({
           title: 'Fin de la transmission !',
           message: `<strong>${justes}</strong> signal${justes > 1 ? 'aux' : ''} décodé${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 9 ? 3 : justes >= 5 ? 2 : justes > 0 ? 1 : 0, onReplay: start, backHref
+          score, best, stars: justes >= 6 ? 3 : justes >= 3 ? 2 : justes > 0 ? 1 : 0, onReplay: start, backHref
         });
       }
     }

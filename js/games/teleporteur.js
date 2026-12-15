@@ -1,11 +1,11 @@
 /* Mini-jeu « Le téléporteur » (3e · images et antécédents).
    Des astronautes entrent dans le téléporteur réglé sur une fonction f. Calcule le numéro de sortie (l'image),
    ou retrouve le numéro d'entrée (l'antécédent) quand la machine fonctionne à l'envers.
-   Partie de 90 s ; chaque voyageur attend au plus 20 s. La fonction change tous les 4 voyageurs. */
+   Partie de 60 s ; chaque voyageur attend au plus 20 s. La fonction change tous les 4 voyageurs. */
 (function (MJ) {
   const { h, pick, sound, endScreen } = MJ.U;
   const { nb, par, expr, valeur, proche } = MJ.Aff;
-  const DUREE = 90, ATTENTE = 20;
+  const DUREE = 60, ATTENTE = 20;
 
   function nouvelleFonction(niveau) {
     const a = pick(niveau < 2 ? [2, 3, 4, 5, -2] : [2, 3, -2, -3, 4, -4, 0.5, 1.5]);
@@ -103,7 +103,7 @@
         endScreen({
           title: 'Fin du service de téléportation !',
           message: `<strong>${justes}</strong> astronaute${justes > 1 ? 's' : ''} téléporté${justes > 1 ? 's' : ''} sans erreur sur ${total}.`,
-          score, best, stars: justes >= 14 ? 3 : justes >= 8 ? 2 : 1, onReplay: start, backHref
+          score, best, stars: justes >= 10 ? 3 : justes >= 6 ? 2 : 1, onReplay: start, backHref
         });
       }
     }

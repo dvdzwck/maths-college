@@ -1,11 +1,11 @@
 /* Mini-jeu « Les panneaux du chantier » (6e · notations [AB], (AB), [AB), partie IV du cours).
    Une voie est posée entre deux points : est-ce un segment, une demi-droite ou une droite ?
    Choisis le bon panneau, ou, dans l'autre sens, la voie qui correspond au panneau.
-   Une partie dure 90 s ; chaque chantier attend au plus 15 s. */
+   Une partie dure 60 s ; chaque chantier attend au plus 15 s. */
 (function (MJ) {
   const { h, rand, pick, shuffle, sound, endScreen } = MJ.U;
   const { voie, O } = MJ.Rails;
-  const DUREE = 90, ATTENTE = 15, W = 340, H = 170;
+  const DUREE = 60, ATTENTE = 15, W = 340, H = 170;
   const LETTRES = 'ABCDEFGHKLMNRSTUV';
 
   /* Les quatre objets possibles, avec leur notation à partir des points P et Q */
@@ -134,7 +134,7 @@
         endScreen({
           title: 'Fin du chantier !',
           message: `<strong>${justes}</strong> bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 16 ? 3 : justes >= 9 ? 2 : justes > 0 ? 1 : 0, onReplay: start, backHref
+          score, best, stars: justes >= 11 ? 3 : justes >= 6 ? 2 : justes > 0 ? 1 : 0, onReplay: start, backHref
         });
       }
     }

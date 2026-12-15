@@ -1,5 +1,6 @@
 /* Exercices (type A) du chapitre 6 de 6e « Notion de proportionnalité ».
-   Un exercice par grande partie du carnet. Chaque question :
+   Un exercice par grande partie de la leçon de David (I. Deux grandeurs proportionnelles, II. Résoudre, III. Représenter),
+   avec ses exemples et ceux de sa fiche d’exercices. Chaque question :
    { consigne, html (avec des trous {0}, {1}…), trous: [{ check, rep }], etiquettes?: [...], pourquoi }
    Toutes les écritures correctes sont acceptées : 10,5 = 10,50 = 10.50 = 10,50 € = 21/2 ; 540 = 540 g ; 2 000 = 2000 ;
    oui = vrai = proportionnel ; majuscules, accents et articles dans les mots. */
@@ -15,139 +16,156 @@
   };
   const ON = ['oui', 'non'];
   const eu = x => prix(x).replace(' €', '');
+  const qte = (q, u, ing) => (u ? `${q} ${u} de ${ing}` : `${q} ${ing}`);
 
-  /* ================= Partie I : reconnaître ================= */
+  /* ================= Partie I : deux grandeurs proportionnelles (définition, reconnaître) ================= */
   const P1 = [
     () => {
       const S = pick(SITUATIONS);
       return { consigne: 'Proportionnel ou non ?', html: `${S.txt}.<br>Ces deux grandeurs sont-elles proportionnelles ? {0}`, trous: [ouiNon(S.oui)], etiquettes: ON, pourquoi: S.why, taille: 6 };
     },
     () => ({
-      consigne: 'Complète la définition.', html: 'Deux grandeurs sont proportionnelles quand on passe de l’une à l’autre en {0} toujours par le {1} nombre.',
+      consigne: 'Complète la définition.', html: 'Deux grandeurs sont proportionnelles si, en {0} les mesures de l’une par un {1} nombre non nul, on obtient les mesures de l’autre.',
       trous: [mot(['multipliant'], { ajoutant: 'Non : on multiplie, on n’ajoute pas.', soustrayant: 'Non : on multiplie.' }), mot(['même'], { 'différent': 'Le nombre ne change jamais : c’est toujours le même.' })],
-      etiquettes: ['multipliant', 'ajoutant', 'même', 'différent'], pourquoi: 'Proportionnel : on multiplie toujours par le même nombre.', taille: 11
+      etiquettes: ['multipliant', 'ajoutant', 'même', 'différent'], pourquoi: 'Proportionnel : on multiplie toujours par le même nombre non nul.', taille: 11
     }),
-    () => {
-      const T = tableauOuNon();
-      return { consigne: 'Ce tableau est-il un tableau de proportionnalité ?', html: `${tableau(['Nombre de cupcakes', ...T.xs], ['Prix (€)', ...T.ys.map(eu)])}Réponse : {0}`, trous: [ouiNon(T.oui)], etiquettes: ON, pourquoi: T.why, taille: 6 };
+    () => { // « 3 € le kilo » (exercice de la leçon)
+      const [fruit, k] = pick([['Des pommes', 3], ['Des cerises', 4.5], ['Des tomates', 2.5], ['Des fraises', 6]]);
+      const a = pick([2, 3, 4]), b = pick([5, 10]);
+      return { consigne: 'Le prix au kilo.', html: `${fruit} coûtent ${prix(k)} le kilo.<br>1 kg coûte {0} € ; ${a} kg coûtent {1} € ; ${b} kg coûtent {2} € ; 0,5 kg coûte {3} €.`,
+        trous: [euros(k), euros(a * k), euros(b * k), euros(k / 2)], pourquoi: `« ${prix(k)} le kilo » : 1 kg coûte ${prix(k)}. ${a} × ${eu(k)} = ${eu(a * k)} ; ${b} × ${eu(k)} = ${eu(b * k)} ; la moitié de ${eu(k)} = ${eu(k / 2)}.` };
     },
-    () => {
-      const u = pick([0.95, 1.1, 1.2, 1.5, 0.8]), n = rand(3, 6);
-      return { consigne: 'Le prix des pains au chocolat.', html: `Un pain au chocolat coûte ${prix(u)}.<br>${n} pains au chocolat coûtent {0} €.<br>Le prix est-il proportionnel au nombre de pains ? {1}`, trous: [euros(n * u), ouiNon(true)], etiquettes: ON, pourquoi: `${n} × ${prix(u)} = ${prix(n * u)}. Le prix est toujours égal à ${prix(u)} × le nombre de pains : c’est proportionnel.`, taille: 6 };
+    () => { // la photocopieuse / l'imprimante : pages par minute
+      const [machine, p, m] = pick([['Une photocopieuse', 90, 2], ['Une imprimante', 120, 5], ['Une photocopieuse', 60, 3], ['Une imprimante', 80, 4]]);
+      const t = pick([3, 6, 7, 10].filter(x => x !== m)), u = p / m;
+      return { consigne: 'Pages par minute.', html: `${machine} imprime ${p} pages en ${m} minutes, toujours au même rythme.<br>Elle imprime {0} pages par minute, donc {1} pages en ${t} minutes.`,
+        trous: [num(u), num(u * t)], pourquoi: `${p} ÷ ${m} = ${u} pages pour 1 minute, puis ${u} × ${t} = ${u * t} pages.` };
+    },
+    () => { // la recette de crêpes
+      const [l, c] = pick([[40, 10], [30, 10], [60, 20], [50, 10]]), u = l / c, a = pick([15, 25, 30, 5]);
+      return { consigne: 'La recette de crêpes.', html: `Il faut ${l} cL de lait pour faire ${c} crêpes.<br>Cela fait {0} cL de lait par crêpe. Pour ${a} crêpes, il faut {1} cL de lait.`,
+        trous: [num(u), num(u * a, { [l + a - c]: 'On n’ajoute pas : on multiplie le nombre de crêpes par la quantité pour 1 crêpe.' })], pourquoi: `${l} ÷ ${c} = ${nb(u)} cL par crêpe, puis ${a} × ${nb(u)} = ${nb(u * a)} cL.` };
+    },
+    () => { // vrai ou faux : Léo, Inès
+      const [txt] = pick([['Léo mesure 1,40 m à 10 ans. À 20 ans, il mesurera 2,80 m.'], ['Inès pèse 15 kg à 3 ans. À 12 ans, elle pèsera 60 kg.'], ['Un chiot pèse 3 kg à 2 mois. À 2 ans (24 mois), il pèsera 36 kg.']]);
+      return { consigne: 'Vrai ou faux ?', html: `« ${txt} » {0}`, trous: [mot(['faux', 'non'])], etiquettes: ['vrai', 'faux'], pourquoi: 'La taille ou la masse n’est pas proportionnelle à l’âge : il faut toujours se demander si la situation relève de la proportionnalité.' };
+    },
+    () => { // taxi, kayak : partie fixe
+      const [nom, f, h, u] = pick([['Une course en taxi', 4, 2, 'km'], ['La location d’un kayak', 8, 6, 'h'], ['La location d’un vélo', 5, 2, 'h']]);
+      const unite = u === 'km' ? 'km' : 'heure';
+      return { consigne: 'Une partie fixe.', html: `${nom} coûte ${f} € de prise en charge, puis ${h} € par ${unite}.<br>1 ${u} coûte {0} € ; 2 ${u} coûtent {1} €.<br>Le prix est-il proportionnel ? {2}`,
+        trous: [num(f + h), num(f + 2 * h, { [2 * (f + h)]: `Non : on paie une seule fois les ${f} € de prise en charge.` }), ouiNon(false, `2 ${u} ne coûtent pas 2 fois le prix d’1 ${u}.`)], etiquettes: ON,
+        pourquoi: `1 ${u} : ${f} + ${h} = ${f + h} €. 2 ${u} : ${f} + ${2 * h} = ${f + 2 * h} €, et non ${2 * (f + h)} € : pas proportionnel.`, taille: 6 };
     },
     () => {
       const c = rand(3, 12);
       return { consigne: 'Le périmètre du carré.', html: `Un carré a pour côté ${c} cm. Son périmètre est {0} cm.<br>Si on double le côté, le périmètre est multiplié par {1}.`, trous: [num(4 * c, { [c * c]: 'Ça, c’est l’aire. Le périmètre est 4 × le côté.' }), num(2)], pourquoi: `Périmètre = 4 × ${c} = ${4 * c} cm. Le périmètre est proportionnel au côté (× 4) : côté doublé, périmètre doublé.` };
     },
-    () => {
-      const f = pick([3, 4, 5, 6]), h = pick([2, 3]);
-      return { consigne: 'La location de vélo.', html: `Louer un vélo coûte ${f} € fixes, puis ${h} € par heure.<br>1 h coûte {0} € ; 2 h coûtent {1} €.<br>Le prix est-il proportionnel à la durée ? {2}`, trous: [num(f + h), num(f + 2 * h, { [2 * (f + h)]: `Non : on paie une seule fois les ${f} € fixes.` }), ouiNon(false, `2 h ne coûtent pas 2 fois le prix d’1 h.`)], etiquettes: ON, pourquoi: `1 h : ${f} + ${h} = ${f + h} €. 2 h : ${f} + ${2 * h} = ${f + 2 * h} €, et non ${2 * (f + h)} € : pas proportionnel à cause du prix fixe.`, taille: 6 };
-    },
-    () => {
-      const t = pick([2, 3, 4, 5, 10]);
-      return { consigne: 'Complète.', html: `Les baguettes sont toutes au même prix. Si on achète ${t} fois plus de baguettes, on paie {0} fois plus.`, trous: [num(t)], pourquoi: `Le prix est proportionnel au nombre de baguettes : ${t} fois plus de baguettes, ${t} fois plus cher.` };
-    },
-    () => {
-      const age = pick([[10, 140], [5, 110], [6, 116]]);
-      return { consigne: 'Vrai ou faux ?', html: `Léa mesure ${age[1]} cm à ${age[0]} ans. Elle mesurera ${2 * age[1]} cm à ${2 * age[0]} ans. {0}`, trous: [mot(['faux', 'non'])], etiquettes: ['vrai', 'faux'], pourquoi: 'La taille n’est pas proportionnelle à l’âge : on ne grandit pas régulièrement toute sa vie.' };
-    },
-    () => {
-      const k = pick([0.5, 2, 3, 2.5]), d = pick([1, 2, 3]);
-      const xs = [1, 2, 4], ys = xs.map(x => x * k + d);
-      return { consigne: 'Le taxi.', html: `Un taxi demande ${d} € de prise en charge, puis ${prix(k)} par km.${tableau(['Distance (km)', ...xs], ['Prix (€)', ...ys.map(eu)])}Le prix est-il proportionnel à la distance ? {0}`, trous: [ouiNon(false, 'Compare 1 km et 2 km : le prix double-t-il ?')], etiquettes: ON, pourquoi: `2 km coûtent ${prix(ys[1])} et non 2 × ${prix(ys[0])} = ${prix(2 * ys[0])} : la prise en charge empêche la proportionnalité.`, taille: 6 };
+    () => { // tours de piste
+      const t = pick([3, 5, 8, 10]);
+      return { consigne: 'La piste d’athlétisme.', html: `Une piste mesure 400 m. En ${t} tours, on parcourt {0} m.<br>La distance est-elle proportionnelle au nombre de tours ? {1}`, trous: [num(400 * t), ouiNon(true)], etiquettes: ON, pourquoi: `${t} × 400 = ${400 * t} m. On multiplie toujours le nombre de tours par 400 : c’est proportionnel.`, taille: 6 };
     }
   ];
 
-  /* ================= Partie II : linéarité ================= */
-  const RECETTES = [
-    { pour: 'crêpes', n: 4, ing: [['farine', 'g', 100], ['lait', 'cL', 20]] },
-    { pour: 'cookies', n: 12, ing: [['farine', 'g', 180], ['œufs', '', 2]] },
-    { pour: 'personnes (gâteau au chocolat)', n: 6, ing: [['chocolat', 'g', 200], ['sucre', 'g', 120]] },
-    { pour: 'verres de smoothie', n: 4, ing: [['fraises', 'g', 300], ['lait', 'cL', 40]] },
-    { pour: 'personnes (pâtes)', n: 4, ing: [['pâtes', 'g', 200], ['crème', 'cL', 20]] }
-  ];
-    const qte = (q, u, ing) => (u ? `${q} ${u} de ${ing}` : `${q} ${ing}`);
+  /* ================= Partie II : résoudre (linéarité multiplicative, additive, retour à l'unité) ================= */
   const P2 = [
-    () => { // multiplier
-      const R = pick(RECETTES), t = pick([2, 3, 4, 5]), [ing, u, q] = pick(R.ing);
-      return { consigne: 'Adapte la recette.', html: `Pour ${R.n} ${R.pour}, il faut ${qte(q, u, ing)}.<br>Pour ${R.n * t} ${R.pour.split(' ')[0]}, il faut ${qte('{0}', u, ing)}.`, trous: [num(q * t, { [q + R.n * t - R.n]: `Non : on n’ajoute pas, on multiplie par ${t}.` })], pourquoi: `${R.n * t} = ${t} × ${R.n}, donc ${t} × ${q} = ${q * t}.` };
+    () => { // les croissants, les bouteilles : multiplier
+      const [obj, n, p] = pick([['croissants', 4, 5], ['bouteilles d’eau', 6, 2.4], ['pains au chocolat', 3, 3.6], ['cookies', 5, 4.5]]);
+      const t = pick([2, 3, 4, 5]);
+      return { consigne: 'Linéarité : multiplier.', html: `${n} ${obj} coûtent ${prix(p)}. Combien coûtent ${n * t} ${obj} ?<br>${n * t} ${obj}, c’est {0} fois plus, donc on paie {1} €.`,
+        trous: [num(t), euros(p * t, { [p + n * t - n]: `On n’ajoute pas : on multiplie par ${t}.` })], pourquoi: `${n * t} = ${t} × ${n}, donc ${t} × ${eu(p)} = ${eu(p * t)} €.` };
     },
-    () => { // diviser
-      const R = pick(RECETTES.filter(r => r.n % 2 === 0)), [ing, u, q] = pick(R.ing);
-      return { consigne: 'Adapte la recette.', html: `Pour ${R.n} ${R.pour}, il faut ${qte(q, u, ing)}.<br>Pour ${R.n / 2} ${R.pour.split(' ')[0]}, il faut ${qte('{0}', u, ing)}.`, trous: [num(q / 2)], pourquoi: `${R.n / 2} = ${R.n} ÷ 2, donc ${q} ÷ 2 = ${nb(q / 2)}.` };
+    () => { // diviser : bouteilles 6 → 3, gâteau au yaourt
+      const [ing, u, q] = pick([['farine', 'g', 120], ['sucre', 'g', 80], ['lait', 'cL', 10], ['œufs', '', 2]]);
+      const n = pick([2, 8, 12]), f = n / 4;
+      return { consigne: 'Le gâteau au yaourt.', html: `Pour 4 personnes, il faut ${qte(q, u, ing)}.<br>Pour ${n} personnes, il faut ${qte('{0}', u, ing)}.`,
+        trous: [num(q * f, { [q + n - 4]: 'On n’ajoute pas le même nombre aux deux.' })], pourquoi: n === 2 ? `2 = 4 ÷ 2, donc ${q} ÷ 2 = ${nb(q / 2)}.` : `${n} = ${f} × 4, donc ${f} × ${q} = ${nb(q * f)}.` };
     },
-    () => { // additionner
-      const u = pick([6, 7, 8, 9, 12]), a = rand(2, 4), c = rand(2, 3);
-      return { consigne: 'Ajoute deux prix.', html: `${a} places de cinéma coûtent ${a * u} € et ${c} places coûtent ${c * u} €.<br>${a + c} places coûtent {0} €.`, trous: [num((a + c) * u)], pourquoi: `${a + c} = ${a} + ${c}, donc ${a * u} + ${c * u} = ${(a + c) * u} €.` };
+    () => { // linéarité additive : oranges, cinéma, tickets
+      const [a, pa, b, pb, unite, quoi] = pick([[3, 1.2, 5, 2, 'L', ['kg d’oranges', 'de jus']], [2, 17, 5, 42.5, '€', ['places de cinéma', '']], [3, 4.8, 4, 6.4, '€', ['tickets de bus', '']]]);
+      const enEuros = unite === '€';
+      return { consigne: 'Linéarité : additionner.', html: enEuros ? `${a} ${quoi[0]} coûtent ${prix(pa)} et ${b} ${quoi[0]} coûtent ${prix(pb)}.<br>${a + b} ${quoi[0]} coûtent {0} €.` : `Avec ${a} ${quoi[0]}, on obtient ${nb(pa)} L de jus ; avec ${b} ${quoi[0]}, ${nb(pb)} L.<br>Avec ${a + b} ${quoi[0]}, on obtient {0} L de jus.`,
+        trous: [enEuros ? euros(pa + pb) : num(pa + pb)], pourquoi: `${a + b} = ${a} + ${b}, donc ${nb(pa)} + ${nb(pb)} = ${nb(pa + pb)} ${unite}.` };
     },
-    () => { // le smoothie
-      const t = pick([[6, 1.5, '4 + 2'], [10, 2.5, '4 + 6'], [8, 2, '2 × 4'], [2, .5, '4 ÷ 2']]);
-      return { consigne: 'Le smoothie.', html: `Pour 4 verres de smoothie : 300 g de fraises, 2 bananes et 40 cL de lait.<br>Pour ${t[0]} verres : {0} g de fraises, {1} bananes et {2} cL de lait.`, trous: [num(300 * t[1], { [300 + t[0] - 4]: 'On n’ajoute pas le même nombre aux deux.' }), num(2 * t[1]), num(40 * t[1])], pourquoi: `${t[0]} = ${t[2]} : ${nb(300 * t[1])} g de fraises, ${nb(2 * t[1])} banane${2 * t[1] > 1 ? 's' : ''}, ${nb(40 * t[1])} cL de lait.` };
+    () => { // le robinet qui fuit
+      const [l, h] = pick([[15, 4], [10, 4], [9, 2], [21, 6]]), t = pick([3, 7, 10].filter(x => x !== h)), u = l / h;
+      return { consigne: 'Le retour à l’unité.', html: `Un robinet perd ${l} L d’eau en ${h} heures.<br>En 1 heure, il perd {0} L ; en ${t} heures, il perd {1} L.`,
+        trous: [num(u), num(u * t)], pourquoi: `1 h → ${l} ÷ ${h} = ${nb(u)} L, donc ${t} h → ${t} × ${nb(u)} = ${nb(u * t)} L.` };
     },
-    () => { // les cahiers
-      const n = 5, p = 6, m = pick([10, 15, 30, 35]);
-      return { consigne: 'Les cahiers.', html: `${n} cahiers identiques coûtent ${p} €. ${m} cahiers coûtent {0} €.`, trous: [num(m / n * p)], pourquoi: m === 35 ? '35 = 30 + 5 : 36 + 6 = 42 €.' : `${m} = ${m / n} × 5, donc ${m / n} × 6 = ${m / n * p} €.` };
+    () => { // la voiture
+      const d = pick([50, 350, 100, 150]);
+      return { consigne: 'La consommation d’essence.', html: `Une voiture consomme 12 L d’essence pour 200 km.<br>Pour ${d} km, elle consomme {0} L.`,
+        trous: [num(12 * d / 200)], pourquoi: d === 350 ? '350 = 200 + 150 ; ou 1 km → 0,06 L, donc 350 × 0,06 = 21 L.' : `${d} km, c’est ${nb(200 / d)} fois moins que 200 km : 12 ÷ ${nb(200 / d)} = ${nb(12 * d / 200)} L (ou 0,06 L par km).` };
     },
-    () => { // calculs rapides
-      const [q, r] = pick([
-        () => { const x = rand(2, 9) + .5; return [`Le double de ${nb(x)} est {0}.`, 2 * x]; },
-        () => { const x = 3 * rand(5, 30); return [`Le tiers de ${x} est {0}.`, x / 3]; },
-        () => { const x = 2 * rand(10, 50) + 1; return [`La moitié de ${x} est {0}.`, x / 2]; },
-        () => { const x = 5 * rand(4, 20); return [`5 fois moins que ${x}, c’est {0}.`, x / 5]; },
-        () => { const x = 4 * rand(5, 25); return [`Le quart de ${x} est {0}.`, x / 4]; },
-        () => { const x = rand(11, 40); return [`Le triple de ${x} est {0}.`, 3 * x]; }
-      ])();
-      return { consigne: 'Calcul rapide.', html: q, trous: [num(r)], pourquoi: `La réponse est ${nb(r)}.` };
+    () => { // le tissu, les stylos : retour à l'unité en euros
+      const [obj, n, p, un] = pick([['m de tissu', 5, 37.5, '1 m'], ['stylos', 5, 4, '1 stylo'], ['kg de cerises', 4, 18, '1 kg'], ['cahiers', 3, 4.5, '1 cahier']]);
+      const m = pick([3, 7, 9].filter(x => x !== n)), u = p / n;
+      return { consigne: 'Le retour à l’unité.', html: `${n} ${obj} coûtent ${prix(p)}.<br>${un} coûte {0} € ; ${m} ${obj} coûtent {1} €.`,
+        trous: [euros(u), euros(m * u)], pourquoi: `${un} : ${eu(p)} ÷ ${n} = ${prix(u)}. Puis ${m} × ${eu(u)} = ${prix(m * u)}.` };
+    },
+    () => { // choisir la procédure : 5 stylos 4 €
+      return { consigne: 'Choisis la bonne procédure.', html: '5 stylos coûtent 4 €.<br>10 stylos coûtent {0} € ; 15 stylos coûtent {1} € ; 7 stylos coûtent {2} €.',
+        trous: [num(8), num(12), euros(5.6)], pourquoi: '10 = 2 × 5 : 8 €. 15 = 10 + 5 : 8 + 4 = 12 € (ou × 3). 7 stylos : 1 stylo coûte 0,80 €, donc 7 × 0,80 = 5,60 €.' };
+    },
+    () => { // le cœur
+      const [b, s] = pick([[36, 15], [20, 15], [18, 10], [25, 20]]), fois = 60 / s;
+      return { consigne: 'Le cœur.', html: `Le cœur de Zoé bat ${b} fois en ${s} secondes.<br>En 1 minute, il bat {0} fois.`, trous: [num(b * fois, { [b + 60 - s]: 'On ne compte pas en ajoutant : 1 minute, c’est combien de fois ' + s + ' s ?' })], pourquoi: `1 min = 60 s = ${fois} × ${s} s, donc ${fois} × ${b} = ${b * fois} battements.` };
     },
     () => { // piège : ajouter le même nombre
-      const q = pick([300, 200, 180]), n = 4, m = pick([6, 8]);
-      return { consigne: 'Le piège de Léo.', html: `Pour ${n} verres, il faut ${q} g de fraises. Léo dit : « Pour ${m} verres, il faut ${q + m - n} g, car ${m} = ${n} + ${m - n}. »<br>A-t-il raison ? {0} Il faut {1} g.`, trous: [mot(['non', 'faux']), num(q * m / n)], etiquettes: ['oui', 'non'], pourquoi: `Pour ${m - n} verres de plus, on ajoute la quantité de ${m - n} verres : ${nb(q * (m - n) / n)} g. ${q} + ${nb(q * (m - n) / n)} = ${nb(q * m / n)} g.`, taille: 6 };
-    },
-    () => { // distance
-      const v = pick([15, 20, 45, 60, 90]), h = pick([2, 3, 4, 5]);
-      return { consigne: 'À vitesse constante.', html: `Une voiture roule toujours à la même vitesse : ${v} km en 1 h.<br>En ${h} h, elle parcourt {0} km.`, trous: [num(v * h, { [v + h]: `On multiplie par ${h}, on n’ajoute pas.` })], pourquoi: `${h} fois plus de temps : ${h} × ${v} = ${v * h} km.` };
+      const q = pick([120, 80, 200]), m = pick([6, 8]);
+      return { consigne: 'Le piège de Léo.', html: `Pour 4 personnes, il faut ${q} g de farine. Léo dit : « Pour ${m} personnes, il faut ${q + m - 4} g, car ${m} = 4 + ${m - 4}. »<br>A-t-il raison ? {0} Il faut {1} g.`,
+        trous: [mot(['non', 'faux']), num(q * m / 4)], etiquettes: ['oui', 'non'], pourquoi: `Pour ${m - 4} personnes de plus, on ajoute la farine de ${m - 4} personnes : ${nb(q * (m - 4) / 4)} g. ${q} + ${nb(q * (m - 4) / 4)} = ${nb(q * m / 4)} g.`, taille: 6 };
     }
   ];
 
-  /* ================= Partie III : retour à l'unité et tableaux ================= */
+  /* ================= Partie III : représenter (tableau de proportionnalité) ================= */
   const P3 = [
-    () => { // retour à l'unité
-      const [o, un, u] = pick([['L de jus de pomme', '1 L', 1.5], ['kg de cerises', '1 kg', 8], ['croissants', '1 croissant', 1.2], ['glaces', '1 glace', 2.5], ['kg de raisin', '1 kg', 3.5], ['cahiers', '1 cahier', 1.5]]);
-      const n = pick([2, 4, 5, 7]), m = pick([3, 6, 9, 11].filter(x => x !== n));
-      return { consigne: 'Le retour à l’unité.', html: `${n} ${o} coûtent ${prix(n * u)}.<br>${un} coûte {0} € ; ${m} ${o} coûtent {1} €.`, trous: [euros(u), euros(m * u)], pourquoi: `${un} : ${prix(n * u)} ÷ ${n} = ${prix(u)}. Puis ${m} × ${prix(u)} = ${prix(m * u)}.` };
-    },
-    () => { // compléter un tableau
-      const k = pick([1.5, 2, 2.5, 3, 3.5, 4, 5]), xs = shuffle([1, 2, 3, 4, 5, 6, 10]).slice(0, 4).sort((a, b) => a - b);
+    () => { // le marché : compléter un tableau
+      const [nom, k] = pick([['tomates', 2.5], ['pommes', 3], ['cerises', 4.5], ['carottes', 1.5], ['raisin', 3.5]]);
+      const xs = shuffle([1, 2, 3, 4, 5, 6, 10]).slice(0, 4).sort((a, b) => a - b);
       const conn = rand(0, 1), trous = xs.map((_, i) => i).filter(i => i !== conn);
       let n = 0;
       const cases = xs.map((x, i) => (i === conn ? eu(x * k) : `{${n++}}`));
-      return { consigne: 'Complète le tableau de proportionnalité.', html: `${tableau(['Masse (kg)', ...xs], ['Prix (€)', ...cases])}`, trous: trous.map(i => euros(xs[i] * k)), pourquoi: `1 kg coûte ${eu(xs[conn] * k)} ÷ ${xs[conn]} = ${prix(k)}. On multiplie chaque masse par ${nb(k)}.`, taille: 4 };
+      return { consigne: 'Complète le tableau de proportionnalité.', html: `${tableau([`Masse de ${nom} (kg)`, ...xs], ['Prix (€)', ...cases])}`, trous: trous.map(i => euros(xs[i] * k)), pourquoi: `1 kg coûte ${eu(xs[conn] * k)} ÷ ${xs[conn]} = ${prix(k)}. On multiplie chaque masse par ${eu(k)}.`, taille: 4 };
+    },
+    () => { // les cahiers (exercice de la leçon)
+      const [n, p] = pick([[3, 4.5], [3, 3.6], [4, 6], [5, 7.5]]);
+      const xs = [n, 2 * n, 3 * n, 1];
+      return { consigne: 'Complète le tableau de proportionnalité.', html: tableau(['Nombre de cahiers', ...xs], ['Prix (€)', eu(p), '{0}', '{1}', '{2}']),
+        trous: [euros(2 * p), euros(3 * p), euros(p / n)], pourquoi: `${2 * n} = 2 × ${n} : ${eu(2 * p)} €. ${3 * n} = 3 × ${n} : ${eu(3 * p)} €. 1 cahier : ${eu(p)} ÷ ${n} = ${eu(p / n)} €.`, taille: 4 };
+    },
+    () => { // la peinture
+      const xs = [1, 3, 6, 10];
+      return { consigne: 'La peinture.', html: `3 L de peinture permettent de peindre 24 m².${tableau(['Peinture (L)', ...xs], ['Surface (m²)', '{0}', 24, '{1}', '{2}'])}`,
+        trous: [num(8), num(48), num(80)], pourquoi: '1 L → 24 ÷ 3 = 8 m². 6 L = 2 × 3 L → 48 m². 10 L → 10 × 8 = 80 m².', taille: 4 };
+    },
+    () => {
+      const T = tableauOuNon();
+      return { consigne: 'Ce tableau est-il un tableau de proportionnalité ?', html: `${tableau(['Nombre de cupcakes', ...T.xs], ['Prix (€)', ...T.ys.map(eu)])}Réponse : {0}`, trous: [ouiNon(T.oui)], etiquettes: ON, pourquoi: T.why, taille: 6 };
+    },
+    () => { // la piscine
+      const [a, b, c] = pick([[4, 18, 30], [5, 22, 40], [3, 14, 25]]);
+      return { consigne: 'La piscine.', html: `${tableau(['Nombre de séances de piscine', 1, 5, 10], ['Prix payé (€)', a, b, c])}Si c’était proportionnel, 5 séances coûteraient {0} €.<br>Est-ce un tableau de proportionnalité ? {1}`,
+        trous: [num(5 * a), ouiNon(false)], etiquettes: ON, pourquoi: `5 fois plus de séances, mais ${b} € au lieu de 5 × ${a} = ${5 * a} € : il y a une réduction, ce n’est pas proportionnel.`, taille: 6 };
     },
     () => { // reconnaître par les quotients
       const r = pick([0.05, 0.06, 0.07, 0.08]), ds = pick([[50, 120, 200], [100, 150, 300], [20, 50, 80], [40, 100, 250]]);
       const oui = Math.random() < .5, es = ds.map(d => d * r);
       const i = rand(1, 2); if (!oui) es[i] += pick([0.5, -0.5, 1]);
-      return { consigne: 'Divise la 2ᵉ ligne par la 1ʳᵉ.', html: `${tableau(['Distance (km)', ...ds], ['Essence (L)', ...es.map(nb)])}Est-ce un tableau de proportionnalité ? {0}`, trous: [ouiNon(oui)], etiquettes: ON, pourquoi: oui ? `${ds.map((d, j) => `${nb(es[j])} ÷ ${d} = ${nb(r)}`).join(' ; ')} : toujours le même quotient, oui (${nb(r)} L par km).` : `${nb(es[0])} ÷ ${ds[0]} = ${nb(r)} mais ${nb(es[i])} ÷ ${ds[i]} ≠ ${nb(r)} : non.`, taille: 6 };
+      return { consigne: 'Le prix pour 1 est-il toujours le même ?', html: `${tableau(['Distance (km)', ...ds], ['Essence (L)', ...es.map(nb)])}Est-ce un tableau de proportionnalité ? {0}`, trous: [ouiNon(oui)], etiquettes: ON, pourquoi: oui ? `${ds.map((d, j) => `${nb(es[j])} ÷ ${d} = ${nb(r)}`).join(' ; ')} : toujours la même quantité pour 1 km, oui (${nb(r)} L par km).` : `${nb(es[0])} ÷ ${ds[0]} = ${nb(r)} mais ${nb(es[i])} ÷ ${ds[i]} ≠ ${nb(r)} : non.`, taille: 6 };
     },
-    () => {
-      const k = pick([2, 3, 4, 6, 8]);
-      return { consigne: 'Complète.', html: `« ${k} € le kilo » signifie que 1 kg coûte {0} €. Alors 5 kg coûtent {1} €.`, trous: [num(k), num(5 * k)], pourquoi: `Le prix au kilo est le prix pour 1 kg : ${k} €. 5 × ${k} = ${5 * k} €.` };
-    },
-    () => {
-      const [l, m] = pick([[12, 3], [20, 4], [15, 5], [18, 6]]), t = pick([2, 7, 10]);
-      return { consigne: 'Le robinet.', html: `Un robinet remplit ${l} L en ${m} min, toujours au même débit.<br>En 1 min : {0} L. En ${t} min : {1} L.`, trous: [num(l / m), num(l / m * t)], pourquoi: `${l} ÷ ${m} = ${l / m} L par minute, et ${t} × ${l / m} = ${l / m * t} L.` };
-    },
-    () => {
-      const [p, s] = pick([[20, 5], [30, 6], [24, 4], [45, 9]]), t = pick([3, 7, 8]);
-      return { consigne: 'Le robot.', html: `Un robot fait ${p} pas en ${s} secondes, toujours au même rythme.<br>En ${t} secondes, il fait {0} pas.`, trous: [num(p / s * t)], pourquoi: `${p} ÷ ${s} = ${p / s} pas par seconde, et ${t} × ${p / s} = ${p / s * t} pas.` };
-    },
-    () => { // coefficient
+    () => { // le nombre multiplicateur
       const k = pick([2, 3, 4, 5, 6, 7, 1.5, 2.5]), xs = shuffle([1, 2, 3, 4, 5, 6]).slice(0, 3).sort((a, b) => a - b);
-      return { consigne: 'Trouve le nombre multiplicateur.', html: `${tableau(['Nombre de cookies', ...xs], ['Prix (€)', ...xs.map(x => eu(x * k))])}On passe de la 1<sup>re</sup> ligne à la 2<sup>e</sup> en multipliant par {0}.`, trous: [num(k)], pourquoi: `${eu(xs[0] * k)} ÷ ${xs[0]} = ${nb(k)} : c’est le prix d’un cookie, le coefficient de proportionnalité.` };
+      return { consigne: 'Trouve le nombre multiplicateur.', html: `${tableau(['Nombre de cookies', ...xs], ['Prix (€)', ...xs.map(x => eu(x * k))])}On passe de la 1<sup>re</sup> ligne à la 2<sup>e</sup> en multipliant par {0}.`, trous: [num(k)], pourquoi: `${eu(xs[0] * k)} ÷ ${xs[0]} = ${nb(k)} : c’est le prix d’un cookie.` };
     },
-    () => { // le cycliste
-      const d = pick([45, 36, 60]), h = 3, km = d / h, x = pick([5, 7]);
-      return { consigne: 'Le cycliste.', html: `Un cycliste parcourt ${d} km en ${h} h, toujours à la même vitesse.<br>En 1 h : {0} km. Pour parcourir ${km * x} km, il lui faut {1} h.`, trous: [num(km), num(x)], pourquoi: `${d} ÷ ${h} = ${km} km en 1 h. ${km * x} ÷ ${km} = ${x} h.` };
+    () => ({ // les unités dans le tableau
+      consigne: 'Complète.', html: 'Dans un tableau de proportionnalité, on écrit dans la première colonne le {0} de chaque grandeur avec son {1}.',
+      trous: [mot(['nom']), mot(['unité', 'unite'])], etiquettes: ['nom', 'unité', 'prix', 'total'], pourquoi: 'Par exemple « Masse de tomates (kg) » et « Prix (€) ».', taille: 6
+    }),
+    () => { // linéarité entre les colonnes
+      const k = pick([2.5, 3, 4, 1.5]), a = pick([2, 3]), t = pick([2, 3]);
+      return { consigne: 'Entre les colonnes.', html: `${tableau(['Masse (kg)', a, a * t], ['Prix (€)', eu(a * k), '{0}'])}${a * t} kg, c’est {1} fois ${a} kg.`,
+        trous: [euros(a * t * k), num(t)], pourquoi: `${a * t} = ${t} × ${a}, donc le prix est ${t} × ${eu(a * k)} = ${eu(a * t * k)} €.`, taille: 4 };
     }
   ];
 

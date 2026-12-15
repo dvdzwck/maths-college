@@ -2,11 +2,12 @@
    Une fiche recette est prévue pour un certain nombre de gourmands ; une commande arrive pour un autre nombre.
    Calcule la quantité de l'ingrédient demandé et tape-la (clavier ou pavé numérique). Partie de 60 s. */
 (function (MJ) {
-  const { h, pick, sound, endScreen } = MJ.U;
+  const { h, pick, rand, sound, endScreen } = MJ.U;
   const DUREE = 60;
 
   const RECETTES = [
-    { nom: 'Crêpes', pour: 'crêpes', n: 4, img: 'rouleau', ing: [['farine', 'g', 250], ['œufs', '', 4], ['lait', 'cL', 50]] },
+    { nom: 'Crêpes', pour: 'crêpes', n: 10, img: 'rouleau', ing: [['farine', 'g', 250], ['œufs', '', 4], ['lait', 'cL', 40]] },
+    { nom: 'Gâteau au yaourt', pour: 'personnes', n: 4, img: 'gateau', ing: [['farine', 'g', 120], ['œufs', '', 2], ['sucre', 'g', 80], ['lait', 'cL', 10]] },
     { nom: 'Cookies', pour: 'cookies', n: 12, img: 'cookie', ing: [['farine', 'g', 180], ['œufs', '', 2], ['beurre', 'g', 120]] },
     { nom: 'Gâteau au chocolat', pour: 'personnes', n: 6, img: 'gateau', ing: [['chocolat', 'g', 200], ['œufs', '', 4], ['sucre', 'g', 150]] },
     { nom: 'Smoothie', pour: 'verres', n: 4, img: 'fraise', ing: [['fraises', 'g', 300], ['bananes', '', 2], ['lait', 'cL', 40]] },
@@ -53,7 +54,7 @@
         n++;
         const R = pick(RECETTES);
         const [t, mots] = n <= 2 ? pick(RAPPORTS.slice(0, 3)) : pick(RAPPORTS);
-        const k = pick([0, 1, 2]), [ing, u, quant] = R.ing[k];
+        const k = rand(0, R.ing.length - 1), [ing, u, quant] = R.ing[k];
         const cmd = R.n * t, rep = quant * t;
         fiche.innerHTML = `<img src="${art.img[R.img]}" alt="" class="rc-img"><h3>${R.nom}</h3><p class="rc-pour">Pour <strong>${R.n} ${R.pour}</strong></p>
           <ul>${R.ing.map(([i, uu, qq], j) => `<li class="${j === k ? 'rc-demande' : ''}">${qte(qq, uu, i)}</li>`).join('')}</ul>`;

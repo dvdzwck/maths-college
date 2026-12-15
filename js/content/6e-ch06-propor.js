@@ -71,7 +71,10 @@
 
   /* ================= Situations : proportionnel ou non ? ================= */
   const SITUATIONS = [
-    { oui: true, txt: 'Le prix payé et le nombre de baguettes, à 1,10 € la baguette', court: 'Baguettes à 1,10 € pièce', why: 'Le prix est toujours égal à 1,10 € × le nombre de baguettes.' },
+    { oui: true, txt: 'Le prix payé et le nombre de baguettes achetées, à 1,20 € la baguette', court: 'Baguettes à 1,20 € pièce', why: 'Le prix est toujours égal à 1,20 € × le nombre de baguettes.' },
+    { oui: true, txt: 'Le nombre de tours de piste et la distance parcourue, sur une piste de 400 m', court: 'Tours d’une piste de 400 m', why: 'La distance est toujours égale à 400 m × le nombre de tours.' },
+    { oui: true, txt: 'Le nombre de pages imprimées et la durée, pour une photocopieuse qui imprime 45 pages par minute', court: 'Photocopieuse : 45 pages par minute', why: 'Le nombre de pages est toujours égal à 45 × le nombre de minutes.' },
+    { oui: true, txt: 'Le prix de cahiers identiques et leur nombre', court: 'Prix de cahiers identiques', why: 'Le prix est toujours égal au prix d’un cahier × le nombre de cahiers.' },
     { oui: true, txt: 'Le prix et la masse de cerises vendues 8 € le kilo', court: 'Cerises à 8 € le kilo', why: 'Le prix est toujours égal à 8 € × la masse en kg.' },
     { oui: true, txt: 'Le périmètre d’un carré et la longueur de son côté', court: 'Périmètre d’un carré et côté', why: 'Le périmètre est toujours égal à 4 × le côté.' },
     { oui: true, txt: 'La distance parcourue et la durée, quand on roule toujours à la même vitesse', court: 'Distance et durée à vitesse constante', why: 'En 2 fois plus de temps, on parcourt 2 fois plus de distance.' },
@@ -86,6 +89,9 @@
     { oui: false, txt: 'Le prix d’une location de vélo à 5 € fixes, puis 2 € par heure, et la durée', court: 'Vélo : 5 € fixes + 2 € par heure', why: '1 h coûte 7 €, 2 h coûtent 9 € et non 14 € : pas proportionnel.' },
     { oui: false, txt: 'Le score d’une équipe de basket et la durée du match', court: 'Score et durée d’un match', why: 'Le score n’augmente pas régulièrement avec le temps.' },
     { oui: false, txt: 'Le prix avec la carte Ciné+ (20 € la carte, puis 6 € la place) et le nombre de places', court: 'Carte ciné : 20 € + 6 € la place', why: '1 place coûte 26 €, 10 places 80 € et non 260 € : pas proportionnel.' },
+    { oui: false, txt: 'La masse et l’âge d’un chat', court: 'Masse et âge d’un chat', why: 'Un chat ne pèse pas 2 fois plus quand son âge double.' },
+    { oui: false, txt: 'Le prix d’une location de kayak à 8 € fixes, puis 6 € par heure, et la durée', court: 'Kayak : 8 € + 6 € par heure', why: '1 h coûte 14 €, 2 h coûtent 20 € et non 28 € : pas proportionnel.' },
+    { oui: false, txt: 'Le prix payé et le nombre de séances de piscine, avec une réduction pour 5 ou 10 séances', court: 'Piscine avec réduction', why: '1 séance coûte 4 €, 5 séances 18 € et non 20 € : pas proportionnel.' },
     { oui: false, txt: 'La masse d’un bébé et son âge', court: 'Masse et âge d’un bébé', why: 'Un bébé ne pèse pas 2 fois plus quand son âge double.' },
     { oui: false, txt: 'La température dehors et l’heure de la journée', court: 'Température et heure', why: 'La température monte et descend : elle n’est pas proportionnelle à l’heure.' }
   ];
@@ -199,6 +205,12 @@
       return { q: `${x1} kg → ${prix(x1 * k)}<br><small>${x2} kg → ?</small>`, why: `1 kg coûte ${prix(k)}, donc ${x2} kg coûtent ${x2} × ${prix(k)} = ${prix(x2 * k)}.`, choices: choix(b(prix(x2 * k)), [prix(x1 * k + x2 - x1), prix(x2 * k + k), prix(x2 + k), prix(x1 * k * x2)].map(b)) };
     },
     () => pick([
+      { q: '4 croissants : 5 €<br><small>12 croissants ?</small>', why: '12, c’est 3 fois 4 : 3 × 5 = 15 €.', choices: choix(b('15 €'), ['13 €', '60 €', '20 €'].map(b)) },
+      { q: '3 kg d’oranges → 1,2 L ; 5 kg → 2 L<br><small>8 kg ?</small>', why: '8 kg = 3 kg + 5 kg : 1,2 + 2 = 3,2 L.', choices: choix(b('3,2 L'), ['2,4 L', '4 L', '3 L'].map(b)) },
+      { q: 'Robinet : 15 L en 4 h<br><small>en 1 h ?</small>', why: '15 ÷ 4 = 3,75 L par heure.', choices: choix(b('3,75 L'), ['3,5 L', '11 L', '60 L'].map(b)) },
+      { q: '5 stylos : 4 €<br><small>7 stylos ?</small>', why: '1 stylo coûte 0,80 €, donc 7 × 0,80 = 5,60 €.', choices: choix(b('5,60 €'), ['6 €', '5,80 €', '6,40 €'].map(b)) },
+      { q: '90 pages en 2 min<br><small>pages par minute ?</small>', why: '90 ÷ 2 = 45 pages par minute.', choices: choix(b('45'), ['88', '180', '92'].map(b)) },
+      { q: 'Léo : 1,40 m à 10 ans<br><small>2,80 m à 20 ans ?</small>', why: 'Faux : la taille n’est pas proportionnelle à l’âge.', choices: choix(b('faux'), [b('vrai')]) },
       { q: '« 2 € le kilo »<br><small>prix de 1 kg ?</small>', why: '« 2 € le kilo » signifie que 1 kg coûte 2 €.', choices: choix(b('2 €'), ['1 €', '0,50 €', '4 €'].map(b)) },
       { q: 'Robinet : 12 L en 3 min<br><small>en 1 min ?</small>', why: '12 ÷ 3 = 4 : 4 L par minute.', choices: choix(b('4 L'), ['9 L', '36 L', '15 L'].map(b)) },
       { q: 'Robot : 20 pas en 5 s<br><small>en 8 s ?</small>', why: '20 ÷ 5 = 4 pas par seconde, et 8 × 4 = 32 pas.', choices: choix(b('32 pas'), ['23 pas', '40 pas', '28 pas'].map(b)) },

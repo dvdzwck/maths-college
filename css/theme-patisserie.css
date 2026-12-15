@@ -169,3 +169,15 @@ body[data-theme="patisserie"] .bul-ball { width: 16px; height: 16px; background:
 .tp-boite.tp-ok { background: #bff0cf; border-color: #1b8a4c; }
 .tp-boite.tp-ko { background: #ffc9cb; border-color: #c23a2b; }
 @media (max-width: 700px) { .cs-caisse img { width: 140px; } .cs-panier img { width: 40px; height: 40px; } }
+
+/* Carnet : flèches « a → b », schéma de linéarité, tableau d'exemples */
+.pt-fl { color: #e84a5f; font-weight: 800; margin: 0 6px; }
+.pt-fleches { list-style: none; padding-left: 12px; margin: 6px 0; font-weight: 600; }
+.pt-fleches li { margin: 3px 0; }
+.pt-lin { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; max-width: 460px; margin: 6px auto; font-weight: 700; text-align: center; }
+.pt-lin > span:first-child, .pt-lin > span:last-child { background: #fff; border: 2px solid #5a2e1b; border-radius: 10px; padding: 3px 8px; }
+.pt-lin-op { color: #2a6fdb; font-family: var(--font-title); font-weight: 800; white-space: nowrap; }
+.pt-lin-op::after { content: ' →'; }
+.pt-tab.pt-tab-liste { font-weight: 500; font-size: .95rem; width: 100%; }
+.pt-tab-liste td { text-align: left; }
+.pt-tab-liste td + td { text-align: center; font-weight: 800; white-space: normal; width: 34%; }

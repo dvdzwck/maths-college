@@ -1,109 +1,111 @@
 /* Carnet de cours du chapitre 6 de 6e « Notion de proportionnalité ».
-   Pas de cours rédigé dans le Drive : le carnet suit le plan de la séquence 6 du cahier de leçon 6e
-   (« Reconnaître une situation de proportionnalité », « Tableau de proportionnalité ») et reprend les exemples
-   du contrôle, des interrogations 1 (reconnaître et calculer) et 2 (retour à l'unité et tableaux) et des questions flash.
-   Trois onglets : I. Reconnaître, II. Calculer avec la linéarité, III. Retour à l'unité et tableaux.
+   Source : la leçon de David « [cours]Notion de proportionnalite.tex » (Drive, Mes cours de collège).
+   Le carnet suit son plan et ses exemples, partie par partie :
+   I. Deux grandeurs proportionnelles (définition, reconnaître),
+   II. Résoudre un problème de proportionnalité (linéarité multiplicative, additive, retour à l'unité),
+   III. Représenter une situation de proportionnalité (tableau).
    Types de blocs : def (définition), prop (propriété), meth (méthode), ex (exemple), att (attention), ret (à retenir). */
 (function (MJ) {
   const C = MJ.CONTENT['6e/ch06'];
-  const { tableau, prix } = MJ.Prop;
+  const { tableau } = MJ.Prop;
+  const fl = '<span class="pt-fl">→</span>';
+  // Deux lignes « a → b » reliées par la même opération (schéma de linéarité de la leçon).
+  const lin = (g, d, op) =>
+    `<div class="pt-lin"><span>${g}</span><span class="pt-lin-op">${op}</span><span>${d}</span></div>`;
 
   C.carnet = [
     {
-      id: 'p1', num: 'I', titre: 'Reconnaître une situation de proportionnalité', court: 'Reconnaître',
+      id: 'p1', num: 'I', titre: 'Deux grandeurs proportionnelles', court: 'Deux grandeurs',
       blocs: [
-        { t: 'ex', titre: 'À la boulangerie', html:
-          `<p>Une baguette coûte 1,10 €. On note le prix à payer selon le nombre de baguettes :</p>
-           ${tableau(['Nombre de baguettes', 1, 2, 3, 5], ['Prix (€)', '1,10', '2,20', '3,30', '5,50'], { coef: '1,10' })}
-           <p>Pour trouver le prix, on multiplie <strong>toujours</strong> le nombre de baguettes par le <strong>même nombre</strong> : 1,10.<br>
-           Pour 2 fois plus de baguettes, on paie 2 fois plus ; pour 3 fois plus de baguettes, 3 fois plus.</p>` },
-        { t: 'def', titre: 'Deux grandeurs proportionnelles', html:
-          `<p>Deux grandeurs sont <strong>proportionnelles</strong> quand on peut calculer les valeurs de l’une en <strong>multipliant</strong> les valeurs de l’autre par un <strong>même nombre</strong>, toujours le même.</p>
-           <p>On dit aussi que c’est une <strong>situation de proportionnalité</strong>.</p>` },
-        { t: 'meth', titre: 'Comment reconnaître une situation de proportionnalité ?', html:
-          `<p>On se pose la question : « si je prends <strong>2 fois plus</strong> (ou 3 fois plus, 10 fois plus…) de la première grandeur, est-ce que j’obtiens <strong>2 fois plus</strong> (3 fois plus, 10 fois plus…) de la deuxième ? »</p>
-           <p>Si c’est toujours vrai, c’est proportionnel. S’il existe <strong>un seul cas</strong> où c’est faux, ce n’est pas proportionnel.</p>` },
-        { t: 'ex', titre: 'Proportionnel ou non ?', html:
-          `<div class="pt-deux">
-             <div><p><strong class="pt-oui">Proportionnel</strong></p><ul>
-               <li>Le prix et le nombre de baguettes (× 1,10).</li>
-               <li>Le périmètre d’un carré et son côté (× 4).</li>
-               <li>Le prix de l’essence et le nombre de litres.</li>
-               <li>La distance et la durée, à vitesse constante : 90 km en 1 h, 270 km en 3 h.</li></ul></div>
-             <div><p><strong class="pt-non">Pas proportionnel</strong></p><ul>
-               <li>La taille et l’âge d’une personne.</li>
-               <li>La pointure et l’âge.</li>
-               <li>Le score d’un match de basket et sa durée.</li>
-               <li>Un taxi avec une prise en charge.</li></ul></div>
-           </div>` },
-        { t: 'att', titre: 'Un prix fixe casse la proportionnalité', html:
-          `<p>Location de vélo : 5 € fixes, puis 2 € par heure.</p>
-           ${tableau(['Durée (h)', 1, 2, 3], ['Prix (€)', 7, 9, 11])}
-           <p>2 h ne coûtent pas 2 × 7 = 14 € mais 9 € : le prix <strong>n’est pas proportionnel</strong> à la durée.<br>
-           Abonnement, prise en charge, carte payée une fois : dès qu’il y a une partie fixe, ce n’est plus proportionnel.</p>` }
-      ]
-    },
-    {
-      id: 'p2', num: 'II', titre: 'Calculer avec la proportionnalité', court: 'Linéarité',
-      blocs: [
-        { t: 'prop', titre: 'Multiplier ou diviser', html:
-          `<p>Dans une situation de proportionnalité, si on <strong>multiplie</strong> (ou <strong>divise</strong>) une grandeur par un nombre, l’autre grandeur est multipliée (ou divisée) <strong>par le même nombre</strong>.</p>` },
-        { t: 'ex', titre: 'Les cookies', html:
-          `<p>Pour 12 cookies, il faut 180 g de farine et 2 œufs.</p>
-           <div class="pt-calculs">
-             <p>36 cookies, c’est <strong>3 fois plus</strong> : 3 × 180 = <strong>540 g</strong> de farine et 3 × 2 = <strong>6 œufs</strong>.</p>
-             <p>6 cookies, c’est <strong>2 fois moins</strong> : 180 ÷ 2 = <strong>90 g</strong> de farine et 2 ÷ 2 = <strong>1 œuf</strong>.</p>
-           </div>
-           ${tableau(['Cookies', 6, 12, 36], ['Farine (g)', 90, 180, 540], { classe: 'pt-tab-ops' })}
-           <p class="pt-legende">De 12 à 36 : × 3 sur les deux lignes. De 12 à 6 : ÷ 2 sur les deux lignes.</p>` },
-        { t: 'prop', titre: 'Ajouter', html:
-          `<p>On peut aussi <strong>ajouter</strong> : le prix de 5 objets est égal au prix de 3 objets <strong>plus</strong> le prix de 2 objets.</p>
-           <p class="c-big">3 places : 21 € &nbsp;et&nbsp; 2 places : 14 € &nbsp;⟹&nbsp; 5 places : 21 + 14 = <strong>35 €</strong></p>` },
-        { t: 'ex', titre: 'Le smoothie', html:
-          `<p>Pour 4 verres de smoothie : 300 g de fraises, 2 bananes et 40 cL de lait.</p>
+        { t: 'ex', titre: 'La photocopieuse', html:
+          `<p>Une photocopieuse imprime 90 pages en 2 minutes. Julie écrit :</p>
+           <ul class="pt-fleches">
+             <li>90 pages ${fl} 2 minutes</li>
+             <li>45 pages ${fl} 1 minute</li>
+             <li>45 × 3 = 135 pages ${fl} 3 minutes</li>
+           </ul>
+           <p>La photocopieuse imprime toujours <strong>45 pages par minute</strong>, c’est-à-dire 45 pages <strong>pour 1</strong> minute. Le nombre de pages est proportionnel à la durée.</p>` },
+        { t: 'def', titre: 'Définition', html:
+          `<p>Deux grandeurs sont <strong>proportionnelles</strong> si, en multipliant les mesures de l’une par un <strong>même nombre non nul</strong>, on obtient les mesures de l’autre.</p>
+           <p>Ce nombre a souvent un sens dans la vie courante : <strong>prix au kilo</strong> (prix pour 1 kg), <strong>vitesse</strong> (distance en 1 h), nombre de <strong>pages par minute</strong> (pages en 1 min)…</p>` },
+        { t: 'ex', titre: 'La recette de crêpes', html:
+          `<p>« Il faut 40 cL de lait pour faire 10 crêpes » : cela fait <strong>4 cL de lait par crêpe</strong>.</p>
+           <p>Pour obtenir la quantité de lait, on multiplie toujours le nombre de crêpes par 4 :</p>
+           ${tableau(['Nombre de crêpes', 10, 15, 25], ['Lait (cL)', 40, 60, 100], { coef: '4' })}` },
+        { t: 'ex', titre: 'Vrai ou faux ?', html:
+          `<p>« Léo mesure 1,40 m à 10 ans. À 20 ans, il mesurera 2,80 m. »</p>
+           <p><strong class="pt-non">Évidemment faux !</strong> La taille n’est pas proportionnelle à l’âge. Il faut toujours se demander si la situation relève du « modèle » de la proportionnalité.</p>` },
+        { t: 'meth', titre: 'Reconnaître une situation de proportionnalité', html:
+          `<p>Pour savoir si deux grandeurs sont proportionnelles, on se demande :</p>
            <ul>
-             <li><strong>6 verres</strong> = 4 verres + 2 verres (2 verres, c’est la moitié de 4) : 300 + 150 = <strong>450 g</strong> de fraises, 2 + 1 = <strong>3 bananes</strong>, 40 + 20 = <strong>60 cL</strong> de lait.</li>
-             <li><strong>10 verres</strong> = 4 verres + 6 verres : 300 + 450 = <strong>750 g</strong> de fraises, <strong>5 bananes</strong>, <strong>100 cL</strong> (1 L) de lait.</li>
-           </ul>` },
-        { t: 'att', titre: 'On n’ajoute pas le même nombre aux deux !', html:
-          `<p>4 verres → 300 g de fraises. Pour 6 verres (2 verres de plus), il ne faut <strong>pas</strong> 300 + 2 = 302 g !<br>
-           On ajoute la quantité qui correspond à 2 verres : 150 g.</p>` },
-        { t: 'ret', titre: 'Calculs rapides utiles', html:
-          `<div class="c-table">${[['le double de 3,5', '7'], ['le triple de 15', '45'], ['la moitié de 45', '22,5'], ['le tiers de 45', '15'], ['5 fois moins que 60', '12'], ['le quart de 100', '25']]
-            .map(([a, b]) => `<span>${a}<b>${b}</b></span>`).join('')}</div>` }
+             <li>si la première est multipliée par 2 (ou par 3…), la seconde l’est-elle aussi ?</li>
+             <li>la quantité « pour 1 » (prix pour 1 article, distance en 1 heure…) reste-t-elle toujours la même ?</li>
+           </ul>
+           <p>Si la réponse est <strong>non, même une seule fois</strong>, les grandeurs ne sont pas proportionnelles.</p>` },
+        { t: 'ex', titre: 'Exemples', html:
+          `<table class="pt-tab pt-tab-liste">
+             <tr><td>Le prix payé et le nombre de baguettes achetées (1,20 € la baguette).</td><td class="pt-oui">proportionnel</td></tr>
+             <tr><td>Le prix d’une course en taxi : 4 € de prise en charge, puis 2 € par km.</td><td class="pt-non">non : 1 km coûte 6 €, 2 km coûtent 8 €</td></tr>
+             <tr><td>La masse et l’âge d’un chat.</td><td class="pt-non">non</td></tr>
+             <tr><td>Le nombre de tours de piste et la distance parcourue (piste de 400 m).</td><td class="pt-oui">proportionnel</td></tr>
+           </table>` }
       ]
     },
     {
-      id: 'p3', num: 'III', titre: 'Retour à l’unité et tableaux de proportionnalité', court: 'Unité et tableaux',
+      id: 'p2', num: 'II', titre: 'Résoudre un problème de proportionnalité', court: 'Résoudre',
       blocs: [
+        { t: 'ex', titre: 'Les croissants', html:
+          `<p>4 croissants coûtent 5 €. Combien coûtent 12 croissants ?</p>
+           <p>12 croissants, c’est <strong>3 fois plus</strong> que 4 croissants, donc on paie 3 fois plus : 3 × 5 = <strong>15 €</strong>.</p>` },
+        { t: 'prop', titre: 'Linéarité pour la multiplication', html:
+          `<p>Si deux grandeurs sont proportionnelles, quand on <strong>multiplie</strong> (ou <strong>divise</strong>) une mesure de l’une par un nombre, la mesure correspondante de l’autre est multipliée (ou divisée) <strong>par ce même nombre</strong>.</p>
+           ${lin('4 croissants', '12 croissants', '× 3')}
+           ${lin('5 €', '15 €', '× 3')}` },
+        { t: 'ex', titre: 'Le jus d’orange', html:
+          `<p>Avec 3 kg d’oranges, on obtient 1,2 L de jus ; avec 5 kg, on obtient 2 L. Combien de jus avec 8 kg ?</p>` },
+        { t: 'prop', titre: 'Linéarité pour l’addition', html:
+          `<p>Si deux grandeurs sont proportionnelles, à la <strong>somme</strong> de deux mesures de l’une correspond la <strong>somme</strong> des mesures de l’autre.</p>
+           <p class="c-big">8 kg = 3 kg + 5 kg &nbsp;donc&nbsp; 1,2 L + 2 L = <strong>3,2 L</strong> de jus</p>` },
+        { t: 'ex', titre: 'Le robinet qui fuit', html:
+          `<p>Un robinet perd 15 L d’eau en 4 heures. Combien en perd-il en 7 heures ?</p>
+           <p>On ne passe pas facilement de 4 à 7 par une multiplication simple : on cherche d’abord ce qui se passe <strong>en 1 heure</strong>.</p>` },
         { t: 'meth', titre: 'Le retour à l’unité', html:
-          `<p>On calcule d’abord la valeur pour <strong>1</strong> (1 objet, 1 L, 1 kg, 1 h…), puis on multiplie.</p>
-           <p>7 L de jus de pomme coûtent 10,50 €.</p>
+          `<p>On calcule la valeur pour <strong>une</strong> unité, puis on multiplie.</p>
+           <ul class="pt-fleches">
+             <li>4 h ${fl} 15 L</li>
+             <li>donc 1 h ${fl} 15 ÷ 4 = <strong>3,75 L</strong></li>
+             <li>donc 7 h ${fl} 7 × 3,75 = <strong>26,25 L</strong></li>
+           </ul>
+           <p>Le robinet perd 3,75 L par heure, soit 26,25 L en 7 heures.</p>` },
+        { t: 'ret', titre: 'Choisir la procédure la plus adaptée', html:
+          `<p>5 stylos coûtent 4 €.</p>
            <ul>
-             <li>Prix de <strong>1 L</strong> : 10,50 ÷ 7 = <strong>${prix(1.5)}</strong>.</li>
-             <li>Prix de 4 L : 4 × 1,50 = <strong>${prix(6)}</strong> ; prix de 11 L : 11 × 1,50 = <strong>${prix(16.5)}</strong>.</li>
-           </ul>` },
-        { t: 'ret', titre: '« 2 € le kilo »', html:
-          `<p>« 2 € le kilo » veut dire que <strong>1 kg coûte 2 €</strong> : c’est le prix à l’unité.<br>
-           De même, « 90 km en 1 h », « 4 L par minute » sont des valeurs pour 1.</p>` },
-        { t: 'def', titre: 'Tableau de proportionnalité', html:
-          `<p>Un <strong>tableau de proportionnalité</strong> est un tableau dans lequel on passe de la première ligne à la deuxième en <strong>multipliant toujours par le même nombre</strong>.</p>
-           <p>Le prix du raisin est proportionnel à sa masse :</p>
-           ${tableau(['Masse (kg)', 1, 2, 3, 5, 10], ['Prix (€)', '3,50', 7, '10,50', '17,50', 35], { coef: '3,5' })}
-           <p>Le nombre 3,5 est le prix d’un kilo. On l’appelle le <strong>coefficient de proportionnalité</strong>.</p>` },
-        { t: 'meth', titre: 'Compléter un tableau', html:
-          `<p>Toutes les méthodes sont bonnes : multiplier ou diviser une colonne, ajouter deux colonnes, revenir à l’unité ou multiplier par le coefficient.</p>
-           ${tableau(['Masse (kg)', 2, 3, 5, 10], ['Prix (€)', 7, '<b class="pt-trou-c">?</b>', '<b class="pt-trou-c">?</b>', '<b class="pt-trou-c">?</b>'])}
-           <p>3 kg : 1 kg coûte 7 ÷ 2 = 3,50 €, donc 3 × 3,50 = <strong>10,50 €</strong>.<br>
-           5 kg = 2 kg + 3 kg : 7 + 10,50 = <strong>17,50 €</strong>. 10 kg = 2 × 5 kg : 2 × 17,50 = <strong>35 €</strong>.</p>` },
-        { t: 'meth', titre: 'Reconnaître un tableau de proportionnalité', html:
-          `<p>On divise chaque nombre de la 2<sup>e</sup> ligne par le nombre au-dessus. Si on trouve <strong>toujours le même quotient</strong>, c’est un tableau de proportionnalité.</p>
-           <div class="pt-deux">
-             <div>${tableau(['Distance (km)', 50, 120, 200], ['Essence (L)', 3, '7,2', 12])}
-               <p>3 ÷ 50 = 0,06 ; 7,2 ÷ 120 = 0,06 ; 12 ÷ 200 = 0,06.<br><strong class="pt-oui">Oui</strong> : 0,06 L par km.</p></div>
-             <div>${tableau(['Durée d’appel (min)', 1, 2, 5], ['Prix (€)', '0,50', '0,90', 2])}
-               <p>2 min devraient coûter 2 × 0,50 = 1 €, pas 0,90 €.<br><strong class="pt-non">Non</strong> : pas proportionnel.</p></div>
-           </div>` }
+             <li>Pour <strong>10 stylos</strong> : × 2 (linéarité), donc 8 €.</li>
+             <li>Pour <strong>15 stylos</strong> : 10 + 5 (addition), 8 + 4 = 12 €, ou bien × 3.</li>
+             <li>Pour <strong>7 stylos</strong> : retour à l’unité. 1 stylo coûte 4 ÷ 5 = 0,80 €, donc 7 × 0,80 = <strong>5,60 €</strong>.</li>
+           </ul>` }
+      ]
+    },
+    {
+      id: 'p3', num: 'III', titre: 'Représenter une situation de proportionnalité', court: 'Représenter',
+      blocs: [
+        { t: 'ex', titre: 'Le marché', html:
+          `<p>Au marché, les tomates sont à 2,50 € le kilo. Le marchand affiche un tableau pour aller plus vite.</p>` },
+        { t: 'def', titre: 'Le tableau de proportionnalité', html:
+          `<p>On écrit dans la première colonne le <strong>nom de chaque grandeur avec son unité</strong>.</p>
+           ${tableau(['Masse de tomates (kg)', 1, 2, 4, 6, '0,5'], ['Prix (€)', '2,50', 5, 10, 15, '1,25'], { coef: '2,50' })}
+           <p>Chaque prix s’obtient en multipliant la masse par 2,50 (le prix au kilo).<br>
+           Entre les colonnes, on retrouve la linéarité : 4 kg, c’est 2 fois 2 kg, donc 10 € = 2 × 5 €.</p>` },
+        { t: 'att', titre: 'Un tableau qui n’est pas de proportionnalité', html:
+          `${tableau(['Nombre de séances de piscine', 1, 5, 10], ['Prix payé (€)', 4, 18, 30])}
+           <p>5 fois plus de séances, mais 18 € au lieu de 5 × 4 = 20 € : le prix <strong>n’est pas proportionnel</strong> au nombre de séances (il y a une réduction).</p>` },
+        { t: 'ret', titre: 'À retenir', html:
+          `<ul>
+             <li>Deux grandeurs sont proportionnelles si on passe des mesures de l’une à celles de l’autre en multipliant <strong>toujours par le même nombre</strong> (le prix pour 1, la quantité pour 1…).</li>
+             <li>Pour résoudre : <strong>linéarité</strong> (« 3 fois plus de…, donc 3 fois plus de… »), <strong>addition</strong> de deux colonnes, ou <strong>retour à l’unité</strong>.</li>
+             <li>Dans un tableau, on écrit le nom des grandeurs et leurs unités.</li>
+             <li>Toujours vérifier que la situation est bien une situation de proportionnalité !</li>
+           </ul>` }
       ]
     }
   ];

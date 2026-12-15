@@ -1,7 +1,7 @@
 /* Exercices (type A) du chapitre 6 de 5e « Utiliser le calcul littéral ».
    Un exercice par grande partie du cours. Chaque question :
    { consigne, html (avec des trous {0}, {1}…), trous: [{ check, rep }], etiquettes?: [...], pourquoi, aide?, taille? }
-   Toutes les écritures correctes sont acceptées : 3x + 2 = 2 + 3x = 3*x+2 ; n ÷ 2 = n/2 = 0,5n ; x² = x^2 ;
+   Toutes les écritures correctes sont acceptées : 3x + 2 = 2 + 3x = 3*x+2 ; x ÷ 2 = x/2 = 0,5x ; x² = x^2 ;
    2,5 = 2.5 = 5/2 ; majuscules, accents et articles dans les mots.
    Quand on demande de simplifier ou de réduire, l'écriture doit aussi respecter les conventions du cours. */
 (function (MJ) {
@@ -33,18 +33,18 @@
   const P1 = [
     () => {
       const [txt, e, why, msgs] = pick([
-        ['Le double de n', '2n', 'Le double, c’est 2 × n = 2n (ou n + n).', { 'n^2': 'n² est le carré de n (n × n), pas le double.', 'n+2': 'n + 2, c’est « n plus 2 », pas le double.' }],
-        ['Le triple de n', '3n', 'Le triple, c’est 3 × n = 3n.', { 'n^3': 'n³ est le cube de n.', 'n+3': 'n + 3, c’est « n plus 3 ».' }],
-        ['Le quadruple de n', '4n', 'Le quadruple, c’est 4 × n = 4n.', { 'n+4': 'n + 4, c’est « n plus 4 ».' }],
-        ['La moitié de n', 'n/2', 'La moitié de n, c’est n ÷ 2 (ou 0,5n).', { '2n': '2n, c’est le double.' }],
-        ['Le carré de n', 'n^2', 'Le carré de n, c’est n × n = n².', { '2n': '2n, c’est le double : n + n. Le carré, c’est n × n.' }],
-        ['Le successeur de n', 'n+1', 'L’entier suivant, c’est n + 1.', { 'n-1': 'n − 1, c’est l’entier précédent.' }],
-        ['Le prédécesseur de n', 'n-1', 'L’entier précédent, c’est n − 1.', { 'n+1': 'n + 1, c’est l’entier suivant.' }],
-        ['Un multiple de 3', '3n', 'Un multiple de 3 s’écrit 3 × n avec n entier.', {}],
-        ['La somme de n et de 7', 'n+7', 'Une somme, c’est une addition : n + 7.', { '7n': '7n, c’est le produit 7 × n.' }],
-        ['Le produit de n par 7', '7n', 'Un produit, c’est une multiplication : 7 × n = 7n.', { 'n+7': 'n + 7, c’est une somme.' }]
+        ['Le double de x', '2x', 'Le double, c’est 2 × x = 2x (ou x + x).', { 'x^2': 'x² est le carré de x (x × x), pas le double.', 'x+2': 'x + 2, c’est « x plus 2 », pas le double.' }],
+        ['Le triple de x', '3x', 'Le triple, c’est 3 × x = 3x.', { 'x^3': 'x³ est le cube de x.', 'x+3': 'x + 3, c’est « x plus 3 ».' }],
+        ['Le quadruple de x', '4x', 'Le quadruple, c’est 4 × x = 4x.', { 'x+4': 'x + 4, c’est « x plus 4 ».' }],
+        ['La moitié de x', 'x/2', 'La moitié de x, c’est x ÷ 2 (ou 0,5x).', { '2x': '2x, c’est le double.' }],
+        ['Le carré de x', 'x^2', 'Le carré de x, c’est x × x = x².', { '2x': '2x, c’est le double : x + x. Le carré, c’est x × x.' }],
+        ['Le successeur de x', 'x+1', 'L’entier suivant, c’est x + 1.', { 'x-1': 'x − 1, c’est l’entier précédent.' }],
+        ['Le prédécesseur de x', 'x-1', 'L’entier précédent, c’est x − 1.', { 'x+1': 'x + 1, c’est l’entier suivant.' }],
+        ['Un multiple de 3', '3x', 'Un multiple de 3 s’écrit 3 × x avec x entier.', {}],
+        ['La somme de x et de 7', 'x+7', 'Une somme, c’est une addition : x + 7.', { '7x': '7x, c’est le produit 7 × x.' }],
+        ['Le produit de x par 7', '7x', 'Un produit, c’est une multiplication : 7 × x = 7x.', { 'x+7': 'x + 7, c’est une somme.' }]
       ]);
-      return { consigne: 'Traduis avec la lettre n.', html: `${txt} : {0}`, trous: [expr(e, { msgs })], pourquoi: why, aide: AIDE_EXPR, taille: 9 };
+      return { consigne: 'Traduis avec la lettre x.', html: `${txt} : {0}`, trous: [expr(e, { msgs })], pourquoi: why, aide: AIDE_EXPR, taille: 9 };
     },
     () => {
       const parite = pick([true, false]);
@@ -68,9 +68,9 @@
           trous: [expr(ref, { rep: `${b} × (x + ${a}) − ${c}`, msgs: { [`${b}x+${a}-${c}`]: 'Mets des parenthèses : c’est tout le résultat (x + ' + a + ') qu’on multiplie.', [`x+${a}*${b}-${c}`]: 'Mets des parenthèses : on multiplie le résultat x + ' + a + ', pas seulement ' + a + '.' } })],
           pourquoi: `x ⟶ x + ${a} ⟶ ${b} × (x + ${a}) ⟶ ${b} × (x + ${a}) − ${c}.`, aide: 'Tape par exemple 3(x + 2) − 6 ou 3*(x+2)-6.', taille: 14 };
       }
-      return { consigne: 'Écris l’expression obtenue avec le programme de calcul.', html: `« Choisir un nombre a, le multiplier par ${b}, puis soustraire ${c}. »<br>Expression : {0}`,
-        trous: [expr(`${b}a-${c}`, { msgs: { [`${b}(a-${c})`]: 'On multiplie d’abord a par ' + b + ', puis on soustrait : pas de parenthèses.' } })],
-        pourquoi: `a ⟶ ${b} × a ⟶ ${b} × a − ${c} = ${b}a − ${c}.`, aide: AIDE_EXPR, taille: 12 };
+      return { consigne: 'Écris l’expression obtenue avec le programme de calcul.', html: `« Choisir un nombre x, le multiplier par ${b}, puis soustraire ${c}. »<br>Expression : {0}`,
+        trous: [expr(`${b}x-${c}`, { msgs: { [`${b}(x-${c})`]: 'On multiplie d’abord x par ' + b + ', puis on soustrait : pas de parenthèses.' } })],
+        pourquoi: `x ⟶ ${b} × x ⟶ ${b} × x − ${c} = ${b}x − ${c}.`, aide: AIDE_EXPR, taille: 12 };
     },
     () => {
       const [o1, p1, o2, p2] = pick([['cahier', 2.5, 'stylo', 1.2], ['croissant', 1.1, 'pain', 1.3], ['livre de sorts', 12, 'plume', 3.5], ['ticket de bus', 1.8, 'ticket de métro', 2.1]]);
@@ -86,11 +86,11 @@
     },
     () => {
       const [txt, e, why] = pick([
-        ['Le périmètre d’un carré de côté c', '4c', 'Le carré a 4 côtés de longueur c : c + c + c + c = 4c.'],
-        ['L’aire d’un carré de côté c', 'c^2', 'Aire = côté × côté = c × c = c².'],
-        ['Le périmètre d’un rectangle de longueur a et de largeur b', '2a+2b', 'P = a + b + a + b = 2a + 2b, ou 2(a + b).'],
-        ['L’aire d’un rectangle de longueur a et de largeur b', 'ab', 'Aire = longueur × largeur = a × b = ab.'],
-        ['Le périmètre d’un triangle équilatéral de côté c', '3c', 'Trois côtés égaux : 3 × c = 3c.']
+        ['Le périmètre d’un carré de côté x', '4x', 'Le carré a 4 côtés de longueur x : x + x + x + x = 4x.'],
+        ['L’aire d’un carré de côté x', 'x^2', 'Aire = côté × côté = x × x = x².'],
+        ['Le périmètre d’un rectangle de longueur x et de largeur y', '2x+2y', 'P = x + y + x + y = 2x + 2y, ou 2(x + y).'],
+        ['L’aire d’un rectangle de longueur x et de largeur y', 'xy', 'Aire = longueur × largeur = x × y = xy.'],
+        ['Le périmètre d’un triangle équilatéral de côté x', '3x', 'Trois côtés égaux : 3 × x = 3x.']
       ]);
       return { consigne: 'Écris la formule avec les lettres.', html: `${txt} : {0}`, trous: [expr(e)], pourquoi: why, aide: AIDE_EXPR, taille: 10 };
     },
@@ -99,16 +99,16 @@
       trous: [mot(['littérale', 'litterale']), mot(['lettres', 'lettre'], { chiffres: 'Les chiffres servent à écrire les nombres connus.' })], etiquettes: ['littérale', 'numérique', 'lettres', 'chiffres'], pourquoi: '« Littéral » vient du latin littera, la lettre.'
     }),
     () => {
-      const [e, rep, et] = pick([['3n + 1', 'triple', ['double', 'triple', 'carré', 'moitié']], ['2n − 5', 'double', ['double', 'triple', 'carré', 'moitié']], ['n² + 4', 'carré', ['double', 'cube', 'carré', 'quadruple']], ['4n + 3', 'quadruple', ['double', 'triple', 'quadruple', 'carré']], ['n³ − 1', 'cube', ['carré', 'cube', 'triple', 'double']]]);
+      const [e, rep, et] = pick([['3x + 1', 'triple', ['double', 'triple', 'carré', 'moitié']], ['2x − 5', 'double', ['double', 'triple', 'carré', 'moitié']], ['x² + 4', 'carré', ['double', 'cube', 'carré', 'quadruple']], ['4x + 3', 'quadruple', ['double', 'triple', 'quadruple', 'carré']], ['x³ − 1', 'cube', ['carré', 'cube', 'triple', 'double']]]);
       const verbe = e.includes('−') ? 'diminué' : 'augmenté';
       const k = e.split(/[+−]/)[1].trim();
-      return { consigne: 'Complète la phrase.', html: `${e}, c’est le {0} de n, ${verbe} de ${k}.`, trous: [mot([rep])], etiquettes: et, pourquoi: `${e.split(' ')[0]} = ${{ triple: '3 × n', double: '2 × n', carré: 'n × n', quadruple: '4 × n', cube: 'n × n × n' }[rep]} : c’est le ${rep} de n.` };
+      return { consigne: 'Complète la phrase.', html: `${e}, c’est le {0} de x, ${verbe} de ${k}.`, trous: [mot([rep])], etiquettes: et, pourquoi: `${e.split(' ')[0]} = ${{ triple: '3 × x', double: '2 × x', carré: 'x × x', quadruple: '4 × x', cube: 'x × x × x' }[rep]} : c’est le ${rep} de x.` };
     },
     () => {
       const age = rand(10, 14), d = rand(2, 6), f = rand(3, 10);
-      return { consigne: 'Écris les âges avec la lettre a.', html: `Léa a a ans. Son frère a ${d} ans de plus qu’elle.<br>Âge du frère : {0} ; âge de Léa dans ${f} ans : {1}`,
-        trous: [expr(`a+${d}`, { msgs: { [`${d}a`]: `${d}a, c’est ${d} fois l’âge de Léa.` } }), expr(`a+${f}`)],
-        pourquoi: `« De plus » et « dans ${f} ans » : on ajoute. Frère : a + ${d} ; Léa dans ${f} ans : a + ${f}. Si a = ${age}, le frère a ${age + d} ans.`, aide: AIDE_EXPR, taille: 7 };
+      return { consigne: 'Écris les âges avec la lettre x.', html: `Léa a x ans. Son frère a ${d} ans de plus qu’elle.<br>Âge du frère : {0} ; âge de Léa dans ${f} ans : {1}`,
+        trous: [expr(`x+${d}`, { msgs: { [`${d}x`]: `${d}x, c’est ${d} fois l’âge de Léa.` } }), expr(`x+${f}`)],
+        pourquoi: `« De plus » et « dans ${f} ans » : on ajoute. Frère : x + ${d} ; Léa dans ${f} ans : x + ${f}. Si x = ${age}, le frère a ${age + d} ans.`, aide: AIDE_EXPR, taille: 7 };
     }
   ];
 
@@ -128,14 +128,14 @@
     },
     () => {
       const a = rand(2, 6), b = rand(2, 5);
-      const v = pick(['x', 'a', 'y']);
+      const v = pick(['x', 'x', 'y']);
       return { consigne: 'Simplifie au maximum.', html: `${a}${v} × ${b}${v} = {0}`, trous: [expr(`${a * b}${v}^2`, { forme: 'simple', msgs: { [`${a * b}${v}`]: `Il manque le carré : ${v} × ${v} = ${v}².`, [`${a + b}${v}^2`]: 'Dans un produit, on multiplie les nombres entre eux.' } })],
         pourquoi: `${a}${v} × ${b}${v} = ${a} × ${b} × ${v} × ${v} = ${a * b}${v}².`, aide: AIDE_SIMPLE, taille: 6 };
     },
     () => {
       const a = rand(2, 12), b = rand(2, 9);
       const moins = Math.random() < .4 && a > b;
-      const v = pick(['x', 'a', 'y', 'n']);
+      const v = pick(['x', 'x', 'y']);
       const r = moins ? a - b : a + b, rv = r === 1 ? v : `${r}${v}`;
       return { consigne: 'Réduis l’expression.', html: `${a}${v} ${moins ? '−' : '+'} ${b}${v} = {0}`, trous: [expr(rv, { forme: 'reduite', msgs: { [`${r}${v}^2`]: `${v} + ${v} = 2${v}, pas ${v}² : on ajoute des ${v}, on ne les multiplie pas.`, [`${a * b}${v}`]: 'On additionne (ou soustrait) les nombres devant la lettre, on ne les multiplie pas.' } })],
         pourquoi: `${a}${v} ${moins ? '−' : '+'} ${b}${v} = (${a} ${moins ? '−' : '+'} ${b})${v} = ${rv}.`, aide: AIDE_REDUIRE, taille: 6 };
@@ -154,7 +154,7 @@
     },
     () => {
       const a = rand(3, 9);
-      const [q, r, why] = pick([[`${a}y + y`, `${a + 1}y`, `y = 1y, donc ${a}y + y = ${a + 1}y.`], [`${a}x − x`, `${a - 1}x`, `x = 1x, donc ${a}x − x = ${a - 1}x.`], [`x + x + x`, '3x', 'x + x + x = 3x (et pas x³).'], [`a + a`, '2a', 'a + a = 2a (et pas a²).']]);
+      const [q, r, why] = pick([[`${a}y + y`, `${a + 1}y`, `y = 1y, donc ${a}y + y = ${a + 1}y.`], [`${a}x − x`, `${a - 1}x`, `x = 1x, donc ${a}x − x = ${a - 1}x.`], [`x + x + x`, '3x', 'x + x + x = 3x (et pas x³).'], [`y + y`, '2y', 'y + y = 2y (et pas y²).']]);
       return { consigne: 'Réduis l’expression.', html: `${q} = {0}`, trous: [expr(r, { forme: 'reduite' })], pourquoi: why, aide: AIDE_REDUIRE, taille: 6 };
     },
     () => {
@@ -206,7 +206,7 @@
         pourquoi: `${a} × ${x} + ${b} = ${g} et ${c} × ${x} + ${d} = ${dr}. ${g === dr ? `${g} = ${dr} : l’égalité est vraie pour x = ${x}.` : `${g} ≠ ${dr} : l’égalité est fausse pour x = ${x}.`}`, taille: 6 };
     },
     () => {
-      const [g, d, x, ok] = pick([['4 + 3x', '7x', 2, false], ['x + x', 'x²', 3, false], ['2x + 3x', '5x', 2, true], ['3x + 4', '7x', 3, false], ['x × x', '2x', 5, false], ['a + 5', '5a', 3, false]]);
+      const [g, d, x, ok] = pick([['4 + 3x', '7x', 2, false], ['x + x', 'x²', 3, false], ['2x + 3x', '5x', 2, true], ['3x + 4', '7x', 3, false], ['x × x', '2x', 5, false], ['x + 5', '5x', 3, false]]);
       const vg = MJ.Lit.valeurDe(g, { x, a: x }), vd = MJ.Lit.valeurDe(d, { x, a: x });
       const l = g.includes('a') ? 'a' : 'x';
       return { consigne: 'Calcule puis conclus.', html: `Pour ${l} = ${x} : ${g} = {0} et ${d} = {1}.<br>Les expressions ${g} et ${d} sont-elles toujours égales ? {2}`,

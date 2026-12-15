@@ -1,5 +1,5 @@
 /* Mini-jeu « Les parchemins volants » (5e · calcul littéral, partie I : produire une expression).
-   Un parchemin portant une phrase (« le triple de n, plus 1 ») tombe lentement du haut de la tour.
+   Un parchemin portant une phrase (« le triple de x, plus 1 ») tombe lentement du haut de la tour.
    Touche le chaudron qui porte l'expression littérale correspondante avant que le parchemin touche le sol.
    Partie de 60 s, 3 vies. Le parchemin tombe un peu plus vite à chaque bonne réponse. */
 (function (MJ) {
@@ -8,28 +8,28 @@
 
   /* [phrase, bonne expression, pièges] */
   const PHRASES = [
-    ['le double de n', '2n', ['n²', 'n + 2', 'n ÷ 2']],
-    ['le triple de n', '3n', ['n³', 'n + 3', '3 + n']],
-    ['le quadruple de n', '4n', ['n⁴', 'n + 4', '4 ÷ n']],
-    ['la moitié de n', 'n ÷ 2', ['2n', 'n − 2', 'n²']],
-    ['le carré de n', 'n²', ['2n', 'n + 2', 'n × 2']],
-    ['le cube de n', 'n³', ['3n', 'n + 3', 'n × 3']],
-    ['le successeur de n', 'n + 1', ['n − 1', '2n', 'n + 2']],
-    ['le prédécesseur de n', 'n − 1', ['n + 1', '1 − n', 'n ÷ 2']],
-    ['un nombre pair', '2n', ['2n + 1', 'n + 2', 'n²']],
-    ['un nombre impair', '2n + 1', ['2n', 'n + 1', 'n²']],
-    ['la somme de n et de 7', 'n + 7', ['7n', 'n − 7', '7 − n']],
-    ['le produit de n par 7', '7n', ['n + 7', 'n − 7', 'n⁷']],
-    ['la différence entre n et 3', 'n − 3', ['3 − n', '3n', 'n + 3']],
-    ['le triple de n, plus 1', '3n + 1', ['3(n + 1)', '3 + n + 1', 'n³ + 1']],
-    ['le double de n, moins 5', '2n − 5', ['2(n − 5)', 'n² − 5', '5 − 2n']],
-    ['n plus 5, le tout multiplié par 2', '2(n + 5)', ['2n + 5', 'n + 10', '5n + 2']],
-    ['n moins 1, le tout multiplié par 3', '3(n − 1)', ['3n − 1', 'n − 3', '3 − n']],
-    ['le carré de n, plus 4', 'n² + 4', ['2n + 4', '(n + 4)²', '4n²']],
-    ['le périmètre d’un carré de côté n', '4n', ['n²', 'n⁴', 'n + 4']],
-    ['l’aire d’un carré de côté n', 'n²', ['4n', '2n', 'n + n']],
-    ['le prix de n baguettes à 3 €', '3n', ['n + 3', 'n³', 'n ÷ 3']],
-    ['n multiplié par 5, puis diminué de 4', '5n − 4', ['5(n − 4)', '4 − 5n', 'n − 9']]
+    ['le double de x', '2x', ['x²', 'x + 2', 'x ÷ 2']],
+    ['le triple de x', '3x', ['x³', 'x + 3', '3 + x']],
+    ['le quadruple de x', '4x', ['x⁴', 'x + 4', '4 ÷ x']],
+    ['la moitié de x', 'x ÷ 2', ['2x', 'x − 2', 'x²']],
+    ['le carré de x', 'x²', ['2x', 'x + 2', 'x × 2']],
+    ['le cube de x', 'x³', ['3x', 'x + 3', 'x × 3']],
+    ['le successeur de x', 'x + 1', ['x − 1', '2x', 'x + 2']],
+    ['le prédécesseur de x', 'x − 1', ['x + 1', '1 − x', 'x ÷ 2']],
+    ['un nombre pair', '2x', ['2x + 1', 'x + 2', 'x²']],
+    ['un nombre impair', '2x + 1', ['2x', 'x + 1', 'x²']],
+    ['la somme de x et de 7', 'x + 7', ['7x', 'x − 7', '7 − x']],
+    ['le produit de x par 7', '7x', ['x + 7', 'x − 7', 'x⁷']],
+    ['la différence entre x et 3', 'x − 3', ['3 − x', '3x', 'x + 3']],
+    ['le triple de x, plus 1', '3x + 1', ['3(x + 1)', '3 + x + 1', 'x³ + 1']],
+    ['le double de x, moins 5', '2x − 5', ['2(x − 5)', 'x² − 5', '5 − 2x']],
+    ['x plus 5, le tout multiplié par 2', '2(x + 5)', ['2x + 5', 'x + 10', '5x + 2']],
+    ['x moins 1, le tout multiplié par 3', '3(x − 1)', ['3x − 1', 'x − 3', '3 − x']],
+    ['le carré de x, plus 4', 'x² + 4', ['2x + 4', '(x + 4)²', '4x²']],
+    ['le périmètre d’un carré de côté x', '4x', ['x²', 'x⁴', 'x + 4']],
+    ['l’aire d’un carré de côté x', 'x²', ['4x', '2x', 'x + x']],
+    ['le prix de x baguettes à 3 €', '3x', ['x + 3', 'x³', 'x ÷ 3']],
+    ['x multiplié par 5, puis diminué de 4', '5x − 4', ['5(x − 4)', '4 − 5x', 'x − 9']]
   ];
 
   function mount(root, { art, scoreId, backHref }) {

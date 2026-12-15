@@ -23,17 +23,17 @@
           `${etapes('L', { cote: 16 })}
            <p>À l’étape 1, il y a 1 carré ; à l’étape 2, 3 carrés ; à l’étape 3, 5 carrés.</p>
            <p>À l’étape <em>n</em>, il y a 1 carré dans le coin et deux branches de (<em>n</em> − 1) carrés, soit <strong>2 × (<em>n</em> − 1) + 1</strong> carrés, ou encore <strong>2 × <em>n</em> − 1</strong>.</p>` },
-        { t: 'ret', titre: 'Traduire un énoncé avec une lettre n', html:
+        { t: 'ret', titre: 'Traduire un énoncé avec une lettre x', html:
           `<div class="c-table m-formules">${[
-            ['le double de <em>n</em>', '2 × <em>n</em>'], ['le triple de <em>n</em>', '3 × <em>n</em>'],
-            ['la moitié de <em>n</em>', `<em>n</em> ÷ 2 ou ${F('<em>n</em>', '2')}`], ['le carré de <em>n</em>', '<em>n</em> × <em>n</em>'],
-            ['l’entier suivant (successeur)', '<em>n</em> + 1'], ['l’entier précédent (prédécesseur)', '<em>n</em> − 1'],
-            ['un nombre pair', '2 × <em>n</em> (<em>n</em> entier)'], ['un nombre impair', '2 × <em>n</em> + 1 (<em>n</em> entier)']
+            ['le double de <em>x</em>', '2 × <em>x</em>'], ['le triple de <em>x</em>', '3 × <em>x</em>'],
+            ['la moitié de <em>x</em>', `<em>x</em> ÷ 2 ou ${F('<em>x</em>', '2')}`], ['le carré de <em>x</em>', '<em>x</em> × <em>x</em>'],
+            ['l’entier suivant (successeur)', '<em>x</em> + 1'], ['l’entier précédent (prédécesseur)', '<em>x</em> − 1'],
+            ['un nombre pair', '2 × <em>x</em> (<em>x</em> entier)'], ['un nombre impair', '2 × <em>x</em> + 1 (<em>x</em> entier)']
           ].map(([a, b]) => `<span>${a}<b>${b}</b></span>`).join('')}</div>` },
         { t: 'ex', titre: 'Écrire une expression littérale', html:
           `<p>Un cahier coûte 2,50 € et un stylo 1,20 €. Le prix de <em>x</em> cahiers et <em>y</em> stylos est <strong>2,5 × <em>x</em> + 1,2 × <em>y</em></strong>.<br>
-           Le quadruple de <em>n</em> : <strong>4 × <em>n</em></strong>. Un multiple de 3 : <strong>3 × <em>n</em></strong>.<br>
-           « Choisir un nombre <em>a</em>, le multiplier par 5, puis soustraire 4 » : <strong>5 × <em>a</em> − 4</strong>.</p>` }
+           Le quadruple de <em>x</em> : <strong>4 × <em>x</em></strong>. Un multiple de 3 : <strong>3 × <em>n</em></strong> (avec <em>n</em> entier).<br>
+           « Choisir un nombre <em>x</em>, le multiplier par 5, puis soustraire 4 » : <strong>5 × <em>x</em> − 4</strong>.</p>` }
       ]
     },
     {

@@ -442,7 +442,8 @@
         if (LET.includes(t[i]) && aEnvelopper(t, i)) { parts.push([dern, i]); dern = i + 1; }
       }
       if (!parts.length) return;
-      const frag = document.createDocumentFragment(); let k = 0;
+      // Un seul conteneur : dans une boîte flex (bulles…), le nombre et la lettre restent collés.
+      const frag = document.createElement('span'); frag.className = 'm-expr'; let k = 0;
       parts.forEach(([a, i]) => {
         if (i > a) frag.appendChild(document.createTextNode(t.slice(a, i)));
         const e = document.createElement('i'); e.className = 'm-var'; e.textContent = t[i];
@@ -453,11 +454,11 @@
     }
     function parcourir(racine) {
       if (document.body.dataset.theme !== 'magie') return;
-      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,svg,input,textarea')) traiter(racine); return; }
-      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,svg')) return;
+      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.m-expr,svg,input,textarea')) traiter(racine); return; }
+      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,.m-expr,svg')) return;
       const w = document.createTreeWalker(racine, 4, null); const liste = [];
       while (w.nextNode()) liste.push(w.currentNode);
-      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,svg,input,textarea')) traiter(n); });
+      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.m-expr,svg,input,textarea')) traiter(n); });
     }
     let enCours = false;
     function demarrer() {

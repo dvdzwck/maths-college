@@ -185,3 +185,5 @@ body[data-theme="magie"] .bul-ball { background: #ffc93c; box-shadow: 0 0 14px #
 
 /* Lettres des formules : italique mathématique arrondi pour ne pas confondre x et × */
 .m-var{font-family:'STIX Two Text','Cambria Math',Cambria,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:1.15em;line-height:1;padding:0 .04em;letter-spacing:0}
+.m-expr{display:inline}
+.bul-bubble .m-expr,.fois-formule .m-expr,.pot-board .m-expr{white-space:nowrap}

@@ -59,7 +59,29 @@
             ]
           }),
           ch(7, 'Distance, cercle et triangles'),
-          ch(8, 'Fractions décimales et nombres décimaux'),
+          ch(8, 'Fractions décimales et nombres décimaux', {
+            theme: 'stade',
+            univers: 'Les Olympiades des décimaux',
+            accroche: 'Au stade, tout se joue au centième : lis les chronos, mesure les sauts sur la piste graduée et monte sur le podium !',
+            cours: {
+              titre: 'Chapitre 8 · Fractions décimales et nombres décimaux',
+              url: 'https://drive.google.com/file/d/1k90HaMsP0Z313atwTB5MlTmNz8p4M6wc/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les fractions décimales', genre: 'Partie I', resume: 'Dixièmes, centièmes, millièmes : conversions express, carré-unité, décomposer et recomposer une fraction décimale.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les nombres décimaux', genre: 'Partie II', resume: 'Passer de la fraction à la virgule, le détective des chiffres, le chèque de Mamie et « qui suis-je ? ».' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La droite graduée', genre: 'Partie III', resume: 'Lire des abscisses au dixième et au centième, la règle du charpentier, les graduations pièges.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Comparer, ranger, encadrer', genre: 'Partie IV', resume: '<, > ou =, ranger les temps du karting, encadrer et intercaler : il y a toujours de la place !' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du stade', genre: 'Glisser-associer', resume: '2,35 ; 235/100 ; 2 + 3/10 + 5/100 ; 2 unités et 35 centièmes : accroche les dominos qui sont le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les vestiaires', genre: 'Glisser-déposer', resume: 'Glisse chaque dossard dans le bon vestiaire : entre 0 et 1, entre 1 et 2 ou entre 2 et 3 ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le tir aux ballons', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le lance-balles le ballon qui porte la bonne réponse.' },
+              { id: 'chiffres', type: 'chiffres', groupe: 'B', nom: 'Le tableau d’affichage', genre: 'Partie II', resume: '« Le chiffre des centièmes ! » Touche le bon chiffre sur le grand tableau du stade.' },
+              { id: 'saut', type: 'saut', groupe: 'B', nom: 'Le saut en longueur', genre: 'Partie III', resume: 'Touche la graduation où l’athlète doit atterrir : au dixième, puis au centième.' },
+              { id: 'photo', type: 'photo', groupe: 'B', nom: 'La photo-finish', genre: 'Partie IV', resume: 'Qui a gagné ? Le plus petit temps ou la plus grande distance. Attention, 3,9 bat 3,15 !' },
+              { id: 'podium', type: 'podium', groupe: 'B', nom: 'Le podium', genre: 'Partie IV', resume: 'Touche les athlètes du 1er au 4e : ordre croissant des temps, décroissant des distances.' },
+              { id: 'perche', type: 'perche', groupe: 'B', nom: 'Le saut à la perche', genre: 'Partie IV', resume: 'Tape un nombre entre les deux hauteurs pour franchir la barre, ou trouve l’encadrement demandé.' }
+            ]
+          }),
           ch(9, 'Les angles'),
           ch(10, 'Opérations avec les nombres décimaux'),
           ch(11, 'La médiatrice d’un segment'),

@@ -180,7 +180,31 @@
           ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
           ch(5, 'Calcul littéral : distributivité simple et double'),
           ch(6, 'Trigonométrie'),
-          ch(7, 'Statistiques'),
+          ch(7, 'Statistiques', {
+            theme: 'foire',
+            univers: 'La Fête foraine des statistiques',
+            accroche: 'À chaque stand ses données à résumer : fréquences, moyenne, médiane, étendue et quartiles. Moustache le chat t’attend à la boîte à moustaches !',
+            cours: {
+              titre: 'Chapitre 7 · Statistiques',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1t9O6dmDk15lU0fslAH0Rng5cs7RQ_2q3/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Effectifs et fréquences', genre: 'Partie I', resume: 'Effectif total, fréquence en fraction, en décimal et en pourcentage, le sac de billes, la fréquence disparue.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La moyenne', genre: 'Partie II', resume: 'Moyenne simple, pondérée par des effectifs ou des coefficients, moyenne de deux groupes et le problème inverse.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La médiane', genre: 'Partie III', resume: 'Ranger d’abord ! Effectif pair ou impair, tableau des effectifs cumulés croissants, interpréter une médiane.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'L’étendue', genre: 'Partie IV', resume: 'Calculer une étendue, position ou dispersion, Brest ou Strasbourg, Léo ou Maya : qui est le plus régulier ?' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Quartiles et boîte à moustaches', genre: 'Partie V', resume: 'Rangs de Q₁ et Q₃, quartiles d’une série ou d’un tableau, lire une boîte à moustaches et l’interpréter.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la fête', genre: 'Glisser-associer', resume: '40 % ; 0,4 ; 2/5 ; 12 sur 30 : accroche les dominos qui donnent la même fréquence.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les guichets des tickets', genre: 'Glisser-déposer', resume: 'Chaque ticket porte une série : glisse-le dans le guichet de sa médiane. Range dans ta tête d’abord !' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le tir aux ballons', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise le ballon qui porte la bonne réponse avant qu’il s’envole.' },
+              { id: 'canards', type: 'canards', groupe: 'B', nom: 'La pêche aux canards', genre: 'Partie I', resume: 'Compte les canards de la couleur demandée et touche leur fréquence, en fraction, en décimal ou en pourcentage.' },
+              { id: 'chamboule', type: 'chamboule', groupe: 'B', nom: 'Le chamboule-tout', genre: 'Partie II', resume: 'Combien de boîtes faire tomber au dernier lancer pour avoir la moyenne qui gagne le nounours ?' },
+              { id: 'file', type: 'file', groupe: 'B', nom: 'La file du carrousel', genre: 'Partie III', resume: 'Range les enfants du plus petit au plus grand, puis trouve la taille médiane de la file.' },
+              { id: 'duel', type: 'duel', groupe: 'B', nom: 'Le duel des archers', genre: 'Partie IV', resume: 'Même moyenne, mais qui est le plus régulier ? Étendue, moyenne, médiane : arbitre le duel.' },
+              { id: 'moustaches', type: 'moustaches', groupe: 'B', nom: 'La boîte à moustaches', genre: 'Partie V', resume: 'Avec Moustache le chat, place min, Q₁, Me, Q₃ et max sur l’axe, ou lis une boîte déjà tracée.' }
+            ]
+          }),
           ch(8, 'Repérage dans l’espace', {
             theme: 'globe',
             univers: 'Les Globe-Trotteurs',

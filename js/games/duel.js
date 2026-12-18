@@ -33,7 +33,7 @@
         const carte = ([nom, s]) => h('div', { class: 'fo-archer' },
           h('img', { src: art.img.archer, alt: '' }),
           h('strong', {}, nom),
-          h('div', { class: 'fo-scores' }, s.map(x => h('span', { class: 'fo-score' }, x))));
+          h('div', { class: 'fo-scores' }, (type === 'mediane' ? s.slice().sort((x, y) => x - y) : s).map(x => h('span', { class: 'fo-score' }, x))));
         const types = ['etendue', 'regulier', 'regulier'];
         if (!memeMoy) types.push('moyenne');
         if (mediane(sA) !== mediane(sB)) types.push('mediane');
@@ -59,8 +59,9 @@
         } else {
           const mA = mediane(sA), mB = mediane(sB), best = mA > mB ? A : B;
           panneau.append(h('strong', {}, 'Qui a la meilleure médiane ?'));
+          panneau.firstChild.textContent += ' · rangés dans l’ordre croissant';
           rep = [{ html: best, bon: true }, { html: best === A ? B : A, bon: false }];
-          msg = `Range chaque série : médianes ${A} ${fr(mA)} ; ${B} ${fr(mB)}.`;
+          msg = `Scores rangés : médianes ${A} ${fr(mA)} ; ${B} ${fr(mB)}.`;
         }
         const zone = MJ.Foire.choix(rep, bon => {
           if (api.fini()) return;

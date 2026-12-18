@@ -1,0 +1,154 @@
+/* Univers « La Fête foraine des statistiques » (3e · chapitre 7 Statistiques) */
+body[data-theme="foire"] {
+  --t-bg: #fff3e0;
+  --t-bg2: #f3e8ff;
+  --t-accent: #e63946;
+  --t-accent-ink: #fff;
+  --t-accent2: #2ec4b6;
+  --t-card: #fffaf2;
+  --t-title: #2b1d3f;
+}
+body[data-theme="foire"] .game-card,
+body[data-theme="foire"] .stage { border: 3px solid #2b1d3f; }
+body[data-theme="foire"] .btn { background: #e63946; }
+body[data-theme="foire"] .btn.ghost { background: #fffaf2; color: #2b1d3f; box-shadow: 0 5px 0 #2b1d3f33; }
+body[data-theme="foire"] .chap-hero { background: #5b3a9e; }
+body[data-theme="foire"] .chap-hero .overlay { background: #2b1d3fb8; border-radius: 0 0 24px 0; }
+body[data-theme="foire"] .chap-hero .overlay h1 { color: #fff; text-shadow: 0 3px 0 #2b1d3f; }
+body[data-theme="foire"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #2b1d3f; }
+body[data-theme="foire"] .carnet-livre { background: #fffaf2; border-color: #2b1d3f; }
+body[data-theme="foire"] .carnet-tabs button[aria-selected="true"] { background: #fffaf2; }
+body[data-theme="foire"] .carnet-tabs button:nth-child(1) { --tab: #e63946; }
+body[data-theme="foire"] .carnet-tabs button:nth-child(2) { --tab: #d99a00; }
+body[data-theme="foire"] .carnet-tabs button:nth-child(3) { --tab: #1f9e92; }
+body[data-theme="foire"] .carnet-tabs button:nth-child(4) { --tab: #7b2cbf; }
+body[data-theme="foire"] .carnet-tabs button:nth-child(5) { --tab: #3a86ff; }
+body[data-theme="foire"] .etiquette { background: #ffe39a; }
+body[data-theme="foire"] .exo-board { background: linear-gradient(#fff3e0, #f3e8ff); }
+
+/* Animations de la scène */
+.fo-roue { animation: fo-tourne 40s linear infinite; }
+@keyframes fo-tourne { to { transform: rotate(360deg); } }
+.fo-ampoule { animation: fo-brille 1.2s ease-in-out infinite alternate; }
+@keyframes fo-brille { to { opacity: .45; } }
+.fo-canard { animation: fo-flotte 2.2s ease-in-out infinite; }
+.fo-canard2 { animation-delay: .6s; }
+@keyframes fo-flotte { 50% { transform: translateY(-4px) rotate(-3deg); } }
+.fo-ballons { animation: fo-monte 5s ease-in-out infinite; }
+@keyframes fo-monte { 50% { transform: translateY(-12px); } }
+.fo-barbe { animation: fo-flotte 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fo-roue, .fo-ampoule, .fo-canard, .fo-ballons, .fo-barbe, .fo-canard-j { animation: none; } }
+
+/* Carnet et exercices : tableaux, boîte à moustaches */
+.st-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; }
+.st-tab th, .st-tab td { border: 2px solid #2b1d3f; padding: 3px 8px; }
+.st-tab th { background: #f3e8ff; text-align: left; }
+.st-tab .st-tot { background: #fff3c4; }
+.st-tab .frac { font-size: .85em; }
+.q-corps .st-tab { font-size: .85em; }
+.st-tab .q-trou { width: 3.6em; }
+.st-q { color: #1f7a6f; font-weight: 700; }
+.st-me { color: #e63946; font-weight: 800; }
+.st-acc { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; }
+.st-acc > span { border-bottom: 2px solid #2b1d3f; padding: 0 6px; }
+.st-acc > small { font-size: .7em; color: #7b2cbf; font-weight: 700; }
+.st-boite { display: block; width: 100%; max-width: 640px; height: auto; margin: 6px auto; color: #2b1d3f; }
+.st-lab { font-family: var(--font-title); font-weight: 800; font-size: 17px; fill: #2b1d3f; }
+.st-nom-ind { font-family: var(--font-title); font-weight: 800; font-size: 17px; }
+.st-cible { cursor: pointer; }
+.st-cible:hover { fill: #ffc93c55; }
+.q-corps .st-boite { max-width: 560px; }
+@media (max-width: 560px) { .st-tab th, .st-tab td { padding: 2px 4px; font-size: .85em; } }
+.st-tab-wrap, .q-corps { overflow-x: auto; }
+
+/* Dominos */
+body[data-theme="foire"] .dom-board { background: linear-gradient(#fff3e0, #f3e8ff 70%); }
+body[data-theme="foire"] .dom-half { color: #2b1d3f; }
+.st-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.2vw, 1.3rem); line-height: 1.05; color: #e63946; text-align: center; }
+.st-dom-txt { font-size: clamp(.75rem, 1.5vw, .95rem); line-height: 1.15; color: #7b2cbf; font-weight: 800; text-align: center; }
+
+/* Tri : les tickets vont dans les guichets */
+body[data-theme="foire"] .tri-board { background: linear-gradient(#fff3e0 0 55%, #f3e8ff 55%); }
+body[data-theme="foire"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="foire"] .tri-coin { width: 170px; min-height: 70px; height: auto; border-radius: 8px; background: #ffe39a; border: 3px solid #2b1d3f; box-shadow: 0 5px 0 #0003; padding: 8px 10px; display: grid; place-items: center; text-align: center; border-left: 10px dotted #e63946; }
+body[data-theme="foire"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.st-ticket-serie { font-family: var(--font-title); font-weight: 800; font-size: 1.05rem; line-height: 1.15; color: #2b1d3f; }
+.fo-guichet { position: relative; width: 100%; max-width: 170px; margin: 0 auto; transition: transform .2s; }
+.fo-guichet svg { width: 100%; height: auto; display: block; }
+.fo-panneau { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); background: #fff; border: 3px solid #2b1d3f; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.75rem, 1.6vw, 1rem); color: #2b1d3f; white-space: nowrap; }
+body[data-theme="foire"] .tri-chest.over .fo-guichet { transform: translateY(-6px) scale(1.04); }
+body[data-theme="foire"] .tri-chest .count, body[data-theme="foire"] .tri-chest .hint { color: #2b1d3f; }
+
+/* Tir aux ballons */
+body[data-theme="foire"] .bul-question { background: #fffaf2; border-color: #2b1d3f; color: #2b1d3f; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="foire"] .bul-question small { font-size: .8em; color: #7b2cbf; }
+body[data-theme="foire"] .bul-bubble { border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 32% 28%, #fff 0 9%, #ff8a95 10%, #e63946 70%, #b21f2d); border: 3px solid #2b1d3f; color: #fff; }
+body[data-theme="foire"] .bul-bubble:nth-child(odd) { background: radial-gradient(circle at 32% 28%, #fff 0 9%, #8ff0e6 10%, #2ec4b6 70%, #1a8a80); }
+body[data-theme="foire"] .bul-bubble:nth-child(3n) { background: radial-gradient(circle at 32% 28%, #fff 0 9%, #ffe39a 10%, #ffc93c 70%, #d99a00); color: #2b1d3f; }
+.st-bul { font-size: 1.05rem; white-space: nowrap; font-weight: 800; }
+body[data-theme="foire"] .bul-ball { width: 16px; height: 16px; background: #ffc93c; border: 3px solid #2b1d3f; }
+
+/* Mini-jeux de la fête : commun */
+.fo-stage { background: linear-gradient(#fff3e0, #f3e8ff); padding: 16px; display: grid; gap: 14px; min-height: 440px; align-content: start; }
+.fo-panneau-q { display: grid; justify-items: center; gap: 2px; margin: 0 auto; background: #5b3a9e; border: 4px solid #2b1d3f; border-radius: 14px; padding: 8px 22px; color: #fff; box-shadow: 0 6px 0 #2b1d3f33; text-align: center; max-width: 100%; }
+.fo-panneau-q small { font-weight: 700; color: #e9dcff; }
+.fo-panneau-q strong { font-family: var(--font-title); font-size: clamp(1.15rem, 3vw, 1.7rem); color: #ffc93c; line-height: 1.15; }
+.fo-panneau-q span { font-weight: 700; }
+.fo-panneau-q .st-tab { color: #2b1d3f; font-size: .9rem; }
+.fo-choix { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.fo-rep { min-width: 92px; min-height: 64px; padding: 6px 16px; border: 3px solid #2b1d3f; border-radius: 14px; background: #fff; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.6rem); color: #2b1d3f; cursor: pointer; box-shadow: 0 5px 0 #2b1d3f33; touch-action: manipulation; }
+.fo-rep:hover { transform: translateY(-2px); background: #fff7d6; }
+.fo-noms .fo-rep { min-width: 140px; }
+.fo-fait .fo-rep { cursor: default; transform: none; }
+.fo-bon { background: #bff0cf !important; border-color: #1b8a4c !important; }
+.fo-mauvais { background: #ffc9cb !important; border-color: #c23a2b !important; animation: shake .35s; }
+
+/* La pêche aux canards */
+.fo-bassin { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; padding: 18px 12px; background: radial-gradient(ellipse at 50% 30%, #8ff0e6, #2ec4b6 70%); border: 5px solid #2b1d3f; border-radius: 40px; box-shadow: inset 0 -10px 0 #1a8a8055; }
+.fo-canard-j { width: clamp(46px, 8vw, 64px); height: auto; animation: fo-flotte 2.4s ease-in-out infinite; }
+
+/* Le chamboule-tout */
+.fo-comptoir { display: flex; justify-content: center; align-items: flex-end; gap: 30px; padding: 10px 0 0; border-bottom: 10px solid #a0522d; }
+.fo-pyramide { display: grid; justify-items: center; gap: 2px; flex-direction: column-reverse; display: flex; }
+.fo-rang { display: flex; gap: 2px; justify-content: center; }
+.fo-boite { width: 34px; height: 42px; border: 3px solid #2b1d3f; border-radius: 4px; background: linear-gradient(#fff 0 22%, var(--c) 22%); transition: transform .7s cubic-bezier(.4, -.3, .6, 1), opacity .7s; }
+.fo-c0 { --c: #e63946; } .fo-c1 { --c: #ffc93c; } .fo-c2 { --c: #2ec4b6; } .fo-c3 { --c: #7b2cbf; }
+.fo-tombe { transform: translate(var(--x), 120px) rotate(var(--r)); opacity: .25; }
+.fo-lot img { width: 90px; height: auto; transition: transform .4s; }
+.fo-lot.fo-gagne img { transform: scale(1.2) rotate(-8deg); }
+.fo-pave { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; }
+.fo-pave .fo-rep { min-width: 0; min-height: 52px; padding: 2px; font-size: clamp(1rem, 2.6vw, 1.4rem); }
+@media (max-width: 600px) { .fo-pave { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* La file du carrousel */
+.fo-quai { display: flex; align-items: flex-end; gap: 10px; min-height: 150px; padding: 6px 10px; background: #fff; border: 3px dashed #7b2cbf; border-radius: 16px; }
+.fo-manege { width: clamp(80px, 14vw, 130px); height: auto; flex: none; }
+.fo-queue { display: flex; align-items: flex-end; gap: 4px; flex-wrap: wrap; min-height: 120px; }
+.fo-foule { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 8px; min-height: 140px; }
+.fo-enfant { display: grid; justify-items: center; gap: 2px; padding: 4px; border: 3px solid transparent; border-radius: 12px; background: none; cursor: pointer; font-family: var(--font-title); color: #2b1d3f; touch-action: manipulation; }
+.fo-enfant:hover { background: #ffffffaa; border-color: #2b1d3f55; }
+.fo-enfant b { font-size: .95rem; background: #fff; border: 2px solid #2b1d3f; border-radius: 8px; padding: 0 4px; }
+.fo-enfant svg { display: block; }
+.fo-queue.fo-rangee .fo-enfant { border-color: #2b1d3f33; }
+.fo-bas:empty { display: none; }
+
+/* Le duel des archers */
+.fo-pas-de-tir { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center; }
+.fo-archer { display: grid; grid-template-columns: 86px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; background: #fff; border: 3px solid #2b1d3f; border-radius: 14px; padding: 8px; }
+.fo-archer img { grid-row: span 2; width: 86px; height: auto; }
+.fo-archer strong { font-family: var(--font-title); font-size: 1.3rem; color: #7b2cbf; }
+.fo-scores { display: flex; flex-wrap: wrap; gap: 4px; }
+.fo-score { min-width: 2em; text-align: center; padding: 2px 6px; border-radius: 50%; background: radial-gradient(circle, #ffc93c 0 30%, #e63946 31% 55%, #3a86ff 56%); color: #fff; font-family: var(--font-title); font-weight: 800; text-shadow: 0 1px 0 #2b1d3f, 0 0 3px #2b1d3f; border: 2px solid #2b1d3f; }
+.fo-cible { width: clamp(50px, 9vw, 80px); height: auto; }
+@media (max-width: 700px) { .fo-pas-de-tir { grid-template-columns: 1fr; } .fo-cible { display: none; } }
+
+/* La boîte à moustaches */
+.fo-titre-serie { margin: 0; text-align: center; font-weight: 800; color: #2b1d3f; }
+.fo-serie { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fo-val { display: grid; justify-items: center; min-width: 40px; padding: 2px 6px 4px; background: #ffe39a; border: 3px solid #2b1d3f; border-radius: 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.3rem; color: #2b1d3f; line-height: 1; }
+.fo-val small { font-size: .65rem; color: #7b2cbf; }
+.fo-chat { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.fo-chat img { width: clamp(60px, 10vw, 90px); height: auto; flex: none; }
+.fo-bulle { position: relative; margin: 0; background: #fff; border: 3px solid #2b1d3f; border-radius: 16px; padding: 8px 14px; font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.25rem); max-width: 520px; }
+.fo-axe { background: #fff; border: 3px solid #2b1d3f; border-radius: 16px; padding: 4px; }
+.fo-axe .st-boite { max-width: 760px; }

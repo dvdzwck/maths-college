@@ -125,12 +125,12 @@
   const P3 = [
     () => { // effectif impair
       const s = serieMediane(pick([5, 7]), rand(8, 14), 2, 20), t = croissant(s), me = mediane(s);
-      return { consigne: 'Range puis trouve la médiane.', html: `Série : ${serie(s)}.<br>La médiane est la {0}<sup>e</sup> valeur de la série rangée : Me = {1}`,
-        trous: [num((s.length + 1) / 2), num(me, { [s[(s.length - 1) / 2]]: 'C’est la valeur du milieu de la série NON rangée : range d’abord !' })], pourquoi: `${t.join(' ; ')} : ${s.length} valeurs, la ${(s.length + 1) / 2}<sup>e</sup> est ${me}.` };
+      return { consigne: 'Trouve la médiane de la série rangée.', html: `Série rangée dans l’ordre croissant : ${serie(t)}.<br>La médiane est la {0}<sup>e</sup> valeur : Me = {1}`,
+        trous: [num((s.length + 1) / 2), num(me)], pourquoi: `${t.join(' ; ')} : ${s.length} valeurs, la ${(s.length + 1) / 2}<sup>e</sup> est ${me}.` };
     },
     () => { // effectif pair
       const s = serieMediane(pick([4, 6, 8]), rand(10, 25), 3, 35), t = croissant(s), me = mediane(s), m = s.length / 2;
-      return { consigne: 'Effectif pair : trouve la médiane.', html: `Série : ${serie(s)}.<br>Me = {0}`,
+      return { consigne: 'Effectif pair : trouve la médiane.', html: `Série rangée dans l’ordre croissant : ${serie(t)}.<br>Me = {0}`,
         trous: [num(me, { [t[m - 1]]: 'Il y a deux valeurs au milieu : fais leur moyenne.', [t[m]]: 'Il y a deux valeurs au milieu : fais leur moyenne.' })], pourquoi: `${t.join(' ; ')} : la médiane est entre la ${m}<sup>e</sup> (${t[m - 1]}) et la ${m + 1}<sup>e</sup> valeur (${t[m]}) : (${t[m - 1]} + ${t[m]}) ÷ 2 = ${fr(me)}.` };
     },
     () => ({ // définition
@@ -159,7 +159,7 @@
     ]),
     () => { // série B : 6 valeurs, médiane non entière
       const s = serieMediane(6, rand(18, 26), 12, 34), me = mediane(s), t = croissant(s);
-      return { consigne: 'Écris la série rangée, puis la médiane.', html: `Série : ${serie(s)}.<br>3<sup>e</sup> valeur rangée : {0} &nbsp; 4<sup>e</sup> valeur rangée : {1} &nbsp; Me = {2}`,
+      return { consigne: 'Six valeurs : la médiane est entre deux valeurs.', html: `Série rangée dans l’ordre croissant : ${serie(t)}.<br>3<sup>e</sup> valeur : {0} &nbsp; 4<sup>e</sup> valeur : {1} &nbsp; Me = {2}`,
         trous: [num(t[2]), num(t[3]), num(me)], pourquoi: `${t.join(' ; ')} : Me = (${t[2]} + ${t[3]}) ÷ 2 = ${fr(me)}.` };
     }
   ];
@@ -201,8 +201,8 @@
         trous: [num(24), num(24), num(5), num(18), mot(['Léo', 'Leo'])], etiquettes: ['Léo', 'Maya'], pourquoi: 'Même moyenne (168 ÷ 7 = 24), mais l’étendue de Léo (27 − 22 = 5) est bien plus petite que celle de Maya (30 − 12 = 18).', taille: 5 };
     },
     () => { // buts (exercice 1)
-      const s = tirage(10, 0, 5), e = etendue(s);
-      return { consigne: 'Buts marqués lors des 10 derniers matchs.', html: `${serie(s)}<br>Étendue : {0} &nbsp; Médiane : {1}`, trous: [num(e), num(mediane(s))], pourquoi: `Rangée : ${croissant(s).join(' ; ')}. Étendue ${Math.max(...s)} − ${Math.min(...s)} = ${e} ; Me = moyenne des 5e et 6e valeurs = ${fr(mediane(s))}.` };
+      const s = croissant(tirage(10, 0, 5)), e = etendue(s);
+      return { consigne: 'Buts marqués lors des 10 derniers matchs (rangés dans l’ordre croissant).', html: `${serie(s)}<br>Étendue : {0} &nbsp; Médiane : {1}`, trous: [num(e), num(mediane(s))], pourquoi: `Rangée : ${croissant(s).join(' ; ')}. Étendue ${Math.max(...s)} − ${Math.min(...s)} = ${e} ; Me = moyenne des 5e et 6e valeurs = ${fr(mediane(s))}.` };
     }
   ];
 

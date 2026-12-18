@@ -1,6 +1,6 @@
-/* Mini-jeu « La file du grand huit » (3e · statistiques, partie III : médiane).
-   Des enfants attendent dans le désordre. 1) Touche-les du plus petit au plus grand pour les ranger dans la file
-   (ordre croissant). 2) Trouve la taille médiane : l'enfant du milieu (effectif impair) ou la moyenne des deux
+/* Mini-jeu « La file du carrousel » (3e · statistiques, partie III : médiane).
+   Des enfants attendent rangés du plus petit au plus grand (David : les séries sont données rangées).
+   Trouve la taille médiane : touche l'enfant du milieu (effectif impair) ou choisis la moyenne des deux
    tailles du milieu (effectif pair). 60 s, 3 vies. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
@@ -24,59 +24,45 @@
     const { fr, mediane } = MJ.Stat;
     return MJ.Foire.jeu(root, {
       scoreId, backHref, classe: 'fo-file', titre: 'La file du grand huit', bouton: '🎢 En file !',
-      consigne: 'Range les enfants du plus petit au plus grand, puis trouve la taille médiane.', seuils: [3, 6], unite: ['file réussie', 'files réussies'],
-      regles: ['1. Touche les enfants <strong>du plus petit au plus grand</strong> : ils se rangent dans la file (ordre croissant).',
-        '2. Trouve la <strong>taille médiane</strong> : la taille du milieu si le nombre d’enfants est impair, la moyenne des deux tailles du milieu s’il est pair.'],
+      consigne: 'Les enfants sont rangés du plus petit au plus grand : trouve la taille médiane.', seuils: [5, 9], unite: ['médiane trouvée', 'médianes trouvées'],
+      regles: ['Les enfants attendent rangés <strong>du plus petit au plus grand</strong> (ordre croissant).',
+        'Trouve la <strong>taille médiane</strong> : celle de l’enfant du milieu si leur nombre est impair, la moyenne des deux tailles du milieu s’il est pair.'],
       tour(api) {
-        const n = pick([5, 6, 7, 8]);
+        const n = pick([5, 6, 7, 8, 9]);
         let tailles;
         do { tailles = Array.from({ length: n }, () => rand(118, 172)); } while (new Set(tailles).size < n);
-        const ordre = tailles.slice().sort((a, b) => a - b), me = mediane(tailles);
-        const panneau = h('div', { class: 'fo-panneau-q' }, h('small', {}, `${n} enfants veulent monter dans le grand huit`), h('strong', {}, 'Touche-les du plus petit au plus grand.'));
-        const foule = h('div', { class: 'fo-foule' }), file = h('div', { class: 'fo-queue', 'aria-label': 'La file rangée' });
+        const ordre = tailles.slice().sort((a, b) => a - b), me = mediane(ordre);
+        const panneau = h('div', { class: 'fo-panneau-q' }, h('small', {}, `${n} enfants rangés du plus petit au plus grand`),
+          h('strong', {}, n % 2 ? 'Touche l’enfant qui a la taille médiane.' : 'Quelle est la taille médiane ?'));
+        const file = h('div', { class: 'fo-queue fo-rangee', 'aria-label': 'La file rangée' });
         const bas = h('div', { class: 'fo-bas' });
-        let rang = 0, fini = false;
-        const figures = tailles.map((cm, i) => {
-          const bt = h('button', { class: 'fo-enfant', type: 'button', 'aria-label': `Enfant de ${cm} cm` }, h('span', { html: enfant(cm, i) }), h('b', {}, `${cm} cm`));
-          bt._cm = cm;
+        let fini = false;
+        const conclure = (bon, msg) => {
+          if (fini || api.fini()) return;
+          fini = true;
+          bon ? api.bon(msg) : api.faux(msg);
+          api.plus(bon ? 1500 : 2800, () => this.tour(api));
+        };
+        const figures = ordre.map((cm, i) => {
+          const bt = h('button', { class: 'fo-enfant', type: 'button', 'aria-label': `Enfant de ${cm} cm` }, h('span', { html: enfant(cm, i) }), h('b', {}, `${cm} cm`), h('small', { class: 'fo-rang-enf' }, `${i + 1}e`));
           bt.addEventListener('click', () => {
-            if (fini || api.fini()) return;
-            if (bt.parentNode === foule) {
-              if (cm === ordre[rang]) { MJ.U.sound('pop'); file.append(bt); rang++; if (rang === n) etape2(); }
-              else {
-                fini = true; bt.classList.add('fo-mauvais');
-                api.faux(`Le plus petit qui reste mesure ${ordre[rang]} cm. Ordre croissant : ${ordre.join(' ; ')}.`);
-                api.plus(2600, () => this.tour(api));
-              }
-            } else if (bt.parentNode === file && n % 2) {
-              fini = true;
-              const bon = cm === me;
-              bt.classList.add(bon ? 'fo-bon' : 'fo-mauvais');
-              if (!bon) figures.find(f => f._cm === me).classList.add('fo-bon');
-              const msg = `${n} enfants : la médiane est la taille du ${(n + 1) / 2}<sup>e</sup>, ${me} cm (autant d’enfants plus petits que plus grands).`;
-              bon ? api.bon(msg) : api.faux(msg);
-              api.plus(bon ? 1500 : 2800, () => this.tour(api));
-            }
+            if (fini || !(n % 2)) return;
+            const bon = cm === me;
+            bt.classList.add(bon ? 'fo-bon' : 'fo-mauvais');
+            if (!bon) figures[(n - 1) / 2].classList.add('fo-bon');
+            conclure(bon, `${n} enfants : la médiane est la taille du ${(n + 1) / 2}<sup>e</sup>, ${me} cm (${(n - 1) / 2} enfants plus petits, ${(n - 1) / 2} plus grands).`);
           });
-          foule.append(bt);
+          file.append(bt);
           return bt;
         });
-        const etape2 = () => {
-          panneau.lastChild.textContent = n % 2 ? 'Touche l’enfant qui a la taille médiane.' : 'Quelle est la taille médiane ?';
-          file.classList.add('fo-rangee');
-          if (n % 2) return;
+        if (!(n % 2)) {
           const m = n / 2, a = ordre[m - 1], b = ordre[m];
-          const faux = [a, b, (ordre[0] + ordre[n - 1]) / 2, Math.round(tailles.reduce((x, y) => x + y, 0) / n), (tailles[m - 1] + tailles[m]) / 2].filter(x => Math.abs(x - me) > 1e-9);
-          bas.append(MJ.Foire.choix([{ html: `${fr(me)} cm`, bon: true }, ...shuffle([...new Set(faux.map(fr))]).slice(0, 3).map(x => ({ html: `${x} cm`, bon: false }))], bon => {
-            if (fini || api.fini()) return;
-            fini = true;
-            const msg = `${n} enfants (pair) : la médiane est la moyenne des ${m}<sup>e</sup> et ${m + 1}<sup>e</sup> tailles : (${a} + ${b}) ÷ 2 = ${fr(me)} cm.`;
-            bon ? api.bon(msg) : api.faux(msg);
-            api.plus(bon ? 1500 : 2800, () => this.tour(api));
-          }));
-        };
+          const faux = [a, b, (ordre[0] + ordre[n - 1]) / 2, Math.round(ordre.reduce((x, y) => x + y, 0) / n), ordre[m + 1]].filter(x => Math.abs(x - me) > 1e-9);
+          bas.append(MJ.Foire.choix([{ html: `${fr(me)} cm`, bon: true }, ...shuffle([...new Set(faux.map(fr))]).slice(0, 3).map(x => ({ html: `${x} cm`, bon: false }))], bon =>
+            conclure(bon, `${n} enfants (pair) : la médiane est la moyenne des ${m}<sup>e</sup> et ${m + 1}<sup>e</sup> tailles : (${a} + ${b}) ÷ 2 = ${fr(me)} cm.`)));
+        }
         api.stage.innerHTML = '';
-        api.stage.append(panneau, h('div', { class: 'fo-quai' }, h('img', { class: 'fo-manege', src: art.img.carrousel, alt: '' }), file), foule, bas);
+        api.stage.append(panneau, h('div', { class: 'fo-quai' }, h('img', { class: 'fo-manege', src: art.img.carrousel, alt: '' }), file), bas);
       }
     });
   }

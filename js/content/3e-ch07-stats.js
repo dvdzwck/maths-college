@@ -168,7 +168,7 @@
         const why = n % 2
           ? `${t.join(' ; ')} : ${n} valeurs, la ${m + 1}<sup>e</sup> est la médiane, ${me}.`
           : `${t.join(' ; ')} : ${n} valeurs, Me = (${t[m - 1]} + ${t[m]}) ÷ 2 = ${me}.`;
-        items.push({ cat: String(me), html: `<span class="st-ticket-serie">${s.join(' ; ')}</span>`, why });
+        items.push({ cat: String(me), html: `<span class="st-ticket-serie">${t.join(' ; ')}</span>`, why });
       }
     });
     return shuffle(items).slice(0, count);
@@ -176,7 +176,7 @@
   C.triExplain = it => it.why;
   C.triTextes = {
     titre: 'Tickets rangés !', parfait: 'Aucune erreur : tour de manège gratuit !', reste: 'Tickets', unite: 'ticket',
-    consigne: 'Glisse chaque ticket dans le bon guichet : range d’abord la série dans ta tête, puis cherche sa médiane.',
+    consigne: 'Glisse chaque ticket dans le bon guichet : chaque série est déjà rangée dans l’ordre croissant, cherche sa médiane.',
     choisir: 'Choisis maintenant un guichet.', rate: 'Pas ce guichet !', nomCible: 'Guichet'
   };
 
@@ -225,11 +225,11 @@
     },
     () => { // médiane impaire
       const s = serieMediane(pick([5, 7]), rand(8, 14), 2, 20), me = mediane(s);
-      return { q: `Médiane de<br><small>${serie(s)}</small>`, why: `On range : ${croissant(s).join(' ; ')}. La valeur du milieu est ${me}.`, choices: choix(fr(me), [fr(s[Math.floor(s.length / 2)]), fr(Math.round(moyenne(s))), fr(me + 1), fr(me - 2)]) };
+      return { q: `Médiane de<br><small>${serie(croissant(s))}</small>`, why: `${s.length} valeurs rangées : la valeur du milieu est ${me}.`, choices: choix(fr(me), [fr(croissant(s)[Math.floor(s.length / 2) - 1]), fr(Math.round(moyenne(s))), fr(me + 1), fr(me - 2)]) };
     },
     () => { // médiane paire
       const s = serieMediane(pick([4, 6]), rand(8, 14), 2, 20), me = mediane(s), t = croissant(s), m = s.length / 2;
-      return { q: `Médiane de<br><small>${serie(s)}</small>`, why: `On range : ${t.join(' ; ')}. Me = (${t[m - 1]} + ${t[m]}) ÷ 2 = ${fr(me)}.`, choices: choix(fr(me), [fr(t[m - 1]), fr(t[m]), fr((s[m - 1] + s[m]) / 2), fr(me + 1)]) };
+      return { q: `Médiane de<br><small>${serie(t)}</small>`, why: `${t.join(' ; ')} : Me = (${t[m - 1]} + ${t[m]}) ÷ 2 = ${fr(me)}.`, choices: choix(fr(me), [fr(t[m - 1]), fr(t[m]), fr((s[m - 1] + s[m]) / 2), fr(me + 1)]) };
     },
     () => { // étendue
       const s = tirage(pick([5, 6, 7]), 2, 25), e = etendue(s);

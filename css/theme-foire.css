@@ -152,3 +152,4 @@ body[data-theme="foire"] .bul-ball { width: 16px; height: 16px; background: #ffc
 .fo-bulle { position: relative; margin: 0; background: #fff; border: 3px solid #2b1d3f; border-radius: 16px; padding: 8px 14px; font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.25rem); max-width: 520px; }
 .fo-axe { background: #fff; border: 3px solid #2b1d3f; border-radius: 16px; padding: 4px; }
 .fo-axe .st-boite { max-width: 760px; }
+.fo-rang-enf { font-size: .7rem; color: #7b2cbf; font-weight: 800; }

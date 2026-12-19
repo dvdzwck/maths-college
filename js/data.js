@@ -1,6 +1,8 @@
 /* Catalogue : niveaux, chapitres et jeux.
    Pour ajouter un chapitre jouable : lui donner un "theme" et une liste "games".
-   Les titres et numéros reprennent le dossier « Mes cours de collège ». */
+   Les titres et numéros reprennent le dossier « Mes cours de collège ».
+   « calculatrice: true » affiche la calculatrice scientifique sur le chapitre (js/calculatrice.js) ;
+   elle reste cachée pendant les jeux chronométrés. */
 (function (MJ) {
   const ch = (num, titre, extra = {}) => ({ num, titre, id: `ch${String(num).padStart(2, '0')}`, ...extra });
 
@@ -102,7 +104,7 @@
           ch(1, 'Utiliser les nombres décimaux'),
           ch(2, 'Utiliser les triangles'),
           ch(3, 'Calculer avec les nombres décimaux'),
-          ch(4, 'Traiter des données statistiques'),
+          ch(4, 'Traiter des données statistiques', { calculatrice: true }),
           ch(5, 'Utiliser une symétrie'),
           ch(6, 'Utiliser le calcul littéral', {
             theme: 'magie',
@@ -156,14 +158,14 @@
               { id: 'combinaison', type: 'combinaison', groupe: 'B', nom: 'Le coffre à combinaison', genre: 'Partie III', resume: 'Touche les fractions dans l’ordre croissant ou décroissant pour ouvrir le coffre du capitaine. Chaque erreur coûte 5 secondes !' }
             ]
           }),
-          ch(8, 'Calculer des longueurs et des aires'),
+          ch(8, 'Calculer des longueurs et des aires', { calculatrice: true }),
           ch(9, 'Utiliser les angles'),
           ch(10, 'Calculer avec des fractions'),
           ch(11, 'Étudier des situations de proportionnalité'),
           ch(12, 'Utiliser la divisibilité et les nombres premiers'),
           ch(13, 'Découvrir les nombres décimaux relatifs'),
           ch(14, "Représenter l'espace"),
-          ch(15, 'Calculer des volumes'),
+          ch(15, 'Calculer des volumes', { calculatrice: true }),
           ch(16, 'Additionner et soustraire les nombres relatifs'),
           ch(17, 'Connaître le parallélogramme'),
           ch(18, "S'initier aux probabilités")
@@ -175,12 +177,13 @@
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
         chapitres: [
           ch(1, 'Arithmétique et nombres premiers'),
-          ch(2, 'Théorème de Thalès'),
+          ch(2, 'Théorème de Thalès', { calculatrice: true }),
           ch(3, 'Fonctions : image et antécédent'),
           ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
           ch(5, 'Calcul littéral : distributivité simple et double'),
-          ch(6, 'Trigonométrie'),
+          ch(6, 'Trigonométrie', { calculatrice: true }),
           ch(7, 'Statistiques', {
+            calculatrice: true,
             theme: 'foire',
             univers: 'La Fête foraine des statistiques',
             accroche: 'À chaque stand ses données à résumer : fréquences, moyenne, médiane, étendue et quartiles. Moustache le chat t’attend à la boîte à moustaches !',
@@ -253,15 +256,15 @@
             ]
           }),
           ch(10, 'Équations, équation produit nul et factorisation'),
-          ch(11, 'Réciproque de Thalès'),
+          ch(11, 'Réciproque de Thalès', { calculatrice: true }),
           ch(12, 'Homothéties'),
           ch(13, 'Algorithmique : instructions conditionnelles'),
           ch(14, 'Identités remarquables'),
           ch(15, 'Probabilités'),
-          ch(16, 'Agrandissements, réductions et sections de solides'),
-          ch(17, 'Grandeurs composées : vitesses et débits'),
-          ch(18, 'Puissances et écriture scientifique'),
-          ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral'),
+          ch(16, 'Agrandissements, réductions et sections de solides', { calculatrice: true }),
+          ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
+          ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),
+          ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', { calculatrice: true }),
           ch(20, 'Algorithmique : sujets DNB Scratch')
         ]
       }

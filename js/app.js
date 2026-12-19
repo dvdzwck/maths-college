@@ -92,6 +92,7 @@
       art.img && (art.img.guide || art.img.pirate) ? h('img', { class: 'course-pirate', src: art.img.guide || art.img.pirate, alt: '' }) : null) : null;
     const bloc = (titre, sous, cartes, classe = '') => cartes.length ? [h('h2', {}, titre), h('p', { class: 'sous' }, sous), h('div', { class: 'games' + classe }, cartes)] : [];
     const B = groupe('B');
+    MJ.Calc.set({ actif: c.calculatrice });
     app.append(
       h('section', { class: 'chap-hero' },
         h('div', { html: art.scene() }),
@@ -150,6 +151,7 @@
     setCrumbs([['Accueil', '#/'], [n.nom, `#/${nid}`], [`Ch. ${c.num}`, `#/${nid}/${cid}`], [g.nom]]);
     const zone = h('div');
     app.append(h('h1', {}, g.nom), zone);
+    MJ.Calc.set({ actif: c.calculatrice, jeu: { zone, regle: g.calculatrice } });
     const go = () => {
       unmount = MJ.GAMES[g.type](zone, {
         content: MJ.CONTENT[`${nid}/${cid}`],
@@ -190,6 +192,7 @@
     MJ.U.closeModal();
     MJ.Carnet && MJ.Carnet.close();
     app.innerHTML = '';
+    MJ.Calc.set();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
     if (parts.length === 0) pageAccueil();
     else if (parts[0] === 'credits') pageCredits();

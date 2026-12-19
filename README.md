@@ -21,6 +21,8 @@ Double-cliquer sur `index.html`, ou le publier tel quel sur GitHub Pages.
 - `js/content/3e-ch07-stats.js` : `MJ.Stat`, pour les statistiques : moyenne (simple, pondérée), médiane, quartiles (rang N/4 et 3N/4 arrondi au-dessus), étendue, tableaux d’effectifs avec ECC (`MJ.Stat.tableau`), boîte à moustaches en SVG (`MJ.Stat.boite`), lecture des réponses tapées (0,4 = 2/5 = 12/30 = 40 % ; 15 = 15/20 pour une note ; 13,33 pour 40/3). À réutiliser pour les statistiques de 6e, 5e et 4e.
 - `js/content/5e-ch06-litteral.js` : `MJ.Lit`, la lecture des expressions littérales tapées par l’élève (3x + 2, 2 + 3x, 3*x+2, x², x^2, 3(x + 2)…). Deux expressions sont comparées pour toutes les valeurs des lettres ; on peut aussi exiger l’écriture simplifiée (sans × inutile) ou réduite. Contient aussi les motifs qui grandissent (`MJ.Lit.motif`). À réutiliser pour le calcul littéral de 4e et 3e.
 
+- `js/calculatrice.js` : la calculatrice scientifique (bouton flottant en bas à droite) : + − × ÷, parenthèses, x², x³, puissance, racine carrée, sin/cos/tan en degrés et leurs inverses, π, ×10ⁿ, Ans, fractions exactes avec la touche S⇔D, et un lien vers l’émulateur ClassWiz de Casio (nouvel onglet). Elle n’apparaît que sur les chapitres marqués `calculatrice: true` dans `js/data.js`, et se cache d’elle-même dans tout jeu qui affiche un chrono (⏱). Un jeu peut forcer son choix avec `calculatrice: true` ou `calculatrice: false`.
+
 Les consignes de David pour tous les chapitres sont dans `plan/consignes-david.md`.
 
 ## Données personnelles

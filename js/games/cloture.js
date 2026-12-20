@@ -1,6 +1,6 @@
 /* Mini-jeu « La clôture du fermier » (5e · longueurs et aires, partie I : périmètres).
    Un animal attend dans son champ : combien de mètres de clôture faut-il pour en faire le tour ?
-   Carrés, rectangles, polygones, unités mélangées (1,2 m et 80 cm) et carré dont on connaît le périmètre. 60 s, 3 vies. */
+   Carrés, rectangles, polygones, unités mélangées (1,2 m et 80 cm) et carré dont on connaît le périmètre. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
 
@@ -17,6 +17,7 @@
     ];
 
     return MJ.Ferme.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fe-cloture', titre: 'La clôture du fermier', bouton: '🐄 Au travail !',
       consigne: 'Calcule la longueur de clôture qui fait le tour du champ.', seuils: [5, 9], unite: ['enclos fermé', 'enclos fermés'],
       regles: ['Chaque animal attend son enclos. Touche la longueur de clôture qui fait exactement le tour du champ : c’est son <strong>périmètre</strong>.',

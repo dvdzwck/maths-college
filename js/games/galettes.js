@@ -1,6 +1,6 @@
 /* Mini-jeu « Les galettes du four » (5e · longueurs et aires, partie II : aire d'un disque).
    Le four à pain de la ferme cuit des galettes rondes : aire exacte (9π), rayon ou diamètre donné, demi-galette,
-   bord de la galette (longueur, pas aire !) et la grande question : rayon doublé, combien de fois plus de pâte ? 60 s, 3 vies. */
+   bord de la galette (longueur, pas aire !) et la grande question : rayon doublé, combien de fois plus de pâte ? Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle } = MJ.U;
 
@@ -23,6 +23,7 @@
     ];
 
     return MJ.Ferme.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fe-four', titre: 'Les galettes du four', bouton: '🔥 Au four !',
       consigne: 'Combien de pâte (quelle aire) pour chaque galette ?', seuils: [5, 9], unite: ['galette réussie', 'galettes réussies'],
       regles: ['Aire d’un disque : π × r × r. Avec le diamètre, prends d’abord le rayon (la moitié).',

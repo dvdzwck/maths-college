@@ -1,6 +1,6 @@
 /* Mini-jeu « La foire aux terrains » (5e · longueurs et aires, partie III : conversions d'unités d'aire).
    Trois terrains sont à vendre, leurs aires sont écrites dans des unités différentes (m², a, ha, km², dam²) :
-   touche le plus grand (ou le plus petit). Entre deux ventes, une conversion express (3,5 m² = ? dm²). 60 s, 3 vies. */
+   touche le plus grand (ou le plus petit). Entre deux ventes, une conversion express (3,5 m² = ? dm²). Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle } = MJ.U;
 
@@ -23,6 +23,7 @@
     ];
 
     return MJ.Ferme.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fe-foire', titre: 'La foire aux terrains', bouton: '🏡 Ouvrir la foire !',
       consigne: 'Convertis les aires dans la même unité pour comparer les terrains.', seuils: [5, 9], unite: ['bonne affaire', 'bonnes affaires'],
       regles: ['Le fermier veut agrandir sa ferme : touche le terrain demandé. Les aires sont écrites dans des unités différentes !',

@@ -1,9 +1,8 @@
 /* Mini-jeu « Le carnet de bord » (3e · latitude et longitude, déplacements sur le globe).
    Le voilier part d'un point connu et suit le cap du carnet de bord : « 40° vers le sud, puis 30° vers l'est ».
-   Choisis ses nouvelles coordonnées. Gare aux passages de l'équateur et du méridien de Greenwich ! Partie de 60 s. */
+   Choisis ses nouvelles coordonnées. Gare aux passages de l'équateur et du méridien de Greenwich ! Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle, rand, sound, endScreen } = MJ.U;
-  const DUREE = 60;
 
   function mount(root, { art, scoreId, backHref }) {
     let tick = 0;
@@ -11,21 +10,22 @@
       clearInterval(tick);
       const { Planis, geo } = MJ.Esp;
       const R = Planis({ w: 540, h: 270 });
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, n = 0;
+      let score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, n = 0;
+      const P = MJ.U.serie();
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Lis le carnet de bord et trouve où arrive le voilier.');
       const carnet = h('div', { class: 'nv-carnet' });
       const carte = h('div', { class: 'nv-carte' });
       const choix = h('div', { class: 'nv-choix' });
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage g-stage nv-board' }, h('div', { class: 'nv-haut' }, h('div', {}, carnet, choix), carte)));
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Le carnet de bord'),
         h('p', {}, 'Le voilier part d’un point dont on connaît la latitude et la longitude, puis navigue vers le nord, le sud, l’est ou l’ouest. Où arrive-t-il ?'),
-        h('p', {}, `Attention quand il franchit l’équateur ou le méridien de Greenwich ! Tu as ${DUREE} secondes.`),
+        h('p', {}, `Attention quand il franchit l’équateur ou le méridien de Greenwich ! ${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '⛵ Larguer les amarres')));
       root.querySelector('.nv-board').append(intro);
 
@@ -39,12 +39,13 @@
       };
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         suivant();
       }
 
       function suivant() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         n++;
         let d, dlat, dlon, a;
         do {
@@ -97,12 +98,12 @@
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Escale terminée !',
-          message: `<strong>${justes}</strong> arrivée${justes > 1 ? 's' : ''} bien calculée${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 8 ? 3 : justes >= 5 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes}</strong> arrivée${justes > 1 ? 's' : ''} bien calculée${justes > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, P.nb), onReplay: start, backHref
         });
       }
     }

@@ -1,7 +1,7 @@
 /* Mini-jeu « Le duel des archers » (3e · statistiques, partie IV : étendue et comparaison de séries).
    Deux archers tirent plusieurs volées. On demande l'étendue d'une série, l'archer le plus régulier
    (la plus petite étendue), la meilleure moyenne ou la meilleure médiane. Souvent, les deux archers ont la même
-   moyenne : c'est l'étendue qui les départage, comme Léo et Maya dans la leçon. 60 s, 3 vies. */
+   moyenne : c'est l'étendue qui les départage, comme Léo et Maya dans la leçon. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
   const NOMS = [['Léo', 'Maya'], ['Inès', 'Hugo'], ['Jade', 'Nolan'], ['Lina', 'Sacha'], ['Chloé', 'Adam']];
@@ -19,6 +19,7 @@
   function mount(root, { art, scoreId, backHref }) {
     const { fr, moyenne, mediane, etendue } = MJ.Stat;
     return MJ.Foire.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fo-duel', titre: 'Le duel des archers', bouton: '🏹 En position !',
       consigne: 'Compare les deux archers : étendue, régularité, moyenne ou médiane.', seuils: [5, 9], unite: ['duel arbitré', 'duels arbitrés'],
       regles: ['Étendue = <strong>plus grand score − plus petit score</strong>. Plus elle est petite, plus l’archer est <strong>régulier</strong>.',

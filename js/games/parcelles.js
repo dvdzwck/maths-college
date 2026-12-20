@@ -1,6 +1,6 @@
 /* Mini-jeu « Les parcelles du géomètre » (5e · longueurs et aires, partie II : aires).
    Le géomètre a mesuré une parcelle : rectangle, triangle, triangle rectangle, parallélogramme, grange (rectangle + triangle)
-   ou parcelle en L. Touche son aire. Les côtés obliques sont des pièges : seule la hauteur (en rouge) compte. 60 s, 3 vies. */
+   ou parcelle en L. Touche son aire. Les côtés obliques sont des pièges : seule la hauteur (en rouge) compte. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
 
@@ -16,6 +16,7 @@
     ];
 
     return MJ.Ferme.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fe-parcelles', titre: 'Les parcelles du géomètre', bouton: '📐 Mesurer !',
       consigne: 'Touche l’aire de la parcelle mesurée par le géomètre.', seuils: [5, 9], unite: ['parcelle mesurée', 'parcelles mesurées'],
       regles: ['Rectangle : L × ℓ. Triangle : b × h ÷ 2. Parallélogramme : b × h.',

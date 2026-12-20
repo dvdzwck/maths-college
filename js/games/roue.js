@@ -1,6 +1,6 @@
 /* Mini-jeu « La roue du tracteur » (5e · longueurs et aires, partie I : longueur d'un cercle).
    Le tracteur va faire un tour de roue (ou plusieurs) : de combien avance-t-il ? Avec π ≈ 3,14, ou en valeur exacte (10π).
-   Aussi le problème inverse : le tour de roue est connu, quel est le diamètre ? 60 s, 3 vies. */
+   Aussi le problème inverse : le tour de roue est connu, quel est le diamètre ? Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle } = MJ.U;
 
@@ -24,6 +24,7 @@
     ];
 
     return MJ.Ferme.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fe-roue-jeu', titre: 'La roue du tracteur', bouton: '🚜 En route !',
       consigne: 'De combien le tracteur avance-t-il quand sa roue fait un tour ?', seuils: [5, 9], unite: ['tour réussi', 'tours réussis'],
       regles: ['Quand une roue fait un tour complet, le tracteur avance de la <strong>longueur du cercle</strong> de la roue.',

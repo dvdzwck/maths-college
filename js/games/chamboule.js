@@ -4,7 +4,7 @@
      (le « problème inverse » de la leçon : total nécessaire − points déjà obtenus) ;
    - la moyenne de tes lancers ;
    - la moyenne d'un tableau d'effectifs (moyenne pondérée).
-   60 s, 3 vies. */
+   Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle, sound } = MJ.U;
   const NB = 10;   // boîtes de la pyramide (4 + 3 + 2 + 1)
@@ -30,6 +30,7 @@
     const { fr, moyenne, moyP, somme, tableau } = MJ.Stat;
     let n = 0;
     return MJ.Foire.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fo-chamboule', titre: 'Le chamboule-tout', bouton: '🥫 Lancer la balle',
       consigne: 'Calcule la moyenne, ou trouve le lancer qui fait gagner le nounours.', seuils: [4, 8], unite: ['lancer réussi', 'lancers réussis'],
       regles: ['Moyenne = <strong>somme des valeurs ÷ effectif total</strong>.',

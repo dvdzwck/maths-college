@@ -1,12 +1,13 @@
 /* Mini-jeu « Le saut à la perche » (6e · nombres décimaux, partie IV : encadrer et intercaler).
    La barre est posée entre deux hauteurs : tape un nombre compris entre les deux pour la franchir (intercaler),
-   ou trouve l'encadrement demandé (à l'unité, au dixième, au centième). Toutes les réponses justes sont acceptées. 60 s, 3 vies. */
+   ou trouve l'encadrement demandé (à l'unité, au dixième, au centième). Toutes les réponses justes sont acceptées. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand } = MJ.U;
 
   function mount(root, { scoreId, backHref }) {
     const { ecr, valeur, tirer } = MJ.Dec;
     return MJ.Stade.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'st-perche', titre: 'Le saut à la perche', bouton: '🤸 Prendre son élan',
       consigne: 'Tape ta réponse puis appuie sur Entrée.', seuils: [5, 9], unite: ['barre franchie', 'barres franchies'],
       regles: ['Pour franchir la barre, tape un nombre <strong>compris entre</strong> les deux hauteurs (n’importe lequel qui convient), ou complète l’encadrement demandé.',

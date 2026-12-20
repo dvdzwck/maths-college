@@ -1,11 +1,10 @@
 /* Mini-jeu « Le décodeur de signaux » (3e · déterminer une fonction affine à partir de valeurs).
    Une soucoupe envoie un tableau de valeurs codé par une fonction affine : retrouve f(x) = ax + b.
    Toutes les écritures correctes sont acceptées (2x − 1, −1 + 2x, x/2 + 3…).
-   Une partie dure 60 s ; chaque signal attend au plus 25 s. */
+   Jeu de réflexion : une série de 8 signaux, sans limite de temps (chrono seulement indicatif). */
 (function (MJ) {
   const { h, rand, pick, shuffle, sound, endScreen } = MJ.U;
   const { nb, par, expr, fonction } = MJ.Aff;
-  const DUREE = 60, ATTENTE = 25;
 
   /* Un signal : a, b et les abscisses du tableau, de plus en plus difficile */
   function signal(niveau) {
@@ -33,51 +32,42 @@
     let tick = 0;
     function start() {
       clearInterval(tick);
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, q = null, attente = ATTENTE, fini = false, essais = 0;
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      let score = 0, justes = 0, total = 0, serie = 0, q = null, fini = false, essais = 0;
+      const P = MJ.U.serie();
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Tape la fonction qui code le signal et appuie sur Entrée.');
       const tableau = h('div', { class: 'dec-ecran' });
       const champ = h('input', { class: 'q-trou dec-champ', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Ta fonction', placeholder: 'ax + b' });
       const btn = h('button', { class: 'btn', onclick: () => valider() }, 'Décoder');
-      const barre = h('div', { class: 'patience' }, h('span'));
       champ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); valider(); } });
       const stage = h('div', { class: 'stage e-stage dec-board' },
         h('div', { class: 'dec-haut' }, h('img', { src: art.img.soucoupe, alt: '', class: 'dec-soucoupe' }), tableau),
-        h('p', { class: 'dec-question' }, 'f(x) = ', champ, ' ', btn), barre);
+        h('p', { class: 'dec-question' }, 'f(x) = ', champ, ' ', btn));
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)), stage);
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)), stage);
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Le décodeur de signaux'),
         h('p', {}, 'Une soucoupe envoie des tableaux de valeurs. Chaque signal est codé par une fonction affine f(x) = ax + b : à toi de la retrouver.'),
         h('p', {}, 'Astuce : regarde de combien f(x) varie quand x augmente, puis cherche f(0).'),
-        h('p', {}, `Tu as ${DUREE} secondes et deux essais par signal.`),
+        h('p', {}, `${P.regle} Tu as deux essais par signal.`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '📡 Capter les signaux')));
       stage.append(intro);
 
       function jouer() {
-        tick = setInterval(() => {
-          temps--; hudT.textContent = `⏱ ${temps} s`;
-          attente--; maj();
-          if (temps <= 0) return fin();
-          if (attente <= 0 && q) { total++; serie = 0; sound('bad'); info.innerHTML = `<strong>Signal perdu !</strong> ${pourquoi(q)}`; suivant(); }
-        }, 1000);
+        P.demarrer();
         suivant();
-      }
-      function maj() {
-        barre.firstChild.style.width = Math.max(0, attente / ATTENTE * 100) + '%';
-        barre.classList.toggle('urgent', attente <= 6);
       }
 
       function suivant() {
         if (fini) return;
+        if (!P.suivante()) { q = null; tick = setTimeout(fin, 1800); return; }
         q = signal(Math.min(2, Math.floor(justes / 3)));
         essais = 0;
         tableau.innerHTML = `<table class="dec-table"><tr><th>x</th>${q.xs.map(x => `<td>${nb(x)}</td>`).join('')}</tr>
           <tr><th>f(x)</th>${q.xs.map(x => `<td>${nb(q.a * x + q.b)}</td>`).join('')}</tr></table>`;
         tableau.classList.remove('dec-flash'); void tableau.offsetWidth; tableau.classList.add('dec-flash');
         champ.value = ''; champ.classList.remove('ok', 'ko'); champ.focus();
-        attente = ATTENTE; maj();
       }
 
       function valider() {
@@ -103,12 +93,12 @@
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick); q = null;
+        fini = true; clearTimeout(tick); P.stop(); q = null;
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Fin de la transmission !',
-          message: `<strong>${justes}</strong> signal${justes > 1 ? 'aux' : ''} décodé${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 6 ? 3 : justes >= 3 ? 2 : justes > 0 ? 1 : 0, onReplay: start, backHref
+          message: `<strong>${justes}</strong> signal${justes > 1 ? 'aux' : ''} décodé${justes > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, P.nb), onReplay: start, backHref
         });
       }
     }

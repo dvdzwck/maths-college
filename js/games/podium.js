@@ -1,6 +1,6 @@
 /* Mini-jeu « Le podium » (6e · nombres décimaux, partie IV : ranger).
    Quatre athlètes et leurs résultats : touche-les dans l'ordre du classement (1er, 2e, 3e, 4e).
-   Course : ordre croissant des temps. Saut ou lancer : ordre décroissant des distances. 60 s, 3 vies. */
+   Course : ordre croissant des temps. Saut ou lancer : ordre décroissant des distances. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
   const NOMS = ['Lina', 'Tom', 'Inès', 'Sami', 'Jade', 'Rayan', 'Zoé', 'Léon', 'Maëlys', 'Ilyes'];
@@ -8,6 +8,7 @@
   function mount(root, { art, scoreId, backHref }) {
     const { ecr } = MJ.Dec;
     return MJ.Stade.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'st-podium', titre: 'Le podium', bouton: '🥇 Place au classement',
       consigne: 'Touche les athlètes dans l’ordre du classement.', seuils: [3, 6], unite: ['classement juste', 'classements justes'],
       regles: ['Touche les athlètes du 1<sup>er</sup> au 4<sup>e</sup>.',

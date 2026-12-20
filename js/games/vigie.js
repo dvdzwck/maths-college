@@ -1,23 +1,24 @@
 /* Mini-jeu « Le globe de la vigie » (3e · lire latitude et longitude sur un globe).
    Le globe tourne et s'arrête : un point orange apparaît avec son parallèle (bleu) et son méridien (violet).
-   Les lignes sont tracées tous les 15° ; quelques valeurs sont écrites. Choisis les coordonnées du point. Partie de 60 s. */
+   Les lignes sont tracées tous les 15° ; quelques valeurs sont écrites. Choisis les coordonnées du point. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle, rand, sound, endScreen } = MJ.U;
-  const DUREE = 60, RAY = 150, CX = 175, CY = 170;
+  const RAY = 150, CX = 175, CY = 170;
 
   function mount(root, { art, scoreId, backHref }) {
     let tick = 0, raf = 0;
     function start() {
       clearInterval(tick); cancelAnimationFrame(raf);
       const { Globe, geo, latTxt, lonTxt } = MJ.Esp;
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, lon0 = 0, lat0 = 20, cible = null;
+      let score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, lon0 = 0, lat0 = 20, cible = null;
+      const P = MJ.U.serie();
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Lis la latitude puis la longitude du point orange.');
       const fig = h('div', { class: 'vg-fig' });
       const choix = h('div', { class: 'vg-choix' });
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage g-stage vg-board' }, h('div', { class: 'vg-haut' }, fig,
           h('div', { class: 'vg-panneau' }, h('img', { class: 'vg-deco', src: art.img.terre, alt: '' }), h('p', { class: 'vg-consigne' }, 'Où est le point orange ?'),
             h('p', { class: 'vg-legende', html: '<span class="vg-l1"></span> parallèle du point <span class="vg-l2"></span> méridien du point<br><span class="vg-l3"></span> équateur <span class="vg-l4"></span> Greenwich' }), choix))));
@@ -25,7 +26,7 @@
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Le globe de la vigie'),
         h('p', {}, 'Le globe tourne puis s’arrête sur un point. Les parallèles et les méridiens sont tracés tous les 15°. Repère le point par sa latitude (Nord ou Sud de l’équateur), puis sa longitude (Est ou Ouest de Greenwich).'),
-        h('p', {}, `Tu as ${DUREE} secondes.`),
+        h('p', {}, `${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🔭 À la longue-vue !')));
       root.querySelector('.vg-board').append(intro);
 
@@ -45,12 +46,13 @@
       }
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         suivant();
       }
 
       function suivant() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         let lat, lon;
         do { lat = rand(-4, 5) * 15; lon = rand(-11, 11) * 15; } while (lat === 0 && lon === 0);
         cible = { lat, lon };
@@ -97,12 +99,12 @@
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick); cancelAnimationFrame(raf);
+        fini = true; clearInterval(tick); P.stop(); cancelAnimationFrame(raf);
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Fin du quart de veille !',
-          message: `<strong>${justes}</strong> point${justes > 1 ? 's' : ''} bien repéré${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 9 ? 3 : justes >= 5 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes}</strong> point${justes > 1 ? 's' : ''} bien repéré${justes > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, P.nb), onReplay: start, backHref
         });
       }
       dessiner(false);

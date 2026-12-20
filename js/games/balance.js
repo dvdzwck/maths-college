@@ -1,11 +1,10 @@
 /* Mini-jeu « La balance de vérité » (5e · calcul littéral, partie III : tester une égalité).
    Une égalité est posée sur la balance magique : un membre sur chaque plateau. La boule de cristal donne x.
    Calcule les deux membres et prédis : la balance penche à gauche, à droite, ou reste en équilibre
-   (l'égalité est alors vraie pour cette valeur de x). Partie de 60 s. */
+   (l'égalité est alors vraie pour cette valeur de x). Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, rand, pick, shuffle, sound, endScreen } = MJ.U;
   const { valeurDe } = MJ.Lit;
-  const DUREE = 60;
 
   const MODELES = [
     (a, b) => `${a}x + ${b}`, (a, b) => `${a}x − ${b}`, (a, b) => `${a}(x + ${b})`, (a, b) => `x² + ${b}`,
@@ -37,8 +36,9 @@
     let tick = 0;
     function start() {
       clearInterval(tick);
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, Q = null, bloque = false;
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      let score = 0, justes = 0, total = 0, serie = 0, fini = false, Q = null, bloque = false;
+      const P = MJ.U.serie();
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Calcule les deux membres pour la valeur de x donnée.');
       const boule = h('div', { class: 'nen-boule bal-boule' }, h('img', { src: art.img.boule, alt: '' }), h('strong', {}));
       const plateauG = h('div', { class: 'bal-plateau' }), plateauD = h('div', { class: 'bal-plateau' });
@@ -50,22 +50,23 @@
       const choix = h('div', { class: 'bal-choix-ligne' }, btn('⬅ La gauche pèse plus', 'g'), btn('⚖ Équilibre : égalité vraie', '='), btn('La droite pèse plus ➡', 'd'));
       const board = h('div', { class: 'stage m-stage bal-board' }, h('div', { class: 'bal-haut' }, boule, egalite), balance, choix);
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)), board);
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)), board);
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'La balance de vérité'),
         h('p', {}, 'Chaque plateau porte un membre d’une égalité. Remplace x par la valeur de la boule de cristal et calcule les deux membres.'),
         h('p', {}, 'Si les deux valeurs sont égales, la balance reste en équilibre : l’égalité est vraie pour cette valeur. Sinon, le plateau le plus lourd descend.'),
-        h('p', {}, `Tu as ${DUREE} secondes.`),
+        h('p', {}, `${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '⚖ Peser !')));
       board.append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         suivante();
       }
       function suivante() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         Q = question(); bloque = false;
         boule.querySelector('strong').textContent = `x = ${Q.x}`;
         plateauG.textContent = Q.g; plateauD.textContent = Q.d;
@@ -95,12 +96,12 @@
       }
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'La pesée est terminée !',
-          message: `<strong>${justes} pesée${justes > 1 ? 's' : ''} juste${justes > 1 ? 's' : ''}</strong> sur ${total}.`,
-          score, best, stars: justes >= 10 && justes >= total * .75 ? 3 : justes >= 6 && justes >= total * .6 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes} pesée${justes > 1 ? 's' : ''} juste${justes > 1 ? 's' : ''}</strong> sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, P.nb), onReplay: start, backHref
         });
       }
     }

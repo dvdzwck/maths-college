@@ -196,5 +196,34 @@ window.MJ = window.MJ || {};
     U.modal(card, { closable: false });
   };
 
+  /* Série de questions sans limite de temps, pour les jeux de réflexion (au lieu des 60 s des jeux de réflexes).
+     const P = U.serie(8) ; mettre P.hudQ et P.hudT dans le HUD ; P.demarrer() au lancement ;
+     à chaque nouvelle question : if (!P.suivante()) return fin(); ; dans fin() : P.stop(), P.duree(), U.etoilesSerie(justes, P.nb).
+     Le temps qui monte est seulement indicatif (icône 🕒 et non ⏱ : la calculatrice du chapitre reste disponible). */
+  U.SERIE = 8;
+  U.serie = function (nb = U.SERIE) {
+    let t0 = 0, tick = 0, n = 0;
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const hudQ = U.h('span', { class: 'pill' }, `❓ 1 / ${nb}`);
+    const hudT = U.h('span', { class: 'pill', title: 'Temps indicatif : pas de limite de temps' }, '🕒 0:00');
+    const P = {
+      nb, hudQ, hudT,
+      regle: `${nb} questions, sans limite de temps : prends le temps de réfléchir ! Le chrono 🕒 est seulement indicatif.`,
+      demarrer() {
+        clearInterval(tick); t0 = Date.now(); n = 0;
+        tick = setInterval(() => { if (!hudT.isConnected) { clearInterval(tick); return; } hudT.textContent = '🕒 ' + fmt(P.secondes()); }, 1000);
+      },
+      secondes: () => (t0 ? Math.round((Date.now() - t0) / 1000) : 0),
+      suivante() { if (n >= nb) return false; n++; hudQ.textContent = `❓ ${n} / ${nb}`; return true; },
+      get numero() { return n; },
+      derniere: () => n >= nb,
+      stop() { clearInterval(tick); },
+      duree() { const s = P.secondes(), m = Math.floor(s / 60); return m ? `${m} min ${String(s % 60).padStart(2, '0')} s` : `${s} s`; }
+    };
+    return P;
+  };
+  /* Étoiles d'une série : 3 si au plus une erreur, 2 si au moins 60 % de réponses justes. */
+  U.etoilesSerie = (justes, nb) => (justes >= nb - 1 ? 3 : justes >= Math.ceil(nb * 0.6) ? 2 : 1);
+
   MJ.U = U;
 })(window.MJ);

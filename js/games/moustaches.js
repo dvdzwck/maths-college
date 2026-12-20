@@ -3,7 +3,7 @@
    - construire : la série rangée est affichée ; touche sur l'axe le minimum, Q1, la médiane, Q3 puis le maximum,
      la boîte se dessine au fur et à mesure (chaque indicateur juste rapporte des points) ;
    - lire : une boîte est tracée ; réponds à une question (Q3, écart interquartile, étendue, pourcentage).
-   Moustache, le chat de la fête, donne les consignes. 60 s, 3 vies. */
+   Moustache, le chat de la fête, donne les consignes. Jeu de réflexion : 6 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
   const ETAPES = [
@@ -22,6 +22,7 @@
     };
     const AXE = { de: 0, a: 25, pas: 1, grand: 5 };
     return MJ.Foire.jeu(root, {
+      serie: 6,   // jeu de réflexion : 6 questions sans chrono
       scoreId, backHref, classe: 'fo-moustaches', titre: 'La boîte à moustaches', bouton: '🐱 Miaou, on y va !',
       consigne: 'Construis la boîte à moustaches, ou lis-la.', seuils: [6, 12], unite: ['indicateur juste', 'indicateurs justes'],
       regles: ['La boîte à moustaches résume une série avec 5 indicateurs : <strong>minimum, Q₁, médiane, Q₃, maximum</strong>.',

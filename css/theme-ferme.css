@@ -1,0 +1,134 @@
+/* Univers « La Ferme des arpenteurs » (5e · chapitre 8 Calculer des longueurs et des aires) */
+body[data-theme="ferme"] {
+  --t-bg: #e6f7ff;
+  --t-bg2: #eef9e4;
+  --t-accent: #d94a38;
+  --t-accent-ink: #fff;
+  --t-accent2: #6bb84a;
+  --t-card: #fffdf6;
+  --t-title: #3d2b1f;
+}
+body[data-theme="ferme"] .game-card,
+body[data-theme="ferme"] .stage { border: 3px solid #3d2b1f; }
+body[data-theme="ferme"] .btn { background: #d94a38; }
+body[data-theme="ferme"] .btn.ghost { background: #fffdf6; color: #3d2b1f; box-shadow: 0 5px 0 #3d2b1f33; }
+body[data-theme="ferme"] .chap-hero { background: #8fd3ff; }
+body[data-theme="ferme"] .chap-hero .overlay h1, body[data-theme="ferme"] .chap-hero .overlay p { color: #3d2b1f; text-shadow: 0 0 6px #fff, 0 2px 0 #ffffffcc; }
+body[data-theme="ferme"] .carnet-card-img { transform: rotate(-8deg); }
+body[data-theme="ferme"] .carnet-livre { background: #fffdf6; border-color: #3d2b1f; }
+body[data-theme="ferme"] .carnet-tabs button[aria-selected="true"] { background: #fffdf6; }
+body[data-theme="ferme"] .carnet-tabs button:nth-child(1) { --tab: #d94a38; }
+body[data-theme="ferme"] .carnet-tabs button:nth-child(2) { --tab: #2f9e44; }
+body[data-theme="ferme"] .carnet-tabs button:nth-child(3) { --tab: #1d6fa3; }
+body[data-theme="ferme"] .etiquette { background: #f4d35e; }
+body[data-theme="ferme"] .exo-board { background: linear-gradient(#e6f7ff, #eef9e4); }
+
+/* Animations de la scène */
+.fe-nuages { animation: fe-nuages 22s ease-in-out infinite alternate; }
+@keyframes fe-nuages { to { transform: translateX(50px); } }
+.fe-soleil { animation: fe-soleil 3s ease-in-out infinite; transform-origin: 1080px 70px; }
+@keyframes fe-soleil { 50% { transform: scale(1.08); } }
+.fe-tournesol { animation: fe-balance 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.fe-t2 { animation-delay: -1.2s; }
+@keyframes fe-balance { 50% { transform: rotate(-6deg); } }
+.fe-tracteur { animation: fe-tracteur 10s ease-in-out infinite alternate; }
+@keyframes fe-tracteur { to { transform: translateX(120px); } }
+.fe-broute { animation: fe-broute 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.fe-b2 { animation-delay: -1s; }
+@keyframes fe-broute { 50% { transform: rotate(3deg) translateY(2px); } }
+.fe-poule { animation: fe-poule 1.2s steps(2) infinite; }
+@keyframes fe-poule { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .fe-nuages, .fe-soleil, .fe-tournesol, .fe-tracteur, .fe-broute, .fe-poule { animation: none; } }
+
+/* Lettres des formules (italique arrondi, pour ne pas confondre avec ×) */
+.fe-var { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; padding: 0 .04em; }
+
+/* Figures */
+.fe-fig { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px auto; overflow: visible; }
+.fe-lab { font-family: var(--font-title); font-weight: 800; fill: #3d2b1f; }
+.fe-var-svg { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.25em; }
+.fe-fig-carnet { max-width: 260px; }
+.fe-fig-petite { max-width: 150px; }
+.fe-cote { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.fe-cote > svg { flex: 0 1 240px; margin: 0; }
+.fe-cote > div { flex: 1 1 240px; }
+.fe-q { color: #2e7d32; font-weight: 700; }
+.q-corps .fe-fig { max-width: 280px; }
+.fe-tabconv { border-collapse: collapse; margin: 8px auto; background: #fff; text-align: center; font-weight: 800; }
+.fe-tabconv th, .fe-tabconv td { border: 2px solid #3d2b1f; padding: 3px 6px; }
+.fe-tabconv th { background: #eef9e4; font-size: .85rem; line-height: 1.1; }
+.fe-tabconv small { font-weight: 600; color: #2f9e44; }
+.fe-tabconv td { height: 30px; }
+.fe-tabconv td span { display: inline-block; width: 16px; height: 22px; }
+.fe-tabconv td span + span { border-left: 1px dashed #b08a5a; }
+
+/* Dominos */
+body[data-theme="ferme"] .dom-board { background: linear-gradient(#e6f7ff, #eef9e4 70%); }
+body[data-theme="ferme"] .dom-half { color: #3d2b1f; }
+.fe-fig-dom { max-width: 96%; margin: 0; }
+.fe-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.85rem, 1.8vw, 1.08rem); line-height: 1.05; color: #d94a38; text-align: center; }
+.fe-dom-txt { font-family: var(--font-title); font-size: clamp(.8rem, 1.7vw, 1rem); line-height: 1.15; color: #1d6fa3; font-weight: 800; text-align: center; }
+
+/* Tri : les parcelles vont dans les enclos */
+body[data-theme="ferme"] .tri-board { background: linear-gradient(#e6f7ff 0 55%, #eef9e4 55%); }
+body[data-theme="ferme"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="ferme"] .tri-coin { width: 160px; min-height: 90px; height: auto; border-radius: 10px; background: #fffdf6; border: 3px solid #3d2b1f; box-shadow: 0 5px 0 #0003; padding: 4px; display: grid; place-items: center; }
+body[data-theme="ferme"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.fe-fig-tri { max-width: 150px; margin: 0; }
+.fe-enclos { position: relative; width: 100%; max-width: 190px; margin: 0 auto; transition: transform .2s; }
+.fe-enclos svg { width: 100%; height: auto; display: block; }
+.fe-pancarte { position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%) rotate(-3deg); background: #fffdf6; border: 3px solid #3d2b1f; border-radius: 8px; padding: 0 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.9rem, 2vw, 1.2rem); color: #d94a38; white-space: nowrap; }
+body[data-theme="ferme"] .tri-chest.over .fe-enclos { transform: translateY(-6px) scale(1.04); }
+body[data-theme="ferme"] .tri-chest .count, body[data-theme="ferme"] .tri-chest .hint { color: #3d2b1f; }
+
+/* Bulles de la mare */
+body[data-theme="ferme"] .bul-question { background: #fffdf6; border-color: #3d2b1f; color: #3d2b1f; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="ferme"] .bul-question small { font-size: .8em; color: #2f9e44; }
+body[data-theme="ferme"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #e6f7ff 11%, #9fdcf5 70%, #5bc0eb); border: 3px solid #3d2b1f; color: #3d2b1f; }
+.fe-bul { font-size: 1.02rem; white-space: nowrap; font-weight: 800; }
+body[data-theme="ferme"] .bul-ball { width: 16px; height: 16px; background: #5bc0eb; border: 3px solid #3d2b1f; }
+
+/* Mini-jeux de la ferme : commun */
+body[data-theme="ferme"] .fe-stage { background: linear-gradient(#e6f7ff, #eef9e4); }
+.fe-panneau-q { display: grid; justify-items: center; gap: 2px; margin: 0 auto; background: #d9a46a; border: 4px solid #3d2b1f; border-radius: 12px; padding: 8px 22px; color: #3d2b1f; box-shadow: 0 6px 0 #3d2b1f33; text-align: center; max-width: 100%; background-image: repeating-linear-gradient(0deg, transparent 0 14px, #c48f55 14px 16px); }
+.fe-panneau-q small { font-weight: 800; color: #5a3a1c; }
+.fe-panneau-q strong { font-family: var(--font-title); font-size: clamp(1.1rem, 3vw, 1.6rem); line-height: 1.15; }
+.fe-panneau-q strong small { font-size: .7em; }
+body[data-theme="ferme"] .fo-rep { border-color: #3d2b1f; color: #3d2b1f; box-shadow: 0 5px 0 #3d2b1f33; }
+body[data-theme="ferme"] .fo-rep:hover { background: #fff6d6; }
+
+/* La clôture */
+.fe-champ { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; min-height: 150px; }
+.fe-champ-fig { flex: 0 1 320px; }
+.fe-champ-fig .fe-fig { max-width: 320px; }
+.fe-animal { width: clamp(60px, 11vw, 100px); height: auto; }
+.fe-clos .fe-fig > path:first-child { stroke: #a0703c; stroke-width: 7; stroke-dasharray: 12 5; animation: fe-pose 1s linear; }
+@keyframes fe-pose { from { stroke-dashoffset: 300; } }
+.fe-clos .fe-animal { animation: fe-saute .5s 2; }
+@keyframes fe-saute { 50% { transform: translateY(-14px); } }
+
+/* La roue du tracteur */
+.fe-piste { position: relative; height: 170px; overflow: hidden; border-radius: 14px; background: linear-gradient(#e6f7ff 0 72%, #c98b4a 72%); }
+.fe-sol { position: absolute; left: 0; right: 0; bottom: 18%; height: 4px; background: repeating-linear-gradient(90deg, #3d2b1f 0 18px, transparent 18px 30px); }
+.fe-tracteur-roule { position: absolute; left: 4%; bottom: 20%; display: grid; justify-items: center; transition: left 1.3s ease-in-out; }
+.fe-tracteur-roule img { width: clamp(110px, 20vw, 170px); height: auto; }
+.fe-etiq-roue { position: absolute; top: -26px; white-space: nowrap; background: #fffdf6; border: 3px solid #3d2b1f; border-radius: 10px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; color: #d6336c; }
+.fe-roule .fe-tracteur-roule { left: 62%; }
+
+/* Les parcelles */
+.fe-parcelle { display: grid; place-items: center; background: #fff; border: 3px dashed #6bb84a; border-radius: 16px; padding: 6px; }
+.fe-parcelle .fe-fig { max-width: 340px; }
+.fe-ok { border-style: solid; border-color: #1b8a4c; background: #eaffea; }
+
+/* Les galettes */
+.fe-plaque { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; padding: 14px; border-radius: 18px; background: radial-gradient(#5a5a5a, #2b2b2b); border: 4px solid #3d2b1f; min-height: 160px; }
+.fe-gal { margin: 0; display: grid; justify-items: center; gap: 4px; }
+.fe-gal figcaption { color: #fff; font-weight: 800; }
+.fe-galette { max-width: 100%; height: auto; }
+.fe-cuit .fe-galette { filter: saturate(1.4) brightness(1.08); animation: fe-saute .5s; }
+
+/* La foire aux terrains */
+.fe-lots .fo-rep { min-width: 150px; }
+.fe-lot { display: grid; justify-items: center; gap: 2px; }
+.fe-lot img { width: 70px; height: auto; }
+.fe-lot b { font-size: clamp(1.1rem, 2.8vw, 1.5rem); }

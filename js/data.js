@@ -158,7 +158,30 @@
               { id: 'combinaison', type: 'combinaison', groupe: 'B', nom: 'Le coffre à combinaison', genre: 'Partie III', resume: 'Touche les fractions dans l’ordre croissant ou décroissant pour ouvrir les 6 coffres du capitaine, sans chrono.' }
             ]
           }),
-          ch(8, 'Calculer des longueurs et des aires', { calculatrice: true }),
+          ch(8, 'Calculer des longueurs et des aires', {
+            calculatrice: true,
+            theme: 'ferme',
+            univers: 'La Ferme des arpenteurs',
+            accroche: 'Clôture les enclos, fais rouler le tracteur, mesure les parcelles et achète les meilleurs terrains : à toi de jouer, petit arpenteur !',
+            cours: {
+              titre: 'Chapitre 8 · Calculer des longueurs et des aires',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1R8fjWvsVMfg76TJnzKeT1sPJe7VNl6mg/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Périmètres', genre: 'Partie I', resume: 'Carré, rectangle, polygone, unités mélangées, longueur d’un cercle en valeur exacte (10π) ou approchée.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Aires', genre: 'Partie II', resume: 'Rectangle, triangle, parallélogramme, disque, figures composées : gare aux côtés obliques !' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Conversions d’aires', genre: 'Partie III', resume: 'm², dm², cm², hectares et ares : × 100 d’une unité à la suivante, le carrelage et les pièges.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du géomètre', genre: 'Glisser-associer', resume: 'Une parcelle, un calcul, une aire en cm², en mm² ou en dm² : accroche les dominos qui ont la même aire.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les enclos', genre: 'Glisser-déposer', resume: 'Calcule l’aire de chaque parcelle et glisse-la dans l’enclos qui porte la bonne aire.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la mare', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le jet d’eau la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'cloture', type: 'cloture', groupe: 'B', nom: 'La clôture du fermier', genre: 'Partie I', resume: 'Combien de mètres de clôture pour faire le tour du champ ? Attention aux unités mélangées !' },
+              { id: 'roue', type: 'roue', groupe: 'B', nom: 'La roue du tracteur', genre: 'Partie I', resume: 'En un tour de roue, de combien avance le tracteur ? π × d, valeur exacte ou π ≈ 3,14.' },
+              { id: 'parcelles', type: 'parcelles', groupe: 'B', nom: 'Les parcelles du géomètre', genre: 'Partie II', resume: 'Triangles, parallélogrammes, grange, parcelle en L : touche la bonne aire sans te faire piéger par les côtés obliques.' },
+              { id: 'galettes', type: 'galettes', groupe: 'B', nom: 'Les galettes du four', genre: 'Partie II', resume: 'Aire exacte d’une galette (9π), demi-galette, et le rayon qui double : combien de fois plus de pâte ?' },
+              { id: 'terrains', type: 'terrains', groupe: 'B', nom: 'La foire aux terrains', genre: 'Partie III', resume: 'Hectares, ares, m² : compare les terrains à vendre et achète le plus grand… ou le plus petit !' }
+            ]
+          }),
           ch(9, 'Utiliser les angles'),
           ch(10, 'Calculer avec des fractions'),
           ch(11, 'Étudier des situations de proportionnalité'),

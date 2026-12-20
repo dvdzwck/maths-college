@@ -1,9 +1,9 @@
 /* Mini-jeu « Mission sauvetage » (3e · latitude et longitude).
    Un bateau en détresse envoie sa position (latitude ; longitude). Clique sur le planisphère à cet endroit
-   pour y envoyer l'hélicoptère. Plus on est précis, plus on gagne de points. Partie de 60 s. */
+   pour y envoyer l'hélicoptère. Plus on est précis, plus on gagne de points. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, rand, sound, endScreen } = MJ.U;
-  const DUREE = 60, W = 720, HT = 360;
+  const W = 720, HT = 360;
 
   function mount(root, { art, scoreId, backHref }) {
     let tick = 0, attente = 0;
@@ -11,9 +11,10 @@
       clearInterval(tick); clearTimeout(attente);
       const { Planis, geo, enMer } = MJ.Esp;
       const R = Planis({ w: W, h: HT });
-      let temps = DUREE, score = 0, sauves = 0, total = 0, serie = 0, fini = false, sos = null;
+      let score = 0, sauves = 0, total = 0, serie = 0, fini = false, sos = null;
+      const P = MJ.U.serie();
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Clique sur la carte à l’endroit du message de détresse.');
       const message = h('div', { class: 'sv-message' });
       const carte = h('div', { class: 'sv-carte' });
@@ -22,13 +23,13 @@
       const helico = h('img', { class: 'sv-helico', src: art.img.helico, alt: 'Hélicoptère de secours' });
       carte.append(helico);
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage g-stage sv-board' }, message, carte));
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Mission sauvetage'),
         h('p', {}, 'Des bateaux en panne envoient leur position : latitude puis longitude. Clique sur le planisphère à cet endroit pour envoyer l’hélicoptère.'),
-        h('p', {}, `L’équateur est en rouge, le méridien de Greenwich en vert, et les lignes sont tracées tous les 15°. Tu as ${DUREE} secondes.`),
+        h('p', {}, `L’équateur est en rouge, le méridien de Greenwich en vert, et les lignes sont tracées tous les 15°. ${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🚁 Décoller')));
       root.querySelector('.sv-board').append(intro);
 
@@ -40,12 +41,13 @@
       posHelico(49, 2, true);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         svg.addEventListener('pointerdown', clic);
         nouveau();
       }
       function nouveau() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         let lat, lon, essais = 0;
         do { lat = rand(-11, 12) * 5; lon = rand(-35, 35) * 5; essais++; } while ((!enMer(lat, lon, 3) || lat === 0 || lon === 0) && essais < 200);
         sos = { lat, lon };
@@ -82,12 +84,12 @@
       }
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick); clearTimeout(attente);
+        fini = true; clearInterval(tick); P.stop(); clearTimeout(attente);
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Fin de la mission !',
-          message: `<strong>${sauves}</strong> équipage${sauves > 1 ? 's' : ''} sauvé${sauves > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: sauves >= 8 ? 3 : sauves >= 5 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${sauves}</strong> équipage${sauves > 1 ? 's' : ''} sauvé${sauves > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(sauves, P.nb), onReplay: start, backHref
         });
       }
     }

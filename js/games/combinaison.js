@@ -1,9 +1,8 @@
 /* Mini-jeu « Le coffre à combinaison » (5e · comparer des fractions, partie III du cours).
    Le coffre a quatre serrures : touche les fractions dans l'ordre demandé (croissant ou décroissant)
-   pour l'ouvrir. Une erreur fait perdre 5 secondes. Une partie dure 60 s. */
+   pour l'ouvrir. Une erreur casse la série de bonus. Jeu de réflexion : 6 coffres, sans limite de temps. */
 (function (MJ) {
   const { h, frac: F, rand, pick, shuffle, gcd, sound, endScreen } = MJ.U;
-  const DUREE = 60, PENALITE = 5;
 
   /* Quatre fractions distinctes, comparables avec une méthode du cours */
   function tirage(niveau) {
@@ -37,8 +36,9 @@
     let tick = 0;
     function start() {
       clearInterval(tick);
-      let temps = DUREE, score = 0, coffres = 0, serie = 0, erreurs = 0, fini = false, T = null, ordre = 1, attendu = [], rang = 0, slots = [];
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0'), hudC = h('span', { class: 'pill' }, '🔓 0');
+      let score = 0, coffres = 0, serie = 0, erreurs = 0, fini = false, T = null, ordre = 1, attendu = [], rang = 0, slots = [];
+      const P = MJ.U.serie(6);   // 6 coffres de 4 fractions
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0'), hudC = h('span', { class: 'pill' }, '🔓 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Touche les fractions dans l’ordre demandé.');
       const consigne = h('p', { class: 'comb-consigne' });
       const serrures = h('div', { class: 'comb-serrures' });
@@ -46,22 +46,23 @@
       const pieces = h('div', { class: 'comb-pieces' });
       const stage = h('div', { class: 'stage comb-board' }, consigne, coffre, pieces);
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudC, hudS)), stage);
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudC, hudS)), stage);
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Le coffre à combinaison'),
         h('p', {}, 'Le coffre du capitaine a quatre serrures. Pour l’ouvrir, touche les quatre fractions dans le bon ordre : du plus petit au plus grand, ou du plus grand au plus petit.'),
-        h('p', {}, `Tu as ${DUREE} secondes. Chaque erreur coûte ${PENALITE} secondes !`),
+        h('p', {}, `${P.regle} Mais attention : chaque mauvaise serrure casse ta série de bonus.`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🗝️ À l’abordage !')));
       stage.append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${Math.max(0, temps)} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         nouveau();
       }
 
       function nouveau() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         T = tirage(Math.min(2, Math.floor(coffres / 2)));
         ordre = coffres >= 1 && Math.random() < .4 ? -1 : 1;
         attendu = T.liste.slice().sort((a, b) => ordre * (a.v - b.v));
@@ -97,22 +98,21 @@
             setTimeout(nouveau, 900);
           } else info.textContent = 'Bien ! Continue la combinaison.';
         } else {
-          serie = 0; erreurs++; temps -= PENALITE; hudT.textContent = `⏱ ${Math.max(0, temps)} s`;
+          serie = 0; erreurs++;
           sound('bad');
           b.classList.remove('faux'); void b.offsetWidth; b.classList.add('faux');
-          info.innerHTML = `<strong>Mauvaise serrure ! −${PENALITE} s.</strong> ${explication(T.liste, ordre)}`;
-          if (temps <= 0) fin();
+          info.innerHTML = `<strong>Mauvaise serrure !</strong> ${explication(T.liste, ordre)}`;
         }
       }
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Fin du pillage !',
-          message: `Tu as ouvert <strong>${coffres} coffre${coffres > 1 ? 's' : ''}</strong> avec ${erreurs} erreur${erreurs > 1 ? 's' : ''}.`,
-          score, best, stars: coffres >= 6 ? 3 : coffres >= 3 ? 2 : coffres > 0 ? 1 : 0, onReplay: start, backHref
+          message: `Tu as ouvert <strong>${coffres} coffre${coffres > 1 ? 's' : ''}</strong> avec ${erreurs} erreur${erreurs > 1 ? 's' : ''}, en ${P.duree()}.`,
+          score, best, stars: erreurs <= 1 ? 3 : erreurs <= 4 ? 2 : 1, onReplay: start, backHref
         });
       }
     }

@@ -1,6 +1,6 @@
 /* Mini-jeu « La pêche aux canards » (3e · statistiques, partie I : effectifs et fréquences).
    Des canards de couleur flottent dans le bassin : compte ceux de la couleur demandée et touche la bonne fréquence.
-   Les réponses mélangent les écritures (fraction, écriture décimale, pourcentage) : une seule est égale. 60 s, 3 vies. */
+   Les réponses mélangent les écritures (fraction, écriture décimale, pourcentage) : une seule est égale. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle, frac, reduce, dec } = MJ.U;
   /* Couleurs obtenues en faisant tourner la teinte du canard jaune */
@@ -20,6 +20,7 @@
 
   function mount(root, { art, scoreId, backHref }) {
     return MJ.Foire.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fo-peche', titre: 'La pêche aux canards', bouton: '🦆 À la pêche !',
       consigne: 'Compte les canards de la couleur demandée, puis touche leur fréquence.', seuils: [5, 9], unite: ['fréquence trouvée', 'fréquences trouvées'],
       regles: ['Des canards de plusieurs couleurs flottent dans le bassin.',

@@ -2,10 +2,10 @@
    Le drone vole dans l'entrepôt (un pavé droit de 6 × 4 × 4, origine dans le coin du sol à gauche devant).
    Une adresse (x ; y ; z) s'affiche : déplace le drone avec les flèches, puis livre le colis.
    Le drone repart de l'endroit où il vient de livrer : il faut lire sa position sur la figure (ombre au sol, quadrillage).
-   Partie de 60 s. */
+   Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, rand, sound, endScreen } = MJ.U;
-  const DUREE = 60, L = 6, P = 4, H = 4;
+  const L = 6, P = 4, H = 4;
 
   function mount(root, { art, scoreId, backHref }) {
     let tick = 0;
@@ -16,9 +16,10 @@
       clearInterval(tick);
       const { Pave, c3 } = MJ.Esp;
       const R = Pave({ L, P, H, u: 58, marge: 34, classe: 'dr-svg' });
-      let pos = [0, 0, 0], cible = null, temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, joue = false, fini = false;
+      let pos = [0, 0, 0], cible = null, score = 0, justes = 0, total = 0, serie = 0, joue = false, fini = false;
+      const S = MJ.U.serie();
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = S, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Amène le drone à l’adresse indiquée, puis livre le colis.');
       const adresse = h('div', { class: 'dr-adresse' });
       const zone = h('div', { class: 'dr-zone' });
@@ -36,13 +37,13 @@
         h('p', { class: 'dr-clavier' }, 'Clavier : ← → longueur, Page↑ Page↓ profondeur, ↑ ↓ hauteur, Entrée pour livrer.'));
 
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage g-stage dr-board' }, adresse, h('div', { class: 'dr-haut' }, zone, manette)));
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Le drone livreur'),
         h('p', {}, 'L’entrepôt est un pavé droit de 6 × 4 × 4. Chaque colis a une adresse (abscisse ; ordonnée ; altitude). Déplace le drone, puis appuie sur « Livrer ».'),
-        h('p', {}, `Attention : le drone repart de l’endroit de sa dernière livraison. Aide-toi de son ombre au sol. Tu as ${DUREE} secondes.`),
+        h('p', {}, `Attention : le drone repart de l’endroit de sa dernière livraison. Aide-toi de son ombre au sol. ${S.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🚁 Décoller')));
       root.querySelector('.dr-board').append(intro);
 
@@ -58,6 +59,7 @@
         pos = n; sound('flip'); dessiner();
       }
       function nouvelleCible() {
+        if (!S.suivante()) { joue = false; setTimeout(fin, 1600); return; }
         let c;
         do c = [rand(0, L), rand(0, P), rand(1, H)];
         while (c.filter((v, i) => v !== pos[i]).length < 2);
@@ -89,17 +91,17 @@
 
       function jouer() {
         joue = true;
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        S.demarrer();
         nouvelleCible();
       }
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); S.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Fin de la tournée de livraison !',
-          message: `<strong>${justes}</strong> colis livré${justes > 1 ? 's' : ''} à la bonne adresse sur ${total}.`,
-          score, best, stars: justes >= 7 ? 3 : justes >= 4 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes}</strong> colis livré${justes > 1 ? 's' : ''} à la bonne adresse sur ${total}, en ${S.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, S.nb), onReplay: start, backHref
         });
       }
       dessiner();

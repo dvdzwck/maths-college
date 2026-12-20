@@ -1,10 +1,10 @@
 /* Mini-jeu « La limonade parfaite » (6e · proportionnalité, parties II et III).
    La recette du chef donne a doses de sirop pour b doses d'eau. Une carafe reçoit c doses de sirop :
    verse le bon nombre de doses d'eau pour que la limonade ait exactement le même goût (la même couleur).
-   La couleur de la carafe change avec le mélange : trop foncée = trop de sirop, trop pâle = trop d'eau. Partie de 60 s. */
+   La couleur de la carafe change avec le mélange : trop foncée = trop de sirop, trop pâle = trop d'eau. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, sound, endScreen } = MJ.U;
-  const DUREE = 60, MAXEAU = 40;
+  const MAXEAU = 40;
 
   /* Recettes : [sirop, eau] ; puis on choisit c pour que l'eau soit un nombre entier */
   const RECETTES = [[1, 3], [1, 4], [1, 5], [1, 6], [2, 5], [2, 7], [3, 4], [3, 5], [2, 3]];
@@ -33,9 +33,10 @@
     function start() {
       clearInterval(tick);
       const { nb } = MJ.Prop;
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, eau = 0, n = 0;
+      let score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, eau = 0, n = 0;
+      const P = MJ.U.serie();
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Verse la bonne quantité d’eau.');
       const recette = h('div', { class: 'lm-recette' });
       const verre = h('div', { class: 'lm-verre' });
@@ -44,7 +45,7 @@
       const goutte = (d, t) => h('button', { class: 'lm-btn', type: 'button', onclick: () => verser(d) }, t);
       const btn = h('button', { class: 'btn', onclick: () => servir() }, '🍋 Servir');
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage pt-stage lm-board' },
           recette,
           h('div', { class: 'lm-milieu' }, h('div', { class: 'lm-col' }, h('small', {}, 'Goût du chef'), modele), h('div', { class: 'lm-col' }, h('small', {}, 'Ta carafe'), verre)),
@@ -55,12 +56,12 @@
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'La limonade parfaite'),
         h('p', {}, 'Le chef a sa recette : tant de doses de sirop pour tant de doses d’eau. Dans chaque carafe, on a déjà versé du sirop.'),
-        h('p', {}, `Ajoute le nombre de doses d’eau qui donne exactement le même goût. Regarde la couleur, mais calcule ! Tu as ${DUREE} secondes.`),
+        h('p', {}, `Ajoute le nombre de doses d’eau qui donne exactement le même goût. Regarde la couleur, mais calcule ! ${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🥤 Préparer')));
       root.querySelector('.lm-board').append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         suivant();
       }
 
@@ -71,6 +72,7 @@
 
       function suivant() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         n++;
         const [a, b] = n <= 2 ? pick(RECETTES.slice(0, 4)) : pick(RECETTES);
         let c; do { c = a * rand(2, 5); } while (c === a || c * b / a > MAXEAU - 4);
@@ -113,12 +115,12 @@
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Le stand de limonade ferme !',
-          message: `<strong>${justes}</strong> carafe${justes > 1 ? 's' : ''} parfaite${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 7 ? 3 : justes >= 4 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes}</strong> carafe${justes > 1 ? 's' : ''} parfaite${justes > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, P.nb), onReplay: start, backHref
         });
       }
     }

@@ -54,7 +54,7 @@
               { id: 'tri', type: 'tri', groupe: 'B', nom: 'Ranger les commandes', genre: 'Glisser-déposer', resume: 'Glisse chaque situation ou tableau dans la bonne boîte : proportionnel ou pas ?' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de limonade', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la poche à douille la bulle qui porte la bonne réponse.' },
               { id: 'tapis', type: 'tapis', groupe: 'B', nom: 'Le tapis roulant', genre: 'Partie I', resume: 'Les boîtes défilent : touche celles dont le prix respecte le tarif du jour, laisse passer les autres.' },
-              { id: 'recette', type: 'recette', groupe: 'B', nom: 'La recette pour tous', genre: 'Partie II', resume: 'La recette est pour 4, la commande pour 10 : calcule la bonne quantité avant la fermeture.' },
+              { id: 'recette', type: 'recette', groupe: 'B', nom: 'La recette pour tous', genre: 'Partie II', resume: 'La recette est pour 4, la commande pour 10 : calcule la bonne quantité.' },
               { id: 'limonade', type: 'limonade', groupe: 'B', nom: 'La limonade parfaite', genre: 'Partie II', resume: 'Verse le bon nombre de doses d’eau pour garder exactement le goût (et la couleur) de la recette.' },
               { id: 'caisse', type: 'caisse', groupe: 'B', nom: 'La caisse du marché', genre: 'Partie II', resume: 'Trouve le prix d’un seul article, puis celui de la nouvelle commande : le retour à l’unité.' },
               { id: 'vitrine', type: 'vitrine', groupe: 'B', nom: 'L’étiquette ratée', genre: 'Partie III', resume: 'Une étiquette de la vitrine n’est pas proportionnelle aux autres : trouve-la !' }
@@ -155,7 +155,7 @@
               { id: 'chemin', type: 'chemin', groupe: 'B', nom: 'Le chemin du trésor', genre: 'Partie II', resume: 'Traverse l’île en ne marchant que sur les cases égales au nombre du jour. Les autres cachent des trappes !' },
               { id: 'cuistot', type: 'cuistot', groupe: 'B', nom: 'Le cuistot du bord', genre: 'Parties I et II', resume: 'Les commandes arrivent : coupe la pizza, garnis la bonne fraction et sers avant que le client parte.' },
               { id: 'bataille', type: 'bataille', groupe: 'off', nom: 'La bataille navale', genre: 'Repérage', resume: 'Tire aux coordonnées annoncées par la vigie, ou donne celles des navires ennemis.' },
-              { id: 'combinaison', type: 'combinaison', groupe: 'B', nom: 'Le coffre à combinaison', genre: 'Partie III', resume: 'Touche les fractions dans l’ordre croissant ou décroissant pour ouvrir le coffre du capitaine. Chaque erreur coûte 5 secondes !' }
+              { id: 'combinaison', type: 'combinaison', groupe: 'B', nom: 'Le coffre à combinaison', genre: 'Partie III', resume: 'Touche les fractions dans l’ordre croissant ou décroissant pour ouvrir les 6 coffres du capitaine, sans chrono.' }
             ]
           }),
           ch(8, 'Calculer des longueurs et des aires', { calculatrice: true }),

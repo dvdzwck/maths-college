@@ -1,6 +1,8 @@
 /* Outils communs aux mini-jeux du stade (6e · fractions décimales et nombres décimaux) :
-   une partie chronométrée de 60 s avec 3 vies, un score avec bonus de série, un écran d'accueil et l'écran de fin.
-   MJ.Stade.jeu(root, { scoreId, backHref, titre, regles: [texte…], bouton, classe, seuils: [2 étoiles, 3 étoiles],
+   une partie chronométrée de 60 s avec 3 vies (jeux de réflexes)
+   ou, avec « serie: 8 », une série de 8 questions sans limite de temps ni vies (jeux de réflexion) ;
+   un score avec bonus de série, un écran d'accueil et l'écran de fin.
+   MJ.Stade.jeu(root, { scoreId, backHref, titre, regles: [texte…], bouton, classe, seuils: [2 étoiles, 3 étoiles], serie,
                          unite: ['saut', 'sauts'], tour: api => … })
    api : { stage, info, fini(), bon(msg), faux(msg), plus(ms, fn) } ; tour(api) pose une nouvelle épreuve. */
 (function (MJ) {
@@ -14,11 +16,13 @@
     function start() {
       stop();
       let temps = DUREE, score = 0, justes = 0, fautes = 0, vies = VIES, serie = 0, fini = false;
+      /* o.serie = nombre de questions : jeu de réflexion, sans limite de temps ni vies (chrono seulement indicatif) */
+      const P = o.serie ? MJ.U.serie(o.serie) : null, termine = () => P && P.derniere();   // une question = un appel à api.plus(…, tour suivant)
       const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0'), hudV = h('span', { class: 'pill' }, '❤️'.repeat(VIES));
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, o.consigne || '');
       const stage = h('div', { class: 'stage st-stage ' + (o.classe || '') });
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudV, hudS)), stage);
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, ...(P ? [P.hudQ, P.hudT] : [hudT, hudV]), hudS)), stage);
 
       const api = {
         stage, info,
@@ -35,33 +39,38 @@
           serie = 0; fautes++; sound('bad');
           vies--; hudV.textContent = vies > 0 ? '❤️'.repeat(vies) : '💔';
           info.innerHTML = `<strong>Raté !</strong> ${msg || ''}`;
-          if (vies <= 0) api.plus(900, fin);
+          if (!P && vies <= 0) api.plus(900, fin);
         },
-        plus(ms, fn) { minuteurs.push(setTimeout(() => { if (alive && (!fini || fn === fin)) fn(); }, ms)); },
+        plus(ms, fn) {
+          if (termine()) fn = fin;   // série finie : la question suivante laisse la place à l'écran de fin
+          else if (P && fn !== fin) { const f = fn; fn = () => { P.suivante(); f(); }; }
+          minuteurs.push(setTimeout(() => { if (alive && (!fini || fn === fin)) fn(); }, ms));
+        },
         get justes() { return justes; }
       };
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, o.titre),
         ...(o.regles || []).map(r => h('p', { html: r })),
-        h('p', {}, `Tu as ${VIES} vies et ${DUREE} secondes.`),
+        h('p', {}, P ? P.regle : `Tu as ${VIES} vies et ${DUREE} secondes.`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, o.bouton || '🏁 Partez !')));
       stage.append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        if (P) { P.demarrer(); P.suivante(); }
+        else tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
         o.tour(api);
       }
 
       function fin() {
         if (fini) return;
-        fini = true; stop();
+        fini = true; stop(); if (P) P.stop();
         const best = MJ.Store.record(o.scoreId, score);
         const [s2, s3] = o.seuils || [5, 10], [u1, u2] = o.unite || ['réponse juste', 'réponses justes'];
         endScreen({
-          title: vies <= 0 ? 'Plus de vies !' : 'Fin de l’épreuve !',
-          message: `<strong>${justes}</strong> ${justes > 1 ? u2 : u1}, ${fautes} erreur${fautes > 1 ? 's' : ''}.`,
-          score, best, stars: justes >= s3 && fautes <= 1 ? 3 : justes >= s2 ? 2 : 1, onReplay: start, backHref: o.backHref
+          title: P ? (o.titreFin || 'Série terminée !') : vies <= 0 ? 'Plus de vies !' : 'Fin de l’épreuve !',
+          message: `<strong>${justes}</strong> ${justes > 1 ? u2 : u1}, ${fautes} erreur${fautes > 1 ? 's' : ''}${P ? `, en ${P.duree()}` : ''}.`,
+          score, best, stars: P ? MJ.U.etoilesSerie(justes, justes + fautes) : justes >= s3 && fautes <= 1 ? 3 : justes >= s2 ? 2 : 1, onReplay: start, backHref: o.backHref
         });
       }
     }

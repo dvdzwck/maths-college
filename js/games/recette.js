@@ -1,9 +1,8 @@
 /* Mini-jeu « La recette pour tous » (6e · proportionnalité, partie II : multiplier, diviser, ajouter).
    Une fiche recette est prévue pour un certain nombre de gourmands ; une commande arrive pour un autre nombre.
-   Calcule la quantité de l'ingrédient demandé et tape-la (clavier ou pavé numérique). Partie de 60 s. */
+   Calcule la quantité de l'ingrédient demandé et tape-la (clavier ou pavé numérique). Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, sound, endScreen } = MJ.U;
-  const DUREE = 60;
 
   const RECETTES = [
     { nom: 'Crêpes', pour: 'crêpes', n: 10, img: 'rouleau', ing: [['farine', 'g', 250], ['œufs', '', 4], ['lait', 'cL', 40]] },
@@ -21,9 +20,10 @@
     function start() {
       clearInterval(tick);
       const { nb, valeur, proche } = MJ.Prop;
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, n = 0;
+      let score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, n = 0;
+      const P = MJ.U.serie();
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Adapte la recette à la commande.');
       const fiche = h('div', { class: 'rc-fiche' });
       const ticket = h('div', { class: 'rc-ticket' });
@@ -32,7 +32,7 @@
       const touches = ['7', '8', '9', '4', '5', '6', '1', '2', '3', ',', '0', '⌫'].map(t => h('button', { class: 'rc-touche', type: 'button', onclick: () => { if (!q) return; champ.value = t === '⌫' ? champ.value.slice(0, -1) : champ.value + t; champ.focus(); } }, t));
       const btn = h('button', { class: 'btn', onclick: () => valider() }, '🧁 Servir');
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage pt-stage rc-board' },
           h('div', { class: 'rc-haut' }, fiche,
             h('div', { class: 'rc-droite' }, ticket, h('div', { class: 'rc-saisie' }, champ, unite), h('div', { class: 'rc-pave' }, touches), btn))));
@@ -40,17 +40,18 @@
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'La recette pour tous'),
         h('p', {}, 'Chaque recette est prévue pour un certain nombre de gourmands. Les commandes arrivent pour plus ou moins de monde : calcule la quantité de l’ingrédient demandé.'),
-        h('p', {}, `Multiplie, divise ou ajoute… mais n’ajoute jamais le même nombre aux deux ! Tu as ${DUREE} secondes.`),
+        h('p', {}, `Multiplie, divise ou ajoute… mais n’ajoute jamais le même nombre aux deux ! ${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '👩‍🍳 En cuisine !')));
       root.querySelector('.rc-board').append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         suivant();
       }
 
       function suivant() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         n++;
         const R = pick(RECETTES);
         const [t, mots] = n <= 2 ? pick(RAPPORTS.slice(0, 3)) : pick(RAPPORTS);
@@ -89,12 +90,12 @@
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'La cuisine ferme !',
-          message: `<strong>${justes}</strong> commande${justes > 1 ? 's' : ''} réussie${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 8 ? 3 : justes >= 4 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes}</strong> commande${justes > 1 ? 's' : ''} réussie${justes > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, P.nb), onReplay: start, backHref
         });
       }
     }

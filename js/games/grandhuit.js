@@ -1,7 +1,7 @@
 /* Mini-jeu « La file du carrousel » (3e · statistiques, partie III : médiane).
    Des enfants attendent rangés du plus petit au plus grand (David : les séries sont données rangées).
    Trouve la taille médiane : touche l'enfant du milieu (effectif impair) ou choisis la moyenne des deux
-   tailles du milieu (effectif pair). 60 s, 3 vies. */
+   tailles du milieu (effectif pair). Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
   const HABITS = ['#e63946', '#ffc93c', '#2ec4b6', '#7b2cbf', '#ff7eb6', '#3a86ff', '#f4a340', '#57cc99'];
@@ -23,6 +23,7 @@
   function mount(root, { art, scoreId, backHref }) {
     const { fr, mediane } = MJ.Stat;
     return MJ.Foire.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'fo-file', titre: 'La file du grand huit', bouton: '🎢 En file !',
       consigne: 'Les enfants sont rangés du plus petit au plus grand : trouve la taille médiane.', seuils: [5, 9], unite: ['médiane trouvée', 'médianes trouvées'],
       regles: ['Les enfants attendent rangés <strong>du plus petit au plus grand</strong> (ordre croissant).',

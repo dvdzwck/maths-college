@@ -1,9 +1,8 @@
 /* Mini-jeu « L'étiquette ratée » (6e · proportionnalité, partie III : tableaux de proportionnalité).
    Les prix de la vitrine forment un tableau de proportionnalité… sauf UNE étiquette, qui s'est trompée.
-   Touche l'étiquette fausse. Pièges : un prix « ajouté » au lieu d'être multiplié, une erreur de virgule. Partie de 60 s. */
+   Touche l'étiquette fausse. Pièges : un prix « ajouté » au lieu d'être multiplié, une erreur de virgule. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle, rand, sound, endScreen } = MJ.U;
-  const DUREE = 60;
 
   const VITRINES = [
     ['Cupcakes', 'cupcakeViolet', 'cupcakes', [1.5, 2, 2.5, 3]],
@@ -18,31 +17,33 @@
     function start() {
       clearInterval(tick);
       const { prix, nb } = MJ.Prop;
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, n = 0;
+      let score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, n = 0;
+      const P = MJ.U.serie();
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Touche l’étiquette qui n’est pas proportionnelle.');
       const titre = h('div', { class: 'vt-titre' });
       const etal = h('div', { class: 'vt-etal' });
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage pt-stage vt-board' }, titre, etal,
           h('p', { class: 'vt-aide' }, 'Astuce : trouve le prix d’un article, puis vérifie chaque étiquette.')));
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'L’étiquette ratée'),
         h('p', {}, 'Dans la vitrine, le prix est proportionnel au nombre d’articles… mais l’apprenti s’est trompé sur une étiquette !'),
-        h('p', {}, `Touche l’étiquette fausse avant que le client ne la voie. Tu as ${DUREE} secondes.`),
+        h('p', {}, `Touche l’étiquette fausse. ${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🏷️ Inspecter la vitrine')));
       root.querySelector('.vt-board').append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         suivant();
       }
 
       function suivant() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         n++;
         const [nom, img, unite, prixU] = pick(VITRINES);
         const u = pick(prixU);
@@ -84,12 +85,12 @@
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Vitrine inspectée !',
-          message: `<strong>${justes}</strong> étiquette${justes > 1 ? 's' : ''} ratée${justes > 1 ? 's' : ''} trouvée${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 8 ? 3 : justes >= 4 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes}</strong> étiquette${justes > 1 ? 's' : ''} ratée${justes > 1 ? 's' : ''} trouvée${justes > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, P.nb), onReplay: start, backHref
         });
       }
     }

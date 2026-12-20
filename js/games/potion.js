@@ -2,11 +2,10 @@
    Le grimoire demande une potion, écrite sous forme réduite (par exemple 7x + 5).
    Verse des fioles (3x, 4x, 2, x²…) dans le chaudron : il affiche toujours son contenu réduit.
    Il faut obtenir exactement la potion demandée. Trop d'un ingrédient, et la potion déborde !
-   Partie de 60 s. */
+   Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, rand, pick, shuffle, sound, endScreen } = MJ.U;
   const { lire, poly, ecrire } = MJ.Lit;
-  const DUREE = 60;
 
   const terme = (c, l) => (l ? (c === 1 ? l : c + l) : String(c));
   /* Découpe n en k parts entières positives */
@@ -36,8 +35,9 @@
     let tick = 0;
     function start() {
       clearInterval(tick);
-      let temps = DUREE, score = 0, potions = 0, serie = 0, erreurs = 0, fini = false, R = null, contenu = {}, bloque = false;
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      let score = 0, potions = 0, serie = 0, erreurs = 0, fini = false, R = null, contenu = {}, bloque = false;
+      const P = MJ.U.serie();
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Verse les fioles qui donnent exactement la potion demandée.');
       const commande = h('div', { class: 'pot-commande' });
       const etagere = h('div', { class: 'pot-etagere' });
@@ -47,22 +47,23 @@
       const board = h('div', { class: 'stage m-stage pot-board' },
         h('div', { class: 'pot-haut' }, commande, h('div', { class: 'pot-centre' }, chaudron, vider)), etagere);
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)), board);
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)), board);
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'La potion exacte'),
         h('p', {}, 'Le grimoire demande une potion écrite sous forme réduite, par exemple 7x + 5. Touche les fioles pour les verser dans le chaudron : il affiche son contenu réduit.'),
         h('p', {}, 'Obtiens exactement la potion demandée. Attention aux fioles pièges : x² et x ne sont pas de la même famille !'),
-        h('p', {}, `Tu as ${DUREE} secondes.`),
+        h('p', {}, `${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🧪 Allumer le feu')));
       board.append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         nouvelle();
       }
       function nouvelle() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         R = recette(Math.min(2, Math.floor(potions / 3)));
         commande.innerHTML = `<small>Potion demandée</small><strong>${R.texte}</strong>`;
         remplir();
@@ -82,8 +83,8 @@
       function verser(f, b) {
         if (fini || bloque || b.disabled) return;
         b.disabled = true; b.classList.add('versee'); sound('pop');
-        const P = poly(lire(f).arbre);
-        for (const k in P) contenu[k] = (contenu[k] || 0) + P[k];
+        const ajout = poly(lire(f).arbre);
+        for (const k in ajout) contenu[k] = (contenu[k] || 0) + ajout[k];
         dedans.textContent = ecrire(contenu);
         const cles = new Set([...Object.keys(contenu), ...Object.keys(R.cible)]);
         const trop = [...cles].find(k => (contenu[k] || 0) > (R.cible[k] || 0));
@@ -105,12 +106,12 @@
       }
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Le feu s’éteint !',
-          message: `Tu as préparé <strong>${potions} potion${potions > 1 ? 's' : ''}</strong>${erreurs ? ` (et fait déborder ${erreurs} chaudron${erreurs > 1 ? 's' : ''})` : ''}.`,
-          score, best, stars: potions >= 8 ? 3 : potions >= 4 ? 2 : 1, onReplay: start, backHref
+          message: `Tu as préparé <strong>${potions} potion${potions > 1 ? 's' : ''}</strong>${erreurs ? ` (et fait déborder ${erreurs} chaudron${erreurs > 1 ? 's' : ''})` : ''}, en ${P.duree()}.`,
+          score, best, stars: erreurs <= 1 ? 3 : erreurs <= 3 ? 2 : 1, onReplay: start, backHref
         });
       }
     }

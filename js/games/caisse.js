@@ -1,9 +1,8 @@
 /* Mini-jeu « La caisse du marché » (6e · proportionnalité, partie III : le retour à l'unité).
    Un client achète plusieurs articles au même prix. En deux temps : trouve le prix d'UN article (ou d'un kilo),
-   puis le prix de la nouvelle quantité demandée. Quatre tickets à chaque étape. Partie de 60 s. */
+   puis le prix de la nouvelle quantité demandée. Quatre tickets à chaque étape. Jeu de réflexion : 6 clients, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle, sound, endScreen } = MJ.U;
-  const DUREE = 60;
 
   /* [quantité au pluriel, « 1 » au singulier, image, prix unitaires possibles] */
   const ARTICLES = [
@@ -21,16 +20,17 @@
     function start() {
       clearInterval(tick);
       const { prix } = MJ.Prop;
-      let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, etape = 1;
+      let score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, etape = 1;
+      const P = MJ.U.serie(6);   // 6 clients, 2 tickets chacun
 
-      const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
+      const { hudT, hudQ } = P, hudS = h('span', { class: 'pill' }, 'Score : 0');
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Reviens à l’unité, puis calcule.');
       const client = h('div', { class: 'cs-client' });
       const ecran = h('div', { class: 'cs-ecran', 'aria-live': 'polite' });
       const question = h('p', { class: 'cs-question' });
       const choix = h('div', { class: 'cs-choix' });
       root.innerHTML = '';
-      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudS)),
+      root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage pt-stage cs-board' },
           h('div', { class: 'cs-haut' }, client, h('div', { class: 'cs-caisse' }, h('img', { src: art.img.caisse, alt: '' }), ecran)),
           question, choix));
@@ -38,12 +38,12 @@
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'La caisse du marché'),
         h('p', {}, 'Les clients achètent plusieurs articles au même prix, puis changent d’avis !'),
-        h('p', {}, `D’abord, trouve le prix d’un seul article (le retour à l’unité), puis le prix de la nouvelle quantité. Tu as ${DUREE} secondes.`),
+        h('p', {}, `D’abord, trouve le prix d’un seul article (le retour à l’unité), puis le prix de la nouvelle quantité. ${P.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🧾 Ouvrir la caisse')));
       root.querySelector('.cs-board').append(intro);
 
       function jouer() {
-        tick = setInterval(() => { temps--; hudT.textContent = `⏱ ${temps} s`; if (temps <= 0) fin(); }, 1000);
+        P.demarrer();
         suivant();
       }
 
@@ -57,6 +57,7 @@
 
       function suivant() {
         if (fini) return;
+        if (!P.suivante()) return fin();
         const [plur, un, img, prixU] = pick(ARTICLES);
         const u = pick(prixU), n = pick([2, 3, 4, 5, 6, 8]), m = pick([3, 5, 7, 9, 10, 12].filter(x => x !== n));
         q = { plur, un, u, n, m };
@@ -103,12 +104,12 @@
 
       function fin() {
         if (fini) return;
-        fini = true; clearInterval(tick);
+        fini = true; clearInterval(tick); P.stop();
         const best = MJ.Store.record(scoreId, score);
         endScreen({
           title: 'Le marché ferme !',
-          message: `<strong>${justes}</strong> bon${justes > 1 ? 's' : ''} ticket${justes > 1 ? 's' : ''} sur ${total}.`,
-          score, best, stars: justes >= 12 ? 3 : justes >= 6 ? 2 : 1, onReplay: start, backHref
+          message: `<strong>${justes}</strong> bon${justes > 1 ? 's' : ''} ticket${justes > 1 ? 's' : ''} sur ${total}, en ${P.duree()}.`,
+          score, best, stars: MJ.U.etoilesSerie(justes, total), onReplay: start, backHref
         });
       }
     }

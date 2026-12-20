@@ -1,12 +1,13 @@
 /* Mini-jeu « Le saut en longueur » (6e · nombres décimaux, partie III : droite graduée).
    L'entraîneur annonce la marque à atteindre (4,7 m, puis au centième : 4,36 m). Le bac à sable est gradué :
-   touche la graduation où l'athlète doit atterrir. D'abord au dixième, puis au centième (zoom). 60 s, 3 vies. */
+   touche la graduation où l'athlète doit atterrir. D'abord au dixième, puis au centième (zoom). Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand } = MJ.U;
 
   function mount(root, { scoreId, backHref }) {
     const { ecr, droite } = MJ.Dec;
     return MJ.Stade.jeu(root, {
+      serie: 8,   // jeu de réflexion : 8 questions sans chrono
       scoreId, backHref, classe: 'st-saut', titre: 'Le saut en longueur', bouton: '🏃 À vos marques !',
       consigne: 'Touche la graduation où l’athlète doit atterrir.', seuils: [5, 10], unite: ['saut réussi', 'sauts réussis'],
       regles: ['L’entraîneur annonce la marque à atteindre. Touche la bonne graduation dans le bac à sable.',

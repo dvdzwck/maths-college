@@ -200,7 +200,30 @@
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
         chapitres: [
           ch(1, 'Arithmétique et nombres premiers'),
-          ch(2, 'Théorème de Thalès', { calculatrice: true }),
+          ch(2, 'Théorème de Thalès', {
+            calculatrice: true,
+            theme: 'egypte',
+            univers: 'L’Expédition de Thalès',
+            accroche: 'Il y a 2 600 ans, Thalès a mesuré la grande pyramide avec un simple bâton et deux ombres. Prends ton chapeau d’exploratrice : à ton tour !',
+            cours: {
+              titre: 'Chapitre 2 · Le théorème de Thalès',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1eLS_NYNaMVQ13GAHeycV6Xo5upqhxBio/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le théorème', genre: 'Partie II', resume: 'Écris l’égalité des trois rapports, puis calcule une longueur avec le produit en croix. Gare au piège de MB !' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Résoudre des problèmes', genre: 'Partie III', resume: 'Ombres, arbre, pyramide, panneau de basket, charpente : fais apparaître la configuration et convertis les unités.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du scribe', genre: 'Glisser-associer', resume: 'AM = 4 et AB = 10 ; 2/5 ; 0,4 ; 6/15 : accroche les dominos qui donnent le même rapport.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois temples', genre: 'Glisser-déposer', resume: 'Glisse chaque figure dans son temple : configuration emboîtée, papillon, ou pas de Thalès.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’oasis', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'sphinx', type: 'thsphinx', groupe: 'B', nom: 'L’énigme du sphinx', genre: 'Jeu de rapidité', resume: 'Le sphinx affirme une égalité de rapports ou un type de configuration : vrai ou faux ? Réponds vite !' },
+              { id: 'scribe', type: 'thscribe', groupe: 'B', nom: 'Le scribe des rapports', genre: 'Partie II', resume: 'Quatre papyrus, une seule égalité des trois rapports juste : aide le scribe à recopier le théorème.' },
+              { id: 'cordes', type: 'thcordes', groupe: 'B', nom: 'Les cordes de l’arpenteur', genre: 'Partie II', resume: 'Les arpenteurs tendent leurs cordes en emboîté ou en papillon : quelle longueur manque ?' },
+              { id: 'ombre', type: 'thombre', groupe: 'B', nom: 'L’ombre de la pyramide', genre: 'Partie III', resume: 'Comme Thalès : un bâton, deux ombres, et la hauteur de la pyramide, de l’obélisque ou du palmier.' },
+              { id: 'chantier', type: 'thchantier', groupe: 'B', nom: 'Le chantier du temple', genre: 'Partie III', resume: 'Charpente, rampe et poteaux, passerelle en papillon : résous les problèmes du maître d’œuvre.' }
+            ]
+          }),
           ch(3, 'Fonctions : image et antécédent'),
           ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
           ch(5, 'Calcul littéral : distributivité simple et double'),

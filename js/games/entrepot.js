@@ -21,7 +21,7 @@
     let tick = 0;
     function start() {
       clearInterval(tick);
-      const { Pave, c3, nb } = MJ.Esp;
+      const { Pave, c3, longueurs } = MJ.Esp;
       let temps = DUREE, score = 0, justes = 0, total = 0, serie = 0, fini = false, q = null, n = 0;
 
       const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0');
@@ -35,7 +35,7 @@
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'L’entrepôt des colis'),
-        h('p', {}, 'Les colis sont rangés sur les sommets, au milieu des arêtes ou au centre des faces de l’entrepôt. L’origine est le sommet A.'),
+        h('p', {}, 'Les colis sont rangés sur les sommets, au milieu des arêtes ou au centre des faces de l’entrepôt. L’origine est le sommet A et l’unité est 1 m.'),
         h('p', {}, `Trouve les coordonnées de chaque colis. Tu as ${DUREE} secondes.`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '📦 Ouvrir l’entrepôt')));
       root.querySelector('.ent-board').append(intro);
@@ -57,7 +57,7 @@
         fig.innerHTML = R.svg(R.aretes() + R.graduations(14) + R.noms(18)
           + `<circle cx="${x}" cy="${y}" r="6" fill="#e8892b" stroke="#fff" stroke-width="2.5"/>`
           + `<image href="${art.img.colis}" x="${x - 22}" y="${y - 32}" width="44" height="29" class="ent-colis"/>`);
-        enonce.innerHTML = `Entrepôt de ${L} × ${P} × ${H}.<br>Le colis est <strong>${E.txt}</strong>.`;
+        enonce.innerHTML = `<span class="g-donnees">Entrepôt : ${longueurs(L, P, H, 'm')}.<br>Origine A, unité : 1 m.</span>Le colis est <strong>${E.txt}</strong>.`;
         const bon = c3(p);
         const faux = [[p[1], p[0], p[2]], [p[0], p[2], p[1]], [p[2], p[1], p[0]], p.map((c, i) => (c % 1 ? c * 2 : c)), p.map((c, i) => (c === [L, P, H][i] / 2 ? [L, P, H][i] : c)), [p[0], p[1], p[2] === 0 ? H : 0]].map(c3);
         const opts = [bon];

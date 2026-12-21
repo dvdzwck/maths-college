@@ -61,8 +61,8 @@
            <div><p>Un pavé droit dont un sommet A est choisi comme <strong>origine</strong> définit un repère de l’espace, avec trois axes gradués :</p>
            <ul><li>l’axe des <strong>abscisses</strong> (la longueur) ;</li><li>l’axe des <strong>ordonnées</strong> (la profondeur) ;</li><li>l’axe des <strong>altitudes</strong> ou <strong>cotes</strong> (la hauteur).</li></ul>
            <p>Tout point M est repéré par <strong>trois coordonnées</strong> : on note <strong>M(${v('x')} ; ${v('y')} ; ${v('z')})</strong>, toujours dans cet ordre.</p></div></div>` },
-        { t: 'ex', titre: 'Un pavé droit de dimensions 4 × 3 × 2', html:
-          `<p>Le pavé ABCDEFGH a pour longueur AB = 4, profondeur AD = 3 et hauteur AE = 2. L’origine est A.</p>
+        { t: 'ex', titre: 'Un pavé droit de 4 cm × 3 cm × 2 cm', html:
+          `<p>Le pavé ABCDEFGH a pour longueur AB = 4 cm, profondeur AD = 3 cm et hauteur AE = 2 cm. L’origine est A et l’unité est 1 cm sur chaque axe.</p>
            <div class="g-fig-ligne">${fPave}
            <div class="g-coords">${[['A', [0, 0, 0]], ['B', [4, 0, 0]], ['C', [4, 3, 0]], ['D', [0, 3, 0]], ['E', [0, 0, 2]], ['F', [4, 0, 2]], ['G', [4, 3, 2]], ['H', [0, 3, 2]]].map(([n, p]) => `<span>${M(n, p)}</span>`).join('')}</div></div>
            <p>Les points de la face du dessous ABCD ont une <strong>altitude nulle</strong> ; ceux de la face du dessus EFGH ont une altitude égale à la <strong>hauteur</strong> (ici 2).</p>` },
@@ -71,7 +71,7 @@
            <p>On « part » de l’origine A et on compte successivement le déplacement selon la longueur (<span class="g-x">${v('x')}</span>), puis selon la profondeur (<span class="g-y">${v('y')}</span>), puis selon la hauteur (<span class="g-z">${v('z')}</span>).<br>
            Ici : on avance de 3, on s’enfonce de 2, on monte de 1,5 : <strong>M(3 ; 2 ; 1,5)</strong>.</p></div>` },
         { t: 'ex', titre: 'Le centre et les milieux', html:
-          `<p>Dans le pavé 4 × 3 × 2 :</p>
+          `<p>Dans le même pavé (AB = 4 cm, AD = 3 cm, AE = 2 cm, unité 1 cm) :</p>
            <ul><li>le milieu I de [FG] : on avance de 4, on s’enfonce de 1,5 et on monte de 2 : <strong>I(4 ; 1,5 ; 2)</strong> ;</li>
            <li>le centre O du pavé : <strong>O(2 ; 1,5 ; 1)</strong> (chaque coordonnée est la <strong>moitié</strong> de la dimension correspondante).</li></ul>` },
         { t: 'att', titre: 'L’ordre compte', html:

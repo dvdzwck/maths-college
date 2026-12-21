@@ -25,7 +25,8 @@
       const zone = h('div', { class: 'dr-zone' });
       zone.innerHTML = R.svg(R.piece() + R.graduations(14) + R.axes()
         + `<g class="dr-ombre"></g><g class="dr-drone" style="transition:transform .18s"><image href="${art.img.drone}" x="-50" y="-36" width="100" height="31"/><image class="dr-colis" href="${art.img.colis}" x="-14" y="-12" width="28" height="19"/><circle r="6" fill="#e8892b" stroke="#fff" stroke-width="2.5"/></g>`
-        + `<g class="dr-depot"></g>`);
+        + `<g class="dr-depot"></g>`)
+        + `<p class="g-donnees">Entrepôt : <span class="g-x">${L} m</span> de longueur, <span class="g-y">${P} m</span> de profondeur, <span class="g-z">${H} m</span> de hauteur.<br>Origine : le coin du sol, devant à gauche. Un carreau = 1 m.</p>`;
       const svg = zone.querySelector('svg'), gDrone = svg.querySelector('.dr-drone'), gOmbre = svg.querySelector('.dr-ombre'), gDepot = svg.querySelector('.dr-depot');
 
       const bouton = (txt, titre, d) => h('button', { class: 'dr-btn', title: titre, 'aria-label': titre, onclick: () => bouger(d) }, txt);
@@ -42,7 +43,7 @@
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Le drone livreur'),
-        h('p', {}, 'L’entrepôt est un pavé droit de 6 × 4 × 4. Chaque colis a une adresse (abscisse ; ordonnée ; altitude). Déplace le drone, puis appuie sur « Livrer ».'),
+        h('p', {}, 'L’entrepôt est un pavé droit : 6 m de longueur, 4 m de profondeur, 4 m de hauteur. L’unité est 1 m : un carreau = 1 m. Chaque colis a une adresse (abscisse ; ordonnée ; altitude). Déplace le drone, puis appuie sur « Livrer ».'),
         h('p', {}, `Attention : le drone repart de l’endroit de sa dernière livraison. Aide-toi de son ombre au sol. ${S.regle}`),
         h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🚁 Décoller')));
       root.querySelector('.dr-board').append(intro);

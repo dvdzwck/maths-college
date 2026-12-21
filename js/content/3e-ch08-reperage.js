@@ -154,8 +154,8 @@
         + vis.map(([a, b]) => seg(S[a], S[b], `stroke="${col}" stroke-width="${ep}" stroke-linejoin="round" stroke-linecap="round"`)).join('');
     };
     /* Noms des sommets */
-    R.noms = (taille = 16) => {
-      const dec = { A: [-12, 14], B: [16, 6], C: [12, 6], D: [10, -8], E: [-6, -10], F: [-6, -8], G: [10, -6], H: [-4, -10] };
+    R.noms = (taille = 16, autres = {}) => {
+      const dec = { A: [-12, 14], B: [16, 6], C: [12, 6], D: [10, -8], E: [-6, -10], F: [-6, -8], G: [10, -6], H: [-4, -10], ...autres };
       return Object.entries(S).map(([n, p]) => { const [x, y] = X(...p); return `<text x="${(x + dec[n][0]).toFixed(1)}" y="${(y + dec[n][1]).toFixed(1)}" font-family="Baloo 2" font-weight="800" font-size="${taille}" fill="${COL.ink}" text-anchor="middle">${n}</text>`; }).join('');
     };
     /* Graduations le long des trois arêtes issues de A */
@@ -182,6 +182,20 @@
     R.chemin = (x, y, z, ep = 3) => seg([0, 0, 0], [x, 0, 0], `stroke="${COL.x}" stroke-width="${ep}" stroke-dasharray="7 4"`)
       + seg([x, 0, 0], [x, y, 0], `stroke="${COL.y}" stroke-width="${ep}" stroke-dasharray="7 4"`)
       + seg([x, y, 0], [x, y, z], `stroke="${COL.z}" stroke-width="${ep}" stroke-dasharray="7 4"`);
+    /* Les pas d'une unité sur le chemin (profondeur et hauteur), pour pouvoir les compter */
+    R.pas = (x, y, z) => {
+      const rond = (p, col) => { const [a, b] = X(...p); return `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="3.4" fill="#fff" stroke="${col}" stroke-width="2"/>`; };
+      let s = '';
+      for (let i = 1; i <= x; i++) s += rond([i, 0, 0], COL.x);
+      for (let i = 1; i <= y; i++) s += rond([x, i, 0], COL.y);
+      for (let i = 1; i <= z; i++) s += rond([x, y, i], COL.z);
+      return s;
+    };
+    /* Longueurs écrites le long des arêtes : AB (devant), BC = AD (à droite), AE (à gauche) */
+    R.cotes = (unite = 'cm', taille = 15) => {
+      const t = (p, dx, dy, val, col, ancre) => { const [a, b] = X(...p); return `<text x="${(a + dx).toFixed(1)}" y="${(b + dy).toFixed(1)}" font-family="Baloo 2" font-weight="800" font-size="${taille}" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="${ancre}">${nb(val)} ${unite}</text>`; };
+      return t([L / 2, 0, 0], 0, taille + 2, L, COL.x, 'middle') + t([L, P * .55, 0], 9, taille * .75, P, COL.y, 'start') + t([0, 0, H / 2], -6, taille * .35, H, COL.z, 'end');
+    };
     /* Ombre au sol et fil à plomb (pour lire la position d'un objet qui vole) */
     R.ombre = (x, y, z) => { const [a, b] = X(x, y, 0); return `<ellipse cx="${a}" cy="${b}" rx="${u * .32}" ry="${u * .12}" fill="#1e3a4c" opacity=".3"/>` + (z > 0 ? seg([x, y, 0], [x, y, z], 'stroke="#1e3a4c" stroke-width="2" stroke-dasharray="3 4" opacity=".6"') : ''); };
     R.point = (x, y, z, opt = {}) => {
@@ -289,17 +303,31 @@
     return G;
   }
 
+  /* Longueurs du pavé et unité, à écrire sous toute figure de pavé droit */
+  const longueurs = (L, P, H, unite = 'cm') => `<span class="g-x">AB = ${nb(L)} ${unite}</span> (longueur), <span class="g-y">AD = ${nb(P)} ${unite}</span> (profondeur), <span class="g-z">AE = ${nb(H)} ${unite}</span> (hauteur)`;
+  const legendePave = (L, P, H, unite = 'cm') => `<span class="g-donnees">Pavé droit ABCDEFGH : ${longueurs(L, P, H, unite)}.<br>Repère d’origine A, unité : 1 ${unite} sur chaque axe.</span>`;
+  /* Légende des cartes et du globe */
+  const legendeCarte = (pas = 15) => `<span class="g-donnees"><span class="g-x">━ équateur (latitude 0°)</span> · <span class="g-z">━ méridien de Greenwich (longitude 0°)</span>${pas ? ` · une ligne tous les ${pas}°` : ''}</span>`;
+  /* Pavé avec sommets et longueurs, dans une taille à peu près constante (ballons, dominos) */
+  const paveCote = (L, P, H, point) => {
+    const R = Pave({ L, P, H, u: Math.min(150 / (L + P * .354), 90 / (H + P * .354)), marge: 48, classe: 'g-cote' });
+    const svg = R.svg(R.aretes(COL.ink, 2.4) + R.cotes('cm', 16) + R.noms(17, { B: [3, 19] }) + (point ? R.point(...point, { r: 6 }) : ''));
+    return svg.replace('<svg ', `<svg width="${R.W.toFixed(0)}" height="${R.Ht.toFixed(0)}" `);
+  };
+
   /* Petites figures pour les dominos et le tri */
-  const miniPave = (p, nom) => {
-    const R = Pave({ L: 4, P: 3, H: 2, u: 20, marge: 12, classe: 'g-mini' });
-    return R.svg(R.aretes(COL.ink, 2.4) + R.chemin(...p, 2) + R.point(...p, { r: 5, nom }));
+  const miniPave = p => {
+    const R = Pave({ L: 4, P: 3, H: 2, u: 21, marge: 27, classe: 'g-mini' });
+    const [ax, ay] = R.X(0, 0, 0);
+    return R.svg(R.aretes(COL.ink, 2.2) + R.cotes('', 16) + R.chemin(...p, 2) + R.point(...p, { r: 6 })
+      + `<text x="${ax - 9}" y="${ay + 13}" font-family="Baloo 2" font-weight="800" font-size="16" fill="${COL.ink}" text-anchor="middle">A</text>`);
   };
   const miniCarte = (lat, lon) => {
     const R = Planis({ w: 180, h: 90 });
     return R.svg(R.fond() + R.terres('#8cc56b', 'none') + R.grille(30, { op: .35, ep: .8, epRef: 1.8 }) + R.point(lat, lon, { r: 5, ep: 2 }), 'g-mini-carte');
   };
 
-  MJ.Esp = { nb, v, c3, latTxt, lonTxt, geo, valeur, num, lire3, trou3, lireAngle, lireGeo, trouAngle, trouGeo, proche, memeLon, Pave, Planis, Globe, surTerre, enMer, miniPave, miniCarte, COL };
+  MJ.Esp = { nb, v, c3, latTxt, lonTxt, geo, valeur, num, lire3, trou3, lireAngle, lireGeo, trouAngle, trouGeo, proche, memeLon, Pave, Planis, Globe, surTerre, enMer, longueurs, legendePave, legendeCarte, paveCote, miniPave, miniCarte, COL };
 
   /* ================= Données du chapitre ================= */
   const C = {};
@@ -334,7 +362,8 @@
       const sl = cat.id[0] === 'N' ? 1 : -1, so = cat.id[1] === 'E' ? 1 : -1;
       const ville = villes.find(c => quart(c.lat, c.lon) === cat.id && !items.some(i => i.ville === c.nom));
       const gens = shuffle([0, 1, 0, 1]).slice(0, ville ? 2 : 3);
-      gens.forEach(g => { const lat = sl * rand(1, 15) * 5, lon = so * rand(1, 34) * 5; items.push({ cat: cat.id, lat, lon, html: GEN_TRI[g](lat, lon) }); });
+      /* sur une petite carte, le point reste bien à l'écart de l'équateur et de Greenwich */
+      gens.forEach(g => { const lat = sl * rand(g === 1 ? 4 : 1, g === 1 ? 14 : 15) * 5, lon = so * rand(g === 1 ? 5 : 1, g === 1 ? 32 : 34) * 5; items.push({ cat: cat.id, lat, lon, html: GEN_TRI[g](lat, lon) }); });
       if (ville) items.push({ cat: cat.id, lat: ville.lat, lon: ville.lon, ville: ville.nom, html: `<span class="g-carte-txt"><b>${ville.nom}</b><br>${geo(ville.lat, ville.lon)}</span>` });
     });
     return shuffle(items).slice(0, count);
@@ -342,11 +371,11 @@
   C.triExplain = it => `${it.ville ? it.ville + ' : ' : ''}${geo(it.lat, it.lon)}, c’est au ${it.lat > 0 ? 'nord' : 'sud'} de l’équateur et à l’${it.lon > 0 ? 'est' : 'ouest'} du méridien de Greenwich : hémisphères ${it.lat > 0 ? 'Nord' : 'Sud'} et ${it.lon > 0 ? 'Est' : 'Ouest'}.`;
   C.triTextes = {
     titre: 'Courrier distribué !', parfait: 'Aucune carte égarée, le facteur des globe-trotteurs te dit bravo !', reste: 'Cartes', unite: 'carte',
-    consigne: 'Glisse chaque carte postale dans la boîte de son quart de globe.', choisir: 'Choisis maintenant une boîte aux lettres.', rate: 'Pas cette boîte !', nomCible: 'Boîte'
+    consigne: 'Glisse chaque carte postale dans la boîte de son quart de globe.', legende: `Sur les cartes : ${legendeCarte(0)}`, choisir: 'Choisis maintenant une boîte aux lettres.', rate: 'Pas cette boîte !', nomCible: 'Boîte'
   };
 
   /* ---------- Dominos : un même point, plusieurs écritures ---------- */
-  /* Pavé ABCDEFGH de dimensions 4 × 3 × 2, origine A (comme dans le cours) */
+  /* Pavé ABCDEFGH de 4 cm × 3 cm × 2 cm, origine A : sa figure reste affichée pendant toute la partie */
   const POINTS = [
     { id: 'B', p: [4, 0, 0], txt: 'le sommet B' }, { id: 'C', p: [4, 3, 0], txt: 'le sommet C' }, { id: 'D', p: [0, 3, 0], txt: 'le sommet D' },
     { id: 'E', p: [0, 0, 2], txt: 'le sommet E' }, { id: 'F', p: [4, 0, 2], txt: 'le sommet F' }, { id: 'G', p: [4, 3, 2], txt: 'le sommet G' },
@@ -357,7 +386,7 @@
     return shuffle([
       { html: `<span class="g-dom">${c3(P.p)}</span>` },
       { html: `<span class="g-dom-txt">${P.txt}</span>` },
-      { html: miniPave(P.p, P.id), pic: true },
+      { html: miniPave(P.p), pic: true },
       { html: `<span class="g-dom-txt">${v('x')} = ${nb(P.p[0])}<br>${v('y')} = ${nb(P.p[1])}<br>${v('z')} = ${nb(P.p[2])}</span>` }
     ]);
   }
@@ -368,8 +397,27 @@
       { html: miniCarte(V.lat, V.lon), pic: true }
     ]);
   }
+  /* Cinq villes bien séparées sur la carte (New York et Montréal ne tombent pas dans la même partie) */
+  function villesEcartees(n) {
+    for (;;) {
+      const out = [];
+      for (const V of shuffle(C.villes)) if (out.length < n && out.every(W => Math.abs(V.lat - W.lat) >= 20 || Math.abs(V.lon - W.lon) >= 80)) out.push(V);
+      if (out.length === n) return out;
+    }
+  }
+  /* Les deux figures de référence du jeu : le pavé avec ses lettres et ses longueurs, la carte avec les villes de la partie */
+  function repereDominos(villes) {
+    const R = Planis({ w: 480, h: 240 });
+    const noms = villes.map(V => {
+      const droite = V.lon < 60;
+      return R.point(V.lat, V.lon, { r: 6 }) + `<text x="${R.X(V.lon) + (droite ? 10 : -10)}" y="${R.Y(V.lat) + 6}" font-family="Baloo 2" font-weight="800" font-size="19" fill="${COL.ink}" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="${droite ? 'start' : 'end'}">${V.nom}</text>`;
+    }).join('');
+    return `<figure>${paveCote(4, 3, 2)}<figcaption>Pavé droit, origine A, unité : 1 cm</figcaption></figure>`
+      + `<figure>${R.svg(R.carte({ pas: 30, pasEt: 30, taille: 12 }) + noms, 'g-repere-carte')}<figcaption>Les villes du jeu (une ligne tous les 30°)</figcaption></figure>`;
+  }
   C.dominos = function (nb_ = 8, intrus = 2) {
-    const villes = shuffle(C.villes).slice(0, 5).map(V => ({ cle: V.nom, W: () => ecrituresVille(V) }));
+    const choisies = villesEcartees(5);
+    const villes = choisies.map(V => ({ cle: V.nom, W: () => ecrituresVille(V) }));
     const points = shuffle(POINTS).slice(0, nb_ + 2 + intrus - villes.length).map(P => ({ cle: P.id, W: () => ecrituresPoint(P) }));
     const tous = shuffle([...villes, ...points]);
     const chaine = tous.slice(0, nb_ + 2), autres = tous.slice(nb_ + 2, nb_ + 2 + intrus);
@@ -377,10 +425,10 @@
     const dominos = [];
     for (let i = 0; i <= nb_; i++) dominos.push({ g: i === 0 ? W[0][0] : W[i][1], d: W[i + 1][0], vg: chaine[i].cle, vd: chaine[i + 1].cle });
     const pieges = autres.map(t => { const cible = pick(chaine.slice(2)); return { g: t.W()[0], d: cible.W()[0], vg: t.cle, vd: cible.cle, intrus: true }; });
-    return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: nb_ };
+    return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: nb_, repere: repereDominos(choisies) };
   };
   C.dominosTextes = {
-    consigne: 'Accroche au bout le domino dont la moitié gauche désigne le même point (ou la même ville) que la moitié qui l’attend. Pavé ABCDEFGH : 4 × 3 × 2, origine A.',
+    consigne: 'Accroche au bout le domino dont la moitié gauche désigne le même point (ou la même ville) que la moitié qui l’attend. Aide-toi des deux figures.',
     faux: 'Ces deux moitiés ne désignent pas le même point : vérifie l’ordre abscisse, ordonnée, altitude, ou Nord/Sud et Est/Ouest.'
   };
 
@@ -391,16 +439,18 @@
     return shuffle(out);
   };
   const cc = p => `<span class="g-bul3">${c3(p)}</span>`;
+  /* Toute question sur un pavé montre sa figure : lettres, longueurs, point cherché en orange */
+  const questionPave = (L, P, H, p, txt) => `<span class="g-q-pave">${paveCote(L, P, H, p)}<span>${txt}<br><small>Origine A, unité : 1 cm</small></span></span>`;
   const QB = [
     () => { // sommet d'un pavé
-      const L = rand(2, 6), P = rand(2, 5), H = rand(2, 5);
+      const L = pick([4, 5, 6]), [P, H] = shuffle([2, 3, 4, 5].filter(x => x !== L));   // trois longueurs différentes : l'ordre compte
       const [n, p] = pick([['G', [L, P, H]], ['F', [L, 0, H]], ['C', [L, P, 0]], ['H', [0, P, H]]]);
-      return { q: `Pavé ${L} × ${P} × ${H}, origine A<br><small>coordonnées de ${n} ?</small>`, why: `${n}${c3(p)} : on avance de ${p[0]}, on s’enfonce de ${p[1]} et on monte de ${p[2]}.`, choices: choix(cc(p), [cc([p[1], p[0], p[2]]), cc([p[0], p[2], p[1]]), cc([L, P, H].map((x, i) => (p[i] ? 0 : x))), cc([p[2], p[1], p[0]])]) };
+      return { q: questionPave(L, P, H, p, `Coordonnées de ${n}\u00a0?`), why: `${n}${c3(p)} : on avance de ${p[0]}, on s’enfonce de ${p[1]} et on monte de ${p[2]}.`, choices: choix(cc(p), [cc([p[1], p[0], p[2]]), cc([p[0], p[2], p[1]]), cc([L, P, H].map((x, i) => (p[i] ? 0 : x))), cc([p[2], p[1], p[0]])]) };
     },
     () => { // centre du pavé
-      const L = pick([2, 4, 6, 8]), P = pick([2, 4, 6]), H = pick([2, 4, 6]);
+      const L = pick([6, 8]), P = pick([2, 4]), H = pick([2, 4, 6, 8].filter(x => x !== L && x !== P));   // le centre ne tombe pas sur un sommet du dessin
       const p = [L / 2, P / 2, H / 2];
-      return { q: `Pavé ${L} × ${P} × ${H}, origine A<br><small>coordonnées du centre ?</small>`, why: `Chaque coordonnée du centre est la moitié de la dimension : ${c3(p)}.`, choices: choix(cc(p), [cc([L, P, H]), cc([L / 2, P / 2, 0]), cc([P / 2, L / 2, H / 2]), cc([L / 2, P / 2, H])]) };
+      return { q: questionPave(L, P, H, p, 'Coordonnées du centre\u00a0?'), why: `Chaque coordonnée du centre est la moitié de la dimension : ${c3(p)}.`, choices: choix(cc(p), [cc([L, P, H]), cc([L / 2, P / 2, 0]), cc([P / 2, L / 2, H / 2]), cc([L / 2, P / 2, H])]) };
     },
     () => { // lire une coordonnée
       const p = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);

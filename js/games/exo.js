@@ -58,7 +58,17 @@
           h('p', { class: 'q-aide' }, q.etiquettes ? 'Glisse une étiquette sur un trou, touche-la, ou tape ta réponse.' : (q.aide || content.aideSaisie || 'Tape ta réponse : fraction (3/4), décimal (0,75) ou pourcentage, selon ce qu’on demande.')),
           retour,
           h('div', { class: 'row' }, btn)));
-        setTimeout(() => (q.etiquettes ? null : champs[0].focus()), 30);
+        setTimeout(() => {
+          /* La figure doit rester visible : on donne le curseur au premier trou sans faire défiler la page,
+             et si la carte dépasse de l'écran, on la cale en haut (sa figure est au début). */
+          if (!q.etiquettes) champs[0].focus({ preventScroll: true });
+          const carte = zone.querySelector('.q-carte');
+          if (carte && carte.querySelector('.q-corps svg') && carte.getBoundingClientRect().bottom > window.innerHeight) {
+            const entete = document.querySelector('header');
+            carte.style.scrollMarginTop = `${(entete ? entete.offsetHeight : 0) + 8}px`;
+            carte.scrollIntoView({ block: 'start' });
+          }
+        }, 30);
 
         function valider() {
           const vals = champs.map(c => c.value.trim());

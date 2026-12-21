@@ -1,0 +1,161 @@
+/* Univers « L’Usine des robots » (3e · chapitre 5 Calcul littéral : distributivité simple et double) */
+body[data-theme="robots"] {
+  --t-bg: #e4f4fb;
+  --t-bg2: #fff4dc;
+  --t-accent: #e8590c;
+  --t-accent-ink: #fff;
+  --t-accent2: #3fb8af;
+  --t-card: #fbfdff;
+  --t-title: #1e2a44;
+}
+body[data-theme="robots"] .game-card,
+body[data-theme="robots"] .stage { border: 3px solid #1e2a44; }
+body[data-theme="robots"] .btn { background: #e8590c; }
+body[data-theme="robots"] .btn.ghost { background: #fbfdff; color: #1e2a44; box-shadow: 0 5px 0 #1e2a4433; }
+body[data-theme="robots"] .chap-hero { background: #9fd8f2; }
+body[data-theme="robots"] .chap-hero .overlay { background: #1e2a44c4; border-radius: 0 0 24px 0; }
+body[data-theme="robots"] .chap-hero .overlay h1 { color: #ffd84a; text-shadow: 0 3px 0 #1e2a44; }
+body[data-theme="robots"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1e2a44; }
+body[data-theme="robots"] .carnet-livre { background: #fbfdff; border-color: #1e2a44; }
+body[data-theme="robots"] .carnet-tabs button[aria-selected="true"] { background: #fbfdff; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(1) { --tab: #e8590c; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(2) { --tab: #1d6fa3; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(3) { --tab: #2b9a8f; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(4) { --tab: #b7791f; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(5) { --tab: #7048e8; }
+body[data-theme="robots"] .etiquette { background: #ffd84a; }
+body[data-theme="robots"] .exo-board { background: linear-gradient(#e4f4fb, #fff4dc); }
+body[data-theme="robots"] .carnet-card-img { transform: rotate(-6deg); }
+
+/* Animations de la scène */
+.ro-tourne { animation: ro-tourne 14s linear infinite; }
+.ro-tourne-inv { animation: ro-tourne 10s linear infinite reverse; }
+@keyframes ro-tourne { to { transform: rotate(360deg); } }
+.ro-led { animation: ro-led 1s steps(2) infinite; }
+@keyframes ro-led { 50% { opacity: .2; } }
+.ro-fleches { stroke-dasharray: 8 6; animation: ro-fleches 1.2s linear infinite; }
+@keyframes ro-fleches { to { stroke-dashoffset: -28; } }
+.ro-balance { animation: ro-balance 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.ro-b2 { animation-delay: -1.4s; }
+@keyframes ro-balance { 50% { transform: rotate(-4deg); } }
+.ro-roule { animation: ro-roule 7s ease-in-out infinite alternate; }
+@keyframes ro-roule { to { transform: translateX(-60px); } }
+.ro-defile { animation: ro-defile 9s ease-in-out infinite alternate; }
+@keyframes ro-defile { to { transform: translateX(60px); } }
+@media (prefers-reduced-motion: reduce) { .ro-tourne, .ro-tourne-inv, .ro-led, .ro-fleches, .ro-balance, .ro-roule, .ro-defile, .ro-plan.ro-flash { animation: none; } }
+
+/* Lettres dans les dessins SVG (italique arrondi, pour ne pas confondre x et ×) */
+.ro-var-svg { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
+
+/* Rectangle des aires */
+.ro-aire { display: block; width: 100%; max-width: 320px; height: auto; margin: 6px auto; overflow: visible; }
+.ro-aire-txt, .ro-aire-lab { font-family: var(--font-title); font-weight: 800; font-size: 22px; fill: #1e2a44; }
+.ro-aire-lab { fill: #e8590c; }
+.ro-aire-carnet { max-width: 260px; }
+.ro-aire-q { max-width: 300px; }
+.ro-cote { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.ro-cote > svg { flex: 0 1 240px; margin: 0; }
+.ro-cote > div { flex: 1 1 240px; }
+
+/* Dominos */
+body[data-theme="robots"] .dom-board { background: linear-gradient(#e4f4fb, #fff4dc 70%); }
+body[data-theme="robots"] .dom-half { color: #1e2a44; }
+.ro-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.82rem, 1.75vw, 1.05rem); line-height: 1.1; color: #e8590c; text-align: center; }
+.ro-dom-txt { font-size: clamp(.72rem, 1.5vw, .9rem); color: #1d6fa3; }
+
+/* Tri : les pièces vont dans les robots-bacs */
+body[data-theme="robots"] .tri-board { background: linear-gradient(#e4f4fb 0 55%, #c9d6e2 55%); }
+body[data-theme="robots"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="robots"] .tri-coin { width: 170px; min-height: 64px; height: auto; border-radius: 10px; background: #fbfdff; border: 3px solid #1e2a44; box-shadow: 0 5px 0 #0003; padding: 6px; display: grid; place-items: center; }
+body[data-theme="robots"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.ro-piece { font-family: var(--font-title); font-weight: 800; font-size: clamp(.95rem, 2vw, 1.15rem); color: #1e2a44; text-align: center; line-height: 1.1; }
+.ro-bac { position: relative; width: 100%; max-width: 190px; margin: 0 auto; transition: transform .2s; }
+.ro-bac svg { width: 100%; height: auto; display: block; }
+.ro-ecran { position: absolute; left: 50%; top: 39%; transform: translate(-50%, -50%); font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 1.8vw, 1.1rem); color: #7ff0d8; white-space: nowrap; }
+body[data-theme="robots"] .tri-chest.over .ro-bac { transform: translateY(-6px) scale(1.04); }
+body[data-theme="robots"] .tri-chest .count, body[data-theme="robots"] .tri-chest .hint { color: #1e2a44; }
+
+/* Bulles d'huile */
+body[data-theme="robots"] .bul-question { background: #1e2a44; border-color: #1e2a44; color: #7ff0d8; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="robots"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #fff6d6 11%, #ffe39a 70%, #f6b24a); border: 3px solid #1e2a44; color: #1e2a44; font-size: .95rem; }
+body[data-theme="robots"] .bul-bubble .m-expr { white-space: nowrap; }
+body[data-theme="robots"] .bul-ball { width: 16px; height: 16px; background: #f6b24a; border: 3px solid #1e2a44; }
+
+/* Mini-jeux de l'usine : commun */
+body[data-theme="robots"] .ro-stage { background: linear-gradient(#e4f4fb, #fff4dc); }
+.ro-panneau-q { display: grid; justify-items: center; gap: 2px; margin: 0 auto; background: #1e2a44; border: 4px solid #1e2a44; border-radius: 12px; padding: 8px 22px; color: #fff; box-shadow: 0 6px 0 #1e2a4433; text-align: center; max-width: 100%; }
+.ro-panneau-q small { font-weight: 800; color: #7ff0d8; }
+.ro-panneau-q strong { font-family: var(--font-title); font-size: clamp(1.2rem, 3.2vw, 1.8rem); line-height: 1.15; color: #ffd84a; }
+body[data-theme="robots"] .fo-rep { border-color: #1e2a44; color: #1e2a44; box-shadow: 0 5px 0 #1e2a4433; }
+body[data-theme="robots"] .fo-rep:hover { background: #fff6d6; }
+.ro-atelier { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.ro-robot-cote { width: clamp(60px, 10vw, 96px); height: auto; }
+.ro-saute { animation: ro-saute .5s 2; }
+@keyframes ro-saute { 50% { transform: translateY(-14px); } }
+.ro-suite { display: grid; gap: 10px; justify-items: center; }
+.ro-q { margin: 0; font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.3rem); text-align: center; }
+.ro-ligne { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px; background: #fff; border: 3px solid #1e2a44; border-radius: 14px; padding: 10px 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 4vw, 2.2rem); color: #1e2a44; }
+.ro-par { color: #1d6fa3; }
+
+/* Le robot inverseur */
+.ro-signe-par { min-width: 1ch; text-align: center; }
+.ro-signe-par.ro-moins { color: #e8590c; }
+.ro-signe { min-width: 46px; min-height: 46px; border: 3px solid #1e2a44; border-radius: 50%; background: #fff6d6; font: inherit; font-size: .9em; line-height: 1; color: #1e2a44; cursor: pointer; box-shadow: 0 4px 0 #1e2a4433; touch-action: manipulation; transition: transform .25s; }
+.ro-signe:hover { background: #ffe39a; }
+.ro-signe.ro-cache { opacity: .45; border-style: dashed; }
+.ro-signe.ro-change { transform: rotate(180deg); background: #7ff0d8; }
+.ro-signe.ro-ok { background: #bff0cf; border-color: #1b8a4c; transform: none; opacity: 1; }
+.ro-signe.ro-ko { background: #ffc9cb; border-color: #c23a2b; transform: none; opacity: 1; }
+.ro-terme { white-space: nowrap; }
+
+/* Le bras distributeur */
+.ro-bras { width: clamp(100px, 18vw, 170px); height: auto; transition: transform .4s; }
+.ro-bras.ro-bras-2 { transform: translateX(16px) rotate(-4deg); }
+.ro-k { background: #e8590c; color: #fff; border-radius: 10px; padding: 0 8px; margin-right: 2px; }
+.ro-t { border-bottom: 4px solid transparent; padding: 0 2px; transition: background .2s; white-space: nowrap; }
+.ro-t.ro-vise { background: #ffe39a; border-bottom-color: #e8590c; border-radius: 6px; }
+.ro-t.ro-fait { background: #bff0cf; border-radius: 6px; }
+.ro-t.ro-rate { background: #ffc9cb; border-radius: 6px; }
+.ro-assemble { margin-top: 8px; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 3.4vw, 1.8rem); color: #2b9a8f; }
+
+/* Les panneaux solaires */
+.ro-toit { flex: 0 1 360px; min-width: 240px; }
+.ro-aire-jeu { max-width: 360px; }
+.ro-case { cursor: pointer; }
+.ro-case rect { transition: fill .3s; }
+.ro-case:hover rect, .ro-case.drop-over rect { fill: #fff6d6; }
+.ro-case.ro-sel rect { stroke: #e8590c; stroke-width: 6; }
+.ro-case.ro-on rect { fill: #1d6fa3; }
+.ro-case.ro-on text { fill: #fff; }
+.ro-case.ro-corrige rect { fill: #ffc9cb; }
+.ro-banque { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ro-banque.off { opacity: .4; pointer-events: none; }
+.ro-etiq { font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; min-width: 56px; text-align: center; }
+
+/* La chaîne de montage */
+.ro-chaine { display: grid; gap: 14px; min-height: 420px; align-content: start; padding: 16px; }
+.ro-plan-ligne { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.ro-chaine-img { width: clamp(140px, 24vw, 230px); height: auto; }
+.ro-plan { display: grid; justify-items: center; background: #1e2a44; border: 4px solid #1e2a44; border-radius: 14px; padding: 6px 20px; box-shadow: 0 6px 0 #1e2a4433; }
+.ro-plan small { color: #7ff0d8; font-weight: 800; }
+.ro-plan strong { font-family: var(--font-title); font-size: clamp(1.3rem, 3.4vw, 1.9rem); color: #ffd84a; }
+.ro-plan.ro-flash { animation: ro-flash .7s; }
+@keyframes ro-flash { 30% { transform: scale(1.1); } }
+.ro-piste { position: relative; height: 190px; overflow: hidden; }
+.ro-tapis { position: absolute; left: 0; right: 0; bottom: 14px; height: 34px; border: 4px solid #1e2a44; border-radius: 20px; background: repeating-linear-gradient(90deg, #9aa8bd 0 22px, #6f7d93 22px 26px); }
+.ro-caisse { position: absolute; left: 0; bottom: 48px; min-width: 150px; height: 110px; padding: 6px 10px; display: grid; place-items: center; border: 4px solid #1e2a44; border-radius: 10px; background: #f6b24a; background-image: linear-gradient(#0000 14%, #1e2a4422 14% 17%, #0000 17% 83%, #1e2a4422 83% 86%, #0000 86%); cursor: pointer; box-shadow: 0 6px 0 #1e2a4433; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.4vw, 1.25rem); color: #1e2a44; touch-action: manipulation; user-select: none; white-space: nowrap; }
+.ro-caisse.ro-ok { background: #bff0cf; border-color: #1b8a4c; }
+.ro-caisse.ro-ko { background: #ffc9cb; border-color: #c23a2b; }
+
+/* Le robot démonstrateur */
+.ro-ecran-demo { display: grid; justify-items: center; gap: 4px; background: #1e2a44; border: 5px solid #9aa8bd; border-radius: 16px; padding: 12px 22px; box-shadow: 0 6px 0 #1e2a4433; }
+.ro-ecran-demo small { color: #7ff0d8; font-weight: 800; }
+.ro-ecran-demo strong { font-family: var(--font-title); font-size: clamp(1.25rem, 3.4vw, 1.9rem); color: #ffd84a; text-align: center; }
+.ro-ampoule { width: clamp(54px, 9vw, 84px); height: auto; filter: grayscale(1) brightness(.9); transition: filter .4s; }
+.ro-ampoule.ro-allume { filter: none; animation: ro-saute .5s 2; }
+.ro-preuves { flex-direction: column; align-items: stretch; }
+.ro-preuves .fo-rep { font-size: clamp(.95rem, 2.2vw, 1.15rem); text-align: left; min-height: 52px; }
+.fo-rep.ro-choisi { background: #ffe39a; }
+
+/* Les lettres en italique (MJ.Lit) gardent la police du texte autour */
+body[data-theme="robots"] .m-expr { font: inherit; color: inherit; line-height: inherit; }

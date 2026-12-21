@@ -23,6 +23,8 @@ Double-cliquer sur `index.html`, ou le publier tel quel sur GitHub Pages.
 
 - `js/content/5e-ch08-aires.js` : `MJ.Aire`, pour les longueurs et les aires : lecture des réponses tapées (31,4 = 31.4 cm ; valeur exacte 10π = 10 pi = π × 10 ; 350 dm² ; 2,4 ha ; une unité de longueur est refusée quand on attend une aire), trous « valeur exacte » et « valeur approchée » (π ≈ 3,14 ou arrondi), formules (b × h ÷ 2 = b*h/2) et figures cotées en SVG (`MJ.Aire.fig` : rectangle, carré, triangle avec hauteur, triangle rectangle, parallélogramme, disque, polygone, figures composées). À réutiliser pour « Aires et périmètres » (6e) et « Calculer des volumes » (5e).
 
+- `js/content/3e-ch03-fonctions.js` : `MJ.Fn`, pour « Fonctions : image et antécédent » (3e, chapitre 3, univers « L’Atelier des Inventeurs », `js/art/inventeurs.js`, images dans `img/inventeurs/`) : lettres en italique (`MJ.Fn.v('x')`), images et antécédents tapés (−3 = -3 ; « 2 et −2 », « aucun »), formules (via `MJ.Lit`), tableaux de valeurs et courbes lisses sans dépassement (`MJ.Fn.graphe`). Mini-jeux : transfo, loupe, cadrans, oscillo, devis, avec `atelier-outils.js`.
+
 - `js/calculatrice.js` : la calculatrice scientifique (bouton flottant en bas à droite) : + − × ÷, parenthèses, x², x³, puissance, racine carrée, sin/cos/tan en degrés et leurs inverses, π, ×10ⁿ, Ans, fractions exactes avec la touche S⇔D, et un lien vers l’émulateur ClassWiz de Casio (nouvel onglet). Elle n’apparaît que sur les chapitres marqués `calculatrice: true` dans `js/data.js`, et se cache d’elle-même dans tout jeu qui affiche un chrono (⏱). Un jeu peut forcer son choix avec `calculatrice: true` ou `calculatrice: false`.
 
 Les consignes de David pour tous les chapitres sont dans `plan/consignes-david.md`.

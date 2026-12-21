@@ -1,4 +1,4 @@
-/* Contenu du chapitre 5 de 3e « Calcul littéral : distributivité simple et double » (univers « L’Usine des robots »).
+/* Contenu du chapitre 5 de 3e « Calcul littéral : distributivité simple et double » (univers « Le Récif de la pieuvre »).
    Source : « [cours]Calcul litteral distributivite simple et double » (Drive, 3e, chapitre 5), 5 parties :
    I. Réduire, II. Opposé et suppression de parenthèses, III. Simple distributivité, IV. Double distributivité,
    V. Prouver avec le calcul littéral.
@@ -13,7 +13,7 @@
   const { nb } = MJ.Aff;
 
   /* Lettres des formules en italique (x ≠ ×) : même mise en forme que le calcul littéral de 5e */
-  if (MJ.Lit.themesItalique && !MJ.Lit.themesItalique.includes('robots')) MJ.Lit.themesItalique.push('robots');
+  if (MJ.Lit.themesItalique && !MJ.Lit.themesItalique.includes('ocean')) MJ.Lit.themesItalique.push('ocean');
 
   /* ================= Écriture des expressions ================= */
   /* Un terme : coefficient et partie littérale ('x²', 'x', '') : 1x -> x, −1x² -> −x² */
@@ -44,10 +44,10 @@
   /* ================= Rectangle des aires =================
      aire({ haut: ['a', 'b'], gauche: ['c', 'd'], cases: [['ac', 'ad'], ['bc', 'bd']], vides?: true })
      haut : longueurs des colonnes ; gauche : longueurs des lignes ; cases[ligne][colonne] : le texte de chaque petit rectangle.
-     Avec « cible: true », chaque case porte data-i="ligne-colonne" et la classe ro-case (pour la remplir dans un jeu). */
+     Avec « cible: true », chaque case porte data-i="ligne-colonne" et la classe oc-case (pour la remplir dans un jeu). */
   /* Texte d'une case ou d'une cote du rectangle : lettres en italique (tspan, car <em> n'existe pas en SVG) */
-  const svgTxt = t => (/<em>/.test(t) ? t.replace(/<em>(.*?)<\/em>/g, '<tspan class="ro-var-svg">$1</tspan>') : String(t).replace(/[a-dkx]/g, l => `<tspan class="ro-var-svg">${l}</tspan>`));
-  function aire({ haut, gauche, cases, cible = false, classe = 'ro-aire', larg = null }) {
+  const svgTxt = t => (/<em>/.test(t) ? t.replace(/<em>(.*?)<\/em>/g, '<tspan class="oc-var-svg">$1</tspan>') : String(t).replace(/[a-dkx]/g, l => `<tspan class="oc-var-svg">${l}</tspan>`));
+  function aire({ haut, gauche, cases, cible = false, classe = 'oc-aire', larg = null }) {
     const W0 = 46, H0 = 36;
     const lw = larg || haut.map((_, i) => (i === 0 ? 150 : 100));
     const lh = gauche.map((_, i) => (i === 0 ? 90 : 64));
@@ -58,13 +58,13 @@
       let x = W0;
       haut.forEach((t, ci) => {
         const w = lw[ci], hh = lh[li], txt = cases && cases[li] ? cases[li][ci] : '';
-        s += `<g${cible ? ` class="ro-case" data-i="${li}-${ci}" tabindex="0" role="button" aria-label="Case ${li + 1}, ${ci + 1}"` : ''}>
+        s += `<g${cible ? ` class="oc-case" data-i="${li}-${ci}" tabindex="0" role="button" aria-label="Case ${li + 1}, ${ci + 1}"` : ''}>
           <rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${COUL[(li * 2 + ci) % 4]}" stroke="#1e2a44" stroke-width="3"/>
-          <text x="${x + w / 2}" y="${y + hh / 2 + 7}" text-anchor="middle" class="ro-aire-txt">${svgTxt(txt || '')}</text></g>`;
-        if (li === 0) s += `<text x="${x + w / 2}" y="${H0 - 12}" text-anchor="middle" class="ro-aire-lab">${svgTxt(t)}</text>`;
+          <text x="${x + w / 2}" y="${y + hh / 2 + 7}" text-anchor="middle" class="oc-aire-txt">${svgTxt(txt || '')}</text></g>`;
+        if (li === 0) s += `<text x="${x + w / 2}" y="${H0 - 12}" text-anchor="middle" class="oc-aire-lab">${svgTxt(t)}</text>`;
         x += w;
       });
-      s += `<text x="${W0 - 10}" y="${y + lh[li] / 2 + 7}" text-anchor="end" class="ro-aire-lab">${svgTxt(g)}</text>`;
+      s += `<text x="${W0 - 10}" y="${y + lh[li] / 2 + 7}" text-anchor="end" class="oc-aire-lab">${svgTxt(g)}</text>`;
       y += lh[li];
     });
     return `<svg class="${classe}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rectangle découpé en petits rectangles">${s}</svg>`;
@@ -97,7 +97,7 @@
 
   const C = {};
 
-  /* ================= Glisser-déposer : chaque pièce dans le robot de sa forme réduite ================= */
+  /* ================= Glisser-déposer : chaque perle dans le coquillage de sa forme réduite ================= */
   C.triCategories = [
     { id: 'a', label: 'x² + 5x + 6', hint: 'la forme développée réduite' },
     { id: 'b', label: '5x + 6', hint: 'la forme développée réduite' },
@@ -110,7 +110,7 @@
   };
   C.triItems = function (count = 12) {
     const items = [];
-    Object.keys(ITEMS_TRI).forEach(cat => shuffle(ITEMS_TRI[cat]).slice(0, 4).forEach(t => items.push({ cat, t, html: `<span class="ro-piece">${t}</span>` })));
+    Object.keys(ITEMS_TRI).forEach(cat => shuffle(ITEMS_TRI[cat]).slice(0, 4).forEach(t => items.push({ cat, t, html: `<span class="oc-piece">${t}</span>` })));
     return shuffle(items).slice(0, count);
   };
   C.triExplain = it => ({
@@ -119,8 +119,8 @@
     c: `${it.t} = 6x² : on multiplie les nombres entre eux et x × x = x².`
   })[it.cat];
   C.triTextes = {
-    titre: 'Pièces triées !', parfait: 'Aucune erreur : la chaîne de montage tourne à plein régime !', reste: 'Pièces', unite: 'pièce',
-    consigne: 'Glisse chaque pièce dans le robot qui porte la même expression, une fois développée et réduite.', choisir: 'Choisis maintenant un robot.', rate: 'Pas ce robot !', nomCible: 'Robot'
+    titre: 'Perles rangées !', parfait: 'Aucune erreur : Octavie la pieuvre applaudit avec ses huit bras !', reste: 'Perles', unite: 'perle',
+    consigne: 'Glisse chaque perle dans le coquillage qui porte la même expression, une fois développée et réduite.', choisir: 'Choisis maintenant un coquillage.', rate: 'Pas ce coquillage !', nomCible: 'Coquillage'
   };
 
   /* ================= Dominos : une même expression, plusieurs écritures ================= */
@@ -142,7 +142,7 @@
     ['−(x² − 4x + 1)', '−x² + 4x − 1', '4x − x² − 1'],
     ['(x + 5)(x − 2)', 'x² + 3x − 10', 'x² − 2x + 5x − 10']
   ];
-  const dom = t => ({ html: `<span class="ro-dom${/[a-zé]{4}/i.test(t) ? ' ro-dom-txt' : ''}">${t}</span>` });
+  const dom = t => ({ html: `<span class="oc-dom${/[a-zé]{4}/i.test(t) ? ' oc-dom-txt' : ''}">${t}</span>` });
   C.dominos = function (nb_ = 8, intrus = 2) {
     const idx = shuffle(FAMILLES.map((_, i) => i));
     const chaine = idx.slice(0, nb_ + 2), autres = idx.slice(nb_ + 2, nb_ + 2 + intrus);
@@ -205,8 +205,8 @@
   let sacQB = [];
   C.bubbleQuestion = function () { if (!sacQB.length) sacQB = shuffle(QB); return sacQB.pop()(); };
   C.bullesTextes = {
-    titre: 'Les bulles d’huile', intro: 'Une expression s’affiche en haut. Vise avec la burette la bulle qui porte le bon résultat avant qu’elle s’envole.',
-    feu: '🛢️ Huiler les rouages !', perdu: 'Les rouages sont grippés !', fini: 'Fin de l’entretien !'
+    titre: 'Les bulles du plongeur', intro: 'Une expression s’affiche en haut. Vise la bulle qui porte le bon résultat avant qu’elle remonte à la surface.',
+    feu: '🫧 Plonger !', perdu: 'Plus d’air dans la bouteille !', fini: 'Retour à la surface !'
   };
 
   MJ.CONTENT = MJ.CONTENT || {};

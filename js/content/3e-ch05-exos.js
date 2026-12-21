@@ -175,7 +175,7 @@
         pourquoi: `${fac(D.k, 'x')} × ${bin(D.a, 0)} + ${fac(D.k, 'x')} × ${pn(D.b)} = ${D.rep}.`, aide: AIDE_DEV, taille: 9 }; },
     () => {
       const k = rand(2, 9), b = rand(2, 9);
-      return { consigne: 'Le rectangle des aires.', html: `${MJ.Dist.aire({ haut: ['x', String(b)], gauche: [String(k)], cases: [['?', '?']], classe: 'ro-aire ro-aire-q' })}
+      return { consigne: 'Le rectangle des aires.', html: `${MJ.Dist.aire({ haut: ['x', String(b)], gauche: [String(k)], cases: [['?', '?']], classe: 'oc-aire oc-aire-q' })}
           Aires des deux petits rectangles : {0} et {1}<br>Donc ${k}(x + ${b}) = {2}`,
         trous: [R(`${k}x`), num(k * b), R(`${k}x + ${k * b}`)], pourquoi: `${k} × x = ${k}x et ${k} × ${b} = ${k * b} : ${k}(x + ${b}) = ${k}x + ${k * b}.`, aide: AIDE_DEV, taille: 7 };
     },
@@ -232,7 +232,7 @@
     },
     () => {
       const a = rand(2, 6), b = rand(2, 6);
-      return { consigne: 'Le rectangle des aires : complète les aires des petits rectangles.', html: `${MJ.Dist.aire({ haut: ['x', String(b)], gauche: ['x', String(a)], cases: [['x²', '?'], ['?', '?']], classe: 'ro-aire ro-aire-q' })}
+      return { consigne: 'Le rectangle des aires : complète les aires des petits rectangles.', html: `${MJ.Dist.aire({ haut: ['x', String(b)], gauche: ['x', String(a)], cases: [['x²', '?'], ['?', '?']], classe: 'oc-aire oc-aire-q' })}
           En haut à droite : {0} ; en bas à gauche : {1} ; en bas à droite : {2}<br>(x + ${a})(x + ${b}) = {3}`,
         trous: [R(`${b}x`), R(`${a}x`), num(a * b), R(poly(1, a + b, a * b))], pourquoi: `x × ${b} = ${b}x, ${a} × x = ${a}x, ${a} × ${b} = ${a * b} : l’aire totale est x² + ${b}x + ${a}x + ${a * b} = ${poly(1, a + b, a * b)}.`, aide: AIDE_DEV, taille: 6 };
     },
@@ -286,7 +286,7 @@
     }),
     () => {
       const x = pick([1, 2, 3]), a = pick([1, 2, 3]);
-      return { consigne: 'Teste l’affirmation.', html: `Le robot affirme : « (x + ${a})² = x² + ${a * a} pour tout x. »<br>Pour x = ${x} : (x + ${a})² = {0} et x² + ${a * a} = {1}.<br>L’affirmation est {2}.`,
+      return { consigne: 'Teste l’affirmation.', html: `La tortue affirme : « (x + ${a})² = x² + ${a * a} pour tout x. »<br>Pour x = ${x} : (x + ${a})² = {0} et x² + ${a * a} = {1}.<br>L’affirmation est {2}.`,
         trous: [num((x + a) ** 2), num(x * x + a * a), vraiFaux(false)], etiquettes: ['vraie', 'fausse'],
         pourquoi: `${(x + a) ** 2} ≠ ${x * x + a * a} : x = ${x} est un contre-exemple. En fait (x + ${a})² = x² + ${2 * a}x + ${a * a}.`, taille: 5 };
     },

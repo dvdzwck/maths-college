@@ -1,7 +1,7 @@
-/* Mini-jeu « Le bras distributeur » (3e · distributivité, partie III : simple distributivité).
-   Le bras robotisé tient le facteur k et doit le distribuer sur chaque terme de la parenthèse :
+/* Mini-jeu « Les bras de la pieuvre » (3e · distributivité, partie III : simple distributivité).
+   La pieuvre Octavie tient le facteur k et doit le distribuer avec ses bras sur chaque terme de la parenthèse :
    pour chaque terme, choisis le produit k × terme (attention aux signes et à x × x = x²).
-   Le bras assemble ensuite la forme développée. Jeu de réflexion : 8 questions, sans limite de temps. */
+   La pieuvre assemble ensuite la forme développée. Jeu de réflexion : 8 questions, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle, sound } = MJ.U;
   const { corps, somme, fac } = MJ.Dist;
@@ -25,11 +25,11 @@
 
   function mount(root, { art, scoreId, backHref }) {
     let n = 0;
-    return MJ.Robots.jeu(root, {
+    return MJ.Ocean.jeu(root, {
       serie: 8,   // jeu de réflexion : 8 questions sans chrono
-      scoreId, backHref, classe: 'ro-distributeur', titre: 'Le bras distributeur', bouton: '🦾 Activer le bras',
+      scoreId, backHref, classe: 'oc-pieuvre', titre: 'Les bras de la pieuvre', bouton: '🐙 Réveiller Octavie',
       consigne: 'Choisis le produit du facteur par chaque terme de la parenthèse.', unite: ['produit développé', 'produits développés'],
-      regles: ['Le bras robotisé tient le facteur placé devant la parenthèse. Il doit le <strong>distribuer</strong> sur chaque terme : k(a + b) = ka + kb.',
+      regles: ['Octavie la pieuvre tient le facteur placé devant la parenthèse. Il doit le <strong>distribuer</strong> sur chaque terme : k(a + b) = ka + kb.',
         'Pour chaque terme, choisis le bon produit. Attention aux signes (−4 × (−3) = +12) et à x × x = x².'],
       tour(api) {
         const E = epreuve(n++);
@@ -38,15 +38,15 @@
         const resultat = somme(produits);
         let i = 0;
 
-        const kEl = h('span', { class: 'ro-k' }, fac(E.k[0], E.k[1]));
-        const termes = E.dedans.map((t, j) => h('span', { class: 'ro-t' }, j === 0 ? terme(t) : (t[0] < 0 ? '− ' : '+ ') + corps(t[0], t[1])));
-        const ligne = h('div', { class: 'ro-ligne' }, kEl, h('span', { class: 'ro-par' }, '('), ...termes.flatMap((t, j) => (j ? [' ', t] : [t])), h('span', { class: 'ro-par' }, ')'));
-        const assemble = h('div', { class: 'ro-assemble', 'aria-live': 'polite' }, '= …');
-        const zone = h('div', { class: 'ro-suite' });
-        const bras = h('img', { class: 'ro-bras', src: art.img.robotPince, alt: '' });
+        const kEl = h('span', { class: 'oc-k' }, fac(E.k[0], E.k[1]));
+        const termes = E.dedans.map((t, j) => h('span', { class: 'oc-t' }, j === 0 ? terme(t) : (t[0] < 0 ? '− ' : '+ ') + corps(t[0], t[1])));
+        const ligne = h('div', { class: 'oc-ligne' }, kEl, h('span', { class: 'oc-par' }, '('), ...termes.flatMap((t, j) => (j ? [' ', t] : [t])), h('span', { class: 'oc-par' }, ')'));
+        const assemble = h('div', { class: 'oc-assemble', 'aria-live': 'polite' }, '= …');
+        const zone = h('div', { class: 'oc-suite' });
+        const bras = h('img', { class: 'oc-bras', src: art.img.pieuvre, alt: '' });
 
         const etape = () => {
-          termes.forEach((t, j) => t.classList.toggle('ro-vise', j === i));
+          termes.forEach((t, j) => t.classList.toggle('oc-vise', j === i));
           const bon = produits[i], [c, p] = E.dedans[i];
           const faux = [
             [-bon[0], bon[1]],                                   // erreur de signe
@@ -56,35 +56,35 @@
             [bon[0], part(deg(bon[1]) + 1)]
           ].map(terme).filter(t => t !== terme(bon));
           zone.innerHTML = '';
-          zone.append(h('p', { class: 'ro-q' }, `${fac(E.k[0], E.k[1])} × ${E.dedans[i][0] < 0 ? `(${terme(E.dedans[i])})` : terme(E.dedans[i])} = ?`),
-            MJ.Robots.choix([{ html: terme(bon), bon: true }, ...shuffle([...new Set(faux)]).slice(0, 2).map(t => ({ html: t, bon: false }))], ok => {
+          zone.append(h('p', { class: 'oc-q' }, `${fac(E.k[0], E.k[1])} × ${E.dedans[i][0] < 0 ? `(${terme(E.dedans[i])})` : terme(E.dedans[i])} = ?`),
+            MJ.Ocean.choix([{ html: terme(bon), bon: true }, ...shuffle([...new Set(faux)]).slice(0, 2).map(t => ({ html: t, bon: false }))], ok => {
               if (api.fini()) return;
               if (!ok) {
-                termes[i].classList.add('ro-rate');
+                termes[i].classList.add('oc-rate');
                 api.faux(`${fac(E.k[0], E.k[1])} × ${E.dedans[i][0] < 0 ? `(${terme(E.dedans[i])})` : terme(E.dedans[i])} = ${terme(bon)}. Finalement ${texte} = ${resultat}.`);
                 assemble.textContent = `= ${resultat}`;
                 api.plus(3400, () => this.tour(api));
                 return;
               }
               sound('pop');
-              termes[i].classList.add('ro-fait');
+              termes[i].classList.add('oc-fait');
               i++;
               assemble.textContent = `= ${somme(produits.slice(0, i))}${i < produits.length ? ' …' : ''}`;
-              if (i < produits.length) { bras.classList.toggle('ro-bras-2'); setTimeout(etape, 400); return; }
-              bras.classList.add('ro-saute');
+              if (i < produits.length) { bras.classList.toggle('oc-bras-2'); setTimeout(etape, 400); return; }
+              bras.classList.add('oc-saute');
               api.bon(`${texte} = ${resultat}.`);
               api.plus(1600, () => this.tour(api));
             }));
         };
 
         api.stage.innerHTML = '';
-        api.stage.append(h('div', { class: 'ro-panneau-q' }, h('small', {}, 'Développe'), h('strong', {}, texte)),
-          h('div', { class: 'ro-atelier' }, bras, h('div', {}, ligne, assemble)), zone);
+        api.stage.append(h('div', { class: 'oc-panneau-q' }, h('small', {}, 'Développe'), h('strong', {}, texte)),
+          h('div', { class: 'oc-atelier' }, bras, h('div', {}, ligne, assemble)), zone);
         etape();
       }
     });
   }
 
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES.distributeur = mount;
+  MJ.GAMES.pieuvre = mount;
 })(window.MJ);

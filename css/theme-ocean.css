@@ -1,0 +1,169 @@
+/* Univers « Le Récif de la pieuvre » (3e · chapitre 5 Calcul littéral : distributivité simple et double) */
+body[data-theme="ocean"] {
+  --t-bg: #dff6fb;
+  --t-bg2: #fff1d6;
+  --t-accent: #f2542d;
+  --t-accent-ink: #fff;
+  --t-accent2: #3fb8af;
+  --t-card: #fbfdff;
+  --t-title: #123a5a;
+}
+body[data-theme="ocean"] .game-card,
+body[data-theme="ocean"] .stage { border: 3px solid #123a5a; }
+body[data-theme="ocean"] .btn { background: #f2542d; }
+body[data-theme="ocean"] .btn.ghost { background: #fbfdff; color: #123a5a; box-shadow: 0 5px 0 #123a5a33; }
+body[data-theme="ocean"] .chap-hero { background: #3fa7d6; }
+body[data-theme="ocean"] .chap-hero .overlay { background: #123a5ac4; border-radius: 0 0 24px 0; }
+body[data-theme="ocean"] .chap-hero .overlay h1 { color: #ffd84a; text-shadow: 0 3px 0 #123a5a; }
+body[data-theme="ocean"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #123a5a; }
+body[data-theme="ocean"] .carnet-livre { background: #fbfdff; border-color: #123a5a; }
+body[data-theme="ocean"] .carnet-tabs button[aria-selected="true"] { background: #fbfdff; }
+body[data-theme="ocean"] .carnet-tabs button:nth-child(1) { --tab: #f2542d; }
+body[data-theme="ocean"] .carnet-tabs button:nth-child(2) { --tab: #1d6fa3; }
+body[data-theme="ocean"] .carnet-tabs button:nth-child(3) { --tab: #2b9a8f; }
+body[data-theme="ocean"] .carnet-tabs button:nth-child(4) { --tab: #b7791f; }
+body[data-theme="ocean"] .carnet-tabs button:nth-child(5) { --tab: #7048e8; }
+body[data-theme="ocean"] .etiquette { background: #ffd84a; }
+body[data-theme="ocean"] .exo-board { background: linear-gradient(#dff6fb, #fff1d6); }
+body[data-theme="ocean"] .carnet-card-img { transform: rotate(-6deg); }
+
+/* Animations de la scène */
+.oc-nage { animation: oc-nage 9s ease-in-out infinite alternate; }
+.oc-nage2 { animation: oc-nage 12s ease-in-out infinite alternate-reverse; }
+@keyframes oc-nage { to { transform: translateX(80px); } }
+.oc-bulle { animation: oc-bulle 6s linear infinite; }
+@keyframes oc-bulle { from { transform: translateY(0); opacity: .9; } to { transform: translateY(-260px); opacity: 0; } }
+.oc-algue { animation: oc-balance 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.oc-tourne { animation: oc-tourne 14s linear infinite; }
+.oc-tourne-inv { animation: oc-tourne 10s linear infinite reverse; }
+@keyframes oc-tourne { to { transform: rotate(360deg); } }
+.oc-led { animation: oc-led 1s steps(2) infinite; }
+@keyframes oc-led { 50% { opacity: .2; } }
+.oc-fleches { stroke-dasharray: 8 6; animation: oc-fleches 1.2s linear infinite; }
+@keyframes oc-fleches { to { stroke-dashoffset: -28; } }
+.oc-balance { animation: oc-balance 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.oc-b2 { animation-delay: -1.4s; }
+@keyframes oc-balance { 50% { transform: rotate(-4deg); } }
+.oc-roule { animation: oc-roule 7s ease-in-out infinite alternate; }
+@keyframes oc-roule { to { transform: translateX(-60px); } }
+.oc-defile { animation: oc-defile 9s ease-in-out infinite alternate; }
+@keyframes oc-defile { to { transform: translateX(60px); } }
+@media (prefers-reduced-motion: reduce) { .oc-nage, .oc-nage2, .oc-bulle, .oc-algue, .oc-tourne, .oc-tourne-inv, .oc-led, .oc-fleches, .oc-balance, .oc-roule, .oc-defile, .oc-plan.oc-flash { animation: none; } }
+
+/* Lettres dans les dessins SVG (italique arrondi, pour ne pas confondre x et ×) */
+.oc-var-svg { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
+
+/* Rectangle des aires */
+.oc-aire { display: block; width: 100%; max-width: 320px; height: auto; margin: 6px auto; overflow: visible; }
+.oc-aire-txt, .oc-aire-lab { font-family: var(--font-title); font-weight: 800; font-size: 22px; fill: #123a5a; }
+.oc-aire-lab { fill: #f2542d; }
+.oc-aire-carnet { max-width: 260px; }
+.oc-aire-q { max-width: 300px; }
+.oc-cote { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.oc-cote > svg { flex: 0 1 240px; margin: 0; }
+.oc-cote > div { flex: 1 1 240px; }
+
+/* Dominos */
+body[data-theme="ocean"] .dom-board { background: linear-gradient(#dff6fb, #fff1d6 70%); }
+body[data-theme="ocean"] .dom-half { color: #123a5a; }
+.oc-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.82rem, 1.75vw, 1.05rem); line-height: 1.1; color: #f2542d; text-align: center; }
+.oc-dom-txt { font-size: clamp(.72rem, 1.5vw, .9rem); color: #1d6fa3; }
+
+/* Tri : les perles vont dans les coquillages */
+body[data-theme="ocean"] .tri-board { background: linear-gradient(#dff6fb 0 55%, #ffe1a8 55%); }
+body[data-theme="ocean"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="ocean"] .tri-coin { width: 170px; min-height: 64px; height: auto; border-radius: 10px; background: #fbfdff; border: 3px solid #123a5a; box-shadow: 0 5px 0 #0003; padding: 6px; display: grid; place-items: center; }
+body[data-theme="ocean"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.oc-piece { font-family: var(--font-title); font-weight: 800; font-size: clamp(.95rem, 2vw, 1.15rem); color: #123a5a; text-align: center; line-height: 1.1; }
+.oc-coq { position: relative; width: 100%; max-width: 190px; margin: 0 auto; transition: transform .2s; }
+.oc-coq svg { width: 100%; height: auto; display: block; }
+.oc-etiq-coq { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-2deg); background: #fff8e6; border: 3px solid #123a5a; border-radius: 10px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 1.8vw, 1.1rem); color: #f2542d; white-space: nowrap; }
+body[data-theme="ocean"] .tri-chest.over .oc-coq { transform: translateY(-6px) scale(1.04); }
+body[data-theme="ocean"] .tri-chest .count, body[data-theme="ocean"] .tri-chest .hint { color: #123a5a; }
+
+/* Bulles du plongeur */
+body[data-theme="ocean"] .bul-question { background: #123a5a; border-color: #123a5a; color: #7ff0d8; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="ocean"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #e9fbff 11%, #aee9f5 70%, #5ccbe0); border: 3px solid #123a5a; color: #123a5a; font-size: .95rem; }
+body[data-theme="ocean"] .bul-bubble .m-expr { white-space: nowrap; }
+body[data-theme="ocean"] .bul-ball { width: 16px; height: 16px; background: #aee9f5; border: 3px solid #123a5a; }
+
+/* Mini-jeux du récif : commun */
+body[data-theme="ocean"] .oc-stage { background: linear-gradient(#dff6fb, #fff1d6); }
+.oc-panneau-q { display: grid; justify-items: center; gap: 2px; margin: 0 auto; background: #123a5a; border: 4px solid #123a5a; border-radius: 12px; padding: 8px 22px; color: #fff; box-shadow: 0 6px 0 #123a5a33; text-align: center; max-width: 100%; }
+.oc-panneau-q small { font-weight: 800; color: #7ff0d8; }
+.oc-panneau-q strong { font-family: var(--font-title); font-size: clamp(1.2rem, 3.2vw, 1.8rem); line-height: 1.15; color: #ffd84a; }
+body[data-theme="ocean"] .fo-rep { border-color: #123a5a; color: #123a5a; box-shadow: 0 5px 0 #123a5a33; }
+body[data-theme="ocean"] .fo-rep:hover { background: #fff6d6; }
+.oc-atelier { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.oc-animal { width: clamp(60px, 10vw, 96px); height: auto; }
+.oc-saute { animation: oc-saute .5s 2; }
+@keyframes oc-saute { 50% { transform: translateY(-14px); } }
+.oc-suite { display: grid; gap: 10px; justify-items: center; }
+.oc-q { margin: 0; font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.3rem); text-align: center; }
+.oc-ligne { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px; background: #fff; border: 3px solid #123a5a; border-radius: 14px; padding: 10px 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 4vw, 2.2rem); color: #123a5a; }
+.oc-par { color: #1d6fa3; }
+
+/* Le banc de poissons */
+.oc-signe-par { min-width: 1ch; text-align: center; }
+.oc-signe-par.oc-moins { color: #f2542d; }
+.oc-signe { min-width: 46px; min-height: 46px; border: 3px solid #123a5a; border-radius: 50%; background: #fff6d6; font: inherit; font-size: .9em; line-height: 1; color: #123a5a; cursor: pointer; box-shadow: 0 4px 0 #123a5a33; touch-action: manipulation; transition: transform .25s; }
+.oc-signe:hover { background: #ffe39a; }
+.oc-signe.oc-cache { opacity: .45; border-style: dashed; }
+.oc-signe.oc-change { transform: rotate(180deg); background: #7ff0d8; }
+.oc-signe.oc-ok { background: #bff0cf; border-color: #1b8a4c; transform: none; opacity: 1; }
+.oc-signe.oc-ko { background: #ffc9cb; border-color: #c23a2b; transform: none; opacity: 1; }
+.oc-terme { white-space: nowrap; }
+
+/* Les bras de la pieuvre */
+.oc-bras { width: clamp(90px, 15vw, 150px); height: auto; transition: transform .4s; }
+.oc-bras.oc-bras-2 { transform: translateX(16px) rotate(-4deg); }
+.oc-k { background: #f2542d; color: #fff; border-radius: 10px; padding: 0 8px; margin-right: 2px; }
+.oc-t { border-bottom: 4px solid transparent; padding: 0 2px; transition: background .2s; white-space: nowrap; }
+.oc-t.oc-vise { background: #ffe39a; border-bottom-color: #f2542d; border-radius: 6px; }
+.oc-t.oc-fait { background: #bff0cf; border-radius: 6px; }
+.oc-t.oc-rate { background: #ffc9cb; border-radius: 6px; }
+.oc-assemble { margin-top: 8px; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 3.4vw, 1.8rem); color: #2b9a8f; }
+
+/* Le jardin de corail */
+.oc-toit { flex: 0 1 360px; min-width: 240px; }
+.oc-aire-jeu { max-width: 360px; }
+.oc-case { cursor: pointer; }
+.oc-case rect { transition: fill .3s; }
+.oc-case:hover rect, .oc-case.drop-over rect { fill: #fff6d6; }
+.oc-case.oc-sel rect { stroke: #f2542d; stroke-width: 6; }
+.oc-case.oc-on rect { fill: #f2542d; }
+.oc-case.oc-on text { fill: #fff; }
+.oc-case.oc-corrige rect { fill: #ffc9cb; }
+.oc-banque { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.oc-banque.off { opacity: .4; pointer-events: none; }
+.oc-etiq { font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; min-width: 56px; text-align: center; }
+
+/* Le courant marin */
+.oc-courant { display: grid; gap: 14px; min-height: 420px; align-content: start; padding: 16px; }
+.oc-plan-ligne { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.oc-courant-img { width: clamp(140px, 24vw, 230px); height: auto; }
+.oc-plan { display: grid; justify-items: center; background: #123a5a; border: 4px solid #123a5a; border-radius: 14px; padding: 6px 20px; box-shadow: 0 6px 0 #123a5a33; }
+.oc-plan small { color: #7ff0d8; font-weight: 800; }
+.oc-plan strong { font-family: var(--font-title); font-size: clamp(1.3rem, 3.4vw, 1.9rem); color: #ffd84a; }
+.oc-plan.oc-flash { animation: oc-flash .7s; }
+@keyframes oc-flash { 30% { transform: scale(1.1); } }
+.oc-piste { position: relative; height: 190px; overflow: hidden; }
+.oc-tapis { position: absolute; left: 0; right: 0; bottom: 14px; height: 34px; border: 4px solid #123a5a; border-radius: 20px; background: repeating-linear-gradient(90deg, #5ccbe0 0 30px, #3fa7d6 30px 40px); }
+.oc-caisse { position: absolute; left: 0; bottom: 48px; min-width: 150px; height: 110px; padding: 6px 10px; display: grid; place-items: center; border: 4px solid #123a5a; border-radius: 10px; background: #ffe1a8; border-radius: 40% 40% 14px 14px; cursor: pointer; box-shadow: 0 6px 0 #123a5a33; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.4vw, 1.25rem); color: #123a5a; touch-action: manipulation; user-select: none; white-space: nowrap; }
+.oc-caisse.oc-ok { background: #bff0cf; border-color: #1b8a4c; }
+.oc-caisse.oc-ko { background: #ffc9cb; border-color: #c23a2b; }
+
+/* La tortue sage */
+.oc-ecran-demo { display: grid; justify-items: center; gap: 4px; background: #123a5a; border: 5px solid #9aa8bd; border-radius: 16px; padding: 12px 22px; box-shadow: 0 6px 0 #123a5a33; }
+.oc-ecran-demo small { color: #7ff0d8; font-weight: 800; }
+.oc-ecran-demo strong { font-family: var(--font-title); font-size: clamp(1.25rem, 3.4vw, 1.9rem); color: #ffd84a; text-align: center; }
+.oc-perle { width: clamp(54px, 9vw, 84px); height: auto; filter: grayscale(1) brightness(.9); transition: filter .4s; }
+.oc-perle.oc-allume { filter: none; animation: oc-saute .5s 2; }
+.oc-preuves { flex-direction: column; align-items: stretch; }
+.oc-preuves .fo-rep { font-size: clamp(.95rem, 2.2vw, 1.15rem); text-align: left; min-height: 52px; }
+.fo-rep.oc-choisi { background: #ffe39a; }
+
+/* Les lettres en italique (MJ.Lit) gardent la police du texte autour */
+body[data-theme="ocean"] .m-expr { font: inherit; color: inherit; line-height: inherit; }
+.oc-animal.oc-tortue { width: clamp(90px, 14vw, 140px); }
+.oc-bouteille { background: linear-gradient(90deg, #bdeff7, #e9fbff 40%, #9fe0ee); border-radius: 30px 30px 14px 14px; }

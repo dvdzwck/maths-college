@@ -1,5 +1,5 @@
-/* Mini-jeu « Le robot démonstrateur » (3e · distributivité, partie V : prouver avec le calcul littéral).
-   Le robot affiche une affirmation « pour tout nombre x ». Est-elle toujours vraie, ou fausse ?
+/* Mini-jeu « La tortue sage » (3e · distributivité, partie V : prouver avec le calcul littéral).
+   La vieille tortue affirme quelque chose « pour tout nombre x ». Est-elle toujours vraie, ou fausse ?
    - Toujours vraie : choisis le calcul littéral qui la démontre.
    - Fausse : un exemple suffit ! Calcule les deux membres pour la valeur proposée (contre-exemple).
    Jeu de réflexion : 8 affirmations, sans limite de temps. */
@@ -37,18 +37,18 @@
 
   function mount(root, { art, scoreId, backHref }) {
     let sac = [];
-    return MJ.Robots.jeu(root, {
+    return MJ.Ocean.jeu(root, {
       serie: 8,   // jeu de réflexion : 8 affirmations sans chrono
-      scoreId, backHref, classe: 'ro-demo', titre: 'Le robot démonstrateur', bouton: '💡 Allumer le robot',
+      scoreId, backHref, classe: 'oc-demo', titre: 'La tortue sage', bouton: '🐢 Écouter la tortue',
       consigne: 'L’affirmation est-elle toujours vraie ? Démontre-la, ou trouve un contre-exemple.', unite: ['affirmation tranchée', 'affirmations tranchées'],
-      regles: ['Le robot affiche une affirmation valable « pour tout nombre x ». Est-elle <strong>toujours vraie</strong> ou <strong>fausse</strong> ?',
+      regles: ['La vieille tortue affirme quelque chose valable « pour tout nombre x ». Est-elle <strong>toujours vraie</strong> ou <strong>fausse</strong> ?',
         'Si elle est toujours vraie, choisis le calcul littéral qui la <strong>démontre</strong>. Si elle est fausse, un seul <strong>contre-exemple</strong> suffit : calcule les deux membres pour la valeur proposée.'],
       tour(api) {
         if (!sac.length) sac = shuffle(BANQUE);
         const A = sac.pop()();
-        const zone = h('div', { class: 'ro-suite' });
-        const ampoule = h('img', { class: 'ro-ampoule', src: art.img.ampoule, alt: '' });
-        const ecran = h('div', { class: 'ro-ecran-demo' }, h('small', {}, 'Pour tout nombre x :'), h('strong', {}, A.aff));
+        const zone = h('div', { class: 'oc-suite' });
+        const ampoule = h('img', { class: 'oc-perle', src: art.img.coquillage, alt: '' });
+        const ecran = h('div', { class: 'oc-ecran-demo' }, h('small', {}, 'Pour tout nombre x :'), h('strong', {}, A.aff));
 
         const suite = vraiChoisi => {
           if (api.fini()) return;
@@ -60,39 +60,39 @@
           zone.innerHTML = '';
           if (A.vrai) {
             api.info.innerHTML = '<strong>Oui, toujours vraie !</strong> Mais des exemples ne suffisent pas : choisis la démonstration.';
-            zone.append(h('p', { class: 'ro-q' }, 'Quel calcul la démontre ?'),
-              MJ.Robots.choix([{ html: A.preuve, bon: true }, ...A.fausses.map(f => ({ html: f, bon: false }))], ok => {
+            zone.append(h('p', { class: 'oc-q' }, 'Quel calcul la démontre ?'),
+              MJ.Ocean.choix([{ html: A.preuve, bon: true }, ...A.fausses.map(f => ({ html: f, bon: false }))], ok => {
                 if (api.fini()) return;
-                if (ok) { ampoule.classList.add('ro-allume'); api.bon('Démontré pour tous les nombres x.'); api.plus(1600, () => this.tour(api)); }
+                if (ok) { ampoule.classList.add('oc-allume'); api.bon('Démontré pour tous les nombres x.'); api.plus(1600, () => this.tour(api)); }
                 else { api.faux(`La bonne démonstration : ${A.preuve}.`); api.plus(3600, () => this.tour(api)); }
-              }, 'ro-preuves'));
+              }, 'oc-preuves'));
           } else {
             const v = shuffle([1, 2, 3]).find(x => A.g(x) !== A.d(x));
             const G = A.g(v), D = A.d(v);
             const paire = (a, b) => `${a} et ${b}`;
             const faux = [paire(G, G), paire(D, G), paire(G + 1, D), paire(G, D + v)].filter(p => p !== paire(G, D));
             api.info.innerHTML = '<strong>Oui, elle est fausse !</strong> Prouve-le avec un contre-exemple.';
-            zone.append(h('p', { class: 'ro-q' }, `Pour x = ${v}, combien valent le membre de gauche et le membre de droite ?`),
-              MJ.Robots.choix([{ html: paire(G, D), bon: true }, ...[...new Set(faux)].slice(0, 2).map(f => ({ html: f, bon: false }))], ok => {
+            zone.append(h('p', { class: 'oc-q' }, `Pour x = ${v}, combien valent le membre de gauche et le membre de droite ?`),
+              MJ.Ocean.choix([{ html: paire(G, D), bon: true }, ...[...new Set(faux)].slice(0, 2).map(f => ({ html: f, bon: false }))], ok => {
                 if (api.fini()) return;
-                if (ok) { ampoule.classList.add('ro-allume'); api.bon(`${G} ≠ ${D} : x = ${v} est un contre-exemple, l’affirmation est fausse.`); api.plus(1700, () => this.tour(api)); }
+                if (ok) { ampoule.classList.add('oc-allume'); api.bon(`${G} ≠ ${D} : x = ${v} est un contre-exemple, l’affirmation est fausse.`); api.plus(1700, () => this.tour(api)); }
                 else { api.faux(`Pour x = ${v} : gauche = ${G}, droite = ${D}. ${G} ≠ ${D} : c’est un contre-exemple.`); api.plus(3600, () => this.tour(api)); }
               }));
           }
         };
 
         const boutons = h('div', { class: 'fo-choix' },
-          h('button', { class: 'fo-rep ro-vrai', type: 'button', onclick: e => { boutons.classList.add('fo-fait'); e.currentTarget.classList.add('ro-choisi'); suite(true); } }, '✅ Toujours vraie'),
-          h('button', { class: 'fo-rep ro-faux', type: 'button', onclick: e => { boutons.classList.add('fo-fait'); e.currentTarget.classList.add('ro-choisi'); suite(false); } }, '❌ Fausse'));
+          h('button', { class: 'fo-rep oc-vrai', type: 'button', onclick: e => { boutons.classList.add('fo-fait'); e.currentTarget.classList.add('oc-choisi'); suite(true); } }, '✅ Toujours vraie'),
+          h('button', { class: 'fo-rep oc-faux', type: 'button', onclick: e => { boutons.classList.add('fo-fait'); e.currentTarget.classList.add('oc-choisi'); suite(false); } }, '❌ Fausse'));
         boutons.addEventListener('click', e => { if (boutons.dataset.fait) e.stopImmediatePropagation(); boutons.dataset.fait = '1'; }, true);
         zone.append(boutons);
 
         api.stage.innerHTML = '';
-        api.stage.append(h('div', { class: 'ro-atelier' }, h('img', { class: 'ro-robot-cote', src: art.img.robotOrange, alt: '' }), ecran, ampoule), zone);
+        api.stage.append(h('div', { class: 'oc-atelier' }, h('img', { class: 'oc-animal oc-tortue', src: art.img.tortue, alt: '' }), ecran, ampoule), zone);
       }
     });
   }
 
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES.demonstrateur = mount;
+  MJ.GAMES.tortue = mount;
 })(window.MJ);

@@ -1,8 +1,8 @@
-/* Mini-jeu « Les panneaux solaires » (3e · distributivité, partie IV : double distributivité).
-   Le toit de l’usine est un grand rectangle de côtés (a + b) et (c + d), découpé en 4 panneaux.
-   Glisse (ou touche) l’aire de chaque panneau dans sa case : chaque terme multiplie chaque terme.
-   Quand les 4 panneaux sont justes, ils s’allument : choisis alors la forme développée réduite.
-   Jeu de réflexion : 6 toits, sans limite de temps. */
+/* Mini-jeu « Le jardin de corail » (3e · distributivité, partie IV : double distributivité).
+   Le jardin de corail est un grand rectangle de côtés (a + b) et (c + d), découpé en 4 parcelles.
+   Glisse (ou touche) l’aire de chaque parcelle dans sa case : chaque terme multiplie chaque terme.
+   Quand les 4 parcelles sont justes, le corail fleurit : choisis alors la forme développée réduite.
+   Jeu de réflexion : 6 jardins, sans limite de temps. */
 (function (MJ) {
   const { h, pick, rand, shuffle, sound, glisser } = MJ.U;
   const { corps, somme, aire } = MJ.Dist;
@@ -21,13 +21,13 @@
 
   function mount(root, { art, scoreId, backHref }) {
     let n = 0;
-    return MJ.Robots.jeu(root, {
-      serie: 6,   // jeu de réflexion : 6 toits sans chrono
-      scoreId, backHref, classe: 'ro-grille', titre: 'Les panneaux solaires', bouton: '☀️ Monter sur le toit',
-      consigne: 'Place l’aire de chaque panneau, puis choisis la forme développée réduite.', unite: ['toit allumé', 'toits allumés'],
-      regles: ['Le toit de l’usine est un grand rectangle de côtés (a + b) et (c + d), découpé en 4 panneaux solaires.',
-        'Glisse (ou touche) l’aire de chaque panneau dans sa case : <strong>chaque terme multiplie chaque terme</strong>, cela fait 4 produits.',
-        'Quand les 4 panneaux sont justes, ils s’allument : choisis la forme développée réduite.'],
+    return MJ.Ocean.jeu(root, {
+      serie: 6,   // jeu de réflexion : 6 jardins sans chrono
+      scoreId, backHref, classe: 'oc-corail', titre: 'Le jardin de corail', bouton: '🪸 Plonger au jardin',
+      consigne: 'Place l’aire de chaque parcelle, puis choisis la forme développée réduite.', unite: ['jardin fleuri', 'jardins fleuris'],
+      regles: ['Le jardin de corail est un grand rectangle de côtés (a + b) et (c + d), découpé en 4 parcelles.',
+        'Glisse (ou touche) l’aire de chaque parcelle dans sa case : <strong>chaque terme multiplie chaque terme</strong>, cela fait 4 produits.',
+        'Quand les 4 parcelles sont justes, le corail fleurit : choisis la forme développée réduite.'],
       tour(api) {
         const T = toit(n++);
         const lab = t => (t[0] < 0 ? '−' : '') + corps(t[0], t[1]);
@@ -37,17 +37,17 @@
         const mis = [['', ''], ['', '']];
         let fait = false, choisie = null;
 
-        const svgBox = h('div', { class: 'ro-toit' });
+        const svgBox = h('div', { class: 'oc-toit' });
         const dessiner = () => {
-          svgBox.innerHTML = aire({ haut: T.haut.map(lab), gauche: T.gauche.map(lab), cases: mis.map(l => l.map(t => t || '?')), cible: true, classe: 'ro-aire ro-aire-jeu', larg: [170, 110] });
+          svgBox.innerHTML = aire({ haut: T.haut.map(lab), gauche: T.gauche.map(lab), cases: mis.map(l => l.map(t => t || '?')), cible: true, classe: 'oc-aire oc-aire-jeu', larg: [170, 110] });
           cases().forEach(c => {
             const [l, k] = c.dataset.i.split('-').map(Number);
-            c.addEventListener('click', () => { if (fait) return; choisie = c; cases().forEach(x => x.classList.toggle('ro-sel', x === c)); });
-            if (choisie && choisie.dataset.i === c.dataset.i) { c.classList.add('ro-sel'); choisie = c; }
-            if (mis[l][k]) c.classList.add('ro-rempli');
+            c.addEventListener('click', () => { if (fait) return; choisie = c; cases().forEach(x => x.classList.toggle('oc-sel', x === c)); });
+            if (choisie && choisie.dataset.i === c.dataset.i) { c.classList.add('oc-sel'); choisie = c; }
+            if (mis[l][k]) c.classList.add('oc-rempli');
           });
         };
-        const cases = () => [...svgBox.querySelectorAll('.ro-case')];
+        const cases = () => [...svgBox.querySelectorAll('.oc-case')];
         const poser = (c, t) => {
           if (fait) return;
           const [l, k] = c.dataset.i.split('-').map(Number);
@@ -61,19 +61,19 @@
         const bonnes = vrais.flat().map(terme);
         const [gx, ga] = T.gauche, [hx, hb] = T.haut;
         const pieges = [terme([ga[0] + hb[0], '']), terme([gx[0] * hx[0], 'x']), terme([ga[0] * hb[0], 'x']), terme([-ga[0] * hb[0], ''])].filter(t => !bonnes.includes(t));
-        const banque = h('div', { class: 'ro-banque' }, shuffle([...bonnes, ...shuffle([...new Set(pieges)]).slice(0, 2)]).map(t => {
-          const el = h('span', { class: 'etiquette ro-etiq', tabindex: 0, role: 'button' }, t);
-          glisser(el, { cibles: cases, poser: c => poser(c, t), toucher: () => { const c = choisie || cases().find(x => x.classList.contains('ro-case') && !x.classList.contains('ro-rempli')); if (c) poser(c, t); } });
+        const banque = h('div', { class: 'oc-banque' }, shuffle([...bonnes, ...shuffle([...new Set(pieges)]).slice(0, 2)]).map(t => {
+          const el = h('span', { class: 'etiquette oc-etiq', tabindex: 0, role: 'button' }, t);
+          glisser(el, { cibles: cases, poser: c => poser(c, t), toucher: () => { const c = choisie || cases().find(x => x.classList.contains('oc-case') && !x.classList.contains('oc-rempli')); if (c) poser(c, t); } });
           return el;
         }));
 
-        const valider = h('button', { class: 'btn', type: 'button' }, '🔌 Brancher les panneaux');
+        const valider = h('button', { class: 'btn', type: 'button' }, '🪸 Planter le corail');
         const vider = h('button', { class: 'btn ghost small', type: 'button' }, 'Effacer');
-        const zone = h('div', { class: 'ro-suite' });
+        const zone = h('div', { class: 'oc-suite' });
         vider.addEventListener('click', () => { if (fait) return; mis.forEach(l => l.fill('')); choisie = null; dessiner(); });
         valider.addEventListener('click', () => {
           if (fait || api.fini()) return;
-          if (mis.flat().some(t => !t)) { api.info.textContent = 'Remplis les 4 panneaux avant de brancher.'; return; }
+          if (mis.flat().some(t => !t)) { api.info.textContent = 'Remplis les 4 parcelles avant de planter.'; return; }
           fait = true; valider.disabled = true; vider.disabled = true; banque.classList.add('off');
           const justes = mis.map((l, i) => l.map((t, k) => t === bonnes[i * 2 + k]));
           const ok = justes.flat().every(Boolean);
@@ -81,15 +81,15 @@
           if (!ok) {
             for (let i = 0; i < 2; i++) for (let k = 0; k < 2; k++) mis[i][k] = bonnes[i * 2 + k];
             dessiner();
-            cases().forEach(c => { const [i, k] = c.dataset.i.split('-').map(Number); c.classList.add(justes[i][k] ? 'ro-on' : 'ro-corrige'); });
+            cases().forEach(c => { const [i, k] = c.dataset.i.split('-').map(Number); c.classList.add(justes[i][k] ? 'oc-on' : 'oc-corrige'); });
             api.faux(`Chaque terme multiplie chaque terme : ${texte} = ${detail} = ${red}.`);
             api.plus(3800, () => this.tour(api));
             return;
           }
-          cases().forEach(c => c.classList.add('ro-on')); sound('good');
-          api.info.innerHTML = `<strong>Les 4 panneaux s’allument !</strong> ${texte} = ${detail}. Choisis la forme réduite.`;
+          cases().forEach(c => c.classList.add('oc-on')); sound('good');
+          api.info.innerHTML = `<strong>Le corail fleurit !</strong> ${texte} = ${detail}. Choisis la forme réduite.`;
           const faux = [MJ.Dist.reduit(somme([vrais[0][0], vrais[1][1]])), MJ.Dist.reduit(somme([vrais[0][0], vrais[0][1], vrais[1][1]])), MJ.Dist.reduit(somme([vrais[0][0], [vrais[0][1][0] - vrais[1][0][0], 'x'], vrais[1][1]]))].filter(t => t !== red);
-          zone.append(MJ.Robots.choix([{ html: red, bon: true }, ...[...new Set(faux)].slice(0, 2).map(t => ({ html: t, bon: false }))], bon => {
+          zone.append(MJ.Ocean.choix([{ html: red, bon: true }, ...[...new Set(faux)].slice(0, 2).map(t => ({ html: t, bon: false }))], bon => {
             if (api.fini()) return;
             if (bon) { api.bon(`${texte} = ${red}.`); api.plus(1500, () => this.tour(api)); }
             else { api.faux(`On regroupe les termes en x : ${detail} = ${red}.`); api.plus(3000, () => this.tour(api)); }
@@ -97,8 +97,8 @@
         });
 
         api.stage.innerHTML = '';
-        api.stage.append(h('div', { class: 'ro-panneau-q' }, h('small', {}, 'Développe et réduis'), h('strong', {}, texte)),
-          h('div', { class: 'ro-atelier' }, h('img', { class: 'ro-robot-cote', src: art.img.robotR01, alt: '' }), svgBox), banque,
+        api.stage.append(h('div', { class: 'oc-panneau-q' }, h('small', {}, 'Développe et réduis'), h('strong', {}, texte)),
+          h('div', { class: 'oc-atelier' }, h('img', { class: 'oc-animal', src: art.img.crabe, alt: '' }), svgBox), banque,
           h('div', { class: 'row', style: 'justify-content:center' }, valider, vider), zone);
         dessiner();
         choisie = cases()[0]; dessiner();
@@ -107,5 +107,5 @@
   }
 
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES.grille = mount;
+  MJ.GAMES.corail = mount;
 })(window.MJ);

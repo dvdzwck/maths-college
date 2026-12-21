@@ -60,7 +60,7 @@
            <p class="c-big">${k}(${a} + ${b}) = ${k}${a} + ${k}${b} &nbsp;&nbsp;&nbsp; ${k}(${a} − ${b}) = ${k}${a} − ${k}${b}</p>
            <p><strong>Développer</strong> un produit, c’est le transformer en somme (ou en différence).</p>` },
         { t: 'ret', titre: 'Interprétation avec des aires', html:
-          `<div class="ro-cote">${aire({ haut: [a, b], gauche: [k], cases: [[`${k} × ${a}`, `${k} × ${b}`]], classe: 'ro-aire ro-aire-carnet' })}
+          `<div class="oc-cote">${aire({ haut: [a, b], gauche: [k], cases: [[`${k} × ${a}`, `${k} × ${b}`]], classe: 'oc-aire oc-aire-carnet' })}
            <div><p>L’aire du grand rectangle vaut ${k}(${a} + ${b}).</p><p>C’est aussi la somme des aires des deux petits rectangles : ${k}${a} + ${k}${b}.</p><p>Donc <strong>${k}(${a} + ${b}) = ${k}${a} + ${k}${b}</strong>.</p></div></div>` },
         { t: 'ex', titre: 'Développer et réduire', html:
           `<p>G = 3(2${x} + 5) = 3 × 2${x} + 3 × 5 = <strong>6${x} + 15</strong></p>
@@ -81,7 +81,7 @@
            <p class="c-big">(${a} + ${b})(${c} + ${d}) = ${a}${c} + ${a}${d} + ${b}${c} + ${b}${d}</p>
            <p>On multiplie <strong>chaque terme</strong> de la première parenthèse par <strong>chaque terme</strong> de la seconde : on obtient 2 × 2 = 4 produits.</p>` },
         { t: 'ret', titre: 'Interprétation avec des aires', html:
-          `<div class="ro-cote">${aire({ haut: [c, d], gauche: [a, b], cases: [[`${a}${c}`, `${a}${d}`], [`${b}${c}`, `${b}${d}`]], classe: 'ro-aire ro-aire-carnet' })}
+          `<div class="oc-cote">${aire({ haut: [c, d], gauche: [a, b], cases: [[`${a}${c}`, `${a}${d}`], [`${b}${c}`, `${b}${d}`]], classe: 'oc-aire oc-aire-carnet' })}
            <div><p>Le grand rectangle a pour dimensions (${a} + ${b}) et (${c} + ${d}) : son aire est (${a} + ${b})(${c} + ${d}).</p><p>Elle est aussi égale à la somme des quatre aires : ${a}${c} + ${a}${d} + ${b}${c} + ${b}${d}.</p></div></div>` },
         { t: 'meth', titre: 'Développer pas à pas', html:
           `<p>1. On écrit les 4 produits avec leurs signes (on peut tracer des « flèches »).<br>2. On calcule chaque produit.<br>3. On réduit l’expression obtenue.</p>` },

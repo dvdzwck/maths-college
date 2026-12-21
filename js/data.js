@@ -204,9 +204,9 @@
           ch(3, 'Fonctions : image et antécédent'),
           ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
           ch(5, 'Calcul littéral : distributivité simple et double', {
-            theme: 'robots',
-            univers: 'L’Usine des robots',
-            accroche: 'Réduis les pièces, retourne les signes, distribue le facteur sur chaque terme et prouve que tes calculs marchent pour tous les nombres : la chaîne de montage t’attend !',
+            theme: 'ocean',
+            univers: 'Le Récif de la pieuvre',
+            accroche: 'Huit bras pour distribuer le facteur sur chaque terme ! Plonge avec Octavie la pieuvre : réduis, fais faire demi-tour aux signes, développe et prouve tes calculs pour tous les nombres.',
             cours: {
               titre: 'Chapitre 5 · Calcul littéral : distributivité simple et double',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
@@ -218,14 +218,14 @@
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La simple distributivité', genre: 'Partie III', resume: 'Développe k(a + b), avec des signes et des x², utilise le rectangle des aires et calcule de tête 7 × 102.' },
               { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La double distributivité', genre: 'Partie IV', resume: 'Développe et réduis (a + b)(c + d) pas à pas : les 4 produits, le rectangle des aires, le potager agrandi.' },
               { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Prouver avec le calcul littéral', genre: 'Partie V', resume: 'Le tour de magie, la conjecture de Tom, le carré troué : démontre pour tous les nombres ou trouve un contre-exemple.' },
-              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’atelier', genre: 'Glisser-associer', resume: '3(x + 2), 3x + 6, 6 + 3x : accroche les dominos qui portent la même expression, développée ou non.' },
-              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le tri des pièces', genre: 'Glisser-déposer', resume: 'Glisse chaque pièce dans le robot de sa forme réduite : x² + 5x + 6, 5x + 6 ou 6x² ?' },
-              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles d’huile', genre: 'Jeu de tir', resume: 'Une expression s’affiche : vise avec la burette la bulle qui porte sa forme réduite ou développée.' },
-              { id: 'inverseur', type: 'inverseur', groupe: 'B', nom: 'Le robot inverseur', genre: 'Partie II', resume: 'Un signe − devant la parenthèse ? Touche tous les signes à retourner, puis choisis l’expression réduite.' },
-              { id: 'distributeur', type: 'distributeur', groupe: 'B', nom: 'Le bras distributeur', genre: 'Partie III', resume: 'Le bras robotisé distribue le facteur sur chaque terme de la parenthèse : choisis chaque produit.' },
-              { id: 'grille', type: 'grille', groupe: 'B', nom: 'Les panneaux solaires', genre: 'Partie IV', resume: 'Place l’aire des 4 panneaux du toit (x + 2)(x + 3) pour les allumer, puis réduis.' },
-              { id: 'chaine', type: 'chaine', groupe: 'B', nom: 'La chaîne de montage', genre: 'Jeu de rapidité', resume: 'Touche les caisses égales au plan de montage et laisse passer les pièces défectueuses.' },
-              { id: 'demonstrateur', type: 'demonstrateur', groupe: 'B', nom: 'Le robot démonstrateur', genre: 'Partie V', resume: 'Toujours vrai ou faux ? Démontre l’affirmation du robot, ou prouve qu’elle est fausse par un contre-exemple.' }
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du récif', genre: 'Glisser-associer', resume: '3(x + 2), 3x + 6, 6 + 3x : accroche les dominos qui portent la même expression, développée ou non.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les perles et les coquillages', genre: 'Glisser-déposer', resume: 'Glisse chaque perle dans le coquillage de sa forme réduite : x² + 5x + 6, 5x + 6 ou 6x² ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du plongeur', genre: 'Jeu de tir', resume: 'Une expression s’affiche : vise la bulle qui porte sa forme réduite ou développée.' },
+              { id: 'banc', type: 'banc', groupe: 'B', nom: 'Le banc de poissons', genre: 'Partie II', resume: 'Un signe − devant la parenthèse ? Tous les poissons-signes font demi-tour : touche-les, puis choisis l’expression réduite.' },
+              { id: 'pieuvre', type: 'pieuvre', groupe: 'B', nom: 'Les bras de la pieuvre', genre: 'Partie III', resume: 'Octavie la pieuvre distribue le facteur sur chaque terme de la parenthèse : choisis chaque produit.' },
+              { id: 'corail', type: 'corail', groupe: 'B', nom: 'Le jardin de corail', genre: 'Partie IV', resume: 'Place l’aire des 4 parcelles du jardin (x + 2)(x + 3) pour faire fleurir le corail, puis réduis.' },
+              { id: 'courant', type: 'courant', groupe: 'B', nom: 'Le courant marin', genre: 'Jeu de rapidité', resume: 'Touche les bouteilles à la mer égales à la carte du plongeur et laisse passer les messages trompeurs.' },
+              { id: 'tortue', type: 'tortue', groupe: 'B', nom: 'La tortue sage', genre: 'Partie V', resume: 'Toujours vrai ou faux ? Démontre l’affirmation de la vieille tortue, ou prouve qu’elle est fausse par un contre-exemple.' }
             ]
           }),
           ch(6, 'Trigonométrie', { calculatrice: true }),

@@ -1,11 +1,11 @@
-/* Outils communs aux mini-jeux de l’usine des robots (3e · distributivité simple et double) :
+/* Outils communs aux mini-jeux du récif de la pieuvre (3e · distributivité simple et double) :
    une partie chronométrée de 60 s avec 3 vies (jeux de réflexes)
    ou, avec « serie: 8 », une série de 8 questions sans limite de temps ni vies (jeux de réflexion) ;
    un score avec bonus de série, un écran d'accueil et l'écran de fin.
-   MJ.Robots.jeu(root, { scoreId, backHref, titre, regles: [texte…], bouton, classe, consigne, seuils: [2 étoiles, 3 étoiles], serie,
+   MJ.Ocean.jeu(root, { scoreId, backHref, titre, regles: [texte…], bouton, classe, consigne, seuils: [2 étoiles, 3 étoiles], serie,
                         unite: ['pièce', 'pièces'], tour: api => … })
    api : { stage, info, fini(), bon(msg), faux(msg), plus(ms, fn) } ; tour(api) pose une nouvelle épreuve.
-   MJ.Robots.choix(reponses, onRep, classe) : la rangée de boutons-réponses de la fête foraine (MJ.Foire.choix). */
+   MJ.Ocean.choix(reponses, onRep, classe) : la rangée de boutons-réponses de la fête foraine (MJ.Foire.choix). */
 (function (MJ) {
   const { h, sound, endScreen } = MJ.U;
   const DUREE = 60, VIES = 3;
@@ -21,7 +21,7 @@
       const P = o.serie ? MJ.U.serie(o.serie) : null, termine = () => P && P.derniere();   // une question = un appel à api.plus(…, tour suivant)
       const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0'), hudV = h('span', { class: 'pill' }, '❤️'.repeat(VIES));
       const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, o.consigne || '');
-      const stage = h('div', { class: 'stage fo-stage ro-stage ' + (o.classe || '') });
+      const stage = h('div', { class: 'stage fo-stage oc-stage ' + (o.classe || '') });
       root.innerHTML = '';
       root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, ...(P ? [P.hudQ, P.hudT] : [hudT, hudV]), hudS)), stage);
 
@@ -53,7 +53,7 @@
         h('h2', {}, o.titre),
         ...(o.regles || []).map(r => h('p', { html: r })),
         h('p', {}, P ? P.regle : `Tu as ${VIES} vies et ${DUREE} secondes.`),
-        h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, o.bouton || '🤖 Mettre en marche')));
+        h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, o.bouton || '🐙 Plonger')));
       stage.append(intro);
 
       function jouer() {
@@ -68,7 +68,7 @@
         const best = MJ.Store.record(o.scoreId, score);
         const [s2, s3] = o.seuils || [4, 8], [u1, u2] = o.unite || ['réponse juste', 'réponses justes'];
         endScreen({
-          title: P ? (o.titreFin || 'Série terminée !') : vies <= 0 ? 'Plus de vies !' : 'Fin du service à l’usine !',
+          title: P ? (o.titreFin || 'Série terminée !') : vies <= 0 ? 'Plus de vies !' : 'La marée descend !',
           message: `<strong>${justes}</strong> ${justes > 1 ? u2 : u1}, ${fautes} erreur${fautes > 1 ? 's' : ''}${P ? `, en ${P.duree()}` : ''}.`,
           score, best, stars: P ? MJ.U.etoilesSerie(justes, justes + fautes) : justes >= s3 && fautes <= 1 ? 3 : justes >= s2 ? 2 : 1, onReplay: start, backHref: o.backHref
         });
@@ -78,5 +78,5 @@
     return () => { alive = false; stop(); };
   }
 
-  MJ.Robots = { jeu, choix: (...a) => MJ.Foire.choix(...a) };
+  MJ.Ocean = { jeu, choix: (...a) => MJ.Foire.choix(...a) };
 })(window.MJ);

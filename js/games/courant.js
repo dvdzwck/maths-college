@@ -1,7 +1,7 @@
-/* Mini-jeu « La chaîne de montage » (3e · distributivité, parties II à IV).
-   Le plan de montage affiche une expression développée réduite (par exemple x² + 5x + 6).
-   Des caisses défilent lentement sur le tapis roulant : touche celles dont l’expression est ÉGALE au plan
-   ((x + 2)(x + 3), x² + 2x + 3x + 6…) et laisse passer les pièces défectueuses (erreurs classiques :
+/* Mini-jeu « Le courant marin » (3e · distributivité, parties II à IV).
+   La carte du plongeur affiche une expression développée réduite (par exemple x² + 5x + 6).
+   Des bouteilles à la mer passent lentement dans le courant : touche celles dont l’expression est ÉGALE à la carte
+   ((x + 2)(x + 3), x² + 2x + 3x + 6…) et laisse passer les messages trompeurs (erreurs classiques :
    un produit oublié, un signe pas changé, le facteur pas distribué). 3 vies, partie de 60 s. */
 (function (MJ) {
   const { h, pick, rand, shuffle, sound, endScreen } = MJ.U;
@@ -45,19 +45,19 @@
       let plan = null, caisses = [], depuis = 0, last = 0, nbPlan = 0, sac = [];
 
       const hudT = h('span', { class: 'pill' }, `⏱ ${DUREE} s`), hudS = h('span', { class: 'pill' }, 'Score : 0'), hudV = h('span', { class: 'pill' }, '❤️'.repeat(VIES));
-      const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Touche les caisses égales au plan de montage.');
-      const panneau = h('div', { class: 'ro-plan' });
-      const piste = h('div', { class: 'ro-piste' }, h('div', { class: 'ro-tapis' }));
-      const stage = h('div', { class: 'stage ro-stage ro-chaine' }, h('div', { class: 'ro-plan-ligne' }, h('img', { class: 'ro-chaine-img', src: art.img.chaine, alt: '' }), panneau), piste);
+      const info = h('p', { class: 'jeu-info', 'aria-live': 'polite' }, 'Touche les bouteilles égales à la carte du plongeur.');
+      const panneau = h('div', { class: 'oc-plan' });
+      const piste = h('div', { class: 'oc-piste' }, h('div', { class: 'oc-tapis' }));
+      const stage = h('div', { class: 'stage oc-stage oc-courant' }, h('div', { class: 'oc-plan-ligne' }, h('img', { class: 'oc-courant-img', src: art.img.plongeur, alt: '' }), panneau), piste);
       root.innerHTML = '';
       root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudT, hudV, hudS)), stage);
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
-        h('h2', {}, 'La chaîne de montage'),
-        h('p', {}, 'Le plan de montage affiche une expression développée et réduite. Des caisses défilent sur le tapis roulant.'),
-        h('p', {}, 'Touche seulement les caisses dont l’expression est égale au plan (développe et réduis de tête). Laisse passer les pièces défectueuses !'),
-        h('p', {}, `Une mauvaise caisse touchée coûte une vie. Tu as ${VIES} vies et ${DUREE} secondes.`),
-        h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🏭 Lancer la chaîne')));
+        h('h2', {}, 'Le courant marin'),
+        h('p', {}, 'La carte du plongeur affiche une expression développée et réduite. Des bouteilles à la mer passent dans le courant.'),
+        h('p', {}, 'Touche seulement les bouteilles dont l’expression est égale à la carte (développe et réduis de tête). Laisse passer les messages trompeurs !'),
+        h('p', {}, `Une mauvaise bouteille touchée coûte une vie. Tu as ${VIES} vies et ${DUREE} secondes.`),
+        h('button', { class: 'btn', onclick: () => { intro.remove(); jouer(); } }, '🌊 Suivre le courant')));
       stage.append(intro);
 
       function nouveauPlan() {
@@ -67,14 +67,14 @@
         plan.bonnes = plan.bonnes.filter(e => egal(e, plan.cible));
         plan.pieges = plan.pieges.filter(e => !egal(e, plan.cible));
         nbPlan = 0;
-        panneau.innerHTML = `<small>Plan de montage</small><strong>${plan.cible}</strong>`;
-        panneau.classList.remove('ro-flash'); void panneau.offsetWidth; panneau.classList.add('ro-flash');
+        panneau.innerHTML = `<small>Carte du plongeur</small><strong>${plan.cible}</strong>`;
+        panneau.classList.remove('oc-flash'); void panneau.offsetWidth; panneau.classList.add('oc-flash');
       }
 
       function nouvelleCaisse() {
         const bonne = Math.random() < .5;
         const t = pick(bonne ? plan.bonnes : plan.pieges);
-        const el = h('button', { class: 'ro-caisse', type: 'button' }, h('span', {}, t));
+        const el = h('button', { class: 'oc-caisse oc-bouteille', type: 'button' }, h('span', {}, t));
         const b = { el, bonne, x: piste.clientWidth + 10, fait: false,
           why: bonne ? `${t} = ${plan.cible}.` : `${t} ≠ ${plan.cible} : en développant et en réduisant, on trouve ${MJ.Dist.reduit(t)}.` };
         el.style.transform = `translateX(${b.x}px)`;
@@ -91,13 +91,13 @@
           serie++; justes++;
           const gain = 10 + Math.min(serie - 1, 5) * 2;
           score += gain; hudS.textContent = `Score : ${score}`; sound('good');
-          b.el.classList.add('ro-ok');
-          info.innerHTML = `<strong>Pièce conforme ! +${gain}</strong> ${b.why}`;
+          b.el.classList.add('oc-ok');
+          info.innerHTML = `<strong>Bonne bouteille ! +${gain}</strong> ${b.why}`;
         } else {
           serie = 0; fautes++; sound('bad');
-          b.el.classList.add('ro-ko');
+          b.el.classList.add('oc-ko');
           vies--; hudV.textContent = vies > 0 ? '❤️'.repeat(vies) : '💔';
-          info.innerHTML = `<strong>Pièce défectueuse !</strong> ${b.why}`;
+          info.innerHTML = `<strong>Message trompeur !</strong> ${b.why}`;
           if (vies <= 0) fin();
         }
       }
@@ -113,7 +113,7 @@
           b.el.style.transform = `translateX(${b.x}px)`;
           if (b.x < -200) {
             b.el.remove();
-            if (b.bonne && !b.fait) { serie = 0; info.innerHTML = `Une pièce conforme est passée… ${b.why}`; }
+            if (b.bonne && !b.fait) { serie = 0; info.innerHTML = `Une bonne bouteille est passée… ${b.why}`; }
           }
         });
         caisses = caisses.filter(b => b.x >= -200);
@@ -132,8 +132,8 @@
         fini = true; clearInterval(tick); cancelAnimationFrame(raf);
         const best = MJ.Store.record(scoreId, score);
         endScreen({
-          title: vies <= 0 ? 'Trop de pièces défectueuses !' : 'La chaîne s’arrête !',
-          message: `<strong>${justes}</strong> pièce${justes > 1 ? 's' : ''} conforme${justes > 1 ? 's' : ''}, ${fautes} erreur${fautes > 1 ? 's' : ''}.`,
+          title: vies <= 0 ? 'Trop de messages trompeurs !' : 'Le courant s’arrête !',
+          message: `<strong>${justes}</strong> bonne${justes > 1 ? 's' : ''} bouteille${justes > 1 ? 's' : ''}, ${fautes} erreur${fautes > 1 ? 's' : ''}.`,
           score, best, stars: justes >= 8 && fautes <= 1 ? 3 : justes >= 4 ? 2 : 1, onReplay: start, backHref
         });
       }
@@ -143,5 +143,5 @@
   }
 
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES.chaine = mount;
+  MJ.GAMES.courant = mount;
 })(window.MJ);

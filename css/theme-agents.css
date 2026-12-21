@@ -1,0 +1,163 @@
+/* Univers « L’Agence des codes secrets » (3e · chapitre 1 Arithmétique et nombres premiers) */
+body[data-theme="agents"] {
+  --t-bg: #e8edfb;
+  --t-bg2: #e3f7f2;
+  --t-accent: #ef476f;
+  --t-accent-ink: #fff;
+  --t-accent2: #1b9e8f;
+  --t-card: #fbfcff;
+  --t-title: #1d2440;
+}
+body[data-theme="agents"] .game-card,
+body[data-theme="agents"] .stage { border: 3px solid #1d2440; }
+body[data-theme="agents"] .btn { background: #ef476f; }
+body[data-theme="agents"] .btn.ghost { background: #fbfcff; color: #1d2440; box-shadow: 0 5px 0 #1d244033; }
+body[data-theme="agents"] .chap-hero { background: #1b2550; }
+body[data-theme="agents"] .chap-hero .overlay { background: #1d2440c2; border-radius: 0 0 24px 0; }
+body[data-theme="agents"] .chap-hero .overlay h1 { color: #ffd166; text-shadow: 0 3px 0 #1d2440; }
+body[data-theme="agents"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1d2440; }
+body[data-theme="agents"] .carnet-card-img { transform: rotate(-6deg); }
+body[data-theme="agents"] .carnet-livre { background: #fbfcff; border-color: #1d2440; }
+body[data-theme="agents"] .carnet-tabs button[aria-selected="true"] { background: #fbfcff; }
+body[data-theme="agents"] .carnet-tabs button:nth-child(1) { --tab: #ef476f; }
+body[data-theme="agents"] .carnet-tabs button:nth-child(2) { --tab: #1b9e8f; }
+body[data-theme="agents"] .carnet-tabs button:nth-child(3) { --tab: #d99a00; }
+body[data-theme="agents"] .carnet-tabs button:nth-child(4) { --tab: #3b4f8f; }
+body[data-theme="agents"] .etiquette { background: #ffd166; }
+body[data-theme="agents"] .exo-board { background: linear-gradient(#e8edfb, #e3f7f2); }
+
+/* Animations de la scène */
+.ag-etoiles { animation: ag-scintille 2.4s ease-in-out infinite alternate; }
+@keyframes ag-scintille { to { opacity: .4; } }
+.ag-satellite { animation: ag-orbite 14s ease-in-out infinite alternate; }
+@keyframes ag-orbite { to { transform: translate(-160px, 20px); } }
+.ag-balayage { animation: ag-radar 3s linear infinite; transform-origin: 600px 252px; }
+@keyframes ag-radar { to { transform: rotate(360deg); } }
+.ag-projecteur { animation: ag-projecteur 7s ease-in-out infinite alternate; transform-origin: 600px 0; }
+@keyframes ag-projecteur { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.ag-cadenas { animation: ag-cadenas 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes ag-cadenas { 50% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .ag-etoiles, .ag-satellite, .ag-balayage, .ag-projecteur, .ag-cadenas { animation: none; } }
+
+/* Lettres des formules (italique arrondi, pour ne pas les confondre avec ×) */
+.ag-var { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; padding: 0 .04em; }
+
+/* Carnet */
+.ag-q { color: #1b7f79; font-weight: 700; }
+.ag-barre { text-decoration: line-through; text-decoration-color: #ef476f; text-decoration-thickness: 2px; }
+.ag-crit { border-collapse: collapse; width: 100%; background: #fff; }
+.ag-crit th, .ag-crit td { border: 2px solid #1d2440; padding: 4px 8px; text-align: left; }
+.ag-crit th { background: #e8edfb; }
+.ag-crit td:first-child { text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: #ef476f; width: 3.5em; }
+.ag-crible { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 420px; margin: 8px auto; }
+.ag-crible span { text-align: center; font-weight: 700; font-size: .85rem; padding: 2px 0; border-radius: 5px; background: #eef1f8; color: #8a93ad; text-decoration: line-through; text-decoration-color: #b6bdd1; }
+.ag-crible span.ag-p { background: #5af2c6; color: #1d2440; text-decoration: none; font-weight: 800; }
+.ag-cote { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.ag-tabdiv { border-collapse: collapse; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; }
+.ag-tabdiv td { padding: 1px 12px; text-align: right; min-width: 2.4em; }
+.ag-tabdiv td:first-child { border-right: 3px solid #1d2440; }
+.ag-tabdiv td:last-child { text-align: left; color: #ef476f; }
+.ag-arbre { width: 100%; max-width: 300px; height: auto; }
+.ag-trou { display: inline-block; min-width: 1.1em; border-bottom: 3px solid #ef476f; color: #ef476f; text-align: center; font-weight: 800; }
+
+/* Dominos */
+body[data-theme="agents"] .dom-board { background: linear-gradient(#e8edfb, #e3f7f2 70%); }
+body[data-theme="agents"] .dom-half { color: #1d2440; }
+.ag-dom-nb { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 2.6vw, 1.6rem); color: #ef476f; }
+.ag-dom-dec { font-family: var(--font-title); font-weight: 800; font-size: clamp(.9rem, 2vw, 1.15rem); line-height: 1.1; color: #3b4f8f; }
+.ag-dom-txt { font-family: var(--font-title); font-weight: 800; font-size: clamp(.95rem, 2vw, 1.2rem); color: #1b7f79; }
+
+/* Tri : les dossiers vont dans les tiroirs */
+body[data-theme="agents"] .tri-board { background: linear-gradient(#e8edfb 0 55%, #e3f7f2 55%); }
+body[data-theme="agents"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="agents"] .tri-coin { width: 84px; height: 70px; border-radius: 6px 14px 8px 8px; background: #f2c57c; border: 3px solid #1d2440; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; }
+body[data-theme="agents"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.ag-dossier-num { font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; color: #1d2440; }
+.ag-tiroir { position: relative; width: 100%; max-width: 190px; margin: 0 auto; transition: transform .2s; }
+.ag-tiroir svg { width: 100%; height: auto; display: block; }
+.ag-etiquette { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); background: #fff; border: 3px solid #1d2440; border-radius: 6px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.78rem, 1.7vw, 1.02rem); color: #ef476f; white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis; }
+body[data-theme="agents"] .tri-chest.over .ag-tiroir { transform: translateY(-6px) scale(1.04); }
+body[data-theme="agents"] .tri-chest .count, body[data-theme="agents"] .tri-chest .hint { color: #1d2440; }
+
+/* Bulles du laboratoire */
+body[data-theme="agents"] .bul-question { background: #fbfcff; border-color: #1d2440; color: #1d2440; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="agents"] .bul-question small { font-size: .8em; color: #1b7f79; }
+body[data-theme="agents"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #e3fbf4 11%, #9ff0da 70%, #5af2c6); border: 3px solid #1d2440; color: #1d2440; }
+.ag-bul { font-size: 1.02rem; white-space: nowrap; font-weight: 800; }
+.ag-bul .frac { font-size: 1.05em; }
+body[data-theme="agents"] .bul-ball { width: 16px; height: 16px; background: #ffd166; border: 3px solid #1d2440; }
+
+/* Mini-jeux de l'agence : commun */
+body[data-theme="agents"] .ag-stage { background: linear-gradient(#e8edfb, #e3f7f2); }
+body[data-theme="agents"] .fo-rep { border-color: #1d2440; color: #1d2440; box-shadow: 0 5px 0 #1d244033; }
+body[data-theme="agents"] .fo-rep:hover { background: #fff6d6; }
+.ag-resultat { text-align: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.4rem); color: #1d2440; min-height: 1.6em; }
+.ag-resultat b { color: #ef476f; }
+
+/* Le scanner des nombres premiers */
+.ag-scan-tete { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-title); font-size: clamp(1rem, 2.4vw, 1.3rem); color: #1d2440; text-align: center; }
+.ag-scan-img { width: clamp(44px, 8vw, 70px); height: auto; }
+.ag-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 460px; width: 100%; margin: 0 auto; }
+.ag-ecran { aspect-ratio: 4 / 3; border-radius: 12px; border: 4px solid #1d2440; background: #0f2b3a; color: #5af2c6; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.4rem); cursor: pointer; box-shadow: inset 0 0 0 3px #26445a, 0 5px 0 #1d244033; touch-action: manipulation; text-shadow: 0 0 8px #5af2c688; }
+.ag-ecran:hover:not(:disabled) { transform: translateY(-2px); background: #133749; }
+.ag-ecran.ag-ok { background: #5af2c6; color: #1d2440; text-shadow: none; }
+.ag-ecran.ag-ko { background: #ef476f; color: #fff; text-shadow: none; animation: shake .4s; }
+.ag-ecran:disabled { cursor: default; }
+.ag-fini .ag-ecran:not(.ag-ok) { opacity: .45; }
+
+/* Les serrures du coffre */
+.ag-coffre-zone { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.ag-coffre { position: relative; display: grid; justify-items: center; }
+.ag-coffre-img { width: clamp(130px, 22vw, 190px); height: auto; transition: transform .4s; }
+.ag-code { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); background: #0f2b3a; border: 3px solid #1d2440; border-radius: 10px; padding: 2px 12px; display: grid; justify-items: center; color: #5af2c6; }
+.ag-code small { font-size: .7rem; font-weight: 700; color: #9fd8c8; }
+.ag-code strong { font-family: var(--font-title); font-size: clamp(1.4rem, 3.6vw, 2rem); white-space: nowrap; }
+.ag-empreinte { position: absolute; right: -14px; bottom: 6px; width: 46px; height: auto; transform: rotate(14deg); }
+.ag-ouvert .ag-coffre-img { transform: rotate(-4deg) scale(1.05); filter: drop-shadow(0 0 14px #5af2c6); }
+.ag-bloque .ag-coffre-img { animation: shake .4s; filter: drop-shadow(0 0 10px #ef476f); }
+.ag-serrures { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px; }
+.ag-serrure { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #1d2440; background: radial-gradient(circle at 35% 30%, #fff, #c7cdd9); font-family: var(--font-title); font-weight: 800; font-size: 1.8rem; color: #1d2440; cursor: pointer; box-shadow: 0 5px 0 #1d244033; touch-action: manipulation; }
+.ag-serrure[aria-pressed="true"] { background: radial-gradient(circle at 35% 30%, #fff, #ffd166); box-shadow: 0 0 0 4px #ffd166, 0 5px 0 #1d244033; }
+.ag-serrure.ag-div { background: radial-gradient(circle at 35% 30%, #fff, #5af2c6); }
+.ag-serrure.ag-pasdiv { opacity: .55; }
+.ag-serrure.ag-erreur { box-shadow: 0 0 0 5px #ef476f; opacity: 1; }
+
+/* Le casseur de code */
+.ag-casse-zone { display: flex; align-items: flex-start; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.ag-casse-ecran { display: flex; align-items: center; gap: 12px; }
+.ag-casse-ecran > div { display: grid; justify-items: center; background: #0f2b3a; border: 4px solid #1d2440; border-radius: 12px; padding: 6px 18px; color: #9fd8c8; }
+.ag-actuel { font-family: var(--font-title); font-size: clamp(2rem, 6vw, 3rem); color: #5af2c6; line-height: 1.1; }
+.ag-ordi { width: clamp(80px, 14vw, 120px); height: auto; }
+.ag-tab-jeu { background: #fff; border: 3px solid #1d2440; border-radius: 10px; padding: 4px 6px; min-width: 130px; font-size: 1.3rem; }
+.ag-touches { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ag-touche { width: 64px; height: 64px; border-radius: 14px; border: 4px solid #1d2440; background: #ffd166; font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; color: #1d2440; cursor: pointer; box-shadow: 0 5px 0 #1d244055; touch-action: manipulation; }
+.ag-touche:hover { transform: translateY(-2px); }
+
+/* Les messages chiffrés */
+.ag-message { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.ag-hibou, .ag-loupe { width: clamp(64px, 11vw, 100px); height: auto; }
+.ag-message-frac { background: #fff; border: 4px solid #1d2440; border-radius: 14px; padding: 10px 16px; display: grid; gap: 6px; }
+.ag-ligne { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--font-title); font-weight: 800; font-size: 1.3rem; color: #1d2440; }
+.ag-nb { min-width: 2.4em; text-align: right; color: #3b4f8f; }
+.ag-trait { height: 4px; background: #1d2440; border-radius: 2px; }
+.ag-facteurs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.ag-fois { color: #8a93ad; }
+.ag-facteur { min-width: 46px; height: 46px; border-radius: 10px; border: 3px solid #1d2440; background: #e3f7f2; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; color: #1d2440; cursor: pointer; box-shadow: 0 4px 0 #1d244033; touch-action: manipulation; }
+.ag-facteur:hover:not(:disabled) { background: #ffd166; }
+.ag-facteur:disabled { cursor: default; }
+.ag-barre-f { background: #eef1f8; color: #b6bdd1; text-decoration: line-through; text-decoration-color: #ef476f; text-decoration-thickness: 3px; box-shadow: none; }
+
+/* Le rendez-vous des agents */
+.ag-mission { display: flex; align-items: center; gap: 14px; background: #fff; border: 4px solid #1d2440; border-radius: 14px; padding: 10px 16px; max-width: 760px; margin: 0 auto; }
+.ag-mission p { margin: 0; font-size: clamp(1rem, 2.4vw, 1.18rem); line-height: 1.35; color: #1d2440; }
+.ag-mission-img { width: clamp(56px, 10vw, 90px); height: auto; flex: none; }
+.ag-etape { display: grid; gap: 8px; justify-items: center; }
+.ag-etape-q { margin: 4px 0 0; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: #1d2440; }
+.ag-type .fo-rep { font-size: clamp(.95rem, 2.2vw, 1.15rem); min-width: 220px; }
+
+@media (max-width: 520px) {
+  .ag-serrures { grid-template-columns: repeat(3, 62px); }
+  .ag-serrure { width: 62px; height: 62px; font-size: 1.5rem; }
+  .ag-touche { width: 54px; height: 54px; }
+}
+.ag-actions { display: flex; justify-content: center; gap: 12px; }

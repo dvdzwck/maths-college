@@ -204,7 +204,31 @@
           ch(3, 'Fonctions : image et antécédent'),
           ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
           ch(5, 'Calcul littéral : distributivité simple et double'),
-          ch(6, 'Trigonométrie', { calculatrice: true }),
+          ch(6, 'Trigonométrie', {
+            calculatrice: true,
+            theme: 'montagne',
+            univers: 'La station des Trois Pentes',
+            accroche: 'Pistes, câbles et tremplins : chaque pente cache un triangle rectangle. CAH, SOH, TOA, et en piste avec Lila la snowboardeuse !',
+            cours: {
+              titre: 'Chapitre 6 · Trigonométrie',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1sKJ1I2I7DG7j0XZBjz4wDX-4je0R3w7F/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vocabulaire du triangle rectangle', genre: 'Partie I', resume: 'Hypoténuse, côté adjacent, côté opposé : nomme les côtés par rapport à l’angle marqué, et gare quand l’angle change !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Cosinus, sinus et tangente', genre: 'Partie II', resume: 'CAH – SOH – TOA : écris cos, sin et tan avec les lettres ou les longueurs, valeurs à connaître et propriétés.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer une longueur', genre: 'Partie III', resume: 'Choisir la formule, puis multiplier ou diviser : le cerf-volant, l’échelle, le côté au dénominateur.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Calculer un angle', genre: 'Partie IV', resume: 'Le toboggan, la rampe, la pente de la route : calcule le rapport puis retrouve l’angle avec cos⁻¹, sin⁻¹ ou tan⁻¹.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du moniteur', genre: 'Glisser-associer', resume: 'Figure cotée, fraction, écriture décimale, cos 60° : accroche les dominos qui valent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les remontées mécaniques', genre: 'Glisser-déposer', resume: 'Un côté connu, un côté cherché : envoie chaque skieur vers la remontée cosinus, sinus ou tangente.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boules de neige', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : lance une boule de neige sur le flocon qui porte la bonne réponse.' },
+              { id: 'pisteur', type: 'pisteur', groupe: 'B', nom: 'Le pisteur', genre: 'Partie I', resume: 'Le triangle tourne et change de lettres : touche vite l’hypoténuse, le côté adjacent ou le côté opposé.' },
+              { id: 'telepherique', type: 'telepherique', groupe: 'B', nom: 'La gare du téléphérique', genre: 'Partie II', resume: 'Chaque cabine porte un cos, un sin ou un tan à écrire : choisis le bon rapport pour la faire monter.' },
+              { id: 'telesiege', type: 'telesiege', groupe: 'B', nom: 'Le télésiège', genre: 'Partie III', resume: 'Câble, fil du cerf-volant, échelle, tremplin : choisis la formule et calcule de tête la longueur cherchée.' },
+              { id: 'pentes', type: 'pentes', groupe: 'B', nom: 'Les pentes de la station', genre: 'Partie IV', resume: 'Calcule le rapport, puis lis l’angle dans la bonne colonne du tableau, comme la touche tan⁻¹.' },
+              { id: 'slalom', type: 'slalom', groupe: 'B', nom: 'Le slalom', genre: 'Jeu de rapidité', resume: 'Une affirmation sur la trigonométrie : passe vite par la porte VRAI ou la porte FAUX.' }
+            ]
+          }),
           ch(7, 'Statistiques', {
             calculatrice: true,
             theme: 'foire',

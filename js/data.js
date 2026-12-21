@@ -202,7 +202,30 @@
           ch(1, 'Arithmétique et nombres premiers'),
           ch(2, 'Théorème de Thalès', { calculatrice: true }),
           ch(3, 'Fonctions : image et antécédent'),
-          ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
+          ch(4, 'Algorithmique : Scratch, déplacements et boucles', {
+            theme: 'robots',
+            univers: 'L’Atelier des robots',
+            accroche: 'Avancer, tourner, répéter : programme Pixel et ses amis robots pour tracer des figures et retenir des nombres dans leur mémoire !',
+            cours: {
+              titre: 'Chapitre 4 · Scratch, déplacements et boucles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1K8BgBMBCw1whBuFVPoibWWFL2JKsul2W/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer sur la scène', genre: 'Partie I', resume: 'Coins de la scène, position du robot sur le quadrillage, orientations 0, 90, 180 et −90.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les instructions de base', genre: 'Partie II', resume: 'Où est le lutin ? Aller à, avancer, tourner, ajouter à x, stylo posé ou relevé, le trajet du drone.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La boucle « répéter »', genre: 'Partie III', resume: 'Quelle figure ? Compléter le script, l’angle de 360 ÷ n, l’erreur d’Inès, la frise de créneaux.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Utiliser une variable', genre: 'Partie IV', resume: 'Mettre et ajouter, la spirale carrée, l’escalier qui grandit, la tirelire, demander une réponse.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’atelier', genre: 'Glisser-associer', resume: 'Hexagone, tourner de 60°, 360 ÷ 6, la figure : accroche les dominos qui décrivent le même polygone régulier.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le tri des programmes', genre: 'Glisser-déposer', resume: 'Triangle, carré, hexagone, ou une figure qui ne se referme pas ? Glisse chaque programme dans le bon bac.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boulons de l’atelier', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : attrape avec l’aimant le boulon qui porte la bonne réponse.' },
+              { id: 'boussole', type: 'boussole', groupe: 'B', nom: 'La boussole du robot', genre: 'Jeu de rapidité', resume: 'Orientation, flèche, virages ↻ et ↺ : réponds vite pour faire tourner le robot géant.' },
+              { id: 'pilote', type: 'pilote', groupe: 'B', nom: 'Où va le robot ?', genre: 'Parties I et II', resume: 'Lis le script et touche le point de la grille où le robot va s’arrêter, puis regarde-le rouler.' },
+              { id: 'programme', type: 'programme', groupe: 'B', nom: 'Programme le robot', genre: 'Partie II', resume: 'Assemble les blocs avancer et tourner pour amener Pixel jusqu’à la batterie, sans glisser dans l’huile.' },
+              { id: 'polygones', type: 'polygones', groupe: 'B', nom: 'La fabrique de polygones', genre: 'Partie III', resume: 'Complète « répéter … fois » et l’angle, puis lance le crayon-robot : la figure se referme-t-elle ?' },
+              { id: 'memoire', type: 'memoire', groupe: 'B', nom: 'La mémoire du robot', genre: 'Partie IV', resume: 'Compteur, spirale, tirelire : prévois sans exécuter la valeur finale de la variable.' }
+            ]
+          }),
           ch(5, 'Calcul littéral : distributivité simple et double'),
           ch(6, 'Trigonométrie', { calculatrice: true }),
           ch(7, 'Statistiques', {

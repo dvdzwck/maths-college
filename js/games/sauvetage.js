@@ -24,7 +24,7 @@
       carte.append(helico);
       root.innerHTML = '';
       root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
-        h('div', { class: 'stage g-stage sv-board' }, message, carte));
+        h('div', { class: 'stage g-stage sv-board' }, message, carte, h('p', { class: 'g-donnees sv-legende', html: MJ.Esp.legendeCarte(15) })));
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Mission sauvetage'),

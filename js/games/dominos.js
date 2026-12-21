@@ -1,7 +1,7 @@
 /* Jeu « Dominos » : raccrocher des dominos dont les moitiés qui se touchent désignent le même nombre,
    écrit de deux façons différentes (fraction, fraction égale, décimal, pourcentage, pizza, quotient…).
    On glisse un domino au bout de la chaîne, ou on le touche. Deux dominos intrus ne vont nulle part.
-   Données attendues : content.dominos(nb, intrus) -> { depart, main, aPoser }. */
+   Données attendues : content.dominos(nb, intrus) -> { depart, main, aPoser, repere? } (repere : HTML des figures à garder sous les yeux). */
 (function (MJ) {
   const { h, sound, endScreen, glisser } = MJ.U;
 
@@ -24,6 +24,10 @@
       const info = h('p', { style: 'margin:0;font-weight:700;min-height:1.5em', 'aria-live': 'polite' }, T.consigne);
       const slot = h('div', { class: 'dom-slot', 'aria-label': 'Bout de la chaîne' }, '?');
       const chaine = h('div', { class: 'dom-chain' }, h('div', { class: 'dom-wrap first' }, domino(data.depart)), slot);
+      /* Figures de référence (facultatif) : elles restent visibles pendant toute la partie */
+      const repere = data.repere ? h('div', { class: 'dom-repere', html: data.repere }) : null;
+      const entete = document.querySelector('header');
+      if (repere && entete) repere.style.top = `${entete.offsetHeight + 4}px`;   // sous le bandeau du site
       const main = h('div', { class: 'dom-hand' });
 
       data.main.forEach(d => {
@@ -66,7 +70,7 @@
       root.innerHTML = '';
       root.append(
         h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudP, hudE, hudT)),
-        h('div', { class: 'stage dom-board' }, chaine, h('p', { class: 'dom-label' }, 'Ta pioche'), main));
+        h('div', { class: 'stage dom-board' + (repere ? ' avec-repere' : '') }, repere, chaine, h('p', { class: 'dom-label' }, 'Ta pioche'), main));
     }
 
     start();

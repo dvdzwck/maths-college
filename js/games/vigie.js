@@ -21,7 +21,7 @@
       root.append(h('div', { class: 'game-head' }, info, h('div', { class: 'hud' }, hudQ, hudT, hudS)),
         h('div', { class: 'stage g-stage vg-board' }, h('div', { class: 'vg-haut' }, fig,
           h('div', { class: 'vg-panneau' }, h('img', { class: 'vg-deco', src: art.img.terre, alt: '' }), h('p', { class: 'vg-consigne' }, 'Où est le point orange ?'),
-            h('p', { class: 'vg-legende', html: '<span class="vg-l1"></span> parallèle du point <span class="vg-l2"></span> méridien du point<br><span class="vg-l3"></span> équateur <span class="vg-l4"></span> Greenwich' }), choix))));
+            h('p', { class: 'vg-legende', html: '<span class="vg-l1"></span> parallèle du point <span class="vg-l2"></span> méridien du point<br><span class="vg-l3"></span> équateur <span class="vg-l4"></span> Greenwich<br>une ligne tous les 15°' }), choix))));
 
       const intro = h('div', { class: 'bul-start' }, h('div', { class: 'modal-card' },
         h('h2', {}, 'Le globe de la vigie'),

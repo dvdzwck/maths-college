@@ -35,7 +35,7 @@
         s += R.point(d.lat, d.lon, { r: 6, col: '#1d6fa3' });
         if (a) s += `<path d="M${R.X(d.lon)} ${R.Y(d.lat)} V${R.Y(a.mid.lat)} H${R.X(a.lon)} V${R.Y(a.lat)}" fill="none" stroke="#e8892b" stroke-width="3.5" stroke-dasharray="8 5" class="nv-route"/>` + R.point(a.lat, a.lon, { r: 7 }) + img(a, art.img.voilier);
         else s += img(d, art.img.voilier);
-        carte.innerHTML = R.svg(s, 'nv-svg');
+        carte.innerHTML = R.svg(s, 'nv-svg') + MJ.Esp.legendeCarte(15);
       };
 
       function jouer() {

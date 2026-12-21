@@ -114,7 +114,7 @@
       root.innerHTML = '';
       root.append(
         h('div', { class: 'game-head' }, feedback, h('div', { class: 'hud' }, hudLeft, hudErr)),
-        h('div', { class: 'stage tri-board' }, pile, chests)
+        h('div', { class: 'stage tri-board' }, T.legende ? h('p', { class: 'g-legende-tri', html: T.legende }) : null, pile, chests)
       );
       cleanup = () => { window.removeEventListener('pointermove', onMove); document.querySelectorAll('.tri-coin.dragging').forEach(g => g.remove()); };
     }

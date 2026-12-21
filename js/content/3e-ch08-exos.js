@@ -5,7 +5,7 @@
    30° O = 30 ouest = 30 W ; −30° pour 30° S ; majuscules, accents et articles dans les mots. */
 (function (MJ) {
   const { rand, pick, shuffle, normTexte } = MJ.U;
-  const { nb, v, c3, latTxt, lonTxt, geo, num, trou3, trouAngle, Pave, Planis, COL } = MJ.Esp;
+  const { nb, v, c3, latTxt, lonTxt, geo, num, trou3, trouAngle, Pave, Planis, legendePave, legendeCarte } = MJ.Esp;
   const C = MJ.CONTENT['3e/ch08'];
 
   const sansArticle = s => normTexte(s).replace(/^(le|la|les|l|un|une|des|du|de|d|en|a|au|aux) /, '');
@@ -26,10 +26,10 @@
   const AIDE3 = 'Tape trois nombres séparés par des points-virgules : (4 ; 1,5 ; 2).';
   const AIDE_GEO = 'Tape un angle et sa direction : 45° N, 30 O (ou 30 W), 0°.';
 
-  /* Pavé avec ses sommets et ses graduations */
+  /* Pavé avec ses sommets, ses graduations et, dessous, ses longueurs et l'unité */
   const pave = (L, P, H, extra = () => '') => {
     const R = Pave({ L, P, H, u: L + P > 9 ? 32 : 40, marge: 28, classe: 'q-pave' });
-    return R.svg(R.aretes() + R.graduations() + R.noms() + extra(R));
+    return R.svg(R.aretes() + R.graduations() + R.noms() + extra(R)) + legendePave(L, P, H);
   };
   const SOMMETS = (L, P, H) => ({ A: [0, 0, 0], B: [L, 0, 0], C: [L, P, 0], D: [0, P, 0], E: [0, 0, H], F: [L, 0, H], G: [L, P, H], H: [0, P, H] });
 
@@ -38,16 +38,16 @@
     () => {
       const L = rand(3, 6), P = rand(2, 4), H = rand(2, 4);
       const n = pick(['B', 'C', 'D', 'E', 'F', 'G', 'H']), p = SOMMETS(L, P, H)[n];
-      return { consigne: 'Lis les coordonnées du sommet.', html: `${pave(L, P, H, () => '')}<br>Le pavé a pour origine A. ${n} {0}`, trous: [trou3(p)], pourquoi: `Depuis A, on avance de ${p[0]}, on s’enfonce de ${p[1]} et on monte de ${p[2]} : ${n}${c3(p)}.`, aide: AIDE3, taille: 12 };
+      return { consigne: 'Lis les coordonnées du sommet.', html: `${pave(L, P, H)}Coordonnées du sommet ${n} : ${n} {0}`, trous: [trou3(p)], pourquoi: `Depuis A, on avance de ${p[0]}, on s’enfonce de ${p[1]} et on monte de ${p[2]} : ${n}${c3(p)}.`, aide: AIDE3, taille: 12 };
     },
     () => {
       const L = rand(3, 6), P = rand(2, 4), H = rand(2, 4);
       const S = SOMMETS(L, P, H), n = pick(['B', 'C', 'D', 'E', 'F', 'G', 'H']);
-      return { consigne: 'Retrouve le sommet.', html: `${pave(L, P, H, () => '')}<br>Le sommet de coordonnées ${c3(S[n])} est le sommet {0}.`, trous: [mot([n])], etiquettes: ['B', 'C', 'D', 'E', 'F', 'G', 'H'], pourquoi: `${c3(S[n])} : abscisse ${S[n][0]}, ordonnée ${S[n][1]}, altitude ${S[n][2]}. C’est le sommet ${n}.` };
+      return { consigne: 'Retrouve le sommet.', html: `${pave(L, P, H)}Le sommet de coordonnées ${c3(S[n])} est le sommet {0}.`, trous: [mot([n])], etiquettes: ['B', 'C', 'D', 'E', 'F', 'G', 'H'], pourquoi: `${c3(S[n])} : abscisse ${S[n][0]}, ordonnée ${S[n][1]}, altitude ${S[n][2]}. C’est le sommet ${n}.` };
     },
     () => {
       const p = [rand(1, 4), rand(1, 3), rand(1, 3) - (Math.random() < .3 ? .5 : 0)];
-      return { consigne: 'Lis les coordonnées du point M.', html: `${pave(5, 4, 3, R => R.chemin(...p) + R.point(...p, { nom: 'M' }))}<br>M {0}`, trous: [trou3(p)], pourquoi: `On suit le chemin depuis A : ${nb(p[0])} en longueur (rouge), ${nb(p[1])} en profondeur (bleu), ${nb(p[2])} en hauteur (vert). M${c3(p)}.`, aide: AIDE3, taille: 12 };
+      return { consigne: 'Lis les coordonnées du point M.', html: `${pave(5, 4, 3, R => R.chemin(...p) + R.pas(...p) + R.point(...p, { nom: 'M' }))}Coordonnées du point M : M {0}`, trous: [trou3(p)], pourquoi: `On suit le chemin depuis A : ${nb(p[0])} en longueur (rouge), ${nb(p[1])} en profondeur (bleu), ${nb(p[2])} en hauteur (vert). M${c3(p)}.`, aide: AIDE3, taille: 12 };
     },
     () => {
       const [i, nom] = pick([[0, 'abscisse'], [1, 'ordonnée'], [2, 'altitude']]);
@@ -59,20 +59,20 @@
       return { consigne: 'Lis les coordonnées.', html: `Le point N${c3(p)} a pour abscisse {0}, pour ordonnée {1} et pour altitude {2}.`, trous: [num(p[0]), num(p[1]), num(p[2])], pourquoi: 'Les coordonnées s’écrivent toujours dans l’ordre (abscisse ; ordonnée ; altitude).' };
     },
     () => {
-      const L = pick([2, 4, 6, 8]), P = pick([2, 3, 4, 6]), H = pick([2, 4, 5]);
+      const L = pick([4, 6, 8]), P = pick([2, 3, 4]), H = pick([2, 4, 5]);
       const p = [L / 2, P / 2, H / 2];
-      return { consigne: 'Donne les coordonnées du centre.', html: `Un pavé droit a pour dimensions ${L} × ${P} × ${H} (longueur × profondeur × hauteur), avec l’origine en un sommet.<br>Son centre O a pour coordonnées {0}`, trous: [trou3(p, { [[L, P, H].map(nb).join('|')]: 'Ce sont les coordonnées du sommet opposé à l’origine. Le centre est au milieu : on prend la moitié.' })], pourquoi: `Chaque coordonnée du centre est la moitié de la dimension : O${c3(p)}.`, aide: AIDE3, taille: 12 };
+      return { consigne: 'Donne les coordonnées du centre.', html: `${pave(L, P, H, R => R.point(...p, { nom: 'O' }))}Le centre O du pavé a pour coordonnées {0}`, trous: [trou3(p, { [[L, P, H].map(nb).join('|')]: 'Ce sont les coordonnées du sommet opposé à l’origine. Le centre est au milieu : on prend la moitié.' })], pourquoi: `Chaque coordonnée du centre est la moitié de la dimension : O${c3(p)}.`, aide: AIDE3, taille: 12 };
     },
     () => {
       const L = rand(3, 6), P = rand(2, 4), H = rand(2, 4);
       const S = SOMMETS(L, P, H);
       const [a, b] = pick([['F', 'G'], ['A', 'B'], ['E', 'H'], ['B', 'F'], ['C', 'G'], ['H', 'G'], ['D', 'C']]);
       const m = S[a].map((x, i) => (x + S[b][i]) / 2);
-      return { consigne: 'Donne les coordonnées du milieu.', html: `${pave(L, P, H, () => '')}<br>Le milieu de [${a}${b}] a pour coordonnées {0}`, trous: [trou3(m)], pourquoi: `${a}${c3(S[a])} et ${b}${c3(S[b])} : le milieu est à mi-chemin, ${c3(m)}.`, aide: AIDE3, taille: 12 };
+      return { consigne: 'Donne les coordonnées du milieu.', html: `${pave(L, P, H)}Le milieu de [${a}${b}] a pour coordonnées {0}`, trous: [trou3(m)], pourquoi: `${a}${c3(S[a])} et ${b}${c3(S[b])} : le milieu est à mi-chemin, ${c3(m)}.`, aide: AIDE3, taille: 12 };
     },
     () => {
-      const H = rand(2, 6);
-      return { consigne: 'Complète la propriété.', html: `Dans un pavé de hauteur ${H} dont l’origine est un sommet de la face du dessous, les points de la face du dessous ont une altitude égale à {0} et ceux de la face du dessus une altitude égale à {1}.`, trous: [num(0), num(H)], pourquoi: `La face du dessous est au niveau de l’origine (altitude 0) ; la face du dessus est à la hauteur du pavé (altitude ${H}).` };
+      const L = rand(3, 5), P = rand(2, 4), H = rand(2, 5);
+      return { consigne: 'Complète la propriété.', html: `${pave(L, P, H)}Les points de la face du dessous ABCD ont une altitude égale à {0} et ceux de la face du dessus EFGH une altitude égale à {1}.`, trous: [num(0), num(H)], pourquoi: `La face du dessous est au niveau de l’origine (altitude 0) ; la face du dessus est à la hauteur du pavé (altitude ${H}).` };
     },
     () => ({
       consigne: 'Complète.', html: 'Dans le plan, il faut {0} coordonnées pour repérer un point ; dans l’espace, il en faut {1}.',
@@ -81,7 +81,7 @@
     () => {
       const a = pick([2, 3, 4, 5, 6]);
       const [n, p] = pick([['C', [a, a, 0]], ['F', [a, 0, a]], ['H', [0, a, a]], ['G', [a, a, a]]]);
-      return { consigne: 'Un cube.', html: `Un cube ABCDEFGH a pour arête ${a}, l’origine étant A (même disposition que dans le cours).<br>${n} {0}`, trous: [trou3(p)], pourquoi: `Dans un cube, longueur, profondeur et hauteur valent ${a} : ${n}${c3(p)}.`, aide: AIDE3, taille: 12 };
+      return { consigne: 'Un cube.', html: `${pave(a, a, a)}ABCDEFGH est un cube d’arête ${a} cm. Coordonnées du sommet ${n} : ${n} {0}`, trous: [trou3(p)], pourquoi: `Dans un cube, longueur, profondeur et hauteur valent ${a} : ${n}${c3(p)}.`, aide: AIDE3, taille: 12 };
     },
     () => {
       const p = shuffle([1, 2, 3, 4, 5]).slice(0, 3);
@@ -93,12 +93,12 @@
   /* ================= Partie II : se repérer sur une sphère ================= */
   const carte = (lat, lon) => {
     const R = Planis({ w: 360, h: 180 });
-    return R.svg(R.carte({ pas: 15, pasEt: 30, taille: 9 }) + R.point(lat, lon, { r: 6 }), 'q-carte');
+    return R.svg(R.carte({ pas: 15, pasEt: 30, taille: 9 }) + R.point(lat, lon, { r: 6 }), 'q-carte') + legendeCarte(15);
   };
   const P2 = [
     () => {
       const lat = pick([-1, 1]) * rand(1, 5) * 15, lon = pick([-1, 1]) * rand(1, 11) * 15;
-      return { consigne: 'Lis les coordonnées du point orange (lignes tous les 15°).', html: `${carte(lat, lon)}<br>Latitude : {0} ; longitude : {1}`, trous: [trouAngle(lat, 'lat'), trouAngle(lon, 'lon')], pourquoi: `Le point est à ${Math.abs(lat)}° au ${lat > 0 ? 'nord' : 'sud'} de l’équateur (en rouge) et à ${Math.abs(lon)}° à l’${lon > 0 ? 'est' : 'ouest'} du méridien de Greenwich (en vert) : ${geo(lat, lon)}.`, aide: AIDE_GEO, taille: 7 };
+      return { consigne: 'Lis les coordonnées du point orange (lignes tous les 15°).', html: `${carte(lat, lon)}Latitude : {0} ; longitude : {1}`, trous: [trouAngle(lat, 'lat'), trouAngle(lon, 'lon')], pourquoi: `Le point est à ${Math.abs(lat)}° au ${lat > 0 ? 'nord' : 'sud'} de l’équateur (en rouge) et à ${Math.abs(lon)}° à l’${lon > 0 ? 'est' : 'ouest'} du méridien de Greenwich (en vert) : ${geo(lat, lon)}.`, aide: AIDE_GEO, taille: 7 };
     },
     () => {
       const V = pick(C.villes.filter(c => c.lat !== 0));
@@ -135,7 +135,7 @@
     () => {
       const lat = pick([10, 20, 30, 40, -10, -20, -30]), d = pick([20, 30, 40, 50, 60]);
       const sud = lat > 0, lat2 = sud ? lat - d : lat + d;
-      return { consigne: 'Calcule la nouvelle latitude.', html: `Un voilier est à la latitude ${latTxt(lat)}. Il navigue de ${d}° vers le ${sud ? 'sud' : 'nord'}, sur son méridien.<br>Nouvelle latitude : {0}`, trous: [trouAngle(lat2, 'lat', { signe: 'Attention : a-t-il franchi l’équateur ?' })], pourquoi: `${sud ? `${lat} − ${d}` : `${lat} + ${d}`} = ${lat2}${lat2 === 0 ? ' : il est sur l’équateur' : ` : ${latTxt(lat2)}${lat2 * lat < 0 ? ', il a franchi l’équateur' : ''}`}.`, aide: AIDE_GEO, taille: 7 };
+      return { consigne: 'Calcule la nouvelle latitude.', html: `${carte(lat, -30)}Le voilier (point orange) est à la latitude ${latTxt(lat)}. Il navigue de ${d}° vers le ${sud ? 'sud' : 'nord'}, sur son méridien.<br>Nouvelle latitude : {0}`, trous: [trouAngle(lat2, 'lat', { signe: 'Attention : a-t-il franchi l’équateur ?' })], pourquoi: `${sud ? `${lat} − ${d}` : `${lat} + ${d}`} = ${lat2}${lat2 === 0 ? ' : il est sur l’équateur' : ` : ${latTxt(lat2)}${lat2 * lat < 0 ? ', il a franchi l’équateur' : ''}`}.`, aide: AIDE_GEO, taille: 7 };
     },
     () => {
       const vit = pick([20, 25, 40, 50]);

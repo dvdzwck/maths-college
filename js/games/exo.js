@@ -52,7 +52,7 @@
 
         zone.innerHTML = '';
         zone.append(h('div', { class: 'q-carte' },
-          h('p', { class: 'q-consigne' }, q.consigne),
+          /<[a-z]/i.test(q.consigne) ? h('p', { class: 'q-consigne', html: q.consigne }) : h('p', { class: 'q-consigne' }, q.consigne),
           corps,
           banque,
           h('p', { class: 'q-aide' }, q.etiquettes ? 'Glisse une étiquette sur un trou, touche-la, ou tape ta réponse.' : (q.aide || content.aideSaisie || 'Tape ta réponse : fraction (3/4), décimal (0,75) ou pourcentage, selon ce qu’on demande.')),

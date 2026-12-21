@@ -223,14 +223,17 @@
               { id: 'rendezvous', type: 'rendezvous', groupe: 'B', nom: 'Le rendez-vous des agents', genre: 'Problèmes', resume: 'Partage ou répétition ? Diviseur commun ou multiple commun ? Résous les missions de tête.' }
             ]
           }),
-          ch(2, 'Théorème de Thalès', { calculatrice: true }),
           ch(2, 'Théorème de Thalès', {
             calculatrice: true,
             theme: 'egypte',
             univers: 'L’Expédition de Thalès',
             accroche: 'Il y a 2 600 ans, Thalès a mesuré la grande pyramide avec un simple bâton et deux ombres. Prends ton chapeau d’exploratrice : à ton tour !',
+            cours: {
               titre: 'Chapitre 2 · Le théorème de Thalès',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
               url: 'https://drive.google.com/file/d/1eLS_NYNaMVQ13GAHeycV6Xo5upqhxBio/view'
+            },
+            games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le théorème', genre: 'Partie II', resume: 'Écris l’égalité des trois rapports, puis calcule une longueur avec le produit en croix. Gare au piège de MB !' },
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Résoudre des problèmes', genre: 'Partie III', resume: 'Ombres, arbre, pyramide, panneau de basket, charpente : fais apparaître la configuration et convertis les unités.' },
@@ -242,7 +245,8 @@
               { id: 'cordes', type: 'thcordes', groupe: 'B', nom: 'Les cordes de l’arpenteur', genre: 'Partie II', resume: 'Les arpenteurs tendent leurs cordes en emboîté ou en papillon : quelle longueur manque ?' },
               { id: 'ombre', type: 'thombre', groupe: 'B', nom: 'L’ombre de la pyramide', genre: 'Partie III', resume: 'Comme Thalès : un bâton, deux ombres, et la hauteur de la pyramide, de l’obélisque ou du palmier.' },
               { id: 'chantier', type: 'thchantier', groupe: 'B', nom: 'Le chantier du temple', genre: 'Partie III', resume: 'Charpente, rampe et poteaux, passerelle en papillon : résous les problèmes du maître d’œuvre.' }
-          ch(3, 'Fonctions : image et antécédent'),
+            ]
+          }),
           ch(3, 'Fonctions : image et antécédent', {
             theme: 'inventeurs',
             univers: 'L’Atelier des Inventeurs',
@@ -267,7 +271,30 @@
               { id: 'devis', type: 'devis', groupe: 'B', nom: 'Les commandes de l’atelier', genre: 'Partie IV', resume: 'Prix d’une location, quantité pour un budget, fusée à eau : réponds aux clients avec la bonne fonction.' }
             ]
           }),
-          ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
+          ch(4, 'Algorithmique : Scratch, déplacements et boucles', {
+            theme: 'robots',
+            univers: 'L’Atelier des robots',
+            accroche: 'Avancer, tourner, répéter : programme Pixel et ses amis robots pour tracer des figures et retenir des nombres dans leur mémoire !',
+            cours: {
+              titre: 'Chapitre 4 · Scratch, déplacements et boucles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1K8BgBMBCw1whBuFVPoibWWFL2JKsul2W/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer sur la scène', genre: 'Partie I', resume: 'Coins de la scène, position du robot sur le quadrillage, orientations 0, 90, 180 et −90.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les instructions de base', genre: 'Partie II', resume: 'Où est le lutin ? Aller à, avancer, tourner, ajouter à x, stylo posé ou relevé, le trajet du drone.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La boucle « répéter »', genre: 'Partie III', resume: 'Quelle figure ? Compléter le script, l’angle de 360 ÷ n, l’erreur d’Inès, la frise de créneaux.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Utiliser une variable', genre: 'Partie IV', resume: 'Mettre et ajouter, la spirale carrée, l’escalier qui grandit, la tirelire, demander une réponse.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’atelier', genre: 'Glisser-associer', resume: 'Hexagone, tourner de 60°, 360 ÷ 6, la figure : accroche les dominos qui décrivent le même polygone régulier.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le tri des programmes', genre: 'Glisser-déposer', resume: 'Triangle, carré, hexagone, ou une figure qui ne se referme pas ? Glisse chaque programme dans le bon bac.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boulons de l’atelier', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : attrape avec l’aimant le boulon qui porte la bonne réponse.' },
+              { id: 'boussole', type: 'boussole', groupe: 'B', nom: 'La boussole du robot', genre: 'Jeu de rapidité', resume: 'Orientation, flèche, virages ↻ et ↺ : réponds vite pour faire tourner le robot géant.' },
+              { id: 'pilote', type: 'pilote', groupe: 'B', nom: 'Où va le robot ?', genre: 'Parties I et II', resume: 'Lis le script et touche le point de la grille où le robot va s’arrêter, puis regarde-le rouler.' },
+              { id: 'programme', type: 'programme', groupe: 'B', nom: 'Programme le robot', genre: 'Partie II', resume: 'Assemble les blocs avancer et tourner pour amener Pixel jusqu’à la batterie, sans glisser dans l’huile.' },
+              { id: 'polygones', type: 'polygones', groupe: 'B', nom: 'La fabrique de polygones', genre: 'Partie III', resume: 'Complète « répéter … fois » et l’angle, puis lance le crayon-robot : la figure se referme-t-elle ?' },
+              { id: 'memoire', type: 'memoire', groupe: 'B', nom: 'La mémoire du robot', genre: 'Partie IV', resume: 'Compteur, spirale, tirelire : prévois sans exécuter la valeur finale de la variable.' }
+            ]
+          }),
           ch(5, 'Calcul littéral : distributivité simple et double', {
             theme: 'ocean',
             univers: 'Le Récif de la pieuvre',
@@ -293,32 +320,17 @@
               { id: 'tortue', type: 'tortue', groupe: 'B', nom: 'La tortue sage', genre: 'Partie V', resume: 'Toujours vrai ou faux ? Démontre l’affirmation de la vieille tortue, ou prouve qu’elle est fausse par un contre-exemple.' }
             ]
           }),
-          ch(4, 'Algorithmique : Scratch, déplacements et boucles', {
-            theme: 'robots',
-            univers: 'L’Atelier des robots',
-            accroche: 'Avancer, tourner, répéter : programme Pixel et ses amis robots pour tracer des figures et retenir des nombres dans leur mémoire !',
-              titre: 'Chapitre 4 · Scratch, déplacements et boucles',
-              url: 'https://drive.google.com/file/d/1K8BgBMBCw1whBuFVPoibWWFL2JKsul2W/view'
-              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer sur la scène', genre: 'Partie I', resume: 'Coins de la scène, position du robot sur le quadrillage, orientations 0, 90, 180 et −90.' },
-              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les instructions de base', genre: 'Partie II', resume: 'Où est le lutin ? Aller à, avancer, tourner, ajouter à x, stylo posé ou relevé, le trajet du drone.' },
-              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La boucle « répéter »', genre: 'Partie III', resume: 'Quelle figure ? Compléter le script, l’angle de 360 ÷ n, l’erreur d’Inès, la frise de créneaux.' },
-              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Utiliser une variable', genre: 'Partie IV', resume: 'Mettre et ajouter, la spirale carrée, l’escalier qui grandit, la tirelire, demander une réponse.' },
-              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’atelier', genre: 'Glisser-associer', resume: 'Hexagone, tourner de 60°, 360 ÷ 6, la figure : accroche les dominos qui décrivent le même polygone régulier.' },
-              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le tri des programmes', genre: 'Glisser-déposer', resume: 'Triangle, carré, hexagone, ou une figure qui ne se referme pas ? Glisse chaque programme dans le bon bac.' },
-              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boulons de l’atelier', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : attrape avec l’aimant le boulon qui porte la bonne réponse.' },
-              { id: 'boussole', type: 'boussole', groupe: 'B', nom: 'La boussole du robot', genre: 'Jeu de rapidité', resume: 'Orientation, flèche, virages ↻ et ↺ : réponds vite pour faire tourner le robot géant.' },
-              { id: 'pilote', type: 'pilote', groupe: 'B', nom: 'Où va le robot ?', genre: 'Parties I et II', resume: 'Lis le script et touche le point de la grille où le robot va s’arrêter, puis regarde-le rouler.' },
-              { id: 'programme', type: 'programme', groupe: 'B', nom: 'Programme le robot', genre: 'Partie II', resume: 'Assemble les blocs avancer et tourner pour amener Pixel jusqu’à la batterie, sans glisser dans l’huile.' },
-              { id: 'polygones', type: 'polygones', groupe: 'B', nom: 'La fabrique de polygones', genre: 'Partie III', resume: 'Complète « répéter … fois » et l’angle, puis lance le crayon-robot : la figure se referme-t-elle ?' },
-              { id: 'memoire', type: 'memoire', groupe: 'B', nom: 'La mémoire du robot', genre: 'Partie IV', resume: 'Compteur, spirale, tirelire : prévois sans exécuter la valeur finale de la variable.' }
-          ch(6, 'Trigonométrie', { calculatrice: true }),
           ch(6, 'Trigonométrie', {
             calculatrice: true,
             theme: 'montagne',
             univers: 'La station des Trois Pentes',
             accroche: 'Pistes, câbles et tremplins : chaque pente cache un triangle rectangle. CAH, SOH, TOA, et en piste avec Lila la snowboardeuse !',
+            cours: {
               titre: 'Chapitre 6 · Trigonométrie',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
               url: 'https://drive.google.com/file/d/1sKJ1I2I7DG7j0XZBjz4wDX-4je0R3w7F/view'
+            },
+            games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vocabulaire du triangle rectangle', genre: 'Partie I', resume: 'Hypoténuse, côté adjacent, côté opposé : nomme les côtés par rapport à l’angle marqué, et gare quand l’angle change !' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Cosinus, sinus et tangente', genre: 'Partie II', resume: 'CAH – SOH – TOA : écris cos, sin et tan avec les lettres ou les longueurs, valeurs à connaître et propriétés.' },
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer une longueur', genre: 'Partie III', resume: 'Choisir la formule, puis multiplier ou diviser : le cerf-volant, l’échelle, le côté au dénominateur.' },
@@ -331,6 +343,8 @@
               { id: 'telesiege', type: 'telesiege', groupe: 'B', nom: 'Le télésiège', genre: 'Partie III', resume: 'Câble, fil du cerf-volant, échelle, tremplin : choisis la formule et calcule de tête la longueur cherchée.' },
               { id: 'pentes', type: 'pentes', groupe: 'B', nom: 'Les pentes de la station', genre: 'Partie IV', resume: 'Calcule le rapport, puis lis l’angle dans la bonne colonne du tableau, comme la touche tan⁻¹.' },
               { id: 'slalom', type: 'slalom', groupe: 'B', nom: 'Le slalom', genre: 'Jeu de rapidité', resume: 'Une affirmation sur la trigonométrie : passe vite par la porte VRAI ou la porte FAUX.' }
+            ]
+          }),
           ch(7, 'Statistiques', {
             calculatrice: true,
             theme: 'foire',

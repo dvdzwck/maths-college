@@ -466,3 +466,8 @@ button.carte:hover:not(:disabled) { transform: translateY(-4px); }
   .calc-panel { right: 12px; left: 12px; width: auto; max-width: none; bottom: 82px; }
   .calc-fab { right: 12px; bottom: 12px; }
 }
+/* Touche DÉCOMP : seulement sur les chapitres « calculatrice: { decomp: true } » (elle prend la moitié de la place du =) */
+.calc-k.decomp { display: none; font-size: .78rem; }
+.calc-avec-decomp .calc-k.decomp { display: block; }
+.calc-avec-decomp .calc-k.eq { grid-column: span 1; }
+.calc-fact { font-size: 1.35rem; white-space: nowrap; }

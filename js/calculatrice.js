@@ -4,7 +4,10 @@
    Les calculs avec des fractions restent exacts (1 ÷ 3 + 1 ÷ 6 = 1/2) ; la touche S⇔D passe
    de la fraction à l'écriture décimale, comme sur la ClassWiz.
 
-   Activation : chapitre avec « calculatrice: true » dans js/data.js.
+   Touche DÉCOMP (comme FACT sur la ClassWiz) : décompose le résultat entier en produit de facteurs premiers
+   (360 → 2³ × 3² × 5). Elle n'apparaît que sur les chapitres marqués « calculatrice: { decomp: true } ».
+
+   Activation : chapitre avec « calculatrice: true » (ou « calculatrice: { decomp: true } ») dans js/data.js.
    Sur la page d'un jeu, elle disparaît dès que le jeu affiche un chrono (⏱), pour ne pas aider
    pendant les jeux de calcul mental chronométrés. Un jeu peut forcer son choix avec
    « calculatrice: true » ou « calculatrice: false ».
@@ -181,13 +184,21 @@
     return milliers(e) + (f ? ',' + f : '');
   }
   const fraction = v => `${v.n < 0 ? '−' : ''}<span class="frac"><span>${milliers(String(Math.abs(v.n)))}</span><span>${milliers(String(v.d))}</span></span>`;
+  /* Décomposition en produit de facteurs premiers : 360 → « 2³ × 3² × 5 » */
+  const exposant = k => (k > 1 ? String(k).split('').map(c => SUP[c]).join('') : '');
+  function decomposer(n) {
+    const out = []; let m = n;
+    for (let p = 2; p * p <= m; p++) { let k = 0; while (m % p === 0) { m /= p; k++; } if (k) out.push(milliers(String(p)) + exposant(k)); }
+    if (m > 1) out.push(milliers(String(m)));
+    return out.join(' × ');
+  }
   const htmlNombre = (v, enDecimal) => exact(v) && v.d !== 1 && !enDecimal ? fraction(v) : decimal(val(v)).replace(/^-/, '−');
 
   /* ---------- Interface ---------- */
   const icone = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="3" width="26" height="34" rx="5" fill="#2b2250"/><rect x="11" y="7" width="18" height="8" rx="2" fill="#bdf5d4"/>${
     [0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${11 + c * 6.5}" y="${19 + r * 5.5}" width="5" height="4" rx="1.2" fill="${c === 2 && r === 0 ? '#ffcf4a' : '#fff'}"/>`).join('')).join('')}</svg>`;
 
-  let jetons = [], ans = Q(0), resultat = null, enDecimal = false, erreur = '', aEgal = false;
+  let jetons = [], ans = Q(0), resultat = null, enDecimal = false, erreur = '', aEgal = false, enFacteurs = false;
   let actif = false, jeuBloque = false, observer = null;
 
   const bouton = h('button', { class: 'calc-fab', type: 'button', title: 'Calculatrice', 'aria-label': 'Ouvrir la calculatrice', 'aria-expanded': 'false', html: icone });
@@ -213,11 +224,21 @@
     if (aEgal || !jetons.length) return;
     try {
       resultat = evaluer(jetons, ans);
-      ans = resultat; enDecimal = false; erreur = ''; aEgal = true;
+      ans = resultat; enDecimal = false; enFacteurs = false; erreur = ''; aEgal = true;
     } catch (e) { erreur = e.message; resultat = null; }
     rendu();
   };
-  const bascule = () => { if (resultat) { enDecimal = !enDecimal; rendu(); } };
+  const bascule = () => { if (resultat) { enDecimal = !enDecimal; enFacteurs = false; rendu(); } };
+  /* DÉCOMP : calcule si besoin, puis affiche (ou retire) la décomposition du résultat entier */
+  const decomp = () => {
+    if (!aEgal) egal();
+    if (!resultat) return;
+    if (!exact(resultat) || resultat.d !== 1 || resultat.n < 2 || resultat.n > 1e12) {
+      erreur = 'DÉCOMP : il faut un nombre entier supérieur ou égal à 2';
+      resultat = null; aEgal = false; rendu(); return;
+    }
+    enFacteurs = !enFacteurs; rendu();
+  };
 
   function rendu() {
     const ouvertes = jetons.filter(j => j.endsWith('(')).length - jetons.filter(j => j === ')').length;
@@ -225,26 +246,29 @@
     ecranExpr.append(jetons.join('') || '\u00a0');
     if (ouvertes > 0 && !aEgal) ecranExpr.append(h('span', { class: 'calc-fantome' }, ')'.repeat(ouvertes)));
     if (erreur) ecranRes.innerHTML = `<span class="calc-err">${MJ.U.esc(erreur)}</span>`;
+    else if (resultat && enFacteurs) ecranRes.innerHTML = `<span class="calc-fact">${decomposer(resultat.n)}</span>`;
     else if (resultat) ecranRes.innerHTML = htmlNombre(resultat, enDecimal);
     else ecranRes.innerHTML = '\u00a0';
   }
 
   const fn = (l, c, t) => touche(l, ajoute(c), 'f', t);
+  let clavier = null;
   panneau.append(
     h('div', { class: 'calc-top' },
       h('strong', {}, 'Calculatrice'),
       h('span', { class: 'calc-mode', title: 'Les angles sont en degrés' }, 'DEG'),
       h('button', { type: 'button', class: 'calc-close', 'aria-label': 'Fermer la calculatrice', onclick: () => ouvrir(false) }, '✕')),
     h('div', { class: 'calc-screen' }, ecranExpr, ecranRes),
-    h('div', { class: 'calc-keys' },
+    (clavier = h('div', { class: 'calc-keys' },
       fn('sin', 'sin', 'sinus (degrés)'), fn('cos', 'cos', 'cosinus (degrés)'), fn('tan', 'tan', 'tangente (degrés)'), fn('π', 'pi', 'pi'), touche('S⇔D', bascule, 'f sd', 'Fraction ⇔ décimal'),
       fn('sin<sup>−1</sup>', 'asin', 'angle dont on connaît le sinus'), fn('cos<sup>−1</sup>', 'acos', 'angle dont on connaît le cosinus'), fn('tan<sup>−1</sup>', 'atan', 'angle dont on connaît la tangente'), fn('x²', 'sq', 'au carré'), fn('x<sup>■</sup>', 'pow', 'puissance'),
       fn('√■', 'sqrt', 'racine carrée'), fn('x³', 'cube', 'au cube'), fn('(', '('), fn(')', ')'), fn('×10<sup>■</sup>', 'e10', 'fois 10 puissance'),
       touche('7', ajoute('7')), touche('8', ajoute('8')), touche('9', ajoute('9')), touche('DEL', effacer, 'del', 'Effacer le dernier'), touche('AC', toutEffacer, 'del', 'Tout effacer'),
       touche('4', ajoute('4')), touche('5', ajoute('5')), touche('6', ajoute('6')), touche('×', ajoute('*'), 'op', 'fois'), touche('÷', ajoute('/'), 'op', 'divisé par'),
       touche('1', ajoute('1')), touche('2', ajoute('2')), touche('3', ajoute('3')), touche('+', ajoute('+'), 'op', 'plus'), touche('−', ajoute('-'), 'op', 'moins'),
-      touche('0', ajoute('0')), touche(',', ajoute(','), '', 'virgule'), touche('Ans', ajoute('ans'), '', 'dernier résultat'), touche('=', egal, 'eq', 'égal'),
-    ),
+      touche('0', ajoute('0')), touche(',', ajoute(','), '', 'virgule'), touche('Ans', ajoute('ans'), '', 'dernier résultat'),
+      touche('DÉCOMP', decomp, 'f sd decomp', 'Décomposer en produit de facteurs premiers'), touche('=', egal, 'eq', 'égal'),
+    )),
     h('a', { class: 'calc-classwiz', href: CLASSWIZ, target: '_blank', rel: 'noopener' }, 'Ouvrir la ClassWiz ↗'));
 
   /* Clavier, seulement quand le panneau a le focus (pour ne pas gêner les jeux) */
@@ -285,6 +309,7 @@
     set({ actif: a = false, jeu = null } = {}) {
       if (observer) { observer.disconnect(); observer = null; }
       actif = !!a; jeuBloque = false;
+      clavier.classList.toggle('calc-avec-decomp', !!(a && a.decomp));
       if (jeu && actif) {
         if (jeu.regle === false) jeuBloque = true;
         else if (jeu.regle !== true) {
@@ -296,6 +321,6 @@
       }
       majVisibilite();
     },
-    evaluer, htmlNombre
+    evaluer, htmlNombre, decomposer
   };
 })(window.MJ);

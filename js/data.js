@@ -243,6 +243,30 @@
               { id: 'ombre', type: 'thombre', groupe: 'B', nom: 'L’ombre de la pyramide', genre: 'Partie III', resume: 'Comme Thalès : un bâton, deux ombres, et la hauteur de la pyramide, de l’obélisque ou du palmier.' },
               { id: 'chantier', type: 'thchantier', groupe: 'B', nom: 'Le chantier du temple', genre: 'Partie III', resume: 'Charpente, rampe et poteaux, passerelle en papillon : résous les problèmes du maître d’œuvre.' }
           ch(3, 'Fonctions : image et antécédent'),
+          ch(3, 'Fonctions : image et antécédent', {
+            theme: 'inventeurs',
+            univers: 'L’Atelier des Inventeurs',
+            accroche: 'Un nombre entre dans la machine, un seul ressort : son image. Retrouve les antécédents, lis les tableaux et les courbes avec Effix le robot !',
+            cours: {
+              titre: 'Chapitre 3 · Fonctions : image et antécédent',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1gVB6XHLx3sqRdLP27tsD3k2ol8Gi1t0E/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Notion de fonction', genre: 'Partie I', resume: 'Programmes de calcul, notation f(x), la variable, la courbe de température du randonneur.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Image et antécédent', genre: 'Partie II', resume: 'Calculer une image, trouver un ou plusieurs antécédents, traduire f(a) = b par une phrase.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Tableau, courbe, formule', genre: 'Partie III', resume: 'Lire un tableau de valeurs et une courbe, calculer avec une formule, le point est-il sur la courbe ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Situations concrètes', genre: 'Partie IV', resume: 'Taxi, location, saut à l’élastique, aire du carré : image ou antécédent ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’atelier', genre: 'Glisser-associer', resume: 'f(3) = 7, « l’image de 3 est 7 », 3 ⟼ 7, le point (3 ; 7) : accroche les dominos qui disent la même chose.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les casiers à pièces', genre: 'Glisser-déposer', resume: 'Une image, un antécédent, un programme de calcul : calcule et glisse chaque pièce dans le casier de son résultat.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de vapeur', genre: 'Jeu de tir', resume: 'Une question s’affiche : touche la bulle de vapeur qui porte la bonne réponse avant qu’elle s’échappe.' },
+              { id: 'transfo', type: 'transfo', groupe: 'B', nom: 'La machine à transformer', genre: 'Partie I', resume: 'Un nombre passe dans deux engrenages : quel nombre ressort ? Quelle est la formule de la machine ?' },
+              { id: 'loupe', type: 'loupe', groupe: 'B', nom: 'La loupe à antécédents', genre: 'Partie II', resume: 'La machine a fabriqué 9 : retrouve tous les nombres de départ possibles, ou aucun !' },
+              { id: 'cadrans', type: 'cadrans', groupe: 'B', nom: 'Le tableau de bord', genre: 'Tableau de valeurs', resume: 'Le robot demande une image ou des antécédents : touche vite les bonnes cases du tableau.' },
+              { id: 'oscillo', type: 'oscillo', groupe: 'B', nom: 'L’oscilloscope', genre: 'Lecture graphique', resume: 'Une courbe s’affiche sur l’écran : touche l’image sur l’axe vertical, ou tous les antécédents sur l’axe horizontal.' },
+              { id: 'devis', type: 'devis', groupe: 'B', nom: 'Les commandes de l’atelier', genre: 'Partie IV', resume: 'Prix d’une location, quantité pour un budget, fusée à eau : réponds aux clients avec la bonne fonction.' }
+            ]
+          }),
           ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
           ch(5, 'Calcul littéral : distributivité simple et double', {
             theme: 'ocean',

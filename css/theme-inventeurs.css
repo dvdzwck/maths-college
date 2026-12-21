@@ -1,0 +1,161 @@
+/* Univers « L’Atelier des Inventeurs » (3e · chapitre 3 Fonctions : image et antécédent) */
+body[data-theme="inventeurs"] {
+  --t-bg: #eef4f7;
+  --t-bg2: #fff6dc;
+  --t-accent: #d64933;
+  --t-accent-ink: #fff;
+  --t-accent2: #f2b705;
+  --t-card: #fffdf6;
+  --t-title: #23313f;
+}
+body[data-theme="inventeurs"] .game-card,
+body[data-theme="inventeurs"] .stage { border: 3px solid #23313f; }
+body[data-theme="inventeurs"] .btn { background: #d64933; }
+body[data-theme="inventeurs"] .btn.ghost { background: #fffdf6; color: #23313f; box-shadow: 0 5px 0 #23313f33; }
+body[data-theme="inventeurs"] .chap-hero { background: #1f4256; }
+body[data-theme="inventeurs"] .chap-hero .overlay { background: #23313fc4; border-radius: 0 0 24px 0; }
+body[data-theme="inventeurs"] .chap-hero .overlay h1 { color: #fff; text-shadow: 0 3px 0 #23313f; }
+body[data-theme="inventeurs"] .chap-hero .overlay p { color: #fff; }
+body[data-theme="inventeurs"] .carnet-livre { background: #fffdf6; border-color: #23313f; }
+body[data-theme="inventeurs"] .carnet-tabs button[aria-selected="true"] { background: #fffdf6; }
+body[data-theme="inventeurs"] .carnet-tabs button:nth-child(1) { --tab: #d64933; }
+body[data-theme="inventeurs"] .carnet-tabs button:nth-child(2) { --tab: #c58f00; }
+body[data-theme="inventeurs"] .carnet-tabs button:nth-child(3) { --tab: #2f6f9a; }
+body[data-theme="inventeurs"] .carnet-tabs button:nth-child(4) { --tab: #2f9a5a; }
+body[data-theme="inventeurs"] .etiquette { background: #ffe8a3; }
+body[data-theme="inventeurs"] .exo-board { background: linear-gradient(#eef4f7, #fff6dc); }
+
+/* Lettres en italique arrondi (pour ne pas confondre x et ×) */
+.in-var { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; padding: 0 .04em; }
+
+/* Animations de la scène */
+.in-roue1 { animation: in-tourne 12s linear infinite; }
+.in-roue2 { animation: in-tourne 8s linear infinite reverse; }
+@keyframes in-tourne { to { transform: rotate(360deg); } }
+.in-voyant { animation: in-clignote 1.1s ease-in-out infinite alternate; }
+.in-voyant2 { animation-delay: .55s; }
+@keyframes in-clignote { to { opacity: .35; } }
+.in-aiguille { animation: in-oscille 2.4s ease-in-out infinite alternate; }
+@keyframes in-oscille { from { transform: rotate(-50deg); } to { transform: rotate(40deg); } }
+.in-tombe { animation: in-entre 3s ease-in infinite; }
+@keyframes in-entre { 0% { transform: translateY(-30px); opacity: 0; } 25% { opacity: 1; } 70% { transform: translateY(30px); opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
+.in-sortie-anim { animation: in-sort 3s ease-out infinite; }
+@keyframes in-sort { 0%, 40% { transform: translateX(-30px); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateX(20px); opacity: 1; } }
+.in-tapis { animation: in-tapis 9s linear infinite alternate; }
+@keyframes in-tapis { to { transform: translateX(40px); } }
+.in-idee { animation: in-flotte 3s ease-in-out infinite; }
+@keyframes in-flotte { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .in-roue1, .in-roue2, .in-voyant, .in-aiguille, .in-tombe, .in-sortie-anim, .in-tapis, .in-idee, .in-tourne .in-roue { animation: none; } }
+
+/* Carnet et exercices : tableaux de valeurs, courbes, schéma de la machine */
+.in-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; }
+.in-tab th, .in-tab td { border: 2px solid #23313f; padding: 3px 10px; min-width: 2.2em; }
+.in-tab th { background: #e3f1f9; }
+.q-corps .in-tab { font-size: .9em; }
+.in-graphe { display: block; width: 100%; max-width: 420px; height: auto; margin: 6px auto; }
+.in-q { color: #2f6f9a; font-weight: 700; }
+.in-schema { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.in-schema-boite { border: 3px solid #23313f; border-radius: 10px; padding: 4px 12px; background: #fff6dc; font-weight: 800; }
+.in-schema-fleche { position: relative; padding: 0 28px 10px; border-bottom: 3px solid #d64933; font-weight: 800; color: #d64933; }
+.in-schema-fleche::after { content: ''; position: absolute; right: -2px; bottom: -8px; border: 7px solid transparent; border-left: 12px solid #d64933; }
+
+/* Dominos */
+body[data-theme="inventeurs"] .dom-board { background: linear-gradient(#eef4f7, #fff6dc 70%); }
+.in-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.95rem, 2vw, 1.2rem); line-height: 1.05; color: #d64933; text-align: center; }
+.in-dom-txt { font-size: clamp(.7rem, 1.4vw, .85rem); line-height: 1.15; color: #2f6f9a; font-weight: 800; text-align: center; }
+
+/* Tri : les pièces vont dans les casiers */
+body[data-theme="inventeurs"] .tri-board { background: linear-gradient(#eef4f7 0 55%, #e0cdb0 55%); }
+body[data-theme="inventeurs"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="inventeurs"] .tri-coin { width: 170px; min-height: 76px; height: auto; border-radius: 10px; background: #fff6dc; border: 3px solid #23313f; box-shadow: 0 5px 0 #0003; padding: 8px 10px; display: grid; place-items: center; text-align: center; }
+body[data-theme="inventeurs"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.in-piece { font-weight: 800; font-size: .92rem; line-height: 1.2; color: #23313f; }
+.in-piece small { color: #2f6f9a; }
+.in-casier { position: relative; width: 100%; max-width: 170px; margin: 0 auto; transition: transform .2s; }
+.in-casier svg { width: 100%; height: auto; display: block; }
+.in-etiquette { position: absolute; left: 50%; top: 24%; transform: translate(-50%, -50%); background: #fff6dc; border: 3px solid #23313f; border-radius: 8px; padding: 0 12px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.2vw, 1.4rem); color: #23313f; }
+body[data-theme="inventeurs"] .tri-chest.over .in-casier { transform: translateY(-6px) scale(1.04); }
+body[data-theme="inventeurs"] .tri-chest .count, body[data-theme="inventeurs"] .tri-chest .hint { color: #23313f; }
+
+/* Bulles de vapeur */
+body[data-theme="inventeurs"] .bul-question { background: #fffdf6; border-color: #23313f; color: #23313f; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.45rem); }
+body[data-theme="inventeurs"] .bul-question small { font-size: .8em; color: #2f6f9a; }
+body[data-theme="inventeurs"] .bul-question .in-tab { font-size: .8rem; margin: 2px auto; }
+body[data-theme="inventeurs"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, rgba(255,255,255,.85) 11%, rgba(225,240,248,.8) 65%, rgba(159,183,201,.85)); border: 3px solid #23313f; color: #23313f; }
+.in-bul { font-size: 1.2rem; white-space: nowrap; font-weight: 800; }
+body[data-theme="inventeurs"] .bul-ball { width: 14px; height: 14px; background: #f2b705; border: 3px solid #23313f; }
+
+/* Mini-jeux : commun */
+.in-stage { background: linear-gradient(#eef4f7, #fff6dc); padding: 16px; display: grid; gap: 14px; min-height: 440px; align-content: start; }
+.in-panneau-q { display: grid; justify-items: center; gap: 2px; margin: 0 auto; background: #1f4256; border: 4px solid #23313f; border-radius: 14px; padding: 8px 22px; color: #fff; box-shadow: 0 6px 0 #23313f33; text-align: center; max-width: 100%; }
+.in-panneau-q small { font-weight: 700; color: #cfe5f2; }
+.in-panneau-q strong { font-family: var(--font-title); font-size: clamp(1.15rem, 3vw, 1.6rem); color: #ffd166; line-height: 1.15; }
+.in-panneau-q span { font-weight: 700; }
+.in-cible { color: #ffd166; font-size: 1.3em; }
+.in-choix { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+.in-rep { min-width: 92px; min-height: 60px; padding: 6px 16px; border: 3px solid #23313f; border-radius: 14px; background: #fff; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 2.8vw, 1.5rem); color: #23313f; cursor: pointer; box-shadow: 0 5px 0 #23313f33; touch-action: manipulation; }
+.in-rep:hover { transform: translateY(-2px); background: #fff6dc; }
+.in-formules .in-rep { font-size: clamp(1rem, 2.4vw, 1.3rem); }
+.in-fait .in-rep { cursor: default; transform: none; }
+.in-bon { background: #bff0cf !important; border-color: #1b8a4c !important; }
+.in-mauvais { background: #ffc9cb !important; border-color: #c23a2b !important; animation: shake .35s; }
+.in-aucun { font-size: 1rem; min-height: 48px; }
+.in-aucun[aria-pressed="true"], .in-aucun.in-choisi { background: #ffd166; }
+
+/* La machine à transformer */
+.in-atelier { display: flex; align-items: flex-end; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.in-machine { display: flex; align-items: center; gap: 4px; background: #d64933; border: 4px solid #23313f; border-radius: 18px; padding: 12px; flex-wrap: wrap; justify-content: center; }
+.in-entree, .in-sortie { display: grid; justify-items: center; gap: 2px; color: #fff; font-weight: 700; }
+.in-jeton { min-width: 62px; min-height: 52px; display: grid; place-items: center; padding: 2px 8px; background: #fff6dc; border: 3px solid #23313f; border-radius: 10px; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; color: #23313f; }
+.in-sortie.in-sort .in-jeton { background: #bff0cf; animation: in-pop .4s; }
+@keyframes in-pop { 50% { transform: scale(1.2); } }
+.in-tuyau { width: 18px; height: 10px; background: #4a5a68; border: 2px solid #23313f; }
+.in-engrenage { display: grid; justify-items: center; gap: 2px; background: #1f4256; border: 3px solid #23313f; border-radius: 12px; padding: 6px 10px; color: #fff; min-width: 96px; }
+.in-engrenage strong { font-family: var(--font-title); font-size: 1.25rem; color: #ffd166; }
+.in-roue { width: 46px; height: 46px; }
+.in-roue svg { width: 100%; height: 100%; }
+.in-tourne .in-roue { animation: in-tourne 1s linear 1; }
+.in-inter { font-weight: 800; min-height: 1.2em; color: #bff0cf; }
+.in-inventeur { width: clamp(60px, 10vw, 100px); height: auto; }
+
+/* La loupe à antécédents */
+.in-loupe-tete, .in-bord-tete, .in-oscillo-tete { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.in-loupe-img { width: clamp(56px, 9vw, 86px); height: auto; }
+.in-tuiles { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 640px) { .in-tuiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.in-tuile { display: grid; justify-items: center; align-content: center; min-height: 62px; padding: 2px; border: 3px solid #23313f; border-radius: 12px; background: #fff; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.4rem); color: #23313f; cursor: pointer; touch-action: manipulation; }
+.in-tuile[aria-pressed="true"] { background: #ffd166; transform: translateY(-3px); }
+.in-tuile small { font-size: .75rem; color: #4a5a68; min-height: 1em; }
+.in-tuile.in-ant { background: #bff0cf; border-color: #1b8a4c; }
+.in-tuile.in-erreur { background: #ffc9cb; border-color: #c23a2b; }
+.in-tuile.in-oubli { outline: 4px dashed #1b8a4c; }
+
+/* Le tableau de bord */
+.in-robot-mini { width: clamp(56px, 9vw, 86px); height: auto; }
+.in-ecran { overflow-x: auto; background: #4a5a68; border: 4px solid #23313f; border-radius: 16px; padding: 10px; }
+.in-tab-bord { font-size: clamp(1.05rem, 2.6vw, 1.4rem); margin: 0 auto; }
+.in-tab-bord td { cursor: pointer; min-width: 2.4em; padding: 8px 6px; transition: background .15s; }
+.in-tab-bord td:hover { background: #fff6dc; }
+.in-fige td { cursor: default; }
+.in-case-bon { background: #bff0cf !important; }
+.in-case-faux { background: #ffc9cb !important; }
+
+/* L'oscilloscope */
+.in-robot-ecran { width: clamp(56px, 9vw, 86px); height: auto; }
+.in-ecran-oscillo { display: grid; place-items: center; }
+.in-oscillo-svg { width: 100%; max-width: 460px; height: auto; border: 5px solid #23313f; border-radius: 16px; background: #0f2a2a; }
+.in-zone { fill: #ffd166; fill-opacity: .12; stroke: #ffd166; stroke-opacity: .35; cursor: pointer; }
+.in-zone:hover { fill-opacity: .35; }
+.in-zone-choix { fill-opacity: .55; }
+.in-zone-bon { fill: #6dff9e; fill-opacity: .6; stroke: #6dff9e; }
+.in-zone-faux { fill: #ff6b6b; fill-opacity: .6; stroke: #ff6b6b; }
+.in-fige .in-zone { cursor: default; }
+
+/* Les commandes de l'atelier */
+.in-comptoir { display: flex; align-items: flex-end; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.in-caisse { width: clamp(60px, 10vw, 100px); height: auto; }
+.in-bon-commande { background: #fff; border: 3px solid #23313f; border-radius: 6px; padding: 10px 16px; box-shadow: 4px 6px 0 #23313f22; max-width: 520px; text-align: center; font-weight: 700; }
+.in-bon-commande small { color: #4a5a68; }
+.in-bon-commande strong { display: block; font-family: var(--font-title); font-size: clamp(1.05rem, 2.6vw, 1.35rem); color: #d64933; margin-top: 4px; }
+.in-tarif { margin: 4px 0; }
+.in-bon-commande .in-tab { font-size: .9rem; }

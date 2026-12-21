@@ -1,0 +1,186 @@
+/* Univers « L’Atelier des robots » (3e · chapitre 4 Algorithmique : Scratch, déplacements et boucles) */
+body[data-theme="robots"] {
+  --t-bg: #eef4ff;
+  --t-bg2: #dbe8ff;
+  --t-accent: #4c97ff;
+  --t-accent-ink: #fff;
+  --t-accent2: #ff8c1a;
+  --t-card: #fbfdff;
+  --t-title: #1d2b53;
+}
+body[data-theme="robots"] .game-card,
+body[data-theme="robots"] .stage { border: 3px solid #1d2b53; }
+body[data-theme="robots"] .btn { background: #4c97ff; }
+body[data-theme="robots"] .btn.ghost { background: #fbfdff; color: #1d2b53; box-shadow: 0 5px 0 #1d2b5333; }
+body[data-theme="robots"] .chap-hero { background: #cfe3ff; }
+body[data-theme="robots"] .chap-hero .overlay { background: #1d2b53c4; border-radius: 0 0 24px 0; }
+body[data-theme="robots"] .chap-hero .overlay h1 { color: #fff; text-shadow: 0 3px 0 #1d2b53; }
+body[data-theme="robots"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1d2b53; }
+body[data-theme="robots"] .carnet-livre { background: #fbfdff; border-color: #1d2b53; }
+body[data-theme="robots"] .carnet-tabs button[aria-selected="true"] { background: #fbfdff; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(1) { --tab: #4c97ff; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(2) { --tab: #0fbd8c; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(3) { --tab: #e69500; }
+body[data-theme="robots"] .carnet-tabs button:nth-child(4) { --tab: #ff6b1a; }
+body[data-theme="robots"] .etiquette { background: #ffe7a3; }
+body[data-theme="robots"] .exo-board { background: linear-gradient(#eef4ff, #dbe8ff); }
+
+/* Animations de la scène */
+.ro-tourne { animation: ro-tourne 12s linear infinite; }
+.ro-tourne-inv { animation: ro-tourne 9s linear infinite reverse; }
+@keyframes ro-tourne { to { transform: rotate(360deg); } }
+.ro-salue { animation: ro-salue 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ro-salue { 50% { transform: rotate(-3deg) translateY(-3px); } }
+.ro-danse { animation: ro-danse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ro-danse { 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
+.ro-ampoule { animation: ro-brille 2s ease-in-out infinite alternate; }
+@keyframes ro-brille { to { opacity: .55; } }
+.ro-carre-anim { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ro-trace 4s linear infinite; }
+@keyframes ro-trace { 70%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ro-tourne, .ro-tourne-inv, .ro-salue, .ro-danse, .ro-ampoule { animation: none; } .ro-carre-anim { animation: none; stroke-dashoffset: 0; } }
+
+/* Lettres en italique (x, y, n) */
+.ro-var { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; padding: 0 .04em; }
+.ro-it { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; }
+
+/* ----- Blocs façon Scratch ----- */
+.sb-script { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0; font-family: var(--font-body, Nunito), sans-serif; font-weight: 800; font-size: .95rem; color: #fff; text-align: left; }
+.sb-petit { font-size: .74rem; }
+.sb { position: relative; padding: .38em .8em .38em .7em; border: 2px solid #0003; border-radius: 6px; margin-top: -2px; line-height: 1.35; white-space: nowrap; display: flex; align-items: center; gap: .3em; }
+.sb::before { content: ''; position: absolute; left: 1.1em; top: -2px; width: 1.4em; height: .32em; background: inherit; border-radius: 0 0 4px 4px; }
+.sb-mvt { background: #4c97ff; }
+.sb-pen { background: #0fbd8c; }
+.sb-var { background: #ff8c1a; }
+.sb-ctl { background: #ffab19; }
+.sb-look { background: #9966ff; }
+.sb-sense { background: #5cb1d6; }
+.sb-evt { background: #ffbf00; }
+.sb-hat { border-radius: 1.1em 1.1em 6px 6px; padding-top: .7em; margin-top: 0; }
+.sb-hat::before { display: none; }
+.sb-flag { width: 1.2em; height: 1.2em; vertical-align: -.2em; }
+.sb-rot { font-size: 1.2em; line-height: 1; }
+.sb-o { display: inline-flex; align-items: center; justify-content: center; min-width: 1.8em; padding: .05em .5em; border-radius: 1em; background: #fff; color: #575e75; font-weight: 800; border: 1px solid #0002; }
+.sb-ov { background: #ff8c1a; color: #fff; border-color: #db6e00; }
+.sb-oc { background: #5cb1d6; color: #fff; border-color: #2e8eb8; }
+.sb-oop { background: #59c059; color: #fff; border-color: #389438; gap: .25em; }
+.sb-trou { padding: .05em .2em; }
+.sb-menu { display: inline-block; padding: .05em .5em; border-radius: 4px; background: #db6e00; color: #fff; }
+.sb-c { display: flex; flex-direction: column; margin-top: -2px; }
+.sb-c > .sb-tete { border-radius: 6px 6px 0 0; }
+.sb-corps { margin-left: 1em; padding-left: 0; border-left: 1em solid #ffab19; display: flex; flex-direction: column; align-items: flex-start; padding-top: 2px; padding-bottom: 2px; min-height: 1.4em; }
+.sb-corps > .sb, .sb-corps > .sb-c { margin-left: 0; }
+.sb-pied { width: 6em; height: .9em; background: #ffab19; border-radius: 0 0 6px 6px; border: 2px solid #0003; border-top: 0; margin-top: -2px; }
+.sb .q-trou, .sb .ro-in { width: 3.4em; min-width: 0; text-align: center; padding: .1em .2em; border-radius: 1em; border: 2px solid #1d2b53; font: inherit; color: #1d2b53; background: #fff; }
+.ro-fixe { font-weight: 800; }
+.ro-q-script { margin: 6px 0; }
+
+/* ----- Carnet, exercices ----- */
+.ro-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+@media (max-width: 640px) { .ro-2col { grid-template-columns: 1fr; } }
+.ro-ligne { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0; }
+.ro-q { color: #1b6ec2; font-weight: 700; }
+.ro-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; }
+.ro-tab th, .ro-tab td { border: 2px solid #1d2b53; padding: 3px 8px; }
+.ro-tab th { background: #dbe8ff; text-align: left; }
+.ro-tab-debut td { background: #fff3d6; }
+.ro-scene { display: block; width: 100%; height: auto; }
+.ro-scene-carnet { max-width: 340px; margin: 4px auto; }
+.ro-scene-q { max-width: 420px; margin: 8px auto; }
+.ro-scene-petite { max-width: 220px; }
+.ro-grille { stroke: #cfdcf3; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ro-axe { stroke: #7f93b8; }
+.ro-num { font-family: var(--font-title, 'Baloo 2'), sans-serif; font-weight: 800; fill: #1d2b53; }
+.ro-trait { stroke: #0fbd8c; stroke-linecap: round; }
+.ro-depart { fill: #ff8c1a; opacity: .55; }
+.ro-fig { display: block; width: 100%; height: auto; }
+.ro-fig-carnet { max-width: 180px; max-height: 180px; margin: 6px auto; }
+.ro-fig-mini { width: 54px; height: 54px; margin: 0 auto; }
+.ro-fig-q { max-width: 220px; max-height: 150px; margin: 6px auto; }
+.ro-rose { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 4px 14px; font-weight: 800; color: #e03131; }
+.ro-bul { font-size: 1rem; white-space: nowrap; font-weight: 800; }
+
+/* Dominos */
+body[data-theme="robots"] .dom-board { background: linear-gradient(#eef4ff, #dbe8ff 70%); }
+body[data-theme="robots"] .dom-half { color: #1d2b53; }
+.ro-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 1.8vw, 1.05rem); line-height: 1.05; color: #1b6ec2; text-align: center; }
+.ro-dom-txt { font-size: clamp(.72rem, 1.5vw, .92rem); line-height: 1.1; color: #db6e00; font-weight: 800; text-align: center; }
+.ro-dom-fig { width: 56px; height: 56px; }
+
+/* Tri : les programmes vont dans les bacs */
+body[data-theme="robots"] .tri-board { background: linear-gradient(#eef4ff 0 55%, #dbe8ff 55%); }
+body[data-theme="robots"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="robots"] .tri-coin { width: auto; min-width: 120px; max-width: 220px; height: auto; border-radius: 10px; background: #fff; border: 3px solid #1d2b53; box-shadow: 0 5px 0 #0003; padding: 6px; display: grid; place-items: center; }
+body[data-theme="robots"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="robots"] .tri-coin .sb-script { pointer-events: none; }
+.ro-bac { position: relative; width: 100%; max-width: 160px; margin: 0 auto; transition: transform .2s; }
+.ro-bac svg { width: 100%; height: auto; display: block; }
+.ro-panneau { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); background: #fff; border: 3px solid #1d2b53; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.72rem, 1.5vw, .95rem); color: #1d2b53; white-space: nowrap; }
+body[data-theme="robots"] .tri-chest.over .ro-bac { transform: translateY(-6px) scale(1.04); }
+body[data-theme="robots"] .tri-chest .count, body[data-theme="robots"] .tri-chest .hint { color: #1d2b53; }
+@media (max-width: 700px) { body[data-theme="robots"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Bulles : les boulons */
+body[data-theme="robots"] .bul-question { background: #fbfdff; border-color: #1d2b53; color: #1d2b53; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.45rem); }
+body[data-theme="robots"] .bul-question small { font-size: .8em; color: #1b6ec2; }
+body[data-theme="robots"] .bul-bubble { border-radius: 30%; background: radial-gradient(circle at 32% 28%, #fff 0 9%, #e3ebf7 10%, #b5c7e6 70%, #7f93b8); border: 3px solid #1d2b53; color: #1d2b53; }
+body[data-theme="robots"] .bul-bubble:nth-child(odd) { background: radial-gradient(circle at 32% 28%, #fff 0 9%, #ffe7a3 10%, #ffbf00 70%, #d99a00); }
+body[data-theme="robots"] .bul-ball { width: 16px; height: 16px; background: #e03131; border: 3px solid #1d2b53; border-radius: 4px; }
+
+/* ----- Mini-jeux : commun ----- */
+.ro-stage { background: linear-gradient(#eef4ff, #dbe8ff); padding: 16px; display: grid; gap: 14px; min-height: 440px; align-content: start; }
+.ro-choix { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.ro-rep { min-width: 92px; min-height: 60px; padding: 6px 16px; border: 3px solid #1d2b53; border-radius: 14px; background: #fff; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 2.8vw, 1.5rem); color: #1d2b53; cursor: pointer; box-shadow: 0 5px 0 #1d2b5333; touch-action: manipulation; }
+.ro-rep:hover { transform: translateY(-2px); background: #fff7d6; }
+.ro-fait .ro-rep { cursor: default; transform: none; }
+.ro-bon { background: #bff0cf !important; border-color: #1b8a4c !important; }
+.ro-mauvais { background: #ffc9cb !important; border-color: #c23a2b !important; animation: shake .35s; }
+.ro-fleches .ro-rep { font-size: 2rem; min-width: 72px; }
+.ro-etiq { margin: 0; font-weight: 800; color: #1d2b53; font-size: .92rem; }
+.ro-pil { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.6fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .ro-pil { grid-template-columns: 1fr; } }
+.ro-pil-script, .ro-prog-gauche { background: #fff; border: 3px solid #1d2b53; border-radius: 14px; padding: 10px; display: grid; gap: 8px; justify-items: start; overflow-x: auto; }
+.ro-pil-scene { background: #fff; border: 3px solid #1d2b53; border-radius: 14px; padding: 6px; }
+.ro-scene-jeu { max-width: 640px; margin: 0 auto; touch-action: manipulation; }
+.ro-cliquable { cursor: crosshair; }
+.ro-mire-faux circle, .ro-mire-faux path { stroke: #868e96; }
+.ro-cible { animation: ro-brille 1s ease-in-out infinite alternate; }
+.ro-commande { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; background: #1d2b53; border-radius: 14px; padding: 8px 18px; color: #fff; text-align: center; box-shadow: 0 6px 0 #1d2b5333; }
+.ro-commande small { color: #cfe3ff; font-weight: 700; width: 100%; }
+.ro-commande strong { font-family: var(--font-title); font-size: clamp(1.05rem, 2.6vw, 1.4rem); color: #ffd43b; line-height: 1.2; }
+.ro-solution { margin-top: 6px; }
+
+/* Programme le robot */
+.ro-prog-liste { min-height: 120px; }
+.ro-bloc-btn { border: 0; background: none; padding: 0; cursor: pointer; display: block; font: inherit; }
+.ro-bloc-btn:hover .sb { filter: brightness(1.1); }
+.ro-prog-liste .ro-bloc-btn:hover .sb { text-decoration: line-through; }
+.ro-palette { display: flex; flex-wrap: wrap; gap: 8px; }
+.ro-palette .sb { margin: 0; }
+.ro-vide { color: #7f93b8; font-weight: 700; padding: 6px; }
+.ro-prog-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ro-go { background: #0fbd8c !important; }
+.ro-go:disabled { opacity: .5; cursor: default; }
+
+/* Boussole */
+.ro-bous { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 1.4fr); gap: 18px; align-items: center; }
+@media (max-width: 640px) { .ro-bous { grid-template-columns: 1fr; } }
+.ro-bous-gauche { position: relative; }
+.ro-bous-svg { width: 100%; max-width: 280px; display: block; margin: 0 auto; }
+.ro-bous-rob { transition: transform .6s cubic-bezier(.4, 1.6, .5, 1); }
+.ro-bous-deco { position: absolute; right: 0; bottom: -6px; width: 70px; }
+.ro-bous-droite { display: grid; gap: 14px; justify-items: center; }
+.ro-bous-panneau { display: grid; justify-items: center; gap: 6px; font-weight: 800; color: #1d2b53; text-align: center; }
+.ro-bous-panneau strong { font-family: var(--font-title); font-size: clamp(1.1rem, 2.6vw, 1.4rem); }
+
+/* Fabrique de polygones */
+.ro-poly-vue { background: #fff; border: 3px solid #1d2b53; border-radius: 14px; padding: 8px; min-height: 260px; display: grid; place-items: center; position: relative; }
+.ro-poly-crayon { width: 90px; }
+.ro-scene-poly { max-width: 380px; max-height: 340px; }
+.ro-poly-ok { box-shadow: 0 0 0 5px #0fbd8c; }
+
+/* Mémoire */
+.ro-mem-droite { display: grid; gap: 14px; }
+.ro-mem-robot { width: 46px; }
+.ro-mem-tab { display: none; gap: 8px; justify-items: center; }
+.ro-mem-tab.ro-visible { display: grid; }
+.ro-fig-mem { max-width: 160px; max-height: 140px; }

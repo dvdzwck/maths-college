@@ -1,0 +1,58 @@
+# Univers graphiques des chapitres
+
+À relire avant de créer un chapitre : chaque chapitre a son propre univers, et deux chapitres ne doivent pas avoir le même univers (ni un univers trop proche).
+Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'idée de la liste des univers libres.
+
+## Univers déjà pris
+
+| Niveau | Chapitre | Univers | Thème (`theme`) | Images |
+|---|---|---|---|---|
+| 6e | 4 · Droites parallèles et perpendiculaires | Le Grand Express des droites (chemin de fer) | `rails` | `img/rails/` |
+| 6e | 6 · Notion de proportionnalité | La Pâtisserie des proportions | `patisserie` | `img/patisserie/` |
+| 6e | 8 · Fractions décimales et nombres décimaux | Les Olympiades des décimaux (stade d'athlétisme) | `stade` | `img/stade/` |
+| 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
+| 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
+| 5e | 8 · Calculer des longueurs et des aires | La Ferme des arpenteurs | `ferme` | `img/ferme/` |
+| 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
+| 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
+| 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |
+| 3e | 4 · Algorithmique : Scratch | L’Atelier des robots | `robots` | `img/robots/` |
+| 3e | 5 · Distributivité simple et double | Le Récif de la pieuvre (sous la mer) | `ocean` | `img/ocean/` |
+| 3e | 6 · Trigonométrie | La station des Trois Pentes (station de ski) | `montagne` | `img/montagne/` |
+| 3e | 7 · Statistiques | La Fête foraine des statistiques | `foire` | `img/foire/` |
+| 3e | 8 · Repérage dans l’espace | Les Globe-Trotteurs (voyage, drone, globe) | `globe` | `img/globe/` |
+| 3e | 9 · Fonctions affines et linéaires | La base spatiale Affine (espace, fusées) | `espace` | `img/espace/` |
+
+Thèmes déjà proches entre eux, à ne pas reprendre : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
+
+## Idées d'univers libres (liste non exhaustive)
+
+- La jungle et ses explorateurs
+- La savane et le safari photo
+- Le parc des dinosaures (préhistoire)
+- Le château fort et les chevaliers
+- Les Vikings et leurs drakkars
+- Le Far West et la ruée vers l'or
+- Le volcan et l'île mystérieuse
+- La banquise et les pingouins (attention, proche de la station de ski)
+- La ruche et les abeilles
+- La fourmilière et le monde des insectes
+- Le jardin japonais et les carpes koï
+- Le musée et l'archéologue
+- Le détective et l'enquête (attention, proche des agents secrets)
+- Les super-héros de la ville
+- Le chantier de construction (grues, bétonnière)
+- L'aéroport et les avions
+- Le grand prix automobile
+- Le studio de cinéma
+- L'orchestre et la musique
+- La salle d'arcade rétro (jeux originaux, sans reprendre de vrais jeux vidéo)
+- Le laboratoire de chimie
+- La clinique vétérinaire
+- Le marché de Noël et les lutins
+- Les contes et les dragons (attention, proche de la magie)
+
+## Règles techniques pour un nouvel univers
+- Un nom de thème unique (`theme` dans `js/data.js`), un fichier `css/theme-<thème>.css`, un fichier `js/art/<thème>.js` et un dossier `img/<thème>/`.
+- Des noms de jeux (`type`) et des préfixes de classes CSS qui ne sont pas déjà utilisés par un autre chapitre.
+- Images libres de droits en CC0 (Kenney, Openclipart, FreeSVG, OpenGameArt), déclarées dans `ART.credits`.

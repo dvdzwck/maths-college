@@ -199,12 +199,152 @@
         /* Progression de 3e : dossiers « Chapitre N - … » du Drive « Mes cours de collège » */
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
         chapitres: [
-          ch(1, 'Arithmétique et nombres premiers'),
-          ch(2, 'Théorème de Thalès', { calculatrice: true }),
-          ch(3, 'Fonctions : image et antécédent'),
-          ch(4, 'Algorithmique : Scratch, déplacements et boucles'),
-          ch(5, 'Calcul littéral : distributivité simple et double'),
-          ch(6, 'Trigonométrie', { calculatrice: true }),
+          ch(1, 'Arithmétique et nombres premiers', {
+            theme: 'agents',
+            univers: 'L’Agence des codes secrets',
+            accroche: 'Les codes secrets d’Internet reposent sur les nombres premiers. Diviseurs, critères, décompositions : casse les codes de l’agence avec l’inspecteur Pingouin !',
+            cours: {
+              titre: 'Chapitre 1 · Arithmétique et nombres premiers',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1Ppe6Qag0Xh_4p1ZmjJ9RcTTFHfrKwXg6/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Multiples, diviseurs et divisibilité', genre: 'Partie I', resume: 'Division euclidienne, multiple ou diviseur, liste des diviseurs, critères de divisibilité et chiffre manquant.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les nombres premiers', genre: 'Partie II', resume: 'Définition, premier ou pas, nombres premiers entre deux nombres, la méthode des carrés et le code 221 = 13 × 17.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Décomposer en facteurs premiers', genre: 'Partie III', resume: 'Décomposer avec des puissances, retrouver le nombre, divisions successives, divisible sans calculer.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fractions et problèmes', genre: 'Partie IV', resume: 'Rendre une fraction irréductible, partager en paquets identiques, phares et engrenages.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’agence', genre: 'Glisser-associer', resume: '72 ; 2³ × 3² ; 8 × 9 ; 2 × 2 × 2 × 3 × 3 : accroche les dominos qui codent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le classement des dossiers', genre: 'Glisser-déposer', resume: 'Premier, pair non premier ou impair non premier ? Range chaque nombre dans le bon tiroir. Gare à 1, 2 et 91 !' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du laboratoire', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise avec le projecteur la bulle qui porte la bonne réponse.' },
+              { id: 'crible', type: 'crible', groupe: 'B', nom: 'Le scanner des nombres premiers', genre: 'Partie II', resume: 'Neuf écrans, neuf nombres : touche vite tous les nombres premiers, sans te faire piéger par 51 ou 91.' },
+              { id: 'serrures', type: 'serrures', groupe: 'B', nom: 'Les serrures du coffre', genre: 'Partie I', resume: 'Active exactement les serrures 2, 3, 4, 5, 9 ou 10 qui divisent le code du jour, puis ouvre le coffre.' },
+              { id: 'casseur', type: 'casseur', groupe: 'B', nom: 'Le casseur de code', genre: 'Partie III', resume: 'Divise le code par des nombres premiers jusqu’à 1 : le tableau se remplit et la décomposition apparaît.' },
+              { id: 'messages', type: 'messages', groupe: 'B', nom: 'Les messages chiffrés', genre: 'Partie IV', resume: 'Barre les facteurs premiers communs en haut et en bas pour rendre la fraction irréductible.' },
+              { id: 'rendezvous', type: 'rendezvous', groupe: 'B', nom: 'Le rendez-vous des agents', genre: 'Problèmes', resume: 'Partage ou répétition ? Diviseur commun ou multiple commun ? Résous les missions de tête.' }
+            ]
+          }),
+          ch(2, 'Théorème de Thalès', {
+            calculatrice: true,
+            theme: 'egypte',
+            univers: 'L’Expédition de Thalès',
+            accroche: 'Il y a 2 600 ans, Thalès a mesuré la grande pyramide avec un simple bâton et deux ombres. Prends ton chapeau d’exploratrice : à ton tour !',
+            cours: {
+              titre: 'Chapitre 2 · Le théorème de Thalès',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1eLS_NYNaMVQ13GAHeycV6Xo5upqhxBio/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le théorème', genre: 'Partie II', resume: 'Écris l’égalité des trois rapports, puis calcule une longueur avec le produit en croix. Gare au piège de MB !' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Résoudre des problèmes', genre: 'Partie III', resume: 'Ombres, arbre, pyramide, panneau de basket, charpente : fais apparaître la configuration et convertis les unités.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du scribe', genre: 'Glisser-associer', resume: 'AM = 4 et AB = 10 ; 2/5 ; 0,4 ; 6/15 : accroche les dominos qui donnent le même rapport.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois temples', genre: 'Glisser-déposer', resume: 'Glisse chaque figure dans son temple : configuration emboîtée, papillon, ou pas de Thalès.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’oasis', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'sphinx', type: 'thsphinx', groupe: 'B', nom: 'L’énigme du sphinx', genre: 'Jeu de rapidité', resume: 'Le sphinx affirme une égalité de rapports ou un type de configuration : vrai ou faux ? Réponds vite !' },
+              { id: 'scribe', type: 'thscribe', groupe: 'B', nom: 'Le scribe des rapports', genre: 'Partie II', resume: 'Quatre papyrus, une seule égalité des trois rapports juste : aide le scribe à recopier le théorème.' },
+              { id: 'cordes', type: 'thcordes', groupe: 'B', nom: 'Les cordes de l’arpenteur', genre: 'Partie II', resume: 'Les arpenteurs tendent leurs cordes en emboîté ou en papillon : quelle longueur manque ?' },
+              { id: 'ombre', type: 'thombre', groupe: 'B', nom: 'L’ombre de la pyramide', genre: 'Partie III', resume: 'Comme Thalès : un bâton, deux ombres, et la hauteur de la pyramide, de l’obélisque ou du palmier.' },
+              { id: 'chantier', type: 'thchantier', groupe: 'B', nom: 'Le chantier du temple', genre: 'Partie III', resume: 'Charpente, rampe et poteaux, passerelle en papillon : résous les problèmes du maître d’œuvre.' }
+            ]
+          }),
+          ch(3, 'Fonctions : image et antécédent', {
+            theme: 'inventeurs',
+            univers: 'L’Atelier des Inventeurs',
+            accroche: 'Un nombre entre dans la machine, un seul ressort : son image. Retrouve les antécédents, lis les tableaux et les courbes avec Effix le robot !',
+            cours: {
+              titre: 'Chapitre 3 · Fonctions : image et antécédent',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1gVB6XHLx3sqRdLP27tsD3k2ol8Gi1t0E/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Notion de fonction', genre: 'Partie I', resume: 'Programmes de calcul, notation f(x), la variable, la courbe de température du randonneur.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Image et antécédent', genre: 'Partie II', resume: 'Calculer une image, trouver un ou plusieurs antécédents, traduire f(a) = b par une phrase.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Tableau, courbe, formule', genre: 'Partie III', resume: 'Lire un tableau de valeurs et une courbe, calculer avec une formule, le point est-il sur la courbe ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Situations concrètes', genre: 'Partie IV', resume: 'Taxi, location, saut à l’élastique, aire du carré : image ou antécédent ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’atelier', genre: 'Glisser-associer', resume: 'f(3) = 7, « l’image de 3 est 7 », 3 ⟼ 7, le point (3 ; 7) : accroche les dominos qui disent la même chose.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les casiers à pièces', genre: 'Glisser-déposer', resume: 'Une image, un antécédent, un programme de calcul : calcule et glisse chaque pièce dans le casier de son résultat.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de vapeur', genre: 'Jeu de tir', resume: 'Une question s’affiche : touche la bulle de vapeur qui porte la bonne réponse avant qu’elle s’échappe.' },
+              { id: 'transfo', type: 'transfo', groupe: 'B', nom: 'La machine à transformer', genre: 'Partie I', resume: 'Un nombre passe dans deux engrenages : quel nombre ressort ? Quelle est la formule de la machine ?' },
+              { id: 'loupe', type: 'loupe', groupe: 'B', nom: 'La loupe à antécédents', genre: 'Partie II', resume: 'La machine a fabriqué 9 : retrouve tous les nombres de départ possibles, ou aucun !' },
+              { id: 'cadrans', type: 'cadrans', groupe: 'B', nom: 'Le tableau de bord', genre: 'Tableau de valeurs', resume: 'Le robot demande une image ou des antécédents : touche vite les bonnes cases du tableau.' },
+              { id: 'oscillo', type: 'oscillo', groupe: 'B', nom: 'L’oscilloscope', genre: 'Lecture graphique', resume: 'Une courbe s’affiche sur l’écran : touche l’image sur l’axe vertical, ou tous les antécédents sur l’axe horizontal.' },
+              { id: 'devis', type: 'devis', groupe: 'B', nom: 'Les commandes de l’atelier', genre: 'Partie IV', resume: 'Prix d’une location, quantité pour un budget, fusée à eau : réponds aux clients avec la bonne fonction.' }
+            ]
+          }),
+          ch(4, 'Algorithmique : Scratch, déplacements et boucles', {
+            theme: 'robots',
+            univers: 'L’Atelier des robots',
+            accroche: 'Avancer, tourner, répéter : programme Pixel et ses amis robots pour tracer des figures et retenir des nombres dans leur mémoire !',
+            cours: {
+              titre: 'Chapitre 4 · Scratch, déplacements et boucles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1K8BgBMBCw1whBuFVPoibWWFL2JKsul2W/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer sur la scène', genre: 'Partie I', resume: 'Coins de la scène, position du robot sur le quadrillage, orientations 0, 90, 180 et −90.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les instructions de base', genre: 'Partie II', resume: 'Où est le lutin ? Aller à, avancer, tourner, ajouter à x, stylo posé ou relevé, le trajet du drone.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La boucle « répéter »', genre: 'Partie III', resume: 'Quelle figure ? Compléter le script, l’angle de 360 ÷ n, l’erreur d’Inès, la frise de créneaux.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Utiliser une variable', genre: 'Partie IV', resume: 'Mettre et ajouter, la spirale carrée, l’escalier qui grandit, la tirelire, demander une réponse.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’atelier', genre: 'Glisser-associer', resume: 'Hexagone, tourner de 60°, 360 ÷ 6, la figure : accroche les dominos qui décrivent le même polygone régulier.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le tri des programmes', genre: 'Glisser-déposer', resume: 'Triangle, carré, hexagone, ou une figure qui ne se referme pas ? Glisse chaque programme dans le bon bac.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boulons de l’atelier', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : attrape avec l’aimant le boulon qui porte la bonne réponse.' },
+              { id: 'boussole', type: 'boussole', groupe: 'B', nom: 'La boussole du robot', genre: 'Jeu de rapidité', resume: 'Orientation, flèche, virages ↻ et ↺ : réponds vite pour faire tourner le robot géant.' },
+              { id: 'pilote', type: 'pilote', groupe: 'B', nom: 'Où va le robot ?', genre: 'Parties I et II', resume: 'Lis le script et touche le point de la grille où le robot va s’arrêter, puis regarde-le rouler.' },
+              { id: 'programme', type: 'programme', groupe: 'B', nom: 'Programme le robot', genre: 'Partie II', resume: 'Assemble les blocs avancer et tourner pour amener Pixel jusqu’à la batterie, sans glisser dans l’huile.' },
+              { id: 'polygones', type: 'polygones', groupe: 'B', nom: 'La fabrique de polygones', genre: 'Partie III', resume: 'Complète « répéter … fois » et l’angle, puis lance le crayon-robot : la figure se referme-t-elle ?' },
+              { id: 'memoire', type: 'memoire', groupe: 'B', nom: 'La mémoire du robot', genre: 'Partie IV', resume: 'Compteur, spirale, tirelire : prévois sans exécuter la valeur finale de la variable.' }
+            ]
+          }),
+          ch(5, 'Calcul littéral : distributivité simple et double', {
+            theme: 'ocean',
+            univers: 'Le Récif de la pieuvre',
+            accroche: 'Huit bras pour distribuer le facteur sur chaque terme ! Plonge avec Octavie la pieuvre : réduis, fais faire demi-tour aux signes, développe et prouve tes calculs pour tous les nombres.',
+            cours: {
+              titre: 'Chapitre 5 · Calcul littéral : distributivité simple et double',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1QEnoSLRkJGOAYyF-dGYGmAlk8lbOd4_j/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Réduire une expression', genre: 'Partie I', resume: 'Regroupe les termes de même famille (x², x, nombres), réduis des sommes et des produits comme 3x × 4x.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Opposé et parenthèses', genre: 'Partie II', resume: 'Écris l’opposé d’une expression, supprime des parenthèses précédées d’un + ou d’un −, puis réduis.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La simple distributivité', genre: 'Partie III', resume: 'Développe k(a + b), avec des signes et des x², utilise le rectangle des aires et calcule de tête 7 × 102.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La double distributivité', genre: 'Partie IV', resume: 'Développe et réduis (a + b)(c + d) pas à pas : les 4 produits, le rectangle des aires, le potager agrandi.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Prouver avec le calcul littéral', genre: 'Partie V', resume: 'Le tour de magie, la conjecture de Tom, le carré troué : démontre pour tous les nombres ou trouve un contre-exemple.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du récif', genre: 'Glisser-associer', resume: '3(x + 2), 3x + 6, 6 + 3x : accroche les dominos qui portent la même expression, développée ou non.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les perles et les coquillages', genre: 'Glisser-déposer', resume: 'Glisse chaque perle dans le coquillage de sa forme réduite : x² + 5x + 6, 5x + 6 ou 6x² ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du plongeur', genre: 'Jeu de tir', resume: 'Une expression s’affiche : vise la bulle qui porte sa forme réduite ou développée.' },
+              { id: 'banc', type: 'banc', groupe: 'B', nom: 'Le banc de poissons', genre: 'Partie II', resume: 'Un signe − devant la parenthèse ? Tous les poissons-signes font demi-tour : touche-les, puis choisis l’expression réduite.' },
+              { id: 'pieuvre', type: 'pieuvre', groupe: 'B', nom: 'Les bras de la pieuvre', genre: 'Partie III', resume: 'Octavie la pieuvre distribue le facteur sur chaque terme de la parenthèse : choisis chaque produit.' },
+              { id: 'corail', type: 'corail', groupe: 'B', nom: 'Le jardin de corail', genre: 'Partie IV', resume: 'Place l’aire des 4 parcelles du jardin (x + 2)(x + 3) pour faire fleurir le corail, puis réduis.' },
+              { id: 'courant', type: 'courant', groupe: 'B', nom: 'Le courant marin', genre: 'Jeu de rapidité', resume: 'Touche les bouteilles à la mer égales à la carte du plongeur et laisse passer les messages trompeurs.' },
+              { id: 'tortue', type: 'tortue', groupe: 'B', nom: 'La tortue sage', genre: 'Partie V', resume: 'Toujours vrai ou faux ? Démontre l’affirmation de la vieille tortue, ou prouve qu’elle est fausse par un contre-exemple.' }
+            ]
+          }),
+          ch(6, 'Trigonométrie', {
+            calculatrice: true,
+            theme: 'montagne',
+            univers: 'La station des Trois Pentes',
+            accroche: 'Pistes, câbles et tremplins : chaque pente cache un triangle rectangle. CAH, SOH, TOA, et en piste avec Lila la snowboardeuse !',
+            cours: {
+              titre: 'Chapitre 6 · Trigonométrie',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1sKJ1I2I7DG7j0XZBjz4wDX-4je0R3w7F/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vocabulaire du triangle rectangle', genre: 'Partie I', resume: 'Hypoténuse, côté adjacent, côté opposé : nomme les côtés par rapport à l’angle marqué, et gare quand l’angle change !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Cosinus, sinus et tangente', genre: 'Partie II', resume: 'CAH – SOH – TOA : écris cos, sin et tan avec les lettres ou les longueurs, valeurs à connaître et propriétés.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer une longueur', genre: 'Partie III', resume: 'Choisir la formule, puis multiplier ou diviser : le cerf-volant, l’échelle, le côté au dénominateur.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Calculer un angle', genre: 'Partie IV', resume: 'Le toboggan, la rampe, la pente de la route : calcule le rapport puis retrouve l’angle avec cos⁻¹, sin⁻¹ ou tan⁻¹.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du moniteur', genre: 'Glisser-associer', resume: 'Figure cotée, fraction, écriture décimale, cos 60° : accroche les dominos qui valent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les remontées mécaniques', genre: 'Glisser-déposer', resume: 'Un côté connu, un côté cherché : envoie chaque skieur vers la remontée cosinus, sinus ou tangente.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boules de neige', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : lance une boule de neige sur le flocon qui porte la bonne réponse.' },
+              { id: 'pisteur', type: 'pisteur', groupe: 'B', nom: 'Le pisteur', genre: 'Partie I', resume: 'Le triangle tourne et change de lettres : touche vite l’hypoténuse, le côté adjacent ou le côté opposé.' },
+              { id: 'telepherique', type: 'telepherique', groupe: 'B', nom: 'La gare du téléphérique', genre: 'Partie II', resume: 'Chaque cabine porte un cos, un sin ou un tan à écrire : choisis le bon rapport pour la faire monter.' },
+              { id: 'telesiege', type: 'telesiege', groupe: 'B', nom: 'Le télésiège', genre: 'Partie III', resume: 'Câble, fil du cerf-volant, échelle, tremplin : choisis la formule et calcule de tête la longueur cherchée.' },
+              { id: 'pentes', type: 'pentes', groupe: 'B', nom: 'Les pentes de la station', genre: 'Partie IV', resume: 'Calcule le rapport, puis lis l’angle dans la bonne colonne du tableau, comme la touche tan⁻¹.' },
+              { id: 'slalom', type: 'slalom', groupe: 'B', nom: 'Le slalom', genre: 'Jeu de rapidité', resume: 'Une affirmation sur la trigonométrie : passe vite par la porte VRAI ou la porte FAUX.' }
+            ]
+          }),
           ch(7, 'Statistiques', {
             calculatrice: true,
             theme: 'foire',

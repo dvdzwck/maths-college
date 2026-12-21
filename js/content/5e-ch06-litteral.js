@@ -182,7 +182,8 @@
   const facteurs = (n, out = []) => { if (n.t === '*') { facteurs(n.a, out); facteurs(n.b, out); } else out.push(n); return out; };
   /* Un terme est un monôme bien écrit : [nombre] lettre lettre² … sans signe ×, nombre devant, chaque lettre une seule fois */
   function monomeBienEcrit(n) {
-    const F = facteurs(n);
+    // un signe − devant le premier nombre fait partie du coefficient : −15x² est bien écrit
+    const F = facteurs(n).map((f, i) => (i === 0 && f.t === 'neg' && f.a.t === 'num' ? f.a : f));
     let nbNombres = 0;
     const vues = new Set();
     for (let i = 0; i < F.length; i++) {
@@ -314,7 +315,7 @@
   /* Les trois premières étapes côte à côte */
   const etapes = (type, opts = {}) => `<div class="m-etapes">${[1, 2, 3].map(n => `<figure>${motif(type, n, opts)}<figcaption>Étape ${n}</figcaption></figure>`).join('')}</div>`;
 
-  MJ.Lit = { MOTIFS, motif, etapes, lire, evaluer, poly, ecrire, egales, estReduite, lettreRepetee, aDesFoisExplicites, joli, expr, valeurDe, reduire, AIDE_EXPR };
+  MJ.Lit = { themesItalique: ['magie'], MOTIFS, motif, etapes, lire, evaluer, poly, ecrire, egales, estReduite, lettreRepetee, aDesFoisExplicites, joli, expr, valeurDe, reduire, AIDE_EXPR };
 
   const C = {};
 
@@ -412,7 +413,7 @@
     feu: '🪄 Abracadabra !', perdu: 'Ta baguette s’est éteinte !', fini: 'Fin de la potion !'
   };
 
-  /* Lettres des formules en italique « mathématique » (x ≠ ×) — chapitre magie */
+  /* Lettres des formules en italique « mathématique » (x ≠ ×) — chapitres listés dans MJ.Lit.themesItalique */
   (function () {
     if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
     const SAUT = /^(INPUT|TEXTAREA|SCRIPT|STYLE|SVG|svg|OPTION|SELECT|TITLE)$/;
@@ -453,7 +454,7 @@
       noeud.parentNode.replaceChild(frag, noeud);
     }
     function parcourir(racine) {
-      if (document.body.dataset.theme !== 'magie') return;
+      if (!MJ.Lit.themesItalique.includes(document.body.dataset.theme)) return;
       if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.m-expr,svg,input,textarea')) traiter(racine); return; }
       if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,.m-expr,svg')) return;
       const w = document.createTreeWalker(racine, 4, null); const liste = [];

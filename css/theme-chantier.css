@@ -1,0 +1,130 @@
+/* Univers « Le Grand Chantier des parallèles » (3e · chapitre 11 Réciproque de Thalès).
+   Les figures reprennent les classes eg-* du chapitre 2 (css/theme-egypte.css). */
+body[data-theme="chantier"] {
+  --t-bg: #eaf5fb;
+  --t-bg2: #d8ebf5;
+  --t-accent: #1c6dd0;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc93c;
+  --t-card: #fffdf6;
+  --t-title: #2b2b33;
+}
+body[data-theme="chantier"] .game-card,
+body[data-theme="chantier"] .stage { border: 3px solid #2b2b33; }
+body[data-theme="chantier"] .btn { background: #1c6dd0; }
+body[data-theme="chantier"] .btn.ghost { background: #fffdf6; color: #2b2b33; box-shadow: 0 5px 0 #2b2b3333; }
+body[data-theme="chantier"] .chap-hero { background: #bfe6fb; }
+body[data-theme="chantier"] .chap-hero .overlay h1, body[data-theme="chantier"] .chap-hero .overlay p { color: #2b2b33; text-shadow: 0 0 6px #fff, 0 2px 0 #ffffffcc; }
+body[data-theme="chantier"] .carnet-card-img { transform: rotate(-6deg); }
+body[data-theme="chantier"] .carnet-livre { background: #fffdf6; border-color: #2b2b33; }
+body[data-theme="chantier"] .carnet-tabs button[aria-selected="true"] { background: #fffdf6; }
+body[data-theme="chantier"] .carnet-tabs button:nth-child(1) { --tab: #1c6dd0; }
+body[data-theme="chantier"] .carnet-tabs button:nth-child(2) { --tab: #1b8a4c; }
+body[data-theme="chantier"] .carnet-tabs button:nth-child(3) { --tab: #d9480f; }
+body[data-theme="chantier"] .etiquette { background: #ffc93c; }
+body[data-theme="chantier"] .exo-board { background: linear-gradient(#eaf5fb, #d8ebf5); }
+
+/* Animations de la scène */
+.ct-charge { animation: ct-charge 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes ct-charge { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.ct-nuage { animation: ct-nuage 16s ease-in-out infinite alternate; }
+.ct-n2 { animation-delay: -7s; }
+@keyframes ct-nuage { to { transform: translateX(50px); } }
+.ct-pelle { animation: ct-pelle 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 70% 100%; }
+@keyframes ct-pelle { 50% { transform: rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .ct-charge, .ct-nuage, .ct-pelle { animation: none; } }
+
+/* Légendes, données */
+.ct-leg { color: #4a5563; }
+.ct-don { margin: 0; text-align: center; font-size: .95rem; line-height: 1.5; font-weight: 800; color: #1c6dd0; }
+.ct-defile { overflow-x: auto; }
+.ct-defile .eg-tab th, .ct-defile .eg-tab td { padding: 4px 8px; text-align: left; font-size: .95rem; }
+
+/* Dominos */
+body[data-theme="chantier"] .dom-board { background: linear-gradient(#eaf5fb, #d8ebf5 70%); }
+body[data-theme="chantier"] .domino { background: #fbeedd; }
+body[data-theme="chantier"] .dom-half { color: #2b2b33; }
+
+/* Tri : les plans vont dans les bennes */
+body[data-theme="chantier"] .tri-board { background: linear-gradient(#eaf5fb 0 60%, #d9a566 60%); }
+body[data-theme="chantier"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="chantier"] .tri-coin { width: 190px; min-height: 150px; height: auto; border-radius: 8px; background: #fffdf6; border: 3px solid #2b2b33; box-shadow: 0 5px 0 #0003; padding: 6px; display: grid; place-items: center; }
+body[data-theme="chantier"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="chantier"] .tri-coin .eg-leg { font-size: .88rem; line-height: 1.3; color: #2b2b33; }
+body[data-theme="chantier"] .eg-fig-tri { max-height: 132px; max-width: 170px; }
+.ct-benne { position: relative; width: 100%; max-width: 200px; margin: 0 auto; transition: transform .2s; }
+.ct-benne svg { width: 100%; height: auto; display: block; }
+.ct-plaque { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); background: #fffdf6; border: 3px solid #2b2b33; border-radius: 6px; padding: 0 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2vw, 1.15rem); color: #2b2b33; white-space: nowrap; }
+body[data-theme="chantier"] .tri-chest.over .ct-benne { transform: translateY(-6px) scale(1.04); }
+body[data-theme="chantier"] .tri-chest .count, body[data-theme="chantier"] .tri-chest .hint { color: #2b2b33; }
+
+/* Bulles du niveau */
+body[data-theme="chantier"] .bul-question { background: #fffdf6; border-color: #2b2b33; color: #2b2b33; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="chantier"] .bul-question small { font-size: .8em; color: #1c6dd0; }
+body[data-theme="chantier"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #f4ffe9 11%, #cdf5a8 70%, #a5e070); border: 3px solid #2b2b33; color: #2b2b33; }
+body[data-theme="chantier"] .bul-bubble .eg-bul { font-size: .86rem; white-space: normal; line-height: 1.05; display: block; text-align: center; }
+body[data-theme="chantier"] .bul-ball { width: 14px; height: 14px; background: #8a929c; border: 3px solid #2b2b33; }
+
+/* Mini-jeux : commun */
+.stage.ct-stage { background: linear-gradient(#eaf5fb, #d8ebf5); }
+body[data-theme="chantier"] .fo-rep { border-color: #2b2b33; color: #2b2b33; box-shadow: 0 5px 0 #2b2b3333; font-size: clamp(1.05rem, 2.6vw, 1.35rem); }
+body[data-theme="chantier"] .fo-rep:hover { background: #fff3cc; }
+.ct-stage .eg-cartel { background: #ffc93c; border-color: #2b2b33; color: #2b2b33; box-shadow: 0 6px 0 #2b2b3333; }
+.ct-stage .eg-cartel small { color: #2b2b33; font-size: .95rem; }
+.ct-stage .eg-figzone { background: #fffdf6; border: 3px solid #2b2b33; }
+.ct-ligne { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.ct-ligne > .eg-figzone { flex: 0 1 360px; }
+.ct-deco { width: clamp(56px, 11vw, 120px); height: auto; }
+.ct-ok .eg-figzone { background: #e3f8e9; border-color: #1b8a4c; }
+
+/* L'étagère du menuisier */
+.ct-etag { display: grid; justify-items: center; gap: 8px; }
+.ct-etag svg { width: 100%; max-width: 480px; max-height: 330px; height: auto; background: #fffdf6; border: 3px solid #2b2b33; border-radius: 14px; }
+.ct-trou { cursor: pointer; }
+.ct-trou:hover circle:last-child { fill: #ffc93c; }
+.ct-planche { transition: opacity .25s; }
+.ct-bille { transition: transform 1.1s cubic-bezier(.5, 0, .9, .6); }
+.ct-reglage { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.ct-reglage output { font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; min-width: 8.5em; text-align: center; background: #fffdf6; border: 3px solid #2b2b33; border-radius: 12px; padding: 4px 10px; }
+.ct-pm { width: 52px; height: 52px; border: 3px solid #2b2b33; border-radius: 50%; background: #ffc93c; font-size: 1.6rem; font-weight: 800; color: #2b2b33; cursor: pointer; touch-action: manipulation; }
+
+/* Le mur de la démonstration */
+.ct-mur { display: grid; gap: 5px; flex: 1 1 440px; max-width: 620px; min-width: 0; }
+.ct-rang { display: grid; grid-template-columns: 8.2em 1fr; gap: 6px; align-items: stretch; }
+.ct-rang b { display: grid; place-items: center; text-align: center; background: #8a929c; color: #fff; border: 3px solid #2b2b33; border-radius: 6px; font-size: .92rem; line-height: 1.1; padding: 4px; }
+.ct-vide { min-height: 50px; display: grid; place-items: center; padding: 4px 8px; border: 3px dashed #2b2b33; border-radius: 6px; background: #ffffff99; font-weight: 800; text-align: center; font-size: 1rem; line-height: 1.35; font-family: inherit; color: #2b2b33; cursor: pointer; }
+.ct-vide.plein { background: #f3b08c; border-style: solid; }
+.ct-vide.drop-over { background: #fff3c4; border-style: solid; }
+.ct-vide.juste { background: #bff0cf; border-color: #1b8a4c; }
+.ct-vide.tombe { animation: shake .35s; background: #ffc9cb; border-color: #c23a2b; }
+.ct-briques { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ct-brique { padding: 6px 12px; min-height: 46px; display: grid; place-items: center; background: #e88a5e; border: 3px solid #2b2b33; border-radius: 6px; font-weight: 800; text-align: center; font-size: .98rem; line-height: 1.3; color: #2b2b33; cursor: grab; touch-action: none; user-select: none; max-width: 330px; }
+.ct-brique.prise { opacity: .25; pointer-events: none; }
+.ct-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+/* La grue des produits en croix */
+.ct-grue { flex: 0 1 360px; width: 100%; max-width: 360px; }
+.ct-fleau { transition: transform .9s cubic-bezier(.4, 1.6, .5, 1); }
+.ct-fleau g { transition: transform .9s; }
+.ct-saisie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; font-weight: 800; font-size: 1.2rem; }
+.ct-saisie label { white-space: nowrap; }
+.ct-saisie label:nth-of-type(1) { color: #b93c0a; }
+.ct-saisie label:nth-of-type(2) { color: #1c6dd0; }
+
+/* Les missions */
+.ct-mission .fo-choix { margin-top: 2px; }
+.ct-texte { margin: 0 auto; max-width: 620px; text-align: center; font-weight: 700; }
+
+/* Téléphone : les plans du tri sur deux colonnes, les bennes toujours visibles en bas de l'écran */
+@media (max-width: 700px) {
+  body[data-theme="chantier"] .stage.tri-board { overflow: clip; }
+  body[data-theme="chantier"] .tri-pile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body[data-theme="chantier"] .tri-coin:not(.dragging) { width: 100%; }
+  body[data-theme="chantier"] .tri-coin .eg-leg { font-size: .8rem; }
+  body[data-theme="chantier"] .tri-chests { position: sticky; bottom: 0; z-index: 5; gap: 4px; background: #d9a566; border-top: 3px solid #2b2b33; padding: 6px 66px 6px 0; }
+  body[data-theme="chantier"] .tri-chest .hint { display: none; }
+  .ct-plaque { font-size: .74rem; padding: 0 5px; border-width: 2px; }
+  .ct-outils { display: none; }
+  .ct-reglage { gap: 8px; }
+  .ct-reglage output { min-width: 7.4em; font-size: 1.15rem; }
+}

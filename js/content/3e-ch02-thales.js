@@ -54,8 +54,12 @@
 
   /* ================= Figures =================
      fig({ type: 'emb' | 'pap' | 'non' | 'nonpap', n: noms, k, cotes: { SM: '4', MN: '?' }, rot, sym, classe, fs })
-     'non' et 'nonpap' : les points sont bien alignés mais (MN) et (BC) ne sont pas parallèles. */
+     'non' et 'nonpap' : les points sont bien alignés mais (MN) et (BC) ne sont pas parallèles.
+     Réciproque (chapitre 11) : kN place N à part (SN = kN × SC ; négatif : N de l'autre côté de S),
+     couleurs: '#…' colorie (MN) et (BC) sans annoncer qu'elles sont parallèles ;
+     cotation: true écrit les longueurs à l'extérieur, avec une double flèche pour les côtés entiers [SB] et [SC]. */
   const INK = '#3b2a14', PAR = '#1d5fbf', INC = '#d6336c';
+  const FLECHE = '<defs><marker id="egCote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a4b0f"/></marker></defs>';
   function fig(o) {
     const type = o.type || 'emb', n = o.n || noms(true), fs = o.fs || 18;
     const pap = type === 'pap' || type === 'nonpap';
@@ -63,7 +67,7 @@
     kv = pap ? Math.max(.45, Math.min(1.2, kv)) : Math.max(.32, Math.min(.72, kv));
     const g1 = o.g1 || -.5 + Math.random() * .25, g2 = o.g2 || .45 + Math.random() * .3;
     const dB = [g1 * 200, 200], dC = [g2 * 200, 200];
-    const kN = type === 'non' ? (kv > .5 ? kv - .25 : kv + .25) : type === 'nonpap' ? kv * (kv > .8 ? .6 : 1.55) : kv;
+    const kN = o.kN != null ? o.kN : type === 'non' ? (kv > .5 ? kv - .25 : kv + .25) : type === 'nonpap' ? kv * (kv > .8 ? .6 : 1.55) : kv;
     const sg = pap ? -1 : 1;
     let P = { S: [0, 0], B: dB, C: dC, M: [sg * kv * dB[0], sg * kv * dB[1]], N: [sg * kN * dC[0], sg * kN * dC[1]] };
     const rot = (o.rot == null ? rand(-35, 35) : o.rot) * Math.PI / 180, sym = o.sym == null ? Math.random() < .5 : o.sym;
@@ -76,8 +80,9 @@
     const ligne = (a, b, c = INK, w = 3) => `<path d="M${P[a][0].toFixed(1)} ${P[a][1].toFixed(1)} L${P[b][0].toFixed(1)} ${P[b][1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
     let corps = '';
     if (pap) corps += ligne('B', 'M') + ligne('C', 'N');
-    else corps += ligne('S', 'B') + ligne('S', 'C');
-    corps += ligne('M', 'N', o.couleurs === false ? INK : PAR) + ligne('B', 'C', o.couleurs === false ? INK : PAR);
+    else corps += ligne('S', 'B') + ligne(kN < 0 ? 'N' : 'S', 'C');
+    const cMN = o.couleurs === false ? INK : o.couleurs || PAR;
+    corps += ligne('M', 'N', cMN) + ligne('B', 'C', cMN);
     const ext = [];   // points occupés par du texte, pour cadrer la figure
     const texte = (x, y, t, cls = 'eg-pt', col = INK) => { ext.push([x, y]); return `<text x="${x.toFixed(1)}" y="${(y + fs * .36).toFixed(1)}" text-anchor="middle" class="${cls}" font-size="${fs}" fill="${col}">${t}</text>`; };
     /* Lettres des points */
@@ -106,8 +111,9 @@
       if (t0 == null || t0 === '') return;
       const a = cle[0], b = cle[1];
       let t = t0, f = .5, dedans = false;
-      if (!pap && (cle === 'SB' || cle === 'SC')) t = `${n[a]}${n[b]} = ${t0}`;
-      if (!pap && (cle === 'SM' || cle === 'SN')) { dedans = true; }
+      const surCote = o.cotation && a === 'S';
+      if (!o.cotation && !pap && (cle === 'SB' || cle === 'SC')) t = `${n[a]}${n[b]} = ${t0}`;
+      if (!surCote && !pap && (cle === 'SM' || (cle === 'SN' && kN > 0))) { dedans = true; }
       const mx = P[a][0] + (P[b][0] - P[a][0]) * f, my = P[a][1] + (P[b][1] - P[a][1]) * f;
       const u = unit(P[b][0] - P[a][0], P[b][1] - P[a][1]);
       let nrm = [-u[1], u[0]];
@@ -115,10 +121,17 @@
       if (pap && (cle === 'BC' || cle === 'MN')) ref = P.S;
       if (!pap && cle === 'MN') ref = [(P.B[0] + P.C[0]) / 2, (P.B[1] + P.C[1]) / 2];
       if (!pap && cle === 'BC') ref = P.S;
+      if (surCote) { const w = P[{ B: 'C', C: 'B', M: pap ? 'N' : 'C', N: pap ? 'M' : 'B' }[b]]; ref = [w[0] / 2, w[1] / 2]; }   // à l'opposé de l'autre droite
       const out = nrm[0] * (mx - ref[0]) + nrm[1] * (my - ref[1]) > 0;
       if (!out) nrm = [-nrm[0], -nrm[1]];
       if (dedans) nrm = [-nrm[0], -nrm[1]];
-      const r = fs * .8 + String(t).length * fs * .2 * Math.abs(nrm[0]);
+      let r = fs * .8 + String(t).length * fs * .2 * Math.abs(nrm[0]);
+      if (surCote && !pap && (b === 'B' || b === 'C')) {   // ligne de cote parallèle au côté
+        const e = fs * 2.3, q = i => `${(P[i][0] + nrm[0] * e).toFixed(1)} ${(P[i][1] + nrm[1] * e).toFixed(1)}`;
+        cotes += `<path d="M${q(a)} L${q(b)}" stroke="#8a4b0f" stroke-width="1.8" marker-start="url(#egCote)" marker-end="url(#egCote)"/>`;
+        ext.push([P[a][0] + nrm[0] * e, P[a][1] + nrm[1] * e], [P[b][0] + nrm[0] * e, P[b][1] + nrm[1] * e]);
+        r += e;
+      }
       const inc = String(t0).includes('?');
       cotes += texte(mx + nrm[0] * r, my + nrm[1] * r, t, 'eg-cote', inc ? INC : '#8a4b0f');
     });
@@ -126,7 +139,7 @@
     const pad = fs * 1.1;
     const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - Math.min(...xs) + 2 * pad, hh = Math.max(...ys) - Math.min(...ys) + 2 * pad;
     const aria = o.aria || `Configuration ${pap ? 'papillon' : 'emboîtée'} de sommet ${n.S}`;
-    return `<svg class="eg-fig ${o.classe || ''}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${hh.toFixed(1)}" role="img" aria-label="${aria}">${corps}${cotes}${lettres}</svg>`;
+    return `<svg class="eg-fig ${o.classe || ''}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${hh.toFixed(1)}" role="img" aria-label="${aria}">${o.cotation ? FLECHE : ''}${corps}${cotes}${lettres}</svg>`;
   }
 
 

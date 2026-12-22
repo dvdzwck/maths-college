@@ -634,7 +634,30 @@
           ch(16, 'Agrandissements, réductions et sections de solides', { calculatrice: true }),
           ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
           ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),
-          ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', { calculatrice: true }),
+          ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', {
+            calculatrice: true,
+            theme: 'vikings',
+            univers: 'Le Village viking des énigmes',
+            accroche: 'Hauteur d’un sapin, corde du mât, enclos des moutons : comprends, dessine, choisis ton outil, et tout le village t’acclamera !',
+            cours: {
+              titre: 'Chapitre 19 · Problèmes ouverts : trigonométrie, Thalès et calcul littéral',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1CnM-uRSU0jbmMFRvhEnCtoj_HoeltRsU/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La démarche', genre: 'Partie I', resume: 'Comprendre, schématiser, choisir un outil, calculer, conclure : les cinq étapes d’un problème.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le bon outil', genre: 'Partie II', resume: 'Pythagore, trigonométrie, Thalès ou équation ? Reconnais l’outil, puis calcule de tête.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les problèmes rédigés', genre: 'Partie III', resume: 'Complète des solutions entières, de la figure jusqu’à la phrase de conclusion.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des runes', genre: 'Glisser-associer', resume: 'Une figure, une longueur : accroche chaque problème à sa réponse.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les quatre boucliers', genre: 'Glisser-déposer', resume: 'Pythagore, trigonométrie, Thalès ou équation : glisse chaque problème sur le bon bouclier.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du fjord', genre: 'Jeu de tir', resume: 'Charge la catapulte et vise la bulle qui porte la bonne réponse.' },
+              { id: 'drakkar', type: 'vk-sac', groupe: 'B', nom: 'Le chargement du drakkar', genre: 'Partie I', resume: 'Embarque les données utiles, laisse les autres à quai, puis choisis le bon outil.' },
+              { id: 'saga', type: 'vk-saga', groupe: 'B', nom: 'La saga dans l’ordre', genre: 'Parties I et III', resume: 'Le conteur a mélangé sa solution : remets les cinq étapes dans l’ordre.' },
+              { id: 'loki', type: 'vk-loki', groupe: 'B', nom: 'Loki bluffe-t-il ?', genre: 'Partie I', resume: 'Un sapin de 150 m, une hauteur plus longue que l’échelle… Repère les résultats impossibles !' },
+              { id: 'sapin', type: 'vk-sapin', groupe: 'B', nom: 'Le pont de sapin', genre: 'Parties II et III', resume: 'Calcule la hauteur du sapin et plante le drapeau là où la cime va tomber.' },
+              { id: 'coffre', type: 'vk-tresor', groupe: 'B', nom: 'Le coffre du jarl', genre: 'Partie II', resume: 'Trouve l’équation qui traduit l’énigme, puis règle le cadenas sur la solution.' }
+            ]
+          }),
           ch(20, 'Algorithmique : sujets DNB Scratch')
         ]
       }

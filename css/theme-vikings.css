@@ -1,0 +1,144 @@
+/* Univers « Le Village viking des énigmes » (3e · chapitre 19 Problèmes ouverts). Classes préfixées « vk- ». */
+body[data-theme="vikings"] {
+  --t-bg: #eaf3f2;
+  --t-bg2: #c3dfe4;
+  --t-accent: #b3202c;
+  --t-accent-ink: #fff;
+  --t-accent2: #f2b63c;
+  --t-card: #fffdf6;
+  --t-title: #2b2018;
+}
+body[data-theme="vikings"] .game-card,
+body[data-theme="vikings"] .stage { border: 3px solid #2b2018; }
+body[data-theme="vikings"] .btn { background: #b3202c; }
+body[data-theme="vikings"] .btn.ghost { background: #fffdf6; color: #2b2018; box-shadow: 0 5px 0 #2b201833; }
+body[data-theme="vikings"] .chap-hero { background: #17455c; }
+body[data-theme="vikings"] .chap-hero .overlay { background: #2b2018e0; border-radius: 0 0 24px 0; max-width: 31%; padding: clamp(10px, 1.8vw, 24px); }
+body[data-theme="vikings"] .chap-hero .overlay h1 { color: #ffd676; text-shadow: 0 3px 0 #120c07; font-size: clamp(1.4rem, 3vw, 2.3rem); }
+body[data-theme="vikings"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #120c07; }
+body[data-theme="vikings"] .carnet-livre { border-color: #7a4a24; }
+body[data-theme="vikings"] .carnet-tabs button:nth-child(1) { --tab: #17587a; }
+body[data-theme="vikings"] .carnet-tabs button:nth-child(2) { --tab: #b3202c; }
+body[data-theme="vikings"] .carnet-tabs button:nth-child(3) { --tab: #3d6b22; }
+body[data-theme="vikings"] .exo-board { background: linear-gradient(#cfe7ee, #eef6ee); }
+body[data-theme="vikings"] .m-expr { font: inherit; color: inherit; line-height: inherit; }
+
+/* Animations de la scène */
+.vk-penche { animation: vk-penche 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.vk-b2 { animation-delay: -1.6s; }
+@keyframes vk-penche { 50% { transform: rotate(-3deg); } }
+.vk-saute { animation: vk-saute 1.4s ease-in-out infinite; }
+@keyframes vk-saute { 50% { transform: translateY(-6px); } }
+.vk-flotte { animation: vk-flotte 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes vk-flotte { 50% { transform: translateY(5px) rotate(1.5deg); } }
+
+/* Figures */
+.vk-t { font-family: var(--font-title); font-weight: 800; paint-order: stroke; stroke: #fffdf6; stroke-width: 5px; stroke-linejoin: round; }
+.vk-x { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-size: 1.12em; }
+.vk-fig { display: block; width: 100%; max-width: 330px; max-height: 300px; height: auto; margin: 6px auto; }
+.vk-fig.vk-barres { max-width: 420px; }
+svg.vk-ombre { max-width: 460px; }
+svg.vk-thal { max-width: 300px; }
+.vk-duo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; }
+.vk-duo > svg { flex: 1 1 230px; min-width: 0; }
+.vk-duo > div { flex: 1 1 250px; min-width: 0; }
+.vk-pair { display: flex; align-items: flex-end; justify-content: center; gap: 12px; }
+.vk-pair > svg { flex: 1 1 0; min-width: 0; margin: 0; }
+.vk-note { color: #5b4a3a; }
+
+/* Dominos */
+body[data-theme="vikings"] .dom-board { background: linear-gradient(#a8c98a, #7fae5c); }
+body[data-theme="vikings"] .dom-half { width: clamp(108px, 13vw, 134px); height: clamp(92px, 11vw, 112px); }
+.vk-dom { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--font-title); font-weight: 800; line-height: 1.12; color: #2b2018; text-align: center; padding: 0 3px; }
+.vk-dom-fig { width: 100%; height: 100%; max-height: clamp(82px, 9.6vw, 100px); margin: 0; }
+.vk-dom-txt { font-size: clamp(.78rem, 1.6vw, .98rem); }
+.vk-colle { white-space: nowrap; }
+.vk-dom-nb { font-size: clamp(1.1rem, 2.4vw, 1.45rem); color: #b3202c; }
+
+/* Tri : les problèmes vont sur les boucliers */
+body[data-theme="vikings"] .tri-board { background: linear-gradient(#cfe7ee 0 56%, #a8c98a 56%); }
+body[data-theme="vikings"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="vikings"] .tri-coin { width: 178px; min-height: 84px; height: auto; border-radius: 10px; background: #fffdf6; border: 3px solid #7a4a24; box-shadow: 0 5px 0 #0002; padding: 5px 8px; display: grid; place-items: center; }
+body[data-theme="vikings"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+.vk-piece { display: grid; justify-items: center; gap: 2px; width: 100%; font-family: var(--font-body); font-weight: 700; color: #2b2018; text-align: center; line-height: 1.2; }
+.vk-piece small { font-size: .88rem; }
+.vk-piece svg.vk-mini { width: 100%; max-width: 150px; max-height: 96px; margin: 0; }
+.vk-bouclier { display: grid; justify-items: center; transition: transform .2s; }
+.vk-bouclier svg { width: min(100%, 132px); height: auto; }
+.vk-bouclier span { margin-top: -10px; background: #fffdf6; border: 3px solid #2b2018; border-radius: 8px; padding: 1px 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 1.8vw, 1.05rem); color: #2b2018; }
+body[data-theme="vikings"] .tri-chest.over .vk-bouclier { transform: translateY(-6px) scale(1.05); }
+body[data-theme="vikings"] .tri-chest .count, body[data-theme="vikings"] .tri-chest .hint { color: #2b2018; }
+
+/* Bulles du fjord */
+body[data-theme="vikings"] .bul-question { background: #fffdf6; border-color: #7a4a24; color: #2b2018; line-height: 1.2; font-size: clamp(1rem, 2.5vw, 1.4rem); }
+body[data-theme="vikings"] .bul-question small { font-size: .82em; color: #b3202c; }
+body[data-theme="vikings"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #f4fbfc 11%, #c9e8ee 70%, #8cc6d4); border: 3px solid #17455c; color: #2b2018; text-align: center; line-height: 1.05; }
+.vk-bul { font-size: 1.1rem; padding: 0 4px; } .vk-bul.vk-long { font-size: .92rem; } .vk-bul.vk-tres-long { font-size: .8rem; padding: 0; }
+
+/* Mini-jeux : commun */
+body[data-theme="vikings"] .vk-stage { background: linear-gradient(#bfe0ea, #e6f2ea); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: center; align-content: start; padding: 16px 14px; }
+body[data-theme="vikings"] .hz-info { min-height: 3em; }
+.vk-duo-jeu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; width: 100%; }
+.vk-figzone { flex: 1 1 280px; max-width: 440px; min-width: 0; background: #fffdf6; border: 3px solid #7a4a24; border-radius: 14px; padding: 4px 10px; }
+.vk-parchemin { flex: 1 1 280px; max-width: 460px; min-width: 0; background: #fff1cf; border: 3px solid #7a4a24; border-radius: 14px; padding: 10px 16px; color: #2b2018; line-height: 1.4; box-shadow: 0 5px 0 #2b201822; }
+.vk-parchemin strong { font-family: var(--font-title); font-size: 1.15rem; }
+.vk-parchemin p { margin: 4px 0; }
+.vk-parchemin .vk-question { font-weight: 800; color: #b3202c; }
+.vk-perso { height: clamp(76px, 12vw, 124px); width: auto; flex: none; }
+.vk-bas { width: 100%; display: grid; justify-items: center; }
+.vk-pierres { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-width: 0; }
+.vk-pierre { min-height: 50px; max-width: 330px; padding: 8px 16px; border: 3px solid #4d5459; border-radius: 18px 14px 20px 13px; background: linear-gradient(#e9ecec, #c5cccc); color: #2b2018; font: 700 1rem/1.25 var(--font-body); cursor: pointer; box-shadow: 0 5px 0 #4d545966; touch-action: manipulation; }
+.vk-pierre:not(:disabled):hover { transform: translateY(-2px); }
+.vk-longues { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 720px); } .vk-longues .vk-pierre { max-width: none; width: 100%; text-align: left; }
+.vk-ecran { display: block; min-width: 8em; text-align: center; background: #2b2018; color: #ffd676; border-radius: 12px; padding: 4px 18px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 3.6vw, 1.6rem); }
+.vk-reglage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
+.vk-pas-zone { display: flex; gap: 8px; }
+.vk-pas { min-width: 56px; min-height: 48px; padding: 4px 10px; border: 3px solid #2b2018; border-radius: 12px; background: #f2b63c; color: #2b2018; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 0 #2b201833; touch-action: manipulation; }
+.vk-pas.vk-moins { background: #fffdf6; }
+
+/* Le chargement du drakkar */
+.vk-quai { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 100%; }
+.vk-bateau { height: clamp(90px, 14vw, 140px); animation: vk-flotte 4.5s ease-in-out infinite; }
+.vk-pris { background: #cdebb9; border-color: #3d6b22; } .vk-pris::before { content: '✓ '; color: #2f5717; }
+.vk-plouf { background: #a9d2e0; border-color: #17587a; text-decoration: line-through; animation: vk-plouf .7s ease-in; opacity: .75; } .vk-reste { opacity: .5; }
+@keyframes vk-plouf { 40% { transform: translateY(-14px) rotate(-6deg); } to { transform: translateY(18px) rotate(8deg); } }
+
+/* La saga dans l'ordre */
+.vk-feu { height: clamp(70px, 9vw, 100px); }
+.vk-recit { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: min(100%, 720px); }
+.vk-recit li { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 4px 12px; align-items: center; background: #fffdf6; border: 3px solid #3d6b22; border-radius: 12px; padding: 6px 12px; line-height: 1.3; animation: vk-pose .3s; }
+.vk-recit li b { font-family: var(--font-title); color: #2f5717; }
+.vk-recit li.vk-corrige { border-color: #b3202c; } .vk-recit li.vk-corrige b { color: #b3202c; }
+@keyframes vk-pose { from { transform: scale(.96); opacity: .3; } }
+.vk-secoue { animation: vk-secoue .4s; }
+@keyframes vk-secoue { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* Loki bluffe-t-il ? */
+.vk-indice { flex: none; width: min(100%, 380px); display: grid; place-items: center; min-height: 190px; }
+.vk-indice img { height: 160px; max-width: 80%; object-fit: contain; }
+.vk-indice .vk-fig { max-height: 220px; }
+.vk-ligne { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%; }
+.vk-bulle { background: #fff; border: 3px solid #2b2018; border-radius: 18px 18px 18px 4px; padding: 10px 18px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.5rem); line-height: 1.25; color: #2b2018; min-width: 0; }
+
+/* Le pont de sapin */
+.vk-clairiere { width: 100%; max-width: 760px; border: 3px solid #2b2018; border-radius: 14px; overflow: hidden; cursor: pointer; background: #d5edf5; }
+.vk-clairiere svg { display: block; width: 100%; height: auto; }
+.vk-drapeau { transition: transform .2s; } .vk-touche { filter: drop-shadow(0 0 6px #ffd23f); }
+.vk-arbre { transition: transform 1.1s cubic-bezier(.6, 0, .9, .6); } .vk-tombe { transform: rotate(90deg); }
+.vk-brume { transition: opacity .3s; } .vk-part { opacity: 0; }
+
+/* Le coffre du jarl */
+.vk-coffre { flex: none; width: clamp(110px, 16vw, 150px); }
+.vk-coffre svg, .vk-coffre img { display: block; width: 100%; height: auto; }
+.vk-ouvert { animation: vk-saute .5s ease-in-out 3; }
+
+@media (max-width: 700px) { body[data-theme="vikings"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+@media (max-width: 620px) {
+  body[data-theme="vikings"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vk-bouclier svg { width: 84px; } body[data-theme="vikings"] .tri-coin { width: 146px; } .vk-piece small { font-size: .82rem; }
+  .vk-perso { height: 70px; } .vk-quai .vk-bateau, .vk-feu { display: none; }
+  .vk-pierre { padding: 7px 11px; font-size: .95rem; } .vk-pas { min-width: 50px; }
+  .vk-recit li { grid-template-columns: minmax(0, 1fr); }
+  .vk-figzone, .vk-parchemin { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .vk-penche, .vk-saute, .vk-flotte, .vk-bateau, .vk-plouf, .vk-secoue { animation: none; } .vk-arbre { transition: none; } }

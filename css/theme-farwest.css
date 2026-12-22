@@ -1,0 +1,152 @@
+/* Univers « La Ruée vers l’inconnue » (3e · chapitre 10 Équations) */
+body[data-theme="farwest"] {
+  --t-bg: #fff0d2;
+  --t-bg2: #f8d9a0;
+  --t-accent: #b5342b;
+  --t-accent-ink: #fff;
+  --t-accent2: #1f7a75;
+  --t-card: #fffaf0;
+  --t-title: #3a2213;
+}
+body[data-theme="farwest"] .game-card,
+body[data-theme="farwest"] .stage { border: 3px solid #3a2213; }
+body[data-theme="farwest"] .btn { background: #b5342b; }
+body[data-theme="farwest"] .btn.ghost { background: #fffaf0; color: #3a2213; box-shadow: 0 5px 0 #3a221333; }
+body[data-theme="farwest"] .chap-hero { background: #ffd98f; }
+body[data-theme="farwest"] .chap-hero .overlay { background: #3a2213d0; border-radius: 0 0 24px 0; }
+body[data-theme="farwest"] .chap-hero .overlay h1 { color: #ffc93c; text-shadow: 0 3px 0 #3a2213; }
+body[data-theme="farwest"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #3a2213; }
+body[data-theme="farwest"] .carnet-livre { background: #fffaf0; border-color: #3a2213; }
+body[data-theme="farwest"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="farwest"] .carnet-tabs button:nth-child(1) { --tab: #b5342b; }
+body[data-theme="farwest"] .carnet-tabs button:nth-child(2) { --tab: #1f7a75; }
+body[data-theme="farwest"] .carnet-tabs button:nth-child(3) { --tab: #a8620f; }
+body[data-theme="farwest"] .carnet-tabs button:nth-child(4) { --tab: #6b4aa0; }
+body[data-theme="farwest"] .carnet-tabs button:nth-child(5) { --tab: #2f6fa8; }
+body[data-theme="farwest"] .etiquette { background: #ffc93c; }
+body[data-theme="farwest"] .exo-board { background: linear-gradient(#fff0d2, #f8d9a0); }
+
+/* Lettres des formules : mêmes police et taille que le texte autour */
+.fw-var-svg { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
+body[data-theme="farwest"] .m-expr { font: inherit; color: inherit; line-height: inherit; }
+.fw-eq { display: inline-block; font-family: var(--font-title); font-weight: 800; font-size: 1.2em; color: #b5342b; }
+
+/* Animations de la scène */
+.fw-roule { animation: fw-roule 10s ease-in-out infinite alternate; }
+@keyframes fw-roule { to { transform: translateX(60px); } }
+.fw-penche { animation: fw-penche 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.fw-b2 { animation-delay: -1.5s; }
+@keyframes fw-penche { 50% { transform: rotate(-4deg); } }
+.fw-vire { animation: fw-vire 16s linear infinite; }
+@keyframes fw-vire { from { transform: translateX(-260px); } to { transform: translateX(1060px); } }
+.fw-tourne { animation: fw-tourne 3s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes fw-tourne { to { transform: rotate(360deg); } }
+
+/* Dominos */
+body[data-theme="farwest"] .dom-board { background: linear-gradient(#fff0d2, #f2c57c); }
+.fw-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.72rem, 1.5vw, .92rem); line-height: 1.15; color: #b5342b; text-align: center; }
+.fw-dom-sol { color: #1f7a75; font-size: clamp(.68rem, 1.35vw, .84rem); }
+.fw-dom-sol b { font-size: 1.2em; }
+
+/* Tri : les pépites vont dans les wagonnets */
+body[data-theme="farwest"] .tri-board { background: linear-gradient(#fff0d2 0 60%, #e9b46c 60%); }
+body[data-theme="farwest"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="farwest"] .tri-coin { width: 178px; min-height: 60px; height: auto; border-radius: 22px 16px 24px 14px; background: linear-gradient(160deg, #ffe58f, #ffc93c 60%, #f0ab1f); border: 3px solid #3a2213; box-shadow: 0 5px 0 #0003; padding: 6px; display: grid; place-items: center; }
+body[data-theme="farwest"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.fw-piece { font-family: var(--font-title); font-weight: 800; font-size: clamp(.92rem, 2vw, 1.1rem); color: #3a2213; text-align: center; line-height: 1.1; }
+.fw-wagon { position: relative; width: 100%; max-width: 200px; margin: 0 auto; transition: transform .2s; }
+.fw-wagon svg { width: 100%; height: auto; display: block; }
+.fw-etiq-wagon { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); background: #fffaf0; border: 3px solid #3a2213; border-radius: 8px; padding: 1px 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.66rem, 1.6vw, .98rem); line-height: 1.15; color: #3a2213; text-align: center; }
+body[data-theme="farwest"] .tri-chest.over .fw-wagon { transform: translateY(-6px) scale(1.04); }
+body[data-theme="farwest"] .tri-chest .count, body[data-theme="farwest"] .tri-chest .hint { color: #3a2213; }
+
+/* Pépites au lasso */
+body[data-theme="farwest"] .bul-question { background: #3a2213; border-color: #3a2213; color: #ffc93c; line-height: 1.2; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="farwest"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff8dc 0 12%, #ffe58f 13%, #ffc93c 65%, #eaa31b); border: 3px solid #3a2213; border-radius: 46% 54% 50% 50% / 54% 46% 54% 46%; color: #3a2213; font-size: .95rem; text-align: center; line-height: 1.1; }
+body[data-theme="farwest"] .bul-bubble .m-expr { white-space: nowrap; }
+body[data-theme="farwest"] .bul-ball { width: 26px; height: 18px; background: none; border: 5px solid #8a5a2b; border-radius: 50%; }
+
+/* Mini-jeux du Far West : commun */
+body[data-theme="farwest"] .fw-stage { background: linear-gradient(#ffe3ad, #fff0d2 60%, #f2c57c); display: grid; gap: 16px; justify-items: center; align-content: start; padding: 18px 14px; }
+body[data-theme="farwest"] .fw-info { min-height: 3em; }
+body[data-theme="farwest"] .fo-rep { border-color: #3a2213; color: #3a2213; box-shadow: 0 5px 0 #3a221333; }
+body[data-theme="farwest"] .fo-rep:hover { background: #fff1c4; }
+.fw-ligne { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; max-width: 100%; }
+.fw-perso { height: clamp(70px, 12vw, 110px); width: auto; }
+.fw-perso.fw-large { height: clamp(58px, 10vw, 96px); }
+.fw-panneau { display: grid; justify-items: center; gap: 2px; background: #a8672f; border: 4px solid #3a2213; border-radius: 8px; padding: 8px 24px; color: #fff; box-shadow: 0 6px 0 #3a221344; text-align: center; max-width: 100%; }
+.fw-panneau small { font-weight: 800; color: #fff3d6; }
+.fw-panneau strong { font-family: var(--font-title); font-size: clamp(1.25rem, 3.4vw, 1.9rem); line-height: 1.2; color: #fff; }
+.fw-q { margin: 0; font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.25rem); text-align: center; color: #3a2213; }
+.fw-zone { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.fw-aucun { font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; min-height: 50px; padding: 8px 20px; border: 3px solid #3a2213; border-radius: 14px; background: #d3ecc4; color: #234a1c; cursor: pointer; box-shadow: 0 5px 0 #3a221333; touch-action: manipulation; }
+.fw-boutons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.fw-aucun:hover { background: #bfe3aa; }
+.fw-stage .fw-ok { background: #bff0cf; border-color: #1b8a4c; }
+.fw-stage .fw-ko { background: #ffc9cb; border-color: #c23a2b; }
+
+/* Avis de recherche */
+.fw-affiches { display: flex; flex-wrap: nowrap; gap: clamp(8px, 2vw, 22px); justify-content: center; width: 100%; }
+.fw-affiche { flex: 0 1 180px; min-width: 0; display: grid; justify-items: center; gap: 6px; padding: 12px 8px; background: #f7e2b2; border: 4px solid #3a2213; border-radius: 4px; color: #3a2213; cursor: pointer; font-family: var(--font-title); font-weight: 800; box-shadow: 0 6px 0 #3a221333; touch-action: manipulation; transition: transform .15s; }
+.fw-affiche:nth-child(1) { transform: rotate(-2deg); } .fw-affiche:nth-child(3) { transform: rotate(2deg); }
+.fw-affiche:hover { transform: translateY(-4px); }
+.fw-affiche small { color: #b5342b; font-size: clamp(.9rem, 2.6vw, 1.3rem); letter-spacing: .06em; }
+.fw-affiche img { height: clamp(70px, 14vw, 120px); max-width: 90%; object-fit: contain; }
+.fw-affiche strong { font-size: clamp(1.1rem, 3.4vw, 1.7rem); white-space: nowrap; }
+
+/* La balance */
+.fw-deux { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; width: 100%; }
+.fw-dessin { flex: 1 1 340px; max-width: 540px; min-width: 0; }
+.fw-balance-svg { display: block; width: 100%; height: auto; }
+.fw-fleau { animation: fw-pese .9s ease-out; transform-origin: 260px 62px; }
+@keyframes fw-pese { 0% { transform: rotate(0); } 25% { transform: rotate(3deg); } 55% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+.fw-cahier { flex: 0 1 310px; background: #fffaf0; border: 3px solid #3a2213; border-radius: 12px; padding: 12px 16px; display: grid; justify-items: center; }
+.fw-cahier img { width: 116px; height: auto; }
+.fw-lignes { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; width: 100%; text-align: center; }
+.fw-lignes li { display: grid; }
+.fw-lignes li > span { font-family: var(--font-title); font-weight: 800; font-size: 1.3rem; color: #b5342b; order: 2; }
+.fw-lignes small { color: #1f7a75; font-weight: 800; }
+.fw-lignes small::before { content: '↓ '; }
+.fw-ops { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.fw-op { font-size: clamp(1rem, 2.4vw, 1.2rem); }
+.fw-op:disabled { opacity: .7; cursor: default; }
+
+/* La mine aux deux galeries */
+.fw-galeries { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 20px); width: 100%; }
+.fw-galerie { flex: 0 1 250px; min-width: 0; padding: 0; border: 5px solid #3a2213; border-radius: 90px 90px 8px 8px; background: #8b5a34; cursor: pointer; display: grid; overflow: hidden; font-family: var(--font-title); font-weight: 800; touch-action: manipulation; }
+.fw-poutre { background: #c98a4b; border-bottom: 4px solid #3a2213; color: #3a2213; padding: 22px 6px 8px; font-size: clamp(1rem, 3vw, 1.45rem); }
+.fw-creux { display: grid; place-items: center; min-height: 96px; background: #2a1a10; color: #ffc93c; font-size: clamp(1.1rem, 3.4vw, 1.7rem); }
+.fw-galerie.fw-choisie { outline: 5px solid #ffc93c; outline-offset: 2px; }
+.fw-galerie.drop-over .fw-creux { background: #5b3418; }
+.fw-galerie.fw-allumee .fw-creux { background: radial-gradient(circle, #a8672f, #2a1a10 75%); color: #fff3c4; }
+.fw-galerie.fw-ok .fw-creux { background: #1b8a4c; color: #fff; } .fw-galerie.fw-ko .fw-creux { background: #c23a2b; color: #fff; }
+.fw-ou { font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; color: #3a2213; }
+.fw-banque { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.fw-banque.off { opacity: .4; pointer-events: none; }
+.fw-lanterne { display: grid; justify-items: center; gap: 2px; min-width: 66px; padding: 6px 8px; background: #fffaf0; border: 3px solid #3a2213; border-radius: 12px; cursor: grab; touch-action: none; user-select: none; box-shadow: 0 4px 0 #3a221333; }
+.fw-lanterne img { height: 44px; width: auto; pointer-events: none; }
+.fw-lanterne b { font-family: var(--font-title); font-size: 1.2rem; color: #3a2213; }
+
+/* Le lancer de fers à cheval */
+.fw-rangee { display: grid; grid-template-columns: repeat(6, minmax(0, 112px)); gap: 12px; justify-content: center; width: 100%; }
+.fw-fer { position: relative; display: grid; place-items: center; padding: 8px 4px; background: #fffaf0; border: 3px solid #3a2213; border-radius: 16px; cursor: pointer; box-shadow: 0 5px 0 #3a221333; touch-action: manipulation; }
+.fw-fer img { grid-area: 1 / 1; height: 104px; width: auto; max-width: 100%; object-fit: contain; pointer-events: none; }
+.fw-fer b { grid-area: 1 / 1; font-family: var(--font-title); font-size: 1.35rem; color: #3a2213; background: #fffaf0e8; border-radius: 8px; padding: 0 6px; white-space: nowrap; }
+.fw-fer.fw-pris { background: #ffc93c; transform: translateY(-5px); }
+
+/* Le télégraphe */
+.fw-message { flex: 1 1 380px; max-width: 620px; background: #fffaf0; border: 3px solid #3a2213; border-left: 12px solid #b5342b; border-radius: 6px; padding: 10px 18px; box-shadow: 0 5px 0 #3a221333; }
+.fw-message small { font-weight: 800; color: #b5342b; text-transform: uppercase; letter-spacing: .05em; }
+.fw-message p { margin: 4px 0; font-size: 1.1rem; }
+.fw-equations .fo-rep { font-size: clamp(1rem, 2.4vw, 1.25rem); }
+.fw-reponse { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; color: #3a2213; }
+.fw-champ { width: 5em; font-size: 1.3rem; }
+
+@media (max-width: 620px) {
+  .fw-rangee { grid-template-columns: repeat(3, minmax(0, 112px)); }
+  .fw-fer img { height: 84px; }
+  .fw-perso { height: 60px; } .fw-perso.fw-large { height: 48px; }
+  .fw-cahier img { display: none; }
+  .fw-message { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .fw-roule, .fw-penche, .fw-vire, .fw-tourne, .fw-fleau { animation: none; } }

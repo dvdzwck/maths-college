@@ -488,7 +488,31 @@
               { id: 'carburant', type: 'carburant', groupe: 'off', nom: 'Le ravitaillement', genre: 'Pourcentages', resume: 'Hausse de 20 %, baisse de 15 % : trouve le bon coefficient pour remplir le réservoir et faire décoller la fusée.' }
             ]
           }),
-          ch(10, 'Équations, équation produit nul et factorisation'),
+          ch(10, 'Équations, équation produit nul et factorisation', {
+            theme: 'farwest',
+            univers: 'La Ruée vers l’inconnue',
+            accroche: 'Au Far West, la pépite à trouver s’appelle x ! Pèse, factorise, lance tes fers à cheval et résous les messages du télégraphe.',
+            cours: {
+              titre: 'Chapitre 10 · Équations, équation produit nul et factorisation',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1f34i56lsOMDN4pmzJW3z1G5oL6SnwreS/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Équation et solution', genre: 'Partie I', resume: 'Équation, inconnue, solution, membres : apprends le vocabulaire et teste si un nombre est solution.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Équations du premier degré', genre: 'Partie II', resume: 'Applique les règles de la balance, regroupe les x d’un côté et les nombres de l’autre, puis divise.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Produit nul et factorisation', genre: 'Partie III', resume: 'Un des facteurs est nul ! Résous (2x − 6)(x + 5) = 0 et factorise d’abord x² − 7x = 0.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Équations x² = a', genre: 'Partie IV', resume: 'Deux solutions, une seule ou aucune ? Racines carrées, champs carrés et carrelages.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Mettre un problème en équation', genre: 'Partie V', resume: 'Choisis l’inconnue, écris l’équation, résous et conclus : cagnotte, diligence, enclos, âge de Lucas…' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du saloon', genre: 'Glisser-associer', resume: '3x + 2 = 14, x + 3 = 7, solution 4 : accroche les dominos qui ont les mêmes solutions.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les wagonnets de la mine', genre: 'Glisser-déposer', resume: 'Aucune, une ou deux solutions ? Glisse chaque équation dans le bon wagonnet.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les pépites au lasso', genre: 'Jeu de tir', resume: 'Une équation s’affiche : attrape au lasso la pépite qui porte la bonne réponse.' },
+              { id: 'avis', type: 'fw-avis', groupe: 'B', nom: 'Avis de recherche', genre: 'Partie I', resume: 'Trois suspects, une équation : démasque vite la valeur qui rend l’égalité vraie.' },
+              { id: 'balance', type: 'fw-balance', groupe: 'B', nom: 'La balance du chercheur d’or', genre: 'Partie II', resume: 'Retire, partage, garde l’équilibre : choisis l’opération à faire des deux côtés pour isoler un sac x.' },
+              { id: 'mine', type: 'fw-mine', groupe: 'B', nom: 'La mine aux deux galeries', genre: 'Partie III', resume: 'A × B = 0 : factorise si besoin, puis accroche dans chaque galerie la lanterne qui annule son facteur.' },
+              { id: 'fers', type: 'fw-fers', groupe: 'B', nom: 'Le lancer de fers à cheval', genre: 'Partie IV', resume: 'x² = 49 : touche toutes les solutions avant de lancer, ou le cactus s’il n’y en a aucune.' },
+              { id: 'telegraphe', type: 'fw-telegraphe', groupe: 'B', nom: 'Le télégraphe', genre: 'Partie V', resume: 'Un message arrive : choisis l’équation qui le traduit, résous-la et envoie la réponse.' }
+            ]
+          }),
           ch(11, 'Réciproque de Thalès', { calculatrice: true }),
           ch(12, 'Homothéties'),
           ch(13, 'Algorithmique : instructions conditionnelles'),

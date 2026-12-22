@@ -25,6 +25,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 7 · Statistiques | La Fête foraine des statistiques | `foire` | `img/foire/` |
 | 3e | 8 · Repérage dans l’espace | Les Globe-Trotteurs (voyage, drone, globe) | `globe` | `img/globe/` |
 | 3e | 9 · Fonctions affines et linéaires | La base spatiale Affine (espace, fusées) | `espace` | `img/espace/` |
+| 3e | 10 · Équations, équation produit nul et factorisation | La Ruée vers l’inconnue (Far West, ruée vers l’or) | `farwest` | `img/farwest/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
 
@@ -34,7 +35,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - La savane et le safari photo
 - Le parc des dinosaures (préhistoire)
 - Les Vikings et leurs drakkars
-- Le Far West et la ruée vers l'or
 - Le volcan et l'île mystérieuse
 - La banquise et les pingouins (attention, proche de la station de ski)
 - La ruche et les abeilles

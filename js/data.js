@@ -631,7 +631,30 @@
               { id: 'mystere', type: 'hz-mystere', groupe: 'B', nom: 'Le sac mystère', genre: 'Partie IV', resume: 'Pioche 10, 100, 1 000 fois, regarde la fréquence se stabiliser et devine ce que cache le sac.' }
             ]
           }),
-          ch(16, 'Agrandissements, réductions et sections de solides', { calculatrice: true }),
+          ch(16, 'Agrandissements, réductions et sections de solides', {
+            calculatrice: true,
+            theme: 'dinos',
+            univers: 'Le Parc des dinosaures',
+            accroche: 'Un bébé T-rex trois fois plus grand pèse vingt-sept fois plus lourd ! Coupe des fossiles, couve des œufs ronds et fais grandir les dinosaures.',
+            cours: {
+              titre: 'Chapitre 16 · Agrandissements, réductions et sections de solides',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/197Opo0lgPp1gmHEmffaOG0K8Vk_xcde2/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Sections planes de solides', genre: 'Partie I', resume: 'Disque, rectangle, carré ou triangle ? Reconnais la section, calcule ses dimensions et coupe une boule avec Pythagore.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Volume d’une boule', genre: 'Partie II', resume: 'V = 4/3 × π × r³ : trouve le rayon, calcule le volume exact d’un œuf rond, d’une demi-boule et d’un cornet.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Agrandissements et réductions', genre: 'Partie III', resume: 'Longueurs × k, aires × k², volumes × k³ : petit cône, pyramide tronquée, maquette et abreuvoir à moitié rempli.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des fossiles', genre: 'Glisser-associer', resume: 'k = 1/2, aires × 1/4, volumes × 1/8, un cône coupé : accroche les dominos qui donnent le même rapport.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois enclos', genre: 'Glisser-déposer', resume: 'Rectangle, disque ou triangle ? Glisse chaque fossile coupé vers l’enclos de sa section.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du geyser', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'course', type: 'dncourse', groupe: 'B', nom: 'La fuite devant le T-rex', genre: 'Jeu de rapidité', resume: 'Il a faim et il se rapproche ! Passe par la bonne porte pour garder ton avance.' },
+              { id: 'scie', type: 'dnscie', groupe: 'B', nom: 'La scie à fossiles', genre: 'Parties I et III', resume: 'Règle la scie à la bonne hauteur pour obtenir exactement la section demandée.' },
+              { id: 'nids', type: 'dnnids', groupe: 'B', nom: 'Les nids de la couveuse', genre: 'Partie II', resume: 'Rayon ou diamètre ? Calcule le volume de chaque œuf rond et pose-le dans le bon nid.' },
+              { id: 'croissance', type: 'dncroissance', groupe: 'B', nom: 'La machine à grandir', genre: 'Partie III', resume: 'Le bébé devient géant : × k, × k² ou × k³ ? Tire le bon levier pour ses griffes, sa peau et sa masse.' },
+              { id: 'volcan', type: 'dnvolcan', groupe: 'B', nom: 'Le volcan décapité', genre: 'Parties I et III', resume: 'L’éruption a emporté le sommet du cône : calcule le cratère, le petit cône disparu et ce qui reste.' }
+            ]
+          }),
           ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
           ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),
           ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', { calculatrice: true }),

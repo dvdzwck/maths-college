@@ -1,0 +1,132 @@
+/* Univers « Le Labo des identités » (3e · chapitre 14 Identités remarquables) */
+body[data-theme="chimie"] {
+  --t-bg: #eefbe3;
+  --t-bg2: #efe6ff;
+  --t-accent: #6a3cc8;
+  --t-accent-ink: #fff;
+  --t-accent2: #a4dc3c;
+  --t-card: #fff;
+  --t-title: #2a2150;
+}
+body[data-theme="chimie"] .game-card,
+body[data-theme="chimie"] .stage { border: 3px solid #2a2150; }
+body[data-theme="chimie"] .btn { background: #6a3cc8; }
+body[data-theme="chimie"] .btn.ghost { background: #fff; color: #2a2150; box-shadow: 0 5px 0 #2a215033; }
+body[data-theme="chimie"] .btn.lab-rouge { background: #c2255c; }
+body[data-theme="chimie"] .chap-hero { background: #eefbe3; }
+body[data-theme="chimie"] .chap-hero .overlay { background: #2a2150d9; border-radius: 0 0 24px 0; }
+body[data-theme="chimie"] .chap-hero .overlay h1 { color: #c9f27a; text-shadow: 0 3px 0 #2a2150; }
+body[data-theme="chimie"] .chap-hero .overlay p { color: #fff; }
+body[data-theme="chimie"] .carnet-livre { background: #fdfffa; border-color: #2a2150; }
+body[data-theme="chimie"] .carnet-tabs button[aria-selected="true"] { background: #fdfffa; }
+body[data-theme="chimie"] .carnet-tabs button:nth-child(1) { --tab: #6a3cc8; }
+body[data-theme="chimie"] .carnet-tabs button:nth-child(2) { --tab: #5a9e12; }
+body[data-theme="chimie"] .carnet-tabs button:nth-child(3) { --tab: #c2255c; }
+body[data-theme="chimie"] .carnet-tabs button:nth-child(4) { --tab: #b7791f; }
+body[data-theme="chimie"] .etiquette { background: #ffd23f; }
+body[data-theme="chimie"] .exo-board { background: linear-gradient(#eefbe3, #efe6ff); }
+body[data-theme="chimie"] .m-expr { font: inherit; color: inherit; line-height: inherit; }
+
+body[data-theme="chimie"] .carnet-card-img { width: auto; max-height: 130px; transform: rotate(-6deg); }
+
+/* Animations de la scène */
+.lab-bulle { animation: lab-bulle 4s linear infinite; }
+@keyframes lab-bulle { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-45px); opacity: 0; } }
+.lab-flotte { animation: lab-flotte 5s ease-in-out infinite; }
+@keyframes lab-flotte { 50% { transform: translateY(-12px); } }
+.lab-tourne { animation: lab-tourne 30s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes lab-tourne { to { transform: rotate(360deg); } }
+.lab-saute { animation: lab-saute .5s 2; }
+@keyframes lab-saute { 50% { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) { .lab-bulle, .lab-flotte, .lab-tourne, .lab-saute, .lab-passe, .lab-secoue { animation: none; } }
+
+/* Carré découpé (figure de MJ.Dist.aire) */
+.lab-carre { max-width: 230px; }
+body[data-theme="chimie"] .oc-aire-txt { fill: #2a2150; }
+body[data-theme="chimie"] .oc-aire-lab { fill: #c2255c; }
+body[data-theme="chimie"] .oc-aire rect { stroke: #2a2150; }
+
+/* Dominos */
+body[data-theme="chimie"] .dom-board { background: linear-gradient(#eefbe3, #efe6ff); }
+.lab-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.78rem, 1.6vw, 1rem); line-height: 1.1; color: #6a3cc8; text-align: center; }
+
+.lab-bloc { white-space: nowrap; }
+
+/* Tri : les échantillons vont dans les flacons */
+body[data-theme="chimie"] .tri-board { background: linear-gradient(#eefbe3 0 60%, #d9c8fb 60%); }
+body[data-theme="chimie"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="chimie"] .tri-coin { width: 170px; min-height: 60px; height: auto; border-radius: 12px; background: #fff; border: 3px solid #2a2150; box-shadow: 0 5px 0 #0003; padding: 6px; display: grid; place-items: center; }
+.lab-piece { font-family: var(--font-title); font-weight: 800; font-size: clamp(.95rem, 2vw, 1.15rem); color: #2a2150; text-align: center; line-height: 1.1; }
+.lab-flacon { position: relative; width: 100%; max-width: 190px; margin: 0 auto; transition: transform .2s; }
+.lab-flacon svg { width: 100%; height: auto; display: block; }
+.lab-etiq { position: absolute; left: 50%; top: 74%; transform: translate(-50%, -50%); background: #fff; border: 3px solid #2a2150; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.72rem, 1.8vw, 1.1rem); color: #6a3cc8; white-space: nowrap; }
+body[data-theme="chimie"] .tri-chest.over .lab-flacon { transform: translateY(-6px) scale(1.04); }
+body[data-theme="chimie"] .tri-chest .count, body[data-theme="chimie"] .tri-chest .hint { color: #2a2150; }
+
+/* Bulles du bécher */
+body[data-theme="chimie"] .bul-question { background: #2a2150; border-color: #2a2150; color: #c9f27a; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="chimie"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #fbf7ff 13%, #e3d3ff 75%, #b58be8); border: 3px solid #2a2150; color: #2a2150; font-size: .84rem; line-height: 1.1; text-align: center; }
+body[data-theme="chimie"] .bul-ball { width: 16px; height: 16px; background: #e0457b; border: 3px solid #2a2150; }
+
+/* Mini-jeux du labo : commun */
+body[data-theme="chimie"] .lab-stage { background: linear-gradient(#eefbe3, #efe6ff); }
+body[data-theme="chimie"] .fo-panneau-q { background: #2a2150; border-color: #2a2150; }
+body[data-theme="chimie"] .fo-panneau-q small { color: #c9f27a; }
+body[data-theme="chimie"] .fo-panneau-q strong { color: #ffd23f; font-size: clamp(1.4rem, 4vw, 2.1rem); }
+body[data-theme="chimie"] .fo-rep { border-color: #2a2150; color: #2a2150; box-shadow: 0 5px 0 #2a215033; }
+body[data-theme="chimie"] .fo-rep:hover { background: #f3ffe0; }
+.lab-atelier { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.lab-atelier .fo-panneau-q { margin: 0; }
+.lab-centre { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.lab-suite { display: grid; gap: 14px; justify-items: center; }
+.lab-q { margin: 0; font-weight: 800; text-align: center; font-size: clamp(1rem, 2.4vw, 1.2rem); }
+.lab-perso { width: clamp(80px, 14vw, 130px); height: auto; }
+.lab-perso.lab-grand { width: clamp(90px, 18vw, 170px); }
+.lab-banque { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.lab-off { opacity: .4; pointer-events: none; }
+.lab-dose { font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; min-width: 56px; text-align: center; }
+.lab-formule { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 4vw, 2rem); color: #2a2150; text-align: center; line-height: 1.5; }
+div.lab-formule { background: #fff; border: 3px solid #2a2150; border-radius: 14px; padding: 10px 16px; justify-self: center; max-width: 100%; white-space: pre-wrap; }
+
+/* Le dosage exact */
+.lab-trou { min-width: 2.1em; min-height: 44px; margin: 0 2px; padding: 0 6px; border: 3px dashed #6a3cc8; border-radius: 10px; background: #f6f0ff; font: inherit; line-height: 1.2; color: #6a3cc8; cursor: pointer; }
+.lab-trou.lab-actif, .lab-trou.drop-over { background: #fff3c2; border-style: solid; }
+.lab-trou.lab-ok { background: #bff0cf; border: 3px solid #1b8a4c; color: #14532d; }
+.lab-trou.lab-ko { background: #ffc9cb; border: 3px solid #c23a2b; color: #7a1c12; }
+.lab-verre svg { width: 110px; height: auto; display: block; overflow: visible; }
+.lab-fig { width: 200px; }
+@media (max-width: 600px) { .lab-fig { width: 170px; } .lab-verre svg { width: 76px; } }
+
+/* Le calcul éclair */
+.lab-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.lab-champ { font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; }
+
+/* Le séparateur */
+.lab-slots { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.lab-slot { min-width: 130px; min-height: 60px; padding: 6px 16px; border: 4px solid #2a2150; border-radius: 10px 10px 28px 28px; background: #ffd9e6; font-family: var(--font-title); font-size: 1.4rem; color: #2a2150; cursor: pointer; }
+.lab-slot-b { background: #fff0b8; }
+.lab-slot small { font-size: .8em; }
+.lab-slot.lab-actif, .lab-slot.drop-over { outline: 4px solid #6a3cc8; outline-offset: 2px; }
+.lab-sortie { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 3.6vw, 1.8rem); color: #6a3cc8; }
+.lab-sortie > span { background: #fff; border: 3px solid #2a2150; border-radius: 12px; padding: 4px 12px; }
+.lab-sortie.lab-ok > span { background: #bff0cf; }
+.lab-sortie.lab-ko > span { background: #ffe3a8; }
+
+/* Le contrôle des étiquettes */
+.lab-bocal-zone { position: relative; width: min(100%, 400px); }
+.lab-bocal { width: 100%; height: auto; display: block; }
+.lab-egalite { position: absolute; left: 11%; right: 11%; top: 46%; height: 35%; display: grid; align-content: center; justify-items: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 4.4vw, 1.45rem); line-height: 1.2; color: #2a2150; white-space: nowrap; }
+body[data-theme="chimie"] .lab-juste { background: #dff5c4; }
+body[data-theme="chimie"] .lab-fausse { background: #ffdce7; }
+.lab-passe { animation: lab-passe .7s ease-in forwards; }
+@keyframes lab-passe { 30% { transform: none; } to { transform: translateX(60px); opacity: 0; } }
+.lab-secoue { animation: shake .35s; }
+
+/* Le thermomètre à solutions */
+.lab-thermo { background: #fff; border: 3px solid #2a2150; border-radius: 14px; padding: 8px 4px; cursor: pointer; touch-action: manipulation; }
+.lab-thermo svg { width: 100%; height: auto; display: block; overflow: visible; }
+.lab-grad { font-family: var(--font-title); font-weight: 700; font-size: 14px; fill: #5b5480; }
+.lab-grad-fort { font-weight: 800; font-size: 20px; fill: #2a2150; }
+.lab-choisi path { stroke: #6a3cc8 !important; stroke-width: 6 !important; }
+.lab-tube { height: clamp(70px, 12vw, 110px); width: auto; }
+@media (max-width: 600px) { .lab-grad:not(.lab-grad-fort) { display: none; } .lab-grad-fort { font-size: 28px; } .lab-perso.lab-grand { width: 80px; } }

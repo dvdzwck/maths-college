@@ -423,6 +423,9 @@
     const estLettre = ch => /[A-Za-zÀ-ÿ’'_]/.test(ch || '');
     function aEnvelopper(t, i) {
       const ch = t[i];
+      /* Le produit ab (ou ba) : deux lettres collées, et rien d'autre autour */
+      const d0 = estLettre(t[i - 1]) ? i - 1 : i;
+      if (/^(ab|ba)$/.test(t.slice(d0, d0 + 2)) && !estLettre(t[d0 - 1]) && !estLettre(t[d0 + 2])) return true;
       if (estLettre(t[i - 1]) || estLettre(t[i + 1])) return false;
       if (PUR.test(t.trim()) && /[\d+\-−×÷=]/.test(t)) return true;
       if (ch === 'x' || t.trim().length === 1) return true;

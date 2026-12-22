@@ -655,7 +655,31 @@
               { id: 'volcan', type: 'dnvolcan', groupe: 'B', nom: 'Le volcan décapité', genre: 'Parties I et III', resume: 'L’éruption a emporté le sommet du cône : calcule le cratère, le petit cône disparu et ce qui reste.' }
             ]
           }),
-          ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
+          ch(17, 'Grandeurs composées : vitesses et débits', {
+            calculatrice: true,
+            theme: 'heros',
+            univers: 'Les Super-Héros de Turboville',
+            accroche: 'Comète fonce à 50 m/s, Aqua déverse 60 litres par minute, Volt compte les kilowattheures : calcule vite et bien pour sauver la ville !',
+            cours: {
+              titre: 'Chapitre 17 · Grandeurs composées : vitesses et débits',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1APGJBtJgHU2HvwvwLFmY5u-fBHYZtfx_/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Produit ou quotient ?', genre: 'Partie I', resume: 'kWh, €/kg, g/cm³, hab/km² : lis l’unité pour savoir s’il faut multiplier ou diviser.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La vitesse moyenne', genre: 'Partie II', resume: 'Calcule une vitesse, une distance ou une durée, et ne confonds plus 1,5 h avec 1 h 50 min.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Le débit', genre: 'Partie III', resume: 'Baignoire, piscine, téléchargement : combien de litres, combien de temps avant que ça déborde ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Les conversions', genre: 'Partie IV', resume: 'Des km/h aux m/s, des L/min aux m³/h : change d’unité sans te tromper de sens.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la ligue', genre: 'Glisser-associer', resume: '36 km/h ; 10 m/s ; 18 km en 30 min : accroche les dominos qui disent la même chose.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois blasons', genre: 'Glisser-déposer', resume: 'Grandeur simple, produit ou quotient ? Glisse chaque fiche sur le bon blason.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le canon à eau d’Aqua', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'duel', type: 'sh-duel', groupe: 'B', nom: 'Le duel des bolides', genre: 'Partie IV', resume: '25 m/s contre 80 km/h : qui gagne la course ? Convertis de tête et touche le plus rapide.' },
+              { id: 'sauvetage', type: 'sh-sauvetage', groupe: 'B', nom: 'Le sauvetage express', genre: 'Partie II', resume: 'Règle la vitesse ou la distance de vol de Comète pour arriver pile à temps sur le toit.' },
+              { id: 'horloge', type: 'sh-horloge', groupe: 'B', nom: 'L’horloge de la mairie', genre: 'Partie II', resume: 'Le Professeur Bouchon a déréglé l’horloge ! Calcule la durée et remets les aiguilles à l’heure d’arrivée.' },
+              { id: 'lances', type: 'sh-lances', groupe: 'B', nom: 'Les lances d’Aqua', genre: 'Partie III', resume: 'Ouvre les bonnes lances à eau pour remplir le réservoir exactement dans le temps prévu.' },
+              { id: 'centrale', type: 'sh-centrale', groupe: 'B', nom: 'La centrale de Volt', genre: 'Partie I', resume: 'Puissance × durée = énergie : règle la durée des machines pour vider la batterie sans gaspiller.' }
+            ]
+          }),
           ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),
           ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', {
             calculatrice: true,

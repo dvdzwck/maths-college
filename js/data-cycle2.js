@@ -15,7 +15,7 @@
       { num: 4, univers: 'La ruche et les abeilles', chapitres: [18, 22] }, { num: 5, univers: 'Le parc des dinosaures', chapitres: [23, 28] }
     ],
     chapitres: [
-      ch(1, 'Centaines, dizaines et unités', jungle('Des paquets de 10, des paquets de 100 : en route avec Zoé et Malo !', 'Chapitre 1 · Centaines, dizaines et unités', '1jmE7jF6Pws9uMgL6D2aVJj6evWSbEXFn', [
+      ch(1, 'Centaines, dizaines et unités', jungle('Des paquets de 10, des paquets de 100 : en route avec Zoé et Malo !', 'Chapitre 1 · Centaines, dizaines et unités', '1IDgZH9bc0tSiJe3AimXkkFUtElUQMTI6', [
         appli(1, 'Grouper', 'Compte des plaques, des barres et des cubes.'),
         appli(2, 'Échanger', 'Échange 10 unités, puis 10 dizaines.'),
         appli(3, 'Construire', 'Prépare la bonne quantité, compte l’argent.'),
@@ -23,14 +23,14 @@
         jeu('jg-echange', 'La banque de la jungle', 'Échanger', 'Échange 10 cubes contre 1 barre.'),
         jeu('jg-coco', 'La pirogue de coco', 'Construire', 'Charge le bon nombre de noix de coco.'),
         jeu('jg-lianes', 'Le singe sur les lianes', 'Reconnaître', 'Trouve le nombre pour faire avancer le singe.')])),
-      ch(2, 'Les tables d’addition', jungle('Des œufs, des mouches et une grenouille : apprends tes tables par cœur !', 'Chapitre 2 · Les tables d’addition', '1609GPnHtaSdQzsX4QoUlqS7Zq0w70cF7', [
+      ch(2, 'Les tables d’addition', jungle('Des œufs, des mouches et une grenouille : apprends tes tables par cœur !', 'Chapitre 2 · Les tables d’addition', '1DBZkgNDT3vuPDi4lJN-JNfgKxqsep-aH', [
         appli(1, 'Les sommes par cœur', 'Amis de 10, doubles, passage par 10.'),
         appli(2, 'Le nombre manquant', 'Trouve le nombre caché.'),
         jeu('jg-amis', 'Les œufs amis de 10', 'Associer', 'Touche deux œufs qui font 10.'),
         jeu('jg-mouches', 'La grenouille gourmande', 'Par cœur', 'Attrape la mouche qui a le bon résultat.'),
         jeu('jg-bonds', 'Les bonds de la grenouille', 'Nombre manquant', 'De combien doit-elle avancer ?'),
         jeu('jg-pyramide', 'La pyramide du temple', 'Énigme', 'Complète les briques du temple.')])),
-      ch(3, 'L’addition en colonnes', jungle('Aligne les pierres, n’oublie pas la retenue et construis un temple !', 'Chapitre 3 · L’addition en colonnes', '1uBGPG6Lh3_mISTB8RgcYoRQ7A28HcyCD', [
+      ch(3, 'L’addition en colonnes', jungle('Aligne les pierres, n’oublie pas la retenue et construis un temple !', 'Chapitre 3 · L’addition en colonnes', '1czI3Hot8rDeLq73-NMof6W7CA711ghBt', [
         appli(1, 'Bien aligner', 'Unités sous unités, dizaines sous dizaines.'),
         appli(2, 'La retenue', 'Calcule sans oublier la retenue.'),
         appli(3, 'Trois nombres', 'Additionne trois nombres.'),
@@ -38,7 +38,7 @@
         jeu('jg-temple', 'Le temple de l’éléphant', 'Calculer', 'Une addition juste, un étage de plus !'),
         jeu('jg-farceur', 'Le singe farceur', 'Trouver l’erreur', 'Le singe a-t-il bien calculé ?'),
         jeu('jg-pluie', 'Les chiffres effacés', 'Énigme', 'Retrouve les chiffres effacés par la pluie.')])),
-      ch(4, 'Problèmes : le tout et les parties', jungle('Lis l’histoire, fais le schéma, puis calcule comme un explorateur !', 'Chapitre 4 · Problèmes : le tout et les parties', '1HISQM97kXiYk191vodqNE2qhoTFvzL5r', [
+      ch(4, 'Problèmes : le tout et les parties', jungle('Lis l’histoire, fais le schéma, puis calcule comme un explorateur !', 'Chapitre 4 · Problèmes : le tout et les parties', '1OudZ8ClAgQnNEy7xYF3Wigs4Cggoo8YW', [
         appli(1, 'Le schéma en barre', 'Quel schéma va avec l’histoire ?'),
         appli(2, 'Tout ou partie', 'Cherche le tout ou une partie.'),
         appli(3, 'Ajouter, retirer', 'Trouve la fin ou le début de l’histoire.'),
@@ -46,7 +46,7 @@
         jeu('jg-dessin', 'L’album de Zoé', 'Reconnaître', 'Trouve le dessin qui raconte l’histoire.'),
         jeu('jg-schema', 'Le schéma en morceaux', 'Construire', 'Place les étiquettes, puis calcule.'),
         jeu('jg-pont', 'Le pont de planches', 'Choisir', 'Addition ou soustraction ? Répare le pont.')])),
-      ch(5, 'Se repérer et se déplacer', jungle('Prends ta boussole : lis le plan et trouve la hutte secrète !', 'Chapitre 5 · Se repérer et se déplacer', '18A9N9TbGPr5465K5uibSpSspoBLpZW8e', [
+      ch(5, 'Se repérer et se déplacer', jungle('Prends ta boussole : lis le plan et trouve la hutte secrète !', 'Chapitre 5 · Se repérer et se déplacer', '1HaCgLp5UsECZal1_vQb0dnlmX-qBkZ3O', [
         appli(1, 'Les mots pour situer', 'Sur, sous, devant, derrière, à gauche…'),
         appli(2, 'Lire un plan', 'Vu d’en haut, qui est à côté de qui ?'),
         appli(3, 'Coder un déplacement', 'Avancer, pivoter à droite ou à gauche.'),

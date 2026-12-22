@@ -300,7 +300,7 @@
         const corps = h('div', { class: 'jg-question' + (q.gauche ? ' gauche' : ''), html: (q.fig ? `<div class="jg-fig">${q.fig}</div>` : '') + `<div class="jg-ligne">${J.trous(q.html || '')}</div>` });
         const lire = J.boutonLire(() => corps.querySelector('.jg-ligne'));
         if (lire && /\p{L}{3}/u.test((q.html || '').replace(/<[^>]*>/g, ''))) corps.append(lire);
-        api.stage.append(h('div', { class: 'jg-duo' }, corps, q.choix
+        api.stage.append(h('div', { class: 'jg-duo' + (q.fig || q.html ? '' : ' jg-seul') }, corps, q.choix
           ? J.choix(q.choix.map((t, i) => ({ html: t, ok: i === q.bon })), op => api.essai(op.ok, { indice: q.indice, explique: q.pourquoi }))
           : J.reponse(api, corps, q.rep, { max: q.max, retour: { indice: q.indice, explique: q.pourquoi } })));
       }

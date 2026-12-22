@@ -3,14 +3,14 @@
      MJ.Sons.taire()         arrête la voix
      MJ.Sons.parle()         vrai pendant que la voix parle ou se charge
    Les sons des jeux (bien, raté, clic…) remplacent ceux du site quand la page est dans un univers du primaire.
-   L'ambiance de l'univers (oiseaux et ruisseau, ou feu de bois et boîte à musique) démarre au premier toucher et baisse pendant que la voix parle.
+   L'ambiance de l'univers (oiseaux et ruisseau, feu de bois et boîte à musique, ou vent et flûte) démarre au premier toucher et baisse pendant que la voix parle.
    Les sons des jeux et l'ambiance sont rangés dans des fichiers .js pour marcher aussi quand on ouvre index.html
    sans serveur. La voix, trop lourde pour cela, est alors remplacée par celle de l'appareil. */
 (function (MJ) {
   const { h } = MJ.U, CLE = 'mj.ambiance', FORT = .34, BAS = .09;
   const Contexte = window.AudioContext || window.webkitAudioContext;
   const S = { index: {}, effets: {}, boucles: {} };
-  const UNIVERS = { jungle: 'les bruits de la jungle', noel: 'l’ambiance de Noël' }; // sons/ambiance-<univers>.js
+  const UNIVERS = { jungle: 'les bruits de la jungle', noel: 'l’ambiance de Noël', chevaliers: 'l’ambiance du château' }; // sons/ambiance-<univers>.js
   MJ.Sons = S;
   S.peutParler = !!Contexte;
   let ctx = null, sortie = null;

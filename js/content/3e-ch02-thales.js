@@ -89,6 +89,10 @@
     const dirs = {};
     const bis = unit(...unit(P.B[0] - P.S[0], P.B[1] - P.S[1]).map((x, i) => x + unit(P.C[0] - P.S[0], P.C[1] - P.S[1])[i]));
     dirs.S = pap ? [-bis[1], bis[0]] : [-bis[0], -bis[1]];
+    if (!pap && kN < 0) {   // N de l'autre côté de S : la lettre S s'écarte du segment [SN]
+      const c = unit(P.C[0] - P.S[0], P.C[1] - P.S[1]), s = (-c[1] * P.B[0] + c[0] * P.B[1]) > (-c[1] * P.S[0] + c[0] * P.S[1]) ? -1 : 1;
+      dirs.S = unit(-c[1] * s + c[0] * .5, c[0] * s + c[1] * .5);
+    }
     ['B', 'C', 'M', 'N'].forEach(k => {
       const autre = k === 'B' || k === 'M' ? 'C' : 'B';
       const lig = unit(P[k][0] - P.S[0], P[k][1] - P.S[1]);
@@ -110,9 +114,10 @@
     Object.entries(o.cotes || {}).forEach(([cle, t0]) => {
       if (t0 == null || t0 === '') return;
       const a = cle[0], b = cle[1];
-      let t = t0, f = .5, dedans = false;
+      let t = t0, f = kN < 0 && !pap && cle === 'SN' ? .62 : .5, dedans = false;
       const surCote = o.cotation && a === 'S';
       if (!o.cotation && !pap && (cle === 'SB' || cle === 'SC')) t = `${n[a]}${n[b]} = ${t0}`;
+      if (!pap && kN < 0 && cle === 'SM') dedans = true;   // [MN] passe à l'extérieur
       if (!surCote && !pap && (cle === 'SM' || (cle === 'SN' && kN > 0))) { dedans = true; }
       const mx = P[a][0] + (P[b][0] - P[a][0]) * f, my = P[a][1] + (P[b][1] - P[a][1]) * f;
       const u = unit(P[b][0] - P[a][0], P[b][1] - P[a][1]);

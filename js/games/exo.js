@@ -47,6 +47,20 @@
           }));
         }
 
+        /* Touches d'aide (facultatif) : content.touches = [{ texte, ajoute }], pour les signes difficiles à trouver sur un téléphone */
+        const touches = !q.etiquettes && content.touches ? h('div', { class: 'q-touches' }, content.touches.map(t => {
+          const b = h('button', { class: 'q-touche', type: 'button' }, t.texte);
+          b.addEventListener('pointerdown', e => e.preventDefault());   // le champ garde le curseur
+          b.addEventListener('click', () => {
+            const c = actif || champs[0];
+            if (fini) return;
+            c.setRangeText(t.ajoute, c.selectionStart, c.selectionEnd, 'end');
+            c.focus({ preventScroll: true });
+            c.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+          return b;
+        })) : null;
+
         const retour = h('div', { class: 'q-retour', 'aria-live': 'polite' });
         const btn = h('button', { class: 'btn', onclick: () => (fini ? suivant() : valider()) }, 'Valider');
 
@@ -55,6 +69,7 @@
           /<[a-z]/i.test(q.consigne) ? h('p', { class: 'q-consigne', html: q.consigne }) : h('p', { class: 'q-consigne' }, q.consigne),
           corps,
           banque,
+          touches,
           h('p', { class: 'q-aide' }, q.etiquettes ? 'Glisse une étiquette sur un trou, touche-la, ou tape ta réponse.' : (q.aide || content.aideSaisie || 'Tape ta réponse : fraction (3/4), décimal (0,75) ou pourcentage, selon ce qu’on demande.')),
           retour,
           h('div', { class: 'row' }, btn)));

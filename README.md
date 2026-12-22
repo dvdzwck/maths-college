@@ -1,4 +1,4 @@
-# Maths en jeux · collège
+# Maths en jeux · primaire et collège
 
 Site statique (HTML, CSS, JavaScript sans dépendance) de mini-jeux de mathématiques, organisé par niveau puis par chapitre.
 
@@ -32,6 +32,9 @@ Double-cliquer sur `index.html`, ou le publier tel quel sur GitHub Pages.
 - `js/calculatrice.js` : la calculatrice scientifique (bouton flottant en bas à droite) : + − × ÷, parenthèses, x², x³, puissance, racine carrée, sin/cos/tan en degrés et leurs inverses, π, ×10ⁿ, Ans, fractions exactes avec la touche S⇔D, et un lien vers l’émulateur ClassWiz de Casio (nouvel onglet). Elle n’apparaît que sur les chapitres marqués `calculatrice: true` dans `js/data.js`, et se cache d’elle-même dans tout jeu qui affiche un chrono (⏱). Un jeu peut forcer son choix avec `calculatrice: true` ou `calculatrice: false`.
 
 Les consignes de David pour tous les chapitres sont dans `plan/consignes-david.md`.
+
+## CE1 et CE2
+Le primaire vient du dépôt `math-en-jeux-cycle2` : ne pas modifier ses fichiers ici, mais là-bas, puis relancer `python3 outils/integrer.py chemin/vers/maths-college` depuis ce dépôt. Ses fichiers : `js/data-cycle2.js`, `js/ecoles.js` (choix Primaire / Collège sur l'accueil), `js/content/ce1-*.js`, `js/games/jungle-*.js`, `js/art/jungle.js`, `css/ecoles.css`, `css/polices.css`, `css/theme-jungle.css`, `img/jungle/`, `fonts/` et `sons/`. Un niveau sans `ecole` dans `js/data.js` est rangé au collège. Les images (CC BY 4.0) et les sons du primaire sont cités sur la page des crédits.
 
 ## Données personnelles
 Le site ne demande qu'un pseudo. Pseudo et scores restent dans le navigateur (localStorage) ; rien n'est envoyé.

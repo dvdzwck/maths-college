@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200">
+<!-- Tête : Twemoji (CC BY 4.0). Corps, chapeau et sac : dessin original. -->
+<ellipse cx="60" cy="194" rx="36" ry="5" fill="#000" opacity=".18"/>
+<rect x="26" y="96" width="68" height="50" rx="14" fill="#8a5a2b" stroke="#3b2a1a" stroke-width="3"/>
+<path d="M46 146 V180 M74 146 V180" stroke="#F7DECE" stroke-width="13"/>
+<path d="M36 192 v-9 q0-6 7-6 h9 v15 z M84 192 v-9 q0-6-7-6 h-9 v15 z" fill="#6b4423" stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M36 134 h48 l2 26 h-22 l-4-10 -4 10 h-22 z" fill="#b08d57" stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M36 100 Q18 112 16 132" stroke="#3b2a1a" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M36 100 Q18 112 16 132" stroke="#F7DECE" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M84 100 Q104 96 106 74" stroke="#3b2a1a" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M84 100 Q104 96 106 74" stroke="#F7DECE" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M38 88 h44 q12 2 14 16 l-12 7 v29 h-48 v-29 l-12-7 q2-14 14-16 z" fill="#1969be" stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M46 89 v50 M74 89 v50" stroke="#6b4423" stroke-width="6"/><path d="M50 88 l10 12 10-12 z" fill="#ffd84a" stroke="#3b2a1a" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="36" y="132" width="48" height="8" fill="#6b4423"/><rect x="55" y="131" width="10" height="10" rx="2" fill="#ffd84a" stroke="#3b2a1a" stroke-width="2"/>
+<svg x="26" y="26" width="68" height="68" viewBox="0 0 36 36"><path fill="#F7DECE" d="M6 20c0 2.209-1.119 4-2.5 4S1 22.209 1 20s1.119-4 2.5-4S6 17.791 6 20zm29 0c0 2.209-1.119 4-2.5 4S30 22.209 30 20s1.119-4 2.5-4 2.5 1.791 2.5 4z"/><path fill="#F7DECE" d="M4 20.562c0-8.526 6.268-15.438 14-15.438s14 6.912 14 15.438S25.732 35 18 35 4 29.088 4 20.562z"/><path fill="#662113" d="M12 22a1 1 0 0 1-1-1v-2a1 1 0 0 1 2 0v2a1 1 0 0 1-1 1zm12 0a1 1 0 0 1-1-1v-2a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1z"/><path fill="#C1694F" d="M18 30c-4.188 0-6.357-1.06-6.447-1.105a1 1 0 0 1 .89-1.791c.051.024 1.925.896 5.557.896 3.665 0 5.54-.888 5.559-.897a1.003 1.003 0 0 1 1.336.457.997.997 0 0 1-.447 1.335C24.356 28.94 22.188 30 18 30zm1-5h-2a1 1 0 1 1 0-2h2a1 1 0 1 1 0 2z"/><path fill="#292F33" d="M18 .354C8.77.354 3 6.816 3 12.2c0 5.385 1.154 7.539 2.308 5.385l2.308-4.308s3.791-.124 6.099-2.278c0 0-1.071 4 6.594.124 0 0-.166 3.876 5.191-.124 0 0 4.039 1.201 5.191 6.586.32 1.494 2.309 0 2.309-5.385C33 6.816 28.385.354 18 .354z"/></svg>
+<path d="M34 40 Q36 8 60 8 Q84 8 86 40 z" fill="#d9b36c" stroke="#3b2a1a" stroke-width="3"/><path d="M34 40 Q36 31 37 28 H83 Q85 32 86 40 z" fill="#8a3b22"/>
+<path d="M14 42 Q60 26 106 42 Q60 54 14 42 z" fill="#e6c583" stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

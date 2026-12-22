@@ -1,0 +1,6 @@
+/* Polices servies par le site (aucun appel à Google Fonts). Licence SIL Open Font License 1.1.
+   Andika est dessinée pour les lecteurs débutants ; c'est aussi la police des cours en PDF. */
+@font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("../fonts/andika-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: swap; src: url("../fonts/andika-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 200 1000; font-display: swap; src: url("../fonts/nunito-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-weight: 400 800; font-display: swap; src: url("../fonts/baloo-2-latin-wght-normal.woff2") format("woff2"); }

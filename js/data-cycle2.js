@@ -1,0 +1,69 @@
+/* Catalogue du cycle 2 : niveaux CE1 et CE2, chapitres et jeux.
+   Les titres et les numéros suivent la « Progression de mathématiques CE1-CE2 ».
+   Ce fichier s'ajoute au catalogue existant : sur le site mère, il se charge juste après js/data.js.
+   Un chapitre devient jouable quand il a un « theme » et une liste « games » (groupe A : application directe, groupe B : mini-jeu). */
+(function (MJ) {
+  const ch = (num, titre, extra = {}) => ({ num, titre, id: `ch${String(num).padStart(2, '0')}`, ...extra });
+  const appli = (n, nom, resume) => ({ id: `partie${n}`, type: 'jg-appli', partie: `p${n}`, groupe: 'A', nom, genre: 'Partie ' + ['I', 'II', 'III'][n - 1], resume });
+  const jeu = (type, nom, genre, resume) => ({ id: type.replace('jg-', ''), type, groupe: 'B', nom, genre, resume });
+  const jungle = (accroche, titre, pdf, games) => ({ theme: 'jungle', univers: 'La jungle des explorateurs', accroche, cours: { titre, url: `https://drive.google.com/file/d/${pdf}/view` }, games });
+
+  const ce1 = {
+    id: 'ce1', nom: 'CE1', ecole: 'primaire', couleur: 'linear-gradient(135deg,#2f9e57,#14603f)', ouvert: true,
+    periodes: [
+      { num: 1, univers: 'La jungle des explorateurs', chapitres: [1, 5] }, { num: 2, univers: 'Le marché de Noël et les lutins', chapitres: [6, 11] }, { num: 3, univers: 'Le château fort et les chevaliers', chapitres: [12, 17] },
+      { num: 4, univers: 'La ruche et les abeilles', chapitres: [18, 22] }, { num: 5, univers: 'Le parc des dinosaures', chapitres: [23, 28] }
+    ],
+    chapitres: [
+      ch(1, 'Centaines, dizaines et unités', jungle('Des paquets de 10, des paquets de 100 : en route avec Zoé et Malo !', 'Chapitre 1 · Centaines, dizaines et unités', '1jmE7jF6Pws9uMgL6D2aVJj6evWSbEXFn', [
+        appli(1, 'Grouper', 'Compte des plaques, des barres et des cubes.'),
+        appli(2, 'Échanger', 'Échange 10 unités, puis 10 dizaines.'),
+        appli(3, 'Construire', 'Prépare la bonne quantité, compte l’argent.'),
+        jeu('jg-bananes', 'La cueillette de bananes', 'Faire des paquets', 'Cueille les bananes et fais des paquets de 10.'),
+        jeu('jg-echange', 'La banque de la jungle', 'Échanger', 'Échange 10 cubes contre 1 barre.'),
+        jeu('jg-coco', 'La pirogue de coco', 'Construire', 'Charge le bon nombre de noix de coco.'),
+        jeu('jg-lianes', 'Le singe sur les lianes', 'Reconnaître', 'Trouve le nombre pour faire avancer le singe.')])),
+      ch(2, 'Les tables d’addition', jungle('Des œufs, des mouches et une grenouille : apprends tes tables par cœur !', 'Chapitre 2 · Les tables d’addition', '1609GPnHtaSdQzsX4QoUlqS7Zq0w70cF7', [
+        appli(1, 'Les sommes par cœur', 'Amis de 10, doubles, passage par 10.'),
+        appli(2, 'Le nombre manquant', 'Trouve le nombre caché.'),
+        jeu('jg-amis', 'Les œufs amis de 10', 'Associer', 'Touche deux œufs qui font 10.'),
+        jeu('jg-mouches', 'La grenouille gourmande', 'Par cœur', 'Attrape la mouche qui a le bon résultat.'),
+        jeu('jg-bonds', 'Les bonds de la grenouille', 'Nombre manquant', 'De combien doit-elle avancer ?'),
+        jeu('jg-pyramide', 'La pyramide du temple', 'Énigme', 'Complète les briques du temple.')])),
+      ch(3, 'L’addition en colonnes', jungle('Aligne les pierres, n’oublie pas la retenue et construis un temple !', 'Chapitre 3 · L’addition en colonnes', '1uBGPG6Lh3_mISTB8RgcYoRQ7A28HcyCD', [
+        appli(1, 'Bien aligner', 'Unités sous unités, dizaines sous dizaines.'),
+        appli(2, 'La retenue', 'Calcule sans oublier la retenue.'),
+        appli(3, 'Trois nombres', 'Additionne trois nombres.'),
+        jeu('jg-aligne', 'Les blocs de pierre', 'Aligner', 'Pousse les nombres dans les bonnes colonnes.'),
+        jeu('jg-temple', 'Le temple de l’éléphant', 'Calculer', 'Une addition juste, un étage de plus !'),
+        jeu('jg-farceur', 'Le singe farceur', 'Trouver l’erreur', 'Le singe a-t-il bien calculé ?'),
+        jeu('jg-pluie', 'Les chiffres effacés', 'Énigme', 'Retrouve les chiffres effacés par la pluie.')])),
+      ch(4, 'Problèmes : le tout et les parties', jungle('Lis l’histoire, fais le schéma, puis calcule comme un explorateur !', 'Chapitre 4 · Problèmes : le tout et les parties', '1HISQM97kXiYk191vodqNE2qhoTFvzL5r', [
+        appli(1, 'Le schéma en barre', 'Quel schéma va avec l’histoire ?'),
+        appli(2, 'Tout ou partie', 'Cherche le tout ou une partie.'),
+        appli(3, 'Ajouter, retirer', 'Trouve la fin ou le début de l’histoire.'),
+        jeu('jg-coffre', 'Le coffre magique', 'Observer', 'Des objets entrent et sortent. Combien ?'),
+        jeu('jg-dessin', 'L’album de Zoé', 'Reconnaître', 'Trouve le dessin qui raconte l’histoire.'),
+        jeu('jg-schema', 'Le schéma en morceaux', 'Construire', 'Place les étiquettes, puis calcule.'),
+        jeu('jg-pont', 'Le pont de planches', 'Choisir', 'Addition ou soustraction ? Répare le pont.')])),
+      ch(5, 'Se repérer et se déplacer', jungle('Prends ta boussole : lis le plan et trouve la hutte secrète !', 'Chapitre 5 · Se repérer et se déplacer', '18A9N9TbGPr5465K5uibSpSspoBLpZW8e', [
+        appli(1, 'Les mots pour situer', 'Sur, sous, devant, derrière, à gauche…'),
+        appli(2, 'Lire un plan', 'Vu d’en haut, qui est à côté de qui ?'),
+        appli(3, 'Coder un déplacement', 'Avancer, pivoter à droite ou à gauche.'),
+        jeu('jg-camp', 'La photo du campement', 'Situer', 'Place chaque animal au bon endroit.'),
+        jeu('jg-plan', 'Le plan au trésor', 'Lire un plan', 'Trouve où le trésor est caché.'),
+        jeu('jg-piste', 'Où va Zoé ?', 'Suivre', 'Lis le programme et trouve la case d’arrivée.'),
+        jeu('jg-code', 'La hutte secrète', 'Programmer', 'Écris le programme pour rejoindre la hutte.')])),
+      ch(6, 'Les nombres jusqu’à 1 000'), ch(7, 'Comparer, ranger et placer les nombres'), ch(8, 'Le sens de la multiplication'), ch(9, 'Doubles, moitiés, pairs et impairs'), ch(10, 'Fractions : partager en parts égales'), ch(11, 'Les euros et les centimes'),
+      ch(12, 'La soustraction en colonnes'), ch(13, 'Ajouter et soustraire de tête'), ch(14, 'Points, segments et angles droits'), ch(15, 'Fractions : prendre plusieurs parts'), ch(16, 'Les longueurs'), ch(17, 'Les prix à virgule'),
+      ch(18, 'Les tables de multiplication'), ch(19, 'Comparer et additionner des fractions'), ch(20, 'Les figures planes et le cercle'), ch(21, 'L’heure et les durées'), ch(22, 'Problèmes : comparer, puis enchaîner deux étapes'),
+      ch(23, 'Multiplier de tête'), ch(24, 'Problèmes : multiplier et partager'), ch(25, 'Les masses'), ch(26, 'Les solides'), ch(27, 'Rangs et suites'), ch(28, 'Tableaux et diagrammes en barres')
+    ]
+  };
+  const ce2 = { id: 'ce2', nom: 'CE2', ecole: 'primaire', couleur: 'linear-gradient(135deg,#e08a3c,#b5482a)', ouvert: false, chapitres: [] };
+
+  MJ.DATA = MJ.DATA || { niveaux: [] };
+  MJ.DATA.niveaux.unshift(ce1, ce2);
+  MJ.DATA.niveau = MJ.DATA.niveau || (id => MJ.DATA.niveaux.find(n => n.id === id));
+  MJ.DATA.chapitre = MJ.DATA.chapitre || ((nid, cid) => (MJ.DATA.niveau(nid) || { chapitres: [] }).chapitres.find(c => c.id === cid));
+})(window.MJ);

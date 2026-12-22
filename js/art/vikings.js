@@ -60,7 +60,7 @@
     'vk-saga': () => `<svg viewBox="0 0 100 100">${fond('#cfe8b8')}${[['1', 12, 60, -4], ['2', 38, 50, 3], ['3', 64, 40, -3]].map(([t, x, y, r]) => `<g transform="rotate(${r} ${x + 12} ${y})"><path d="M${x} 88 V${y} q12 -22 24 0 V88 Z" fill="#c5ccd1" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${txt(x + 12, y + 24, t, 21, '#b3202c')}</g>`).join('')}</svg>`,
     'vk-loki': () => `<svg viewBox="0 0 100 100">${fond('#e7d3f0')}${im('renard', 8, 32, 56, 62)}<path d="M50 10 h38 q6 0 6 6 v24 q0 6 -6 6 h-20 l-12 11 2 -11 h-8 q-6 0 -6 -6 v-24 q0 -6 6 -6 Z" fill="#fff" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>${txt(69, 35, '21 m', 17, '#b3202c')}</svg>`,
     'vk-sapin': () => `<svg viewBox="0 0 100 100">${fond('#bfe3ef')}<path d="M4 76 H40 V84 H70 V76 H96 V80 A16 16 0 0 1 80 96 H20 A16 16 0 0 1 4 80 Z" fill="#79b056" stroke="${O}" stroke-width="4"/><path d="M42 84 h26 v9 h-26 Z" fill="#2f7f9f"/><g transform="rotate(62 22 76)">${im('sapin', 2, 8, 40, 68)}</g>${im('hache', 8, 14, 32, 36)}</svg>`,
-    'vk-tresor': () => `<svg viewBox="0 0 100 100">${fond('#ffe28a')}${im('coffre', 20, 36, 60, 57)}<rect x="14" y="11" width="72" height="24" rx="6" fill="#fff" stroke="${O}" stroke-width="3.5"/>${txt(50, 29, '4x + 7 = 39', 13.5, '#17587a')}</svg>`
+    'vk-tresor': () => `<svg viewBox="0 0 100 100">${fond('#ffe28a')}${im('coffre', 20, 36, 60, 57)}<rect x="14" y="11" width="72" height="24" rx="6" fill="#fff" stroke="${O}" stroke-width="3.5"/>${txt(50, 29, '4x = 32', 13.5, '#17587a')}</svg>`
   };
 
   /* Bouclier (pour le jeu de tri), avec le symbole de l'outil */

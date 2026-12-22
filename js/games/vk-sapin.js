@@ -7,6 +7,7 @@
   const { nb, u, tri, miroir, ombre, OMBRES, MIROIRS, sac } = MJ.Vik;
   const K = 21, MAX = 17;      // pixels par mètre, longueur du terrain
 
+  const NUAGE = [[60, 40, 52], [22, 62, 34], [100, 58, 36], [42, 92, 30], [76, 94, 30], [112, 88, 24], [12, 90, 22]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');   // brume qui cache la cime
   const TAN = [[31, .6, 10], [31, .6, 20], [35, .7, 10], [37, .75, 12], [37, .75, 8], [37, .75, 16], [45, 1, 9], [22, .4, 20], [45, 1, 13]];
   const CORDE = [[6, 8, 10], [12, 9, 15], [8, 6, 10], [5, 12, 13], [8, 15, 17]];
   /* Chaque mesure : { H, fig, t, why } */
@@ -32,7 +33,7 @@
         const scene = h('div', { class: 'vk-clairiere', html: `<svg viewBox="0 0 ${W} 272" role="img" aria-label="Un sapin au bord d’une rivière, sur un sol gradué en mètres"><rect width="${W}" height="272" fill="#d5edf5"/><path d="M0 200 L90 120 L170 196 L270 104 L380 200 Z" fill="#a9c4d2"/><path d="M0 190 H${W} V272 H0 Z" fill="#8fc26b"/><path d="M${X(1.6)} 190 h${3 * K} l10 40 h${-3 * K - 20} Z" fill="#3f93b5"/><path d="M${X(1.8)} 206 q10 -7 20 0 t20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
           <g class="vk-drapeau"><path d="M0 230 V176" stroke="#7a4a24" stroke-width="5" stroke-linecap="round"/><path d="M2 177 h26 l-7 9 7 9 h-26 Z" fill="#c8362e" stroke="#2b2018" stroke-width="2.4" stroke-linejoin="round"/></g>
           <g class="vk-arbre" style="transform-origin:${X(0)}px 226px"><image href="${art.img.sapin}" x="${X(0) - 34}" y="${226 - H}" width="68" height="${H}" preserveAspectRatio="none"/></g>
-          <g class="vk-brume"><rect x="-10" y="-10" width="150" height="112" fill="#eef7fa"/><path d="M-6 100 q12 22 32 8 q14 20 36 4 q18 18 36 -2 q22 14 34 -8 q14 -4 8 -30 L140 -10 H-6 Z" fill="#eef7fa"/><text x="62" y="62" text-anchor="middle" class="vk-t" font-size="40" fill="#b3202c">?</text></g>
+          <g class="vk-brume"><g fill="#f3fafc" stroke="#9cc3d1" stroke-width="5">${NUAGE}</g><g fill="#f3fafc">${NUAGE}</g><text x="62" y="62" text-anchor="middle" class="vk-t" font-size="40" fill="#b3202c">?</text></g>
           <path d="M0 232 H${W}" stroke="#2b2018" stroke-width="3"/>${graduations}<image href="${art.img.guerrier}" x="2" y="186" width="42" height="46" class="vk-bucheron"/></svg>` });
         const arbre = scene.querySelector('.vk-arbre'), brume = scene.querySelector('.vk-brume'), drapeau = scene.querySelector('.vk-drapeau');
         const ecran = h('output', { class: 'vk-ecran', 'aria-live': 'polite' });

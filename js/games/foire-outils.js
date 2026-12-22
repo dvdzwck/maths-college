@@ -2,8 +2,8 @@
    une partie chronométrée de 60 s avec 3 vies (jeux de réflexes)
    ou, avec « serie: 8 », une série de 8 questions sans limite de temps ni vies (jeux de réflexion) ;
    un score avec bonus de série, un écran d'accueil et l'écran de fin.
-   MJ.Foire.jeu(root, { scoreId, backHref, titre, regles: [texte…], bouton, classe, consigne, seuils: [2 étoiles, 3 étoiles], serie, titreTemps, titreFin,
-                        unite: ['partie', 'parties'], tour: api => … })
+   MJ.Foire.jeu(root, { scoreId, backHref, titre, regles: [texte…], bouton, classe, consigne, seuils: [2 étoiles, 3 étoiles], serie,
+                        unite: ['partie', 'parties'], titreFin (série), titreTemps (60 s écoulées), tour: api => … })
    api : { stage, info, fini(), bon(msg), faux(msg), plus(ms, fn) } ; tour(api) pose une nouvelle épreuve.
    MJ.Foire.choix(api, reponses, onOk) : une rangée de boutons-réponses ({ html, bon }) ; la bonne s'allume en vert. */
 (function (MJ) {

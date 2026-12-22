@@ -1,6 +1,6 @@
 # Univers graphiques des chapitres
 
-À relire avant de créer un chapitre : chaque chapitre a son propre univers, et deux chapitres ne doivent pas avoir le même univers (ni un univers trop proche).
+À relire avant de créer un chapitre : chaque chapitre a son propre univers. Deux chapitres du même niveau ne doivent pas avoir le même univers (ni un univers trop proche). Entre niveaux différents, les univers peuvent se chevaucher (David, 22/12/2026).
 Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'idée de la liste des univers libres.
 
 ## Univers déjà pris
@@ -13,6 +13,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
 | 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
 | 5e | 8 · Calculer des longueurs et des aires | La Ferme des arpenteurs | `ferme` | `img/ferme/` |
+| 5e | 9 · Utiliser les angles | La Forteresse des angles (château fort, chevaliers) | `chateau` | `img/chateau/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |
@@ -23,14 +24,13 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 8 · Repérage dans l’espace | Les Globe-Trotteurs (voyage, drone, globe) | `globe` | `img/globe/` |
 | 3e | 9 · Fonctions affines et linéaires | La base spatiale Affine (espace, fusées) | `espace` | `img/espace/` |
 
-Thèmes déjà proches entre eux, à ne pas reprendre : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
+Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
 
 ## Idées d'univers libres (liste non exhaustive)
 
 - La jungle et ses explorateurs
 - La savane et le safari photo
 - Le parc des dinosaures (préhistoire)
-- Le château fort et les chevaliers
 - Les Vikings et leurs drakkars
 - Le Far West et la ruée vers l'or
 - Le volcan et l'île mystérieuse

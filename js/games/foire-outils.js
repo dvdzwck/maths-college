@@ -3,7 +3,7 @@
    ou, avec « serie: 8 », une série de 8 questions sans limite de temps ni vies (jeux de réflexion) ;
    un score avec bonus de série, un écran d'accueil et l'écran de fin.
    MJ.Foire.jeu(root, { scoreId, backHref, titre, regles: [texte…], bouton, classe, consigne, seuils: [2 étoiles, 3 étoiles], serie,
-                        unite: ['partie', 'parties'], tour: api => … })
+                        unite: ['partie', 'parties'], titreFin (série), titreTemps (60 s écoulées), tour: api => … })
    api : { stage, info, fini(), bon(msg), faux(msg), plus(ms, fn) } ; tour(api) pose une nouvelle épreuve.
    MJ.Foire.choix(api, reponses, onOk) : une rangée de boutons-réponses ({ html, bon }) ; la bonne s'allume en vert. */
 (function (MJ) {
@@ -68,7 +68,7 @@
         const best = MJ.Store.record(o.scoreId, score);
         const [s2, s3] = o.seuils || [4, 8], [u1, u2] = o.unite || ['réponse juste', 'réponses justes'];
         endScreen({
-          title: P ? (o.titreFin || 'Série terminée !') : vies <= 0 ? 'Plus de vies !' : 'Le stand ferme !',
+          title: P ? (o.titreFin || 'Série terminée !') : vies <= 0 ? 'Plus de vies !' : (o.titreTemps || 'Le stand ferme !'),
           message: `<strong>${justes}</strong> ${justes > 1 ? u2 : u1}, ${fautes} erreur${fautes > 1 ? 's' : ''}${P ? `, en ${P.duree()}` : ''}.`,
           score, best, stars: P ? MJ.U.etoilesSerie(justes, justes + fautes) : justes >= s3 && fautes <= 1 ? 3 : justes >= s2 ? 2 : 1, onReplay: start, backHref: o.backHref
         });

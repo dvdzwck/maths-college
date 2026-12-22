@@ -182,7 +182,28 @@
               { id: 'terrains', type: 'terrains', groupe: 'B', nom: 'La foire aux terrains', genre: 'Partie III', resume: 'Hectares, ares, m² : compare les terrains à vendre et achète le plus grand… ou le plus petit !' }
             ]
           }),
-          ch(9, 'Utiliser les angles'),
+          ch(9, 'Utiliser les angles', {
+            theme: 'chateau',
+            univers: 'La Forteresse des angles',
+            accroche: 'Abaisse le pont-levis, croise les épées et redresse les remparts, chevalier !',
+            cours: {
+              titre: 'Chapitre 9 · Utiliser les angles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1vaZuVO_4DVcB6gv8wLP-wxGP_mM9QWB6/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Angles particuliers', genre: 'Partie I', resume: 'Adjacents, complémentaires, supplémentaires, opposés par le sommet : reconnais-les et calcule leur mesure.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Deux droites et une sécante', genre: 'Partie II', resume: 'Alternes-internes, correspondants, droites parallèles : calcule des angles et démontre que des droites sont parallèles.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des chevaliers', genre: 'Glisser-associer', resume: 'Une figure, une mesure ou « supplémentaire de 120° » : accroche les dominos qui donnent la même mesure.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les bannières', genre: 'Glisser-déposer', resume: 'Angle rouge, angle bleu : glisse chaque blason sous la bannière alternes-internes, correspondants ou opposés.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du dragon', genre: 'Jeu de tir', resume: 'Regarde la figure, puis tire à l’arbalète sur la bulle de feu qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'pontlevis', type: 'pontlevis', groupe: 'B', nom: 'Le pont-levis', genre: 'Partie I', resume: 'Angle droit ou angle plat ? Tape vite la mesure manquante pour abaisser le pont du château.' },
+              { id: 'epees', type: 'epees', groupe: 'B', nom: 'Le duel des épées', genre: 'Partie I', resume: 'Deux épées se croisent, un seul angle est connu : pose la bonne mesure sur les trois autres.' },
+              { id: 'trebuchet', type: 'trebuchet', groupe: 'B', nom: 'Le tir au trébuchet', genre: 'Partie II', resume: 'Vise l’angle alterne-interne, correspondant ou opposé par le sommet à l’angle rouge, avant la fin du temps.' },
+              { id: 'messager', type: 'messager', groupe: 'B', nom: 'Le parchemin du roi', genre: 'Partie II', resume: 'Complète la démonstration : choisis la bonne raison, puis la mesure de l’angle cherché.' },
+              { id: 'macon', type: 'macon', groupe: 'B', nom: 'Le maître maçon', genre: 'Partie II', resume: 'Parallèles ou pas ? Contrôle les remparts, puis fais-les tourner jusqu’à ce que les angles le prouvent.' }
+            ]
+          }),
           ch(10, 'Calculer avec des fractions'),
           ch(11, 'Étudier des situations de proportionnalité'),
           ch(12, 'Utiliser la divisibilité et les nombres premiers'),

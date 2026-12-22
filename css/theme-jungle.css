@@ -1,5 +1,5 @@
 /* Univers « La jungle des explorateurs » (CE1, période 1). Classes préfixées « jg- ».
-   Les règles communes servent aussi à l'univers de Noël (css/theme-noel.css). */
+   Les règles communes servent aussi aux univers de Noël (css/theme-noel.css) et du château (css/theme-chateau.css). */
 body[data-theme="jungle"] {
   --t-bg: #e4f2cf; --t-bg2: #c4e3b0;
   --t-accent: #c3461a; --t-accent-ink: #fff; --t-accent2: #ffd84a;
@@ -8,18 +8,18 @@ body[data-theme="jungle"] {
   --font-body: "Andika", "Nunito", "Trebuchet MS", sans-serif;
   font-size: 18px;
 }
-body:is([data-theme="jungle"], [data-theme="noel"]) .chap-hero { background: #0f5a3e; }
-body:is([data-theme="jungle"], [data-theme="noel"]) .chap-hero .overlay { max-width: 36%; }
-body:is([data-theme="jungle"], [data-theme="noel"]) .chap-hero .overlay h1 { font-size: clamp(1.7rem, 3.4vw, 2.7rem); }
-body:is([data-theme="jungle"], [data-theme="noel"]) .game-card { border: 3px solid var(--jg-trait); }
-body:is([data-theme="jungle"], [data-theme="noel"]) .game-card p { font-size: .95rem; line-height: 1.4; }
-body:is([data-theme="jungle"], [data-theme="noel"]) .carnet-page { background-image: none; font-size: 1.12rem; }
-body:is([data-theme="jungle"], [data-theme="noel"]) .carnet-card { border-color: var(--jg-trait); }
-body:is([data-theme="jungle"], [data-theme="noel"]) .carnet-tabs button:nth-child(1) { --tab: #c3461a; }
-body:is([data-theme="jungle"], [data-theme="noel"]) .carnet-tabs button:nth-child(2) { --tab: #14823c; }
-body:is([data-theme="jungle"], [data-theme="noel"]) .carnet-tabs button:nth-child(3) { --tab: #1969be; }
-body:is([data-theme="jungle"], [data-theme="noel"]) main > h1 { margin-bottom: .3em; font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
-@media (max-width: 700px) { body:is([data-theme="jungle"], [data-theme="noel"]) .chap-hero .overlay { max-width: 100%; } }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .chap-hero { background: #0f5a3e; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .chap-hero .overlay { max-width: 36%; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .chap-hero .overlay h1 { font-size: clamp(1.7rem, 3.4vw, 2.7rem); }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .game-card { border: 3px solid var(--jg-trait); }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .game-card p { font-size: .95rem; line-height: 1.4; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .carnet-page { background-image: none; font-size: 1.12rem; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .carnet-card { border-color: var(--jg-trait); }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .carnet-tabs button:nth-child(1) { --tab: #c3461a; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .carnet-tabs button:nth-child(2) { --tab: #14823c; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .carnet-tabs button:nth-child(3) { --tab: #1969be; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) main > h1 { margin-bottom: .3em; font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+@media (max-width: 700px) { body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .chap-hero .overlay { max-width: 100%; } }
 
 .jg-balance { animation: jg-balance 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
 @keyframes jg-balance { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
@@ -226,17 +226,19 @@ body:is([data-theme="jungle"], [data-theme="noel"]) main > h1 { margin-bottom: .
 
 /* Sur téléphone : fil d'Ariane sur une ligne (le titre du jeu est écrit juste dessous) et histoires plus larges. */
 @media (max-width: 560px) {
-  body:is([data-theme="jungle"], [data-theme="noel"]) .crumbs { flex-wrap: nowrap; gap: 2px; white-space: nowrap; min-width: 0; }
-  body:is([data-theme="jungle"], [data-theme="noel"]) .crumbs a { padding: 2px 4px; }
-  body:is([data-theme="jungle"], [data-theme="noel"]) .crumbs > :nth-child(-n+2), body:is([data-theme="jungle"], [data-theme="noel"]) .crumbs > :nth-child(n+6) { display: none; }
-  body:is([data-theme="jungle"], [data-theme="noel"]) .pseudo-chip { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .crumbs { flex-wrap: nowrap; gap: 2px; white-space: nowrap; min-width: 0; }
+  body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .crumbs a { padding: 2px 4px; }
+  body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .crumbs > :nth-child(-n+2), body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .crumbs > :nth-child(n+6) { display: none; }
+  body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .pseudo-chip { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .jg-histoire { gap: 10px; padding: 12px; } .jg-histoire > img { width: 38px; }
 }
 
 /* Carnet de cours : le bouton « Écouter » ne couvre pas le titre, et le matériel est plus petit pour voir l'échange d'un coup d'œil. */
-body:is([data-theme="jungle"], [data-theme="noel"]) .c-bloc h3 { padding-right: 52px; min-height: 26px; }
+body:is([data-theme="jungle"], [data-theme="noel"], [data-theme="chateau"]) .c-bloc h3 { padding-right: 52px; min-height: 26px; }
 .c-bloc .jg-m-c svg { width: 60px; height: 60px; } .c-bloc .jg-m-d { gap: 4px; max-width: none; } .c-bloc .jg-m-d svg { width: 9px; height: 60px; }
 .c-bloc .jg-materiel .jg-m-u { grid-template-columns: repeat(5, 11px); gap: 4px; } .c-bloc .jg-m-u svg { width: 11px; height: 11px; }
 
 /* Bouton des bruits de la jungle */
 .jg-ambiance { color: #2f7d3f; } .jg-ambiance svg { width: 24px; height: 24px; display: block; margin: auto; } .jg-ambiance[aria-pressed="false"] { color: #8d8577; opacity: .7; } .jg-ambiance[hidden] { display: none; }
+/* Une application sans dessin ni calcul à lire : les étiquettes prennent toute la largeur, côte à côte */
+.jg-duo.jg-seul { grid-template-columns: minmax(0, 1fr); } .jg-seul > .jg-question { display: none; } .jg-duo.jg-seul > .jg-choix { flex-direction: row; justify-content: center; align-items: center; min-width: 0; } @media (max-width: 560px) { .jg-seul > .jg-choix .jg-carte > svg { max-height: 130px; } }

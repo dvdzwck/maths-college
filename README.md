@@ -34,7 +34,7 @@ Double-cliquer sur `index.html`, ou le publier tel quel sur GitHub Pages.
 Les consignes de David pour tous les chapitres sont dans `plan/consignes-david.md`.
 
 ## CE1 et CE2
-Le primaire vient du dépôt `math-en-jeux-cycle2` : ne pas modifier ses fichiers ici, mais là-bas, puis relancer `python3 outils/integrer.py chemin/vers/maths-college` depuis ce dépôt. Ses fichiers : `js/data-cycle2.js`, `js/ecoles.js` (choix Primaire / Collège sur l'accueil), `js/content/ce1-*.js`, `js/games/jungle-*.js`, `js/art/jungle.js`, `css/ecoles.css`, `css/polices.css`, `css/theme-jungle.css`, `img/jungle/`, `fonts/` et `sons/`. Un niveau sans `ecole` dans `js/data.js` est rangé au collège. Les images (CC BY 4.0) et les sons du primaire sont cités sur la page des crédits.
+Le primaire vient du dépôt `math-en-jeux-cycle2` : ne pas modifier ses fichiers ici, mais là-bas, puis relancer `python3 outils/integrer.py chemin/vers/maths-college` depuis ce dépôt. Ses fichiers : `js/data-cycle2.js`, `js/ecoles.js` (choix Primaire / Collège sur l'accueil), `js/content/ce1-*.js`, `js/games/` et `js/art/` pour `jungle`, `noel` et `chateau`, `css/ecoles.css`, `css/polices.css`, `css/theme-jungle.css`, `css/theme-noel.css`, `css/theme-chateau.css`, `img/jungle/`, `img/noel/`, `img/chateau/`, `fonts/` et `sons/`. Un niveau sans `ecole` dans `js/data.js` est rangé au collège. Les images (CC BY 4.0) et les sons du primaire sont cités sur la page des crédits.
 
 ## Données personnelles
 Le site ne demande qu'un pseudo. Pseudo et scores restent dans le navigateur (localStorage) ; rien n'est envoyé.

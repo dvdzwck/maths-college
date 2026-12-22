@@ -455,11 +455,11 @@
     }
     function parcourir(racine) {
       if (!MJ.Lit.themesItalique.includes(document.body.dataset.theme)) return;
-      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.m-expr,svg,input,textarea')) traiter(racine); return; }
-      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,.m-expr,svg')) return;
+      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.ro-var,.m-expr,svg,input,textarea')) traiter(racine); return; }
+      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,.ro-var,.m-expr,svg')) return;
       const w = document.createTreeWalker(racine, 4, null); const liste = [];
       while (w.nextNode()) liste.push(w.currentNode);
-      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.m-expr,svg,input,textarea')) traiter(n); });
+      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.ro-var,.m-expr,svg,input,textarea')) traiter(n); });
     }
     let enCours = false;
     function demarrer() {

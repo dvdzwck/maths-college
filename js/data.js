@@ -563,6 +563,30 @@
             ]
           }),
           ch(13, 'Algorithmique : instructions conditionnelles'),
+          ch(12, 'Homothéties'),
+          ch(13, 'Algorithmique : instructions conditionnelles', {
+            theme: 'arcade',
+            univers: 'La Salle d’arcade Pixel Club',
+            accroche: 'Si tu as un jeton, alors tu joues, sinon tu regardes ! Conditions, capteurs et boucles : apprends aux machines à décider avec Bip.',
+            cours: {
+              titre: 'Chapitre 13 · Algorithmique : instructions conditionnelles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1y_1IIpGDD5li5-8hEklT_EszHoV8l7fT/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les conditions', genre: 'Partie I', resume: 'Vraie ou fausse ? Compare, combine avec et, ou, non, et traduis « x ⩾ 10 » pour Scratch.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Si… alors… sinon', genre: 'Partie II', resume: 'Le prix du cinéma, la livraison gratuite, glace ou vapeur : que dit le lutin ? Complète les scripts.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Capteurs et « répéter jusqu’à »', genre: 'Partie III', resume: 'Quand la boucle s’arrête-t-elle ? Nombre mystère, Syracuse, voiture autonome et labyrinthe.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du Pixel Club', genre: 'Glisser-associer', resume: 'x ⩾ 10, « au moins 10 », x > 9, non (x < 10) : accroche les dominos qui disent la même chose.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les bornes à brancher', genre: 'Glisser-déposer', resume: 'Si… alors, si… sinon ou répéter jusqu’à ? Glisse chaque règle du jeu dans la borne du bon bloc.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les capsules folles', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise avec le joystick laser la capsule qui porte la bonne réponse.' },
+              { id: 'buzzer', type: 'ar-buzzer', groupe: 'B', nom: 'Le buzzer logique', genre: 'Jeu de rapidité', resume: 'a = 7 et b = −3 : la condition affichée est-elle vraie ou fausse ? Frappe vite le bon buzzer.' },
+              { id: 'portique', type: 'ar-portique', groupe: 'B', nom: 'Le portique', genre: 'Partie I', resume: 'Règle la condition du portique pour laisser entrer les bons visiteurs. Gare aux valeurs limites !' },
+              { id: 'flipper', type: 'ar-flipper', groupe: 'B', nom: 'Le flipper à tickets', genre: 'Partie II', resume: 'La bille part vers vrai ou vers faux à chaque bumper : dans quelle sortie va-t-elle tomber ?' },
+              { id: 'pince', type: 'ar-pince', groupe: 'B', nom: 'La pince à peluches', genre: 'Partie III', resume: 'La pince avance jusqu’à ce que la condition soit vraie : quelle peluche va-t-elle attraper ?' },
+              { id: 'labyrinthe', type: 'ar-laby', groupe: 'B', nom: 'Le labyrinthe des néons', genre: 'Parties II et III', resume: 'Complète le programme de Bip : tourner à chaque dalle de couleur, et s’arrêter sur le trophée.' }
+            ]
+          }),
           ch(14, 'Identités remarquables'),
           ch(15, 'Probabilités', {
             theme: 'explorateurs',

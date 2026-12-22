@@ -55,6 +55,7 @@ body[data-theme="robots"] .exo-board { background: linear-gradient(#eef4ff, #dbe
 .sb-look { background: #9966ff; }
 .sb-sense { background: #5cb1d6; }
 .sb-evt { background: #ffbf00; }
+.sb-moi { background: #ff6680; }
 .sb-hat { border-radius: 1.1em 1.1em 6px 6px; padding-top: .7em; margin-top: 0; }
 .sb-hat::before { display: none; }
 .sb-flag { width: 1.2em; height: 1.2em; vertical-align: -.2em; }
@@ -63,6 +64,8 @@ body[data-theme="robots"] .exo-board { background: linear-gradient(#eef4ff, #dbe
 .sb-ov { background: #ff8c1a; color: #fff; border-color: #db6e00; }
 .sb-oc { background: #5cb1d6; color: #fff; border-color: #2e8eb8; }
 .sb-oop { background: #59c059; color: #fff; border-color: #389438; gap: .25em; }
+.sb-opar { background: #ff6680; color: #fff; border-color: #ff3355; }
+.sb-proto { display: inline-flex; align-items: center; gap: .3em; padding: .12em .6em; border-radius: 4px; background: #ff4d6a; border: 1px solid #ff3355; }
 .sb-trou { padding: .05em .2em; }
 .sb-menu { display: inline-block; padding: .05em .5em; border-radius: 4px; background: #db6e00; color: #fff; }
 /* Conditions : blocs hexagonaux (opérateurs en vert, capteurs en bleu) */

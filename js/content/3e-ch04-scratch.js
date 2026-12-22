@@ -29,7 +29,8 @@
      { op: 'ajx', n } · { op: 'ajy', n } · { op: 'stylo' } · { op: 'lever' } · { op: 'effacer' }
      { op: 'repeter', n, corps: [...] } · { op: 'mettre', v, n } · { op: 'ajouter', v, n } · { op: 'dire', n, s? } · { op: 'demander', q }
      { op: 'si', c, corps } · { op: 'sinon', c, corps, autre } (si… alors… sinon) · { op: 'jusqua', c, corps } (répéter jusqu’à)
-     Une valeur est un nombre, { v: 'côté' } (variable), { rep: true } (réponse), { div: [a, b] } (a / b),
+     { op: 'definir', nom, par?, corps } (bloc personnalisé, avec ou sans paramètre) · { op: 'bloc', nom, n? } (appel de ce bloc)
+     Une valeur est un nombre, { par: 'côté' } (paramètre d’un bloc personnalisé), { racine: a }, { v: 'côté' } (variable), { rep: true } (réponse), { div: [a, b] } (a / b),
      { plus: [a, b] }, { moins: [a, b] }, { fois: [a, b] }, { mod: [a, b] } (modulo), { hasard: [a, b] }, { regrouper: [a, b] },
      ou du HTML déjà prêt (chaîne qui commence par « < », par exemple un champ à compléter).
      Une condition (c) est { cmp: [a, '<' | '=' | '>', b] }, { et: [c, d] }, { ou: [c, d] }, { non: c }, { vide: true },
@@ -41,6 +42,8 @@
     if (val && typeof val === 'object') {
       if (val.v) return `<span class="sb-o sb-ov">${val.v.length === 1 ? `<i class="ro-var">${val.v}</i>` : val.v}</span>`;
       if (val.rep) return `<span class="sb-o sb-oc">réponse</span>`;
+      if (val.par) return `<span class="sb-o sb-opar">${val.par}</span>`;
+      if (val.racine) return `<span class="sb-o sb-oop">racine de ${ovale(val.racine)}</span>`;
       if (val.div) return `<span class="sb-o sb-oop">${ovale(val.div[0])} / ${ovale(val.div[1])}</span>`;
       const op = Object.keys(OPS).find(k => val[k]);
       if (op) return `<span class="sb-o sb-oop">${ovale(val[op][0])} ${OPS[op]} ${ovale(val[op][1])}</span>`;
@@ -82,6 +85,8 @@
       case 'ajouter': return B('var', `ajouter ${ovale(b.n)} à ${menu(b.v)}`);
       case 'dire': return B('look', `dire ${ovale(b.n)}${b.s ? ` pendant ${ovale(b.s)} seconde${b.s > 1 ? 's' : ''}` : ''}`);
       case 'demander': return B('sense', `demander ${ovale(b.q)} et attendre`);
+      case 'definir': return `<div class="sb sb-moi sb-hat">définir <span class="sb-proto">${b.nom}${b.par ? ` ${ovale({ par: b.par })}` : ''}</span></div>${b.corps.map(bloc).join('')}`;
+      case 'bloc': return B('moi', `${b.nom}${b.n === undefined ? '' : ` ${ovale(b.n)}`}`);
       case 'repeter': return `<div class="sb-c"><div class="sb sb-ctl sb-tete">répéter ${ovale(b.n)} fois</div><div class="sb-corps">${b.corps.map(bloc).join('')}</div><div class="sb-pied"></div></div>`;
       case 'si': return `<div class="sb-c"><div class="sb sb-ctl sb-tete">si ${condition(b.c)} alors</div><div class="sb-corps">${b.corps.map(bloc).join('') || vide}</div><div class="sb-pied"></div></div>`;
       case 'sinon': return `<div class="sb-c"><div class="sb sb-ctl sb-tete">si ${condition(b.c)} alors</div><div class="sb-corps">${b.corps.map(bloc).join('') || vide}</div><div class="sb sb-ctl sb-sinon">sinon</div><div class="sb-corps">${b.autre.map(bloc).join('') || vide}</div><div class="sb-pied"></div></div>`;
@@ -93,16 +98,22 @@
   const script = (blocs, o = {}) => `<div class="sb-script${o.petit ? ' sb-petit' : ''}${o.classe ? ' ' + o.classe : ''}">${blocs.map(bloc).join('')}</div>`;
 
   /* ================= Exécution d'un script =================
-     executer(blocs, { x, y, d, stylo, vars, reponse, capteur }) -> { x, y, d, stylo, vars, traits, etats, longueur, dits, tests }
+     executer(blocs, { x, y, d, stylo, vars, reponse, capteur, hasard }) -> { x, y, d, stylo, vars, traits, etats, longueur, dits, tests }
      capteur(c, E) -> vrai ou faux : la réponse d’un bloc capteur (touche, couleur, lutin).
+     hasard(a, b) -> le nombre tiré par « nombre aléatoire entre a et b » (par défaut, un vrai tirage).
+     Les blocs personnalisés sont définis par { op: 'definir' }, n’importe où dans la liste.
      tests : les conditions évaluées, dans l’ordre ({ b, vrai, vars }).
      etats : la suite des états (x, y, d, stylo, trait) après chaque instruction élémentaire, pour l’animation. */
   function executer(blocs, init = {}) {
     const E = { x: init.x ?? 0, y: init.y ?? 0, d: norm(init.d ?? 90), stylo: init.stylo ?? true, vars: { ...(init.vars || {}) }, traits: [], longueur: 0, dits: [], tests: [] };
     E.etats = [{ x: E.x, y: E.y, d: E.d, stylo: E.stylo }];
     let garde = 0;
+    const defs = Object.fromEntries(blocs.filter(b => b.op === 'definir').map(b => [b.nom, b])), pars = [];
     const val = v => {
       if (typeof v === 'number') return v;
+      if (v && v.par) return (pars[pars.length - 1] || {})[v.par] ?? 0;
+      if (v && v.racine) return arr(Math.sqrt(val(v.racine)));
+      if (v && v.hasard) { const a = val(v.hasard[0]), b = val(v.hasard[1]); return init.hasard ? init.hasard(a, b) : rand(a, b); }
       if (v && v.v) return E.vars[v.v] ?? 0;
       if (v && v.rep) return init.reponse ?? 0;
       if (v && v.div) return val(v.div[0]) / val(v.div[1]);
@@ -149,6 +160,7 @@
         case 'si': if (tester(b)) run(b.corps); break;
         case 'sinon': run(tester(b) ? b.corps : b.autre); break;
         case 'jusqua': while (garde <= 5000 && !tester(b)) { garde++; run(b.corps); } break;
+        case 'bloc': { const d = defs[b.nom]; if (d && pars.length < 20) { pars.push(d.par ? { [d.par]: val(b.n) } : {}); run(d.corps); pars.pop(); } break; }
         case 'repeter': { const n = Math.round(val(b.n)); for (let i = 0; i < n; i++) run(b.corps); break; }
       }
     });
@@ -163,6 +175,7 @@
   /* ================= La scène en SVG =================
      scene({ de: [xmin, xmax, ymin, ymax], pas: 50, axes: true, nombres: true, traits, lutin: { x, y, d }, cible: { x, y },
              depart: { x, y }, points: [{ x, y, nom }], classe, label, quadrillage: true, marge })
+     dessinLutin(k) : un autre dessin que le robot, tourné vers le haut.
      Le repère est celui de Scratch : les ordonnées montent ; on dessine en (x ; −y). */
   const ROBOT = (k = 1) => `<g class="ro-lutin-svg" transform="scale(${k})">
       <path d="M0 -31 l10 12 h-20 z" fill="#ff8c1a" stroke="#1d2b53" stroke-width="2.5" stroke-linejoin="round"/>
@@ -200,7 +213,7 @@
       if (p.nom) s += `<text x="${p.x + fs * .4}" y="${-p.y - fs * .4}" class="ro-num" font-size="${fs * 1.05}" fill="${p.couleur || '#d6336c'}">${p.nom}</text>`;
     });
     if (o.cible) s += `<g class="ro-cible" transform="translate(${o.cible.x} ${-o.cible.y}) scale(${k})"><circle r="16" fill="#ffd43b" stroke="#1d2b53" stroke-width="3"/><path d="M-3 -11 h6 v8 h6 l-9 14 v-9 h-6 z" fill="#1d2b53"/></g>`;
-    if (o.lutin) s += `<g class="ro-lutin" transform="translate(${o.lutin.x} ${-o.lutin.y}) rotate(${o.lutin.d ?? 90})">${ROBOT(k)}</g>`;
+    if (o.lutin) s += `<g class="ro-lutin" transform="translate(${o.lutin.x} ${-o.lutin.y}) rotate(${o.lutin.d ?? 90})">${(o.dessinLutin || ROBOT)(k)}</g>`;
     return s + '</svg>';
   }
   /* Petite figure seule (le tracé d'un script, centré, sans repère) */

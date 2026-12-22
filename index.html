@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maths en jeux</title>
-  <meta name="claude:search" content="Site de mini-jeux de mathématiques pour le collège, classé par niveau puis par chapitre. Chaque chapitre a son univers illustré : des pirates pour les fractions de 5e, le chemin de fer pour les droites de 6e, une base spatiale pour les fonctions affines de 3e, une académie de magie pour le calcul littéral de 5e, des globe-trotteurs pour le repérage dans l’espace de 3e, une pâtisserie pour la proportionnalité de 6e, un stade pour les nombres décimaux de 6e, une fête foraine pour les statistiques de 3e, une ferme pour les longueurs et les aires de 5e, une agence de codes secrets pour l’arithmétique de 3e, une expédition en Égypte pour le théorème de Thalès, un chantier de construction pour sa réciproque, un atelier d’inventeurs pour les fonctions de 3e, un atelier de robots pour Scratch, une salle d’arcade rétro pour les instructions conditionnelles, un récif sous la mer avec une pieuvre pour la distributivité, une station de ski pour la trigonométrie, une jungle avec ses totems pour les probabilités de 3e, un château fort pour les angles de 5e, un grand orchestre pour les calculs de fractions de 5e, un grand prix automobile pour la proportionnalité de 5e, le Far West de la ruée vers l’or pour les équations de 3e, un studio de cinéma pour les homothéties de 3e et un laboratoire de chimie pour les identités remarquables de 3e. Chaque chapitre a un carnet de cours à onglets, un exercice à trous par partie du cours, des dominos, un jeu de tri par glisser-déposer et des mini-jeux. Une page de crédits liste les images libres de droits utilisées.">
+  <meta name="claude:search" content="Site de mini-jeux de mathématiques pour le collège, classé par niveau puis par chapitre. Chaque chapitre a son univers illustré : des pirates pour les fractions de 5e, le chemin de fer pour les droites de 6e, une base spatiale pour les fonctions affines de 3e, une académie de magie pour le calcul littéral de 5e, des globe-trotteurs pour le repérage dans l’espace de 3e, une pâtisserie pour la proportionnalité de 6e, un stade pour les nombres décimaux de 6e, une fête foraine pour les statistiques de 3e, une ferme pour les longueurs et les aires de 5e, une agence de codes secrets pour l’arithmétique de 3e, une expédition en Égypte pour le théorème de Thalès, un chantier de construction pour sa réciproque, un atelier d’inventeurs pour les fonctions de 3e, un atelier de robots pour Scratch, une salle d’arcade rétro pour les instructions conditionnelles, un récif sous la mer avec une pieuvre pour la distributivité, une station de ski pour la trigonométrie, une jungle avec ses totems pour les probabilités de 3e, un château fort pour les angles de 5e, un grand orchestre pour les calculs de fractions de 5e, un grand prix automobile pour la proportionnalité de 5e, le Far West de la ruée vers l’or pour les équations de 3e, un studio de cinéma pour les homothéties de 3e, un laboratoire de chimie pour les identités remarquables de 3e, un village viking pour les problèmes ouverts de 3e, un parc de dinosaures pour les sections de solides de 3e, des super-héros pour les vitesses et débits de 3e, un atelier de lutins de Noël pour les sujets Scratch du brevet et une fourmilière pour les puissances de 3e. Chaque chapitre a un carnet de cours à onglets, un exercice à trous par partie du cours, des dominos, un jeu de tri par glisser-déposer et des mini-jeux. Une page de crédits liste les images libres de droits utilisées.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&family=STIX+Two+Text:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
@@ -29,11 +29,16 @@
   <link rel="stylesheet" href="css/theme-montagne.css">
   <link rel="stylesheet" href="css/theme-explorateurs.css">
   <link rel="stylesheet" href="css/theme-arcade.css">
+  <link rel="stylesheet" href="css/theme-lutins.css">
   <link rel="stylesheet" href="css/theme-chateau.css">
   <link rel="stylesheet" href="css/theme-orchestre.css">
   <link rel="stylesheet" href="css/theme-farwest.css">
   <link rel="stylesheet" href="css/theme-cinema.css">
   <link rel="stylesheet" href="css/theme-chimie.css">
+  <link rel="stylesheet" href="css/theme-vikings.css">
+  <link rel="stylesheet" href="css/theme-dinos.css">
+  <link rel="stylesheet" href="css/theme-heros.css">
+  <link rel="stylesheet" href="css/theme-insectes.css">
   <link rel="stylesheet" href="css/polices.css">
   <link rel="stylesheet" href="css/ecoles.css">
   <link rel="stylesheet" href="css/theme-jungle.css">
@@ -89,12 +94,17 @@
   <script src="js/art/robots.js"></script>
   <script src="js/art/montagne.js"></script>
   <script src="js/art/explorateurs.js"></script>
+  <script src="js/art/heros.js"></script>
   <script src="js/art/arcade.js"></script>
+  <script src="js/art/lutins.js"></script>
   <script src="js/art/chateau.js"></script>
   <script src="js/art/orchestre.js"></script>
   <script src="js/art/farwest.js"></script>
   <script src="js/art/cinema.js"></script>
+  <script src="js/art/dinos.js"></script>
   <script src="js/art/chimie.js"></script>
+  <script src="js/art/vikings.js"></script>
+  <script src="js/art/insectes.js"></script>
   <script src="js/content/5e-ch07-fractions.js"></script>
   <script src="js/content/5e-ch07-carnet.js"></script>
   <script src="js/content/5e-ch07-exos.js"></script>
@@ -153,12 +163,21 @@
   <script src="js/content/3e-ch13-conditions.js"></script>
   <script src="js/content/3e-ch13-carnet.js"></script>
   <script src="js/content/3e-ch13-exos.js"></script>
+  <script src="js/content/3e-ch20-brevet.js"></script>
+  <script src="js/content/3e-ch20-carnet.js"></script>
+  <script src="js/content/3e-ch20-exos.js"></script>
   <script src="js/content/3e-ch06-trigo.js"></script>
   <script src="js/content/3e-ch06-carnet.js"></script>
   <script src="js/content/3e-ch06-exos.js"></script>
   <script src="js/content/3e-ch15-probabilites.js"></script>
   <script src="js/content/3e-ch15-carnet.js"></script>
   <script src="js/content/3e-ch15-exos.js"></script>
+  <script src="js/content/3e-ch19-problemes.js"></script>
+  <script src="js/content/3e-ch19-carnet.js"></script>
+  <script src="js/content/3e-ch19-exos.js"></script>
+  <script src="js/content/3e-ch17-vitesses.js"></script>
+  <script src="js/content/3e-ch17-carnet.js"></script>
+  <script src="js/content/3e-ch17-exos.js"></script>
   <script src="js/content/5e-ch10-calculs.js"></script>
   <script src="js/content/5e-ch10-carnet.js"></script>
   <script src="js/content/5e-ch10-exos.js"></script>
@@ -168,6 +187,12 @@
   <script src="js/content/3e-ch12-homotheties.js"></script>
   <script src="js/content/3e-ch12-carnet.js"></script>
   <script src="js/content/3e-ch12-exos.js"></script>
+  <script src="js/content/3e-ch16-sections.js"></script>
+  <script src="js/content/3e-ch16-carnet.js"></script>
+  <script src="js/content/3e-ch16-exos.js"></script>
+  <script src="js/content/3e-ch18-puissances.js"></script>
+  <script src="js/content/3e-ch18-carnet.js"></script>
+  <script src="js/content/3e-ch18-exos.js"></script>
   <script src="js/carnet.js"></script>
   <script src="js/games/exo.js"></script>
   <script src="js/games/dominos.js"></script>
@@ -278,6 +303,11 @@
   <script src="js/games/ar-flipper.js"></script>
   <script src="js/games/ar-pince.js"></script>
   <script src="js/games/ar-laby.js"></script>
+  <script src="js/games/lu-suivi.js"></script>
+  <script src="js/games/lu-guirlande.js"></script>
+  <script src="js/games/lu-vitrine.js"></script>
+  <script src="js/games/lu-hotte.js"></script>
+  <script src="js/games/lu-colis.js"></script>
   <script src="js/games/montagne-outils.js"></script>
   <script src="js/games/pisteur.js"></script>
   <script src="js/games/telepherique.js"></script>
@@ -290,6 +320,11 @@
   <script src="js/games/hz-recette.js"></script>
   <script src="js/games/hz-temple.js"></script>
   <script src="js/games/hz-mystere.js"></script>
+  <script src="js/games/sh-duel.js"></script>
+  <script src="js/games/sh-sauvetage.js"></script>
+  <script src="js/games/sh-horloge.js"></script>
+  <script src="js/games/sh-lances.js"></script>
+  <script src="js/games/sh-centrale.js"></script>
   <script src="js/games/pontlevis.js"></script>
   <script src="js/games/epees.js"></script>
   <script src="js/games/trebuchet.js"></script>
@@ -312,11 +347,26 @@
   <script src="js/games/ci-ecran.js"></script>
   <script src="js/games/ci-effets.js"></script>
   <script src="js/games/ci-doublures.js"></script>
+  <script src="js/games/dn-course.js"></script>
+  <script src="js/games/dn-scie.js"></script>
+  <script src="js/games/dn-nids.js"></script>
+  <script src="js/games/dn-croissance.js"></script>
+  <script src="js/games/dn-volcan.js"></script>
   <script src="js/games/lab-dosage.js"></script>
   <script src="js/games/lab-eclair.js"></script>
   <script src="js/games/lab-separateur.js"></script>
   <script src="js/games/lab-etiquettes.js"></script>
   <script src="js/games/lab-thermo.js"></script>
+  <script src="js/games/vk-sac.js"></script>
+  <script src="js/games/vk-saga.js"></script>
+  <script src="js/games/vk-loki.js"></script>
+  <script src="js/games/vk-sapin.js"></script>
+  <script src="js/games/vk-tresor.js"></script>
+  <script src="js/games/fm-nid.js"></script>
+  <script src="js/games/fm-chenille.js"></script>
+  <script src="js/games/fm-bonds.js"></script>
+  <script src="js/games/fm-virgule.js"></script>
+  <script src="js/games/fm-defile.js"></script>
   <script src="js/calculatrice.js"></script>
   <script src="js/ecoles.js"></script>
   <script src="js/art/jungle.js"></script>

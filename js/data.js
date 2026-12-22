@@ -276,7 +276,7 @@
             cours: {
               titre: 'Chapitre 1 · Arithmétique et nombres premiers',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1Ppe6Qag0Xh_4p1ZmjJ9RcTTFHfrKwXg6/view'
+              url: 'https://drive.google.com/file/d/1-yf_4szzX_Up6TS4WLnMfsSZRo13lYX0/view'
             },
             games: [
               { id: 'partie1', type: 'exo', calculatrice: false, partie: 'p1', groupe: 'A', nom: 'Multiples, diviseurs et divisibilité', genre: 'Partie I', resume: 'Division euclidienne, multiple ou diviseur, liste des diviseurs, critères de divisibilité et chiffre manquant.' },
@@ -301,7 +301,7 @@
             cours: {
               titre: 'Chapitre 2 · Le théorème de Thalès',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1eLS_NYNaMVQ13GAHeycV6Xo5upqhxBio/view'
+              url: 'https://drive.google.com/file/d/1uikOuHoF9UFacnm5-EUevbo7QcDbHKC2/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
@@ -324,7 +324,7 @@
             cours: {
               titre: 'Chapitre 3 · Fonctions : image et antécédent',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1gVB6XHLx3sqRdLP27tsD3k2ol8Gi1t0E/view'
+              url: 'https://drive.google.com/file/d/1hOrMFwndkkXWUvzA54fa-lDMwJr4_G6t/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Notion de fonction', genre: 'Partie I', resume: 'Programmes de calcul, notation f(x), la variable, la courbe de température du randonneur.' },
@@ -348,7 +348,7 @@
             cours: {
               titre: 'Chapitre 4 · Scratch, déplacements et boucles',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1K8BgBMBCw1whBuFVPoibWWFL2JKsul2W/view'
+              url: 'https://drive.google.com/file/d/1pYh59WFyNXKJ6bIHJA5QBX-qsNc27UYi/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer sur la scène', genre: 'Partie I', resume: 'Coins de la scène, position du robot sur le quadrillage, orientations 0, 90, 180 et −90.' },
@@ -372,7 +372,7 @@
             cours: {
               titre: 'Chapitre 5 · Calcul littéral : distributivité simple et double',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1QEnoSLRkJGOAYyF-dGYGmAlk8lbOd4_j/view'
+              url: 'https://drive.google.com/file/d/103tnqcPqhwRYciAYGkw7EUS34YyZa3RL/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Réduire une expression', genre: 'Partie I', resume: 'Regroupe les termes de même famille (x², x, nombres), réduis des sommes et des produits comme 3x × 4x.' },
@@ -398,7 +398,7 @@
             cours: {
               titre: 'Chapitre 6 · Trigonométrie',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1sKJ1I2I7DG7j0XZBjz4wDX-4je0R3w7F/view'
+              url: 'https://drive.google.com/file/d/1Rep91gy7GkYUBn1S9Ow-Bu2BsqCAichI/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vocabulaire du triangle rectangle', genre: 'Partie I', resume: 'Hypoténuse, côté adjacent, côté opposé : nomme les côtés par rapport à l’angle marqué, et gare quand l’angle change !' },
@@ -448,7 +448,7 @@
             cours: {
               titre: 'Chapitre 8 · Se repérer dans l’espace',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1mNnrylBrXC3fagiAfCYJqxOcoS3s25ND/view'
+              url: 'https://drive.google.com/file/d/1rJv5x0cSBfR6yao79XtrIj5TDn-vMFmj/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer dans un pavé droit', genre: 'Partie I', resume: 'Abscisse, ordonnée, altitude : lis et écris les coordonnées des sommets, des milieux et du centre d’un pavé.' },
@@ -470,7 +470,7 @@
             cours: {
               titre: 'Chapitre 9 · Fonctions affines et linéaires',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1Xm6Y4P6pHMmq0ZhAyLwSV2DrMlw8uxRj/view'
+              url: 'https://drive.google.com/file/d/1lFHnsPTIAnEweNAXWnUWS-90o3fJy4Jj/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Fonctions linéaires', genre: 'Partie I', resume: 'Reconnaître une fonction linéaire, son coefficient, images, antécédents, pourcentages et lecture graphique.' },
@@ -631,11 +631,128 @@
               { id: 'mystere', type: 'hz-mystere', groupe: 'B', nom: 'Le sac mystère', genre: 'Partie IV', resume: 'Pioche 10, 100, 1 000 fois, regarde la fréquence se stabiliser et devine ce que cache le sac.' }
             ]
           }),
-          ch(16, 'Agrandissements, réductions et sections de solides', { calculatrice: true }),
-          ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
-          ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),
-          ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', { calculatrice: true }),
-          ch(20, 'Algorithmique : sujets DNB Scratch')
+          ch(16, 'Agrandissements, réductions et sections de solides', {
+            calculatrice: true,
+            theme: 'dinos',
+            univers: 'Le Parc des dinosaures',
+            accroche: 'Un bébé T-rex trois fois plus grand pèse vingt-sept fois plus lourd ! Coupe des fossiles, couve des œufs ronds et fais grandir les dinosaures.',
+            cours: {
+              titre: 'Chapitre 16 · Agrandissements, réductions et sections de solides',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/197Opo0lgPp1gmHEmffaOG0K8Vk_xcde2/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Sections planes de solides', genre: 'Partie I', resume: 'Disque, rectangle, carré ou triangle ? Reconnais la section, calcule ses dimensions et coupe une boule avec Pythagore.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Volume d’une boule', genre: 'Partie II', resume: 'V = 4/3 × π × r³ : trouve le rayon, calcule le volume exact d’un œuf rond, d’une demi-boule et d’un cornet.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Agrandissements et réductions', genre: 'Partie III', resume: 'Longueurs × k, aires × k², volumes × k³ : petit cône, pyramide tronquée, maquette et abreuvoir à moitié rempli.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des fossiles', genre: 'Glisser-associer', resume: 'k = 1/2, aires × 1/4, volumes × 1/8, un cône coupé : accroche les dominos qui donnent le même rapport.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois enclos', genre: 'Glisser-déposer', resume: 'Rectangle, disque ou triangle ? Glisse chaque fossile coupé vers l’enclos de sa section.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du geyser', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'course', type: 'dncourse', groupe: 'B', nom: 'La fuite devant le T-rex', genre: 'Jeu de rapidité', resume: 'Il a faim et il se rapproche ! Passe par la bonne porte pour garder ton avance.' },
+              { id: 'scie', type: 'dnscie', groupe: 'B', nom: 'La scie à fossiles', genre: 'Parties I et III', resume: 'Règle la scie à la bonne hauteur pour obtenir exactement la section demandée.' },
+              { id: 'nids', type: 'dnnids', groupe: 'B', nom: 'Les nids de la couveuse', genre: 'Partie II', resume: 'Rayon ou diamètre ? Calcule le volume de chaque œuf rond et pose-le dans le bon nid.' },
+              { id: 'croissance', type: 'dncroissance', groupe: 'B', nom: 'La machine à grandir', genre: 'Partie III', resume: 'Le bébé devient géant : × k, × k² ou × k³ ? Tire le bon levier pour ses griffes, sa peau et sa masse.' },
+              { id: 'volcan', type: 'dnvolcan', groupe: 'B', nom: 'Le volcan décapité', genre: 'Parties I et III', resume: 'L’éruption a emporté le sommet du cône : calcule le cratère, le petit cône disparu et ce qui reste.' }
+            ]
+          }),
+          ch(17, 'Grandeurs composées : vitesses et débits', {
+            calculatrice: true,
+            theme: 'heros',
+            univers: 'Les Super-Héros de Turboville',
+            accroche: 'Comète fonce à 50 m/s, Aqua déverse 60 litres par minute, Volt compte les kilowattheures : calcule vite et bien pour sauver la ville !',
+            cours: {
+              titre: 'Chapitre 17 · Grandeurs composées : vitesses et débits',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1APGJBtJgHU2HvwvwLFmY5u-fBHYZtfx_/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Produit ou quotient ?', genre: 'Partie I', resume: 'kWh, €/kg, g/cm³, hab/km² : lis l’unité pour savoir s’il faut multiplier ou diviser.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La vitesse moyenne', genre: 'Partie II', resume: 'Calcule une vitesse, une distance ou une durée, et ne confonds plus 1,5 h avec 1 h 50 min.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Le débit', genre: 'Partie III', resume: 'Baignoire, piscine, téléchargement : combien de litres, combien de temps avant que ça déborde ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Les conversions', genre: 'Partie IV', resume: 'Des km/h aux m/s, des L/min aux m³/h : change d’unité sans te tromper de sens.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la ligue', genre: 'Glisser-associer', resume: '36 km/h ; 10 m/s ; 18 km en 30 min : accroche les dominos qui disent la même chose.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois blasons', genre: 'Glisser-déposer', resume: 'Grandeur simple, produit ou quotient ? Glisse chaque fiche sur le bon blason.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le canon à eau d’Aqua', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'duel', type: 'sh-duel', groupe: 'B', nom: 'Le duel des bolides', genre: 'Partie IV', resume: '25 m/s contre 80 km/h : qui gagne la course ? Convertis de tête et touche le plus rapide.' },
+              { id: 'sauvetage', type: 'sh-sauvetage', groupe: 'B', nom: 'Le sauvetage express', genre: 'Partie II', resume: 'Règle la vitesse ou la distance de vol de Comète pour arriver pile à temps sur le toit.' },
+              { id: 'horloge', type: 'sh-horloge', groupe: 'B', nom: 'L’horloge de la mairie', genre: 'Partie II', resume: 'Le Professeur Bouchon a déréglé l’horloge ! Calcule la durée et remets les aiguilles à l’heure d’arrivée.' },
+              { id: 'lances', type: 'sh-lances', groupe: 'B', nom: 'Les lances d’Aqua', genre: 'Partie III', resume: 'Ouvre les bonnes lances à eau pour remplir le réservoir exactement dans le temps prévu.' },
+              { id: 'centrale', type: 'sh-centrale', groupe: 'B', nom: 'La centrale de Volt', genre: 'Partie I', resume: 'Puissance × durée = énergie : règle la durée des machines pour vider la batterie sans gaspiller.' }
+            ]
+          }),
+          ch(18, 'Puissances et écriture scientifique', {
+            calculatrice: true,   // cachée dans les jeux où elle donnerait la réponse
+            theme: 'insectes',
+            univers: 'La Fourmilière des puissances',
+            accroche: 'Une fourmi, puis 3, puis 9, puis 27… Du virus à la galaxie, les insectes t’apprennent à dompter les très grands et les très petits nombres !',
+            cours: {
+              titre: 'Chapitre 18 · Puissances et écriture scientifique',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1ezTp4Ck3sCYBMq9Kxdk7zQSbeoKniedg/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Puissances d’un nombre', genre: 'Partie I', resume: '2⁵, (−3)², 5⁻² ou 7⁰ : calcule de tête, repère le signe et ne tombe pas dans le piège des parenthèses.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Règles de calcul', genre: 'Partie II', resume: 'Produit, quotient, puissance de puissance : compte les facteurs pour écrire une seule puissance.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Puissances de 10 et préfixes', genre: 'Partie III', resume: 'De nano à giga : passe de 10⁻⁶ à 0,000 001, convertis des micromètres et des gigaoctets.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Écriture scientifique', genre: 'Partie IV', resume: 'Écris 45 000 ou 0,000 52 en écriture scientifique, compare et calcule avec les puissances de 10.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des ouvrières', genre: 'Glisser-associer', resume: '10³, 1 000, kilo : accroche les dominos qui désignent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois galeries', genre: 'Glisser-déposer', resume: 'Négatif, entre 0 et 1, ou 1 et plus ? Range chaque graine dans la bonne galerie.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les gouttes de rosée', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la goutte qui porte la bonne réponse avant qu’elle s’évapore.' },
+              { id: 'bonds', type: 'fm-bonds', groupe: 'B', nom: 'Les bonds de la sauterelle', genre: 'Partie III', resume: '0,001, méga, 10⁵ × 10⁻⁷ : fais vite sauter la sauterelle sur la bonne puissance de 10.' },
+              { id: 'nid', type: 'fm-nid', groupe: 'B', nom: 'Le nid qui grandit', genre: 'Partie I', calculatrice: false, resume: 'La colonie triple chaque jour : quel exposant pour 81 fourmis ? Et s’il ne reste que 1/8 de la feuille ?' },
+              { id: 'chenille', type: 'fm-chenille', groupe: 'B', nom: 'La chenille aux facteurs', genre: 'Partie II', calculatrice: false, resume: 'Un anneau par facteur : donne à la chenille la bonne longueur pour écrire une seule puissance.' },
+              { id: 'virgule', type: 'fm-virgule', groupe: 'B', nom: 'La coccinelle virgule', genre: 'Partie IV', calculatrice: false, resume: 'Pose la coccinelle après le bon chiffre et règle l’exposant : voilà l’écriture scientifique !' },
+              { id: 'defile', type: 'fm-defile', groupe: 'B', nom: 'Le défilé des tailles', genre: 'Partie IV', resume: 'Du virus au Soleil : range quatre tailles en écriture scientifique, de la plus petite à la plus grande.' }
+            ]
+          }),
+          ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', {
+            calculatrice: true,
+            theme: 'vikings',
+            univers: 'Le Village viking des énigmes',
+            accroche: 'Hauteur d’un sapin, corde du mât, enclos des moutons : comprends, dessine, choisis ton outil, et tout le village t’acclamera !',
+            cours: {
+              titre: 'Chapitre 19 · Problèmes ouverts : trigonométrie, Thalès et calcul littéral',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1CnM-uRSU0jbmMFRvhEnCtoj_HoeltRsU/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La démarche', genre: 'Partie I', resume: 'Comprendre, schématiser, choisir un outil, calculer, conclure : les cinq étapes d’un problème.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le bon outil', genre: 'Partie II', resume: 'Pythagore, trigonométrie, Thalès ou équation ? Reconnais l’outil, puis calcule de tête.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les problèmes rédigés', genre: 'Partie III', resume: 'Complète des solutions entières, de la figure jusqu’à la phrase de conclusion.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des runes', genre: 'Glisser-associer', resume: 'Une figure, une longueur : accroche chaque problème à sa réponse.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les quatre boucliers', genre: 'Glisser-déposer', resume: 'Pythagore, trigonométrie, Thalès ou équation : glisse chaque problème sur le bon bouclier.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du fjord', genre: 'Jeu de tir', resume: 'Charge la catapulte et vise la bulle qui porte la bonne réponse.' },
+              { id: 'drakkar', type: 'vk-sac', groupe: 'B', nom: 'Le chargement du drakkar', genre: 'Partie I', resume: 'Embarque les données utiles, laisse les autres à quai, puis choisis le bon outil.' },
+              { id: 'saga', type: 'vk-saga', groupe: 'B', nom: 'La saga dans l’ordre', genre: 'Parties I et III', resume: 'Le conteur a mélangé sa solution : remets les cinq étapes dans l’ordre.' },
+              { id: 'loki', type: 'vk-loki', groupe: 'B', nom: 'Loki bluffe-t-il ?', genre: 'Partie I', resume: 'Un sapin de 150 m, une hauteur plus longue que l’échelle… Repère les résultats impossibles !' },
+              { id: 'sapin', type: 'vk-sapin', groupe: 'B', nom: 'Le pont de sapin', genre: 'Parties II et III', resume: 'Calcule la hauteur du sapin et plante le drapeau là où la cime va tomber.' },
+              { id: 'coffre', type: 'vk-tresor', groupe: 'B', nom: 'Le coffre du jarl', genre: 'Partie II', resume: 'Trouve l’équation qui traduit l’énigme, puis règle le cadenas sur la solution.' }
+            ]
+          }),
+          ch(20, 'Algorithmique : sujets DNB Scratch', {
+            theme: 'lutins',
+            univers: 'L’Atelier des lutins de Noël',
+            accroche: 'Pistache programme l’atelier du Père Noël avec Scratch ! Suis les variables, dessine des guirlandes, invente tes blocs et dompte le hasard, comme au brevet.',
+            cours: {
+              titre: 'Chapitre 20 · Algorithmique : sujets DNB Scratch',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1ohlYZ_JIM_udX4GnS1SIfzAaCa59NPju/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les briques de base', genre: 'Partie I', resume: 'Variables, boucles, conditions : fais le tableau de suivi et traduis un programme de calcul par une expression.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Se déplacer et dessiner', genre: 'Partie II', resume: 'Polygones, angles de rotation, escaliers : où est le lutin, et que dessine-t-il ?' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les blocs personnalisés', genre: 'Partie III', resume: 'Un nom, un paramètre, et le bloc fait tout le travail : lis et complète les frises du brevet.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Le hasard', genre: 'Partie IV', resume: 'Nombre aléatoire, simulation de dé, nombre mystère et jeu de la cible : prévois les résultats.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des lutins', genre: 'Glisser-associer', resume: 'Une suite de calculs, une expression factorisée ou développée : accroche les programmes qui donnent le même résultat.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les jouets à réparer', genre: 'Glisser-déposer', resume: 'Un programme, une erreur : compteur, angle, condition ou départ ? Porte le jouet sur le bon établi.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boules du sapin', genre: 'Jeu de tir', resume: 'Une question flash s’affiche : lance une boule de neige sur la boule qui porte la bonne réponse.' },
+              { id: 'suivi', type: 'lu-suivi', groupe: 'B', nom: 'La chaîne des jouets', genre: 'Partie I', resume: 'Remplis le tableau de suivi des variables, passage après passage, pour faire tourner la chaîne.' },
+              { id: 'colis', type: 'lu-colis', groupe: 'B', nom: 'Le tri des colis', genre: 'Jeu de rapidité', resume: 'Pair, multiple de 5, plus grand que 20 ? Suis le programme et envoie vite le colis dans le bon traîneau.' },
+              { id: 'guirlande', type: 'lu-guirlande', groupe: 'B', nom: 'La guirlande programmée', genre: 'Partie II', resume: 'Règle les nombres du programme pour que la guirlande suive exactement le modèle.' },
+              { id: 'vitrine', type: 'lu-vitrine', groupe: 'B', nom: 'La vitrine de Noël', genre: 'Partie III', resume: 'Compose un programme avec les blocs « cadeau » et « sapin » pour reproduire la vitrine.' },
+              { id: 'hotte', type: 'lu-hotte', groupe: 'B', nom: 'La hotte du hasard', genre: 'Partie IV', resume: 'Règle la condition pour fabriquer environ 300 oursons sur 1 000 jouets, puis lance la simulation.' }
+            ]
+          })
         ]
       }
     ]

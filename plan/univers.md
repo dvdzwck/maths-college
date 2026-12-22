@@ -29,6 +29,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 11 · Réciproque de Thalès | Le Grand Chantier des parallèles (chantier de construction) | `chantier` | `img/chantier/` |
 | 3e | 12 · Homothéties | Le Studio Grand Écran (studio de cinéma) | `cinema` | `img/cinema/` |
 | 3e | 13 · Algorithmique : instructions conditionnelles | La Salle d’arcade Pixel Club (arcade rétro, jeux originaux) | `arcade` | `img/arcade/` |
+| 3e | 20 · Algorithmique : sujets DNB Scratch | L’Atelier des lutins de Noël (atelier de jouets, sapin, traîneau) | `lutins` | `img/lutins/` |
 | 3e | 14 · Identités remarquables | Le Labo des identités (laboratoire de chimie) | `chimie` | `img/chimie/` |
 | 3e | 15 · Probabilités | La Jungle du hasard (jungle, explorateurs, totems) | `explorateurs` | `img/explorateurs/` |
 | 3e | 19 · Problèmes ouverts : trigonométrie, Thalès et calcul littéral | Le Village viking des énigmes (fjord, drakkars, runes) | `vikings` | `img/vikings/` |
@@ -49,7 +50,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - Le détective et l'enquête (attention, proche des agents secrets)
 - L'aéroport et les avions
 - La clinique vétérinaire
-- Le marché de Noël et les lutins
 - Les contes et les dragons (attention, proche de la magie)
 
 ## Règles techniques pour un nouvel univers

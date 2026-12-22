@@ -29,6 +29,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 11 · Réciproque de Thalès | Le Grand Chantier des parallèles (chantier de construction) | `chantier` | `img/chantier/` |
 | 3e | 12 · Homothéties | Le Studio Grand Écran (studio de cinéma) | `cinema` | `img/cinema/` |
 | 3e | 13 · Algorithmique : instructions conditionnelles | La Salle d’arcade Pixel Club (arcade rétro, jeux originaux) | `arcade` | `img/arcade/` |
+| 3e | 14 · Identités remarquables | Le Labo des identités (laboratoire de chimie) | `chimie` | `img/chimie/` |
 | 3e | 15 · Probabilités | La Jungle du hasard (jungle, explorateurs, totems) | `explorateurs` | `img/explorateurs/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).

@@ -612,6 +612,31 @@
               { id: 'mystere', type: 'hz-mystere', groupe: 'B', nom: 'Le sac mystère', genre: 'Partie IV', resume: 'Pioche 10, 100, 1 000 fois, regarde la fréquence se stabiliser et devine ce que cache le sac.' }
             ]
           }),
+          ch(14, 'Identités remarquables', {
+            theme: 'chimie',
+            univers: 'Le Labo des identités',
+            accroche: 'Trois formules à connaître, et 99² se calcule de tête ! Enfile ta blouse : dose, mélange et sépare les expressions pour développer, factoriser et résoudre.',
+            cours: {
+              titre: 'Chapitre 14 · Identités remarquables',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1HphlwBkwBDp_6NL0in_L2CKnvC5TdzSe/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les trois identités remarquables', genre: 'Partie I', resume: 'Complète les trois identités, vérifie-les avec des nombres et sur le carré découpé, évite l’erreur classique.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Développer', genre: 'Partie II', resume: 'Repère a et b, développe (x + 5)², (3x − 2)² ou (2x + 7)(2x − 7), et calcule 98² de tête.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Factoriser', genre: 'Partie III', resume: 'Transforme a² − b² en (a + b)(a − b), reconnais ce qui se factorise et retrouve les côtés d’un rectangle.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Résoudre une équation', genre: 'Partie IV', resume: 'Résous x² = 49 ou 4x² − 25 = 0 en factorisant : deux solutions, une seule ou aucune ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du labo', genre: 'Glisser-associer', resume: '(x + 3)², x² + 6x + 9, (x + 3)(x + 3) : accroche les dominos qui portent la même expression.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le classement des échantillons', genre: 'Glisser-déposer', resume: '(a + b)², (a − b)² ou (a + b)(a − b) ? Glisse chaque échantillon dans le flacon de son identité.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du bécher', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’échappe.' },
+              { id: 'etiquettes', type: 'labetiquettes', groupe: 'B', nom: 'Le contrôle des étiquettes', genre: 'Jeu de rapidité', resume: '(x + 2)² = x² + 4 ? Vérifie vite l’égalité collée sur chaque flacon : juste ou fausse ?' },
+              { id: 'dosage', type: 'labdosage', groupe: 'B', nom: 'Le dosage exact', genre: 'Partie II', resume: '(x + ?)² = x² + 10x + ? : verse les nombres manquants dans la formule, puis mélange.' },
+              { id: 'eclair', type: 'labeclair', groupe: 'B', nom: 'Le calcul éclair', genre: 'Calcul mental', resume: '99², 52 × 48, 35² − 34² : trouve la bonne décomposition et calcule de tête comme le savant.' },
+              { id: 'separateur', type: 'labseparateur', groupe: 'B', nom: 'Le séparateur', genre: 'Partie III', resume: 'Choisis a et b pour séparer 9x² − 16 en deux facteurs. Attention aux expressions qui ne se séparent pas !' },
+              { id: 'thermo', type: 'labthermo', groupe: 'B', nom: 'Le thermomètre à solutions', genre: 'Partie IV', resume: 'Place toutes les solutions de l’équation sur le thermomètre gradué, ou prouve qu’il n’y en a aucune.' }
+            ]
+          }),
+          ch(15, 'Probabilités'),
           ch(16, 'Agrandissements, réductions et sections de solides', { calculatrice: true }),
           ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
           ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),

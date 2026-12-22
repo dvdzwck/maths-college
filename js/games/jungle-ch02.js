@@ -33,7 +33,7 @@
             if (!reste) api.plus(500, () => { if (fautes > 1) finirAvecFautes(); else api.essai(true, { explique: 'Tous les œufs ont éclos.' }); });
           } else {
             fautes++; sound('bad');
-            api.dire(`${va} + ${v} = ${va + v}. Ce n’est pas 10. Avec ${va}, il faut ${10 - va}.`, 'mal');
+            api.dire(`${va} + ${v} = ${va + v}. Ce n’est pas 10. Avec ${va}, il faut ${10 - va}.`, 'encore');
             [a, o].forEach(x => x.classList.add('shake'));
             api.plus(700, () => { [a, o].forEach(x => x.classList.remove('shake', 'pris')); attente = false; });
           }

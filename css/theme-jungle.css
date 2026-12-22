@@ -56,7 +56,10 @@ body[data-theme="jungle"] main > h1 { margin-bottom: .3em; font-size: clamp(1.6r
 .jg-retour { position: relative; overflow: hidden; } .jg-retour.bien .jg-retour-txt { cursor: pointer; }
 .jg-suite { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #1f7d42; transform-origin: 0 50%; animation: jg-suite linear both; } @keyframes jg-suite { from { transform: scaleX(0); } }
 .jg-retour-txt { flex: 1 1 240px; font-size: 1.12rem; line-height: 1.5; }
-.jg-retour.bien { background: #d2f2d6; border: 3px solid #1f7d42; } .jg-retour.mal { background: #ffe6d6; border: 3px solid #c3461a; } .jg-retour.info { background: #fffdf3; border: 3px dashed var(--jg-trait); }
+.jg-retour.bien { background: #d2f2d6; border: 3px solid #1f7d42; } .jg-retour.mal { background: #ffe6d6; border: 3px solid #c3461a; } .jg-retour.encore { background: #fff0c2; border: 3px solid #a86400; }
+.jg-encore { display: block; color: #8a4b00; font-size: 1.2em; } .jg-encore::before { content: "↻ " / ""; }
+.jg-rejoue { animation: jg-rejoue .7s ease-in-out 3; } @keyframes jg-rejoue { 50% { box-shadow: 0 0 0 7px #f2a900; } }
+.jg-retour.info { background: #fffdf3; border: 3px dashed var(--jg-trait); }
 
 /* ----- Cases et pavé ----- */
 .jg-trou { min-width: 2.3em; height: 1.75em; padding: 0 .2em; border: 3px dashed var(--jg-trait); border-radius: 10px; background: #fff; color: #1b3f8f; font: inherit; font-weight: 700; line-height: 1; vertical-align: middle; margin: 2px; }

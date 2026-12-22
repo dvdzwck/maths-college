@@ -6,7 +6,7 @@
      ctx  : l'objet reçu par le jeu ({ scoreId, backHref, … }) ; avant : élément placé à gauche de l'en-tête.
      api  : { n (numéro du tour, dès 1), nb, stage, consigne(html), essai(ok, options), plus(ms, fn), vivant() }
      api.essai(ok, { indice, explique, corrige, essais }) → 'juste' | 'encore' | 'fini'
-       faux et il reste un essai : affiche « indice » ; faux au dernier essai : appelle corrige() et affiche « explique ».
+       faux et il reste un essai : affiche « indice » et invite à rejouer (cadre du jeu qui clignote) ; faux au dernier essai : appelle corrige() et affiche « explique ».
        Bonne réponse : le tour suivant arrive tout seul, une fois le message lisible, l'animation et la voix finies
        (toucher le message passe tout de suite à la suite). Correction après une erreur : bouton « Continuer ». */
 (function (MJ) {
@@ -81,7 +81,11 @@
         consigne(html) { texte.innerHTML = html; },
         plus(ms, fn) { enAttente++; minuteurs.push(setTimeout(() => { enAttente--; if (api.vivant()) fn(); }, ms)); },
         quandFini(fn) { nettoyer.push(fn); },
-        dire(html, ton = 'info') { retour.className = 'jg-retour ' + ton; retour.innerHTML = ''; retour.append(h('div', { class: 'jg-retour-txt', html })); },
+        dire(html, ton = 'info') {
+          stage.classList.remove('jg-rejoue');
+          if (ton === 'encore') { html += ' <strong class="jg-encore">Essaie encore une fois.</strong>'; void stage.offsetWidth; stage.classList.add('jg-rejoue'); }
+          retour.className = 'jg-retour ' + ton; retour.innerHTML = ''; retour.append(h('div', { class: 'jg-retour-txt', html }));
+        },
         essai(ok, { indice = '', explique = '', corrige, essais = 2, bravo } = {}) {
           if (termine) return 'fini';
           if (ok) {
@@ -92,7 +96,7 @@
             return 'juste';
           }
           rates++; sound('bad');
-          if (rates < essais) { api.dire(`<strong>Pas encore.</strong> ${indice || 'Essaie encore une fois.'}`, 'mal'); const t = retour.firstChild; retour.append(J.boutonLire(() => t) || ''); return 'encore'; }
+          if (rates < essais) { api.dire(`<strong>Pas encore.</strong> ${indice}`, 'encore'); const t = retour.firstChild; retour.append(J.boutonLire(() => t) || ''); return 'encore'; }
           if (corrige) corrige();
           conclure(`<strong>Voici la réponse.</strong> ${explique}`, 'mal', 'gris');
           return 'fini';

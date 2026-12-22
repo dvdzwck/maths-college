@@ -32,13 +32,13 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 14 · Identités remarquables | Le Labo des identités (laboratoire de chimie) | `chimie` | `img/chimie/` |
 | 3e | 15 · Probabilités | La Jungle du hasard (jungle, explorateurs, totems) | `explorateurs` | `img/explorateurs/` |
 | 3e | 19 · Problèmes ouverts : trigonométrie, Thalès et calcul littéral | Le Village viking des énigmes (fjord, drakkars, runes) | `vikings` | `img/vikings/` |
+| 3e | 16 · Agrandissements, réductions et sections de solides | Le Parc des dinosaures (préhistoire, fossiles, volcan) | `dinos` | `img/dinos/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
 
 ## Idées d'univers libres (liste non exhaustive)
 
 - La savane et le safari photo
-- Le parc des dinosaures (préhistoire)
 - Le volcan et l'île mystérieuse
 - La banquise et les pingouins (attention, proche de la station de ski)
 - La ruche et les abeilles

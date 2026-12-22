@@ -131,7 +131,7 @@
     });
     app.append(
       h('h1', {}, 'Crédits'),
-      h('p', {}, 'Les illustrations dessinées pour le site sont originales. Les autres images viennent de banques d’images libres de droits, sous licence CC0 (domaine public) : on peut les utiliser et les modifier librement, même sans citer l’auteur. Nous les citons quand même pour les remercier. Les images du CE1 et du CE2 viennent de Twemoji, sous licence Creative Commons BY 4.0 : il faut citer leur auteur. Les sons de la jungle et la voix de synthèse sont cités avec elles.'),
+      h('p', {}, 'Les illustrations dessinées pour le site sont originales. Les autres images viennent de banques d’images libres de droits, sous licence CC0 (domaine public) : on peut les utiliser et les modifier librement, même sans citer l’auteur. Nous les citons quand même pour les remercier. Les images du CE1 et du CE2 viennent de Twemoji, sous licence Creative Commons BY 4.0 : il faut citer leur auteur. Les sons, les ambiances et la voix de synthèse sont cités avec elles.'),
       ...blocs,
       h('section', { class: 'credits-bloc' },
         h('h2', {}, 'Données géographiques'),

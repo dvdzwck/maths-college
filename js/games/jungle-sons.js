@@ -1,15 +1,16 @@
-/* Sons de l'univers jungle : MJ.Sons. Aucun son ne vient d'un autre site.
+/* Sons des univers du cycle 2 : MJ.Sons. Aucun son ne vient d'un autre site.
      MJ.Sons.parler(texte)   lit un texte avec la voix enregistrée (fichiers sons/voix-*.mp3, faits par outils/voix.py)
      MJ.Sons.taire()         arrête la voix
      MJ.Sons.parle()         vrai pendant que la voix parle ou se charge
-   Les sons des jeux (bien, raté, clic…) remplacent ceux du site quand la page est dans la jungle.
-   L'ambiance (oiseaux et ruisseau) démarre au premier toucher et baisse pendant que la voix parle.
+   Les sons des jeux (bien, raté, clic…) remplacent ceux du site quand la page est dans un univers du primaire.
+   L'ambiance de l'univers (oiseaux et ruisseau, ou feu de bois et boîte à musique) démarre au premier toucher et baisse pendant que la voix parle.
    Les sons des jeux et l'ambiance sont rangés dans des fichiers .js pour marcher aussi quand on ouvre index.html
    sans serveur. La voix, trop lourde pour cela, est alors remplacée par celle de l'appareil. */
 (function (MJ) {
   const { h } = MJ.U, CLE = 'mj.ambiance', FORT = .34, BAS = .09;
   const Contexte = window.AudioContext || window.webkitAudioContext;
-  const S = { index: {}, effets: {}, boucle: null };
+  const S = { index: {}, effets: {}, boucles: {} };
+  const UNIVERS = { jungle: 'les bruits de la jungle', noel: 'l’ambiance de Noël' }; // sons/ambiance-<univers>.js
   MJ.Sons = S;
   S.peutParler = !!Contexte;
   let ctx = null, sortie = null;
@@ -18,7 +19,7 @@
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   };
-  const jungle = () => document.body.dataset.theme === 'jungle';
+  const univers = () => { const t = document.body.dataset.theme; return UNIVERS[t] ? t : ''; };
 
   /* ---------- Fichiers : chargés une seule fois, quand on en a besoin ---------- */
   const dossier = document.currentScript.src.replace(/js\/games\/[^/]*$/, 'sons/');
@@ -80,7 +81,7 @@
   /* ---------- Sons des jeux ---------- */
   const ancien = MJ.U.sound;
   MJ.U.sound = type => {
-    if (!jungle() || !Contexte) return ancien(type);
+    if (!univers() || !Contexte) return ancien(type);
     if (MJ.U.muted) return;
     const n = S.effets[type] ? type : 'pop', v = S.effets[n]; if (!v) return;
     const c = audio();
@@ -88,27 +89,29 @@
   };
 
   /* ---------- Ambiance ---------- */
-  let voulue = true, source = null, gain = null, reveil = false;
+  let voulue = true, source = null, joue = '', gain = null, reveil = false;
   try { voulue = localStorage.getItem(CLE) !== '0'; } catch { /* stockage bloqué */ }
   function volume(v) { if (gain) gain.gain.setTargetAtTime(v, ctx.currentTime, .35); }
-  const doitJouer = () => voulue && reveil && jungle() && !MJ.U.muted && !document.hidden;
+  const doitJouer = () => voulue && reveil && univers() && !MJ.U.muted && !document.hidden;
   async function ajuster() {
     if (!Contexte) return;
-    bouton.hidden = !jungle();
+    const u = univers();
+    bouton.hidden = !u;
     bouton.setAttribute('aria-pressed', voulue);
-    bouton.title = voulue ? 'Couper les bruits de la jungle' : 'Mettre les bruits de la jungle';
-    if (!doitJouer()) { if (source) { const s = source; source = null; volume(0); setTimeout(() => s.stop(), 900); } return; }
-    if (source) return;
+    if (u) bouton.title = `${voulue ? 'Couper' : 'Mettre'} ${UNIVERS[u]}`;
+    if (source && (!doitJouer() || joue !== u)) { const s = source; source = null; volume(0); gain = null; setTimeout(() => s.stop(), 900); }
+    if (!doitJouer() || source) return;
     try {
-      const c = audio(); await charger('ambiance-jungle'); const b = await depuisTexte(S.boucle.son);
-      if (!doitJouer() || source) return;
+      const c = audio(); await charger(`ambiance-${u}`); const b = await depuisTexte(S.boucles[u].son);
+      if (!doitJouer() || source || univers() !== u) return;
+      joue = u;
       gain = c.createGain(); gain.gain.value = 0; gain.connect(sortie);
       source = c.createBufferSource(); source.buffer = b; source.loop = true;
-      source.loopStart = .1; source.loopEnd = .1 + S.boucle.duree; // après la boucle, le fichier reprend son début : on n'entend pas la reprise
+      source.loopStart = .1; source.loopEnd = .1 + S.boucles[u].duree; // après la boucle, le fichier reprend son début : on n'entend pas la reprise
       source.connect(gain); source.start(0, .1); volume(FORT);
     } catch { source = null; }
   }
-  const bouton = h('button', { class: 'icon-btn jg-ambiance', type: 'button', 'aria-label': 'Bruits de la jungle', hidden: true, html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C3 10 9 4 20 4c0 11-6 17-16 16zM4 20 14 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  const bouton = h('button', { class: 'icon-btn jg-ambiance', type: 'button', 'aria-label': 'Bruits de fond', hidden: true, html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C3 10 9 4 20 4c0 11-6 17-16 16zM4 20 14 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     onclick: () => { voulue = !voulue; reveil = true; try { localStorage.setItem(CLE, voulue ? '1' : '0'); } catch { /* stockage bloqué */ } ajuster(); } });
   const son = document.getElementById('btn-son');
   if (Contexte && son) {

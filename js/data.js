@@ -635,7 +635,30 @@
           ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
           ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),
           ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', { calculatrice: true }),
-          ch(20, 'Algorithmique : sujets DNB Scratch')
+          ch(20, 'Algorithmique : sujets DNB Scratch', {
+            theme: 'lutins',
+            univers: 'L’Atelier des lutins de Noël',
+            accroche: 'Pistache programme l’atelier du Père Noël avec Scratch ! Suis les variables, dessine des guirlandes, invente tes blocs et dompte le hasard, comme au brevet.',
+            cours: {
+              titre: 'Chapitre 20 · Algorithmique : sujets DNB Scratch',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1ohlYZ_JIM_udX4GnS1SIfzAaCa59NPju/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les briques de base', genre: 'Partie I', resume: 'Variables, boucles, conditions : fais le tableau de suivi et traduis un programme de calcul par une expression.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Se déplacer et dessiner', genre: 'Partie II', resume: 'Polygones, angles de rotation, escaliers : où est le lutin, et que dessine-t-il ?' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les blocs personnalisés', genre: 'Partie III', resume: 'Un nom, un paramètre, et le bloc fait tout le travail : lis et complète les frises du brevet.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Le hasard', genre: 'Partie IV', resume: 'Nombre aléatoire, simulation de dé, nombre mystère et jeu de la cible : prévois les résultats.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des lutins', genre: 'Glisser-associer', resume: 'Une suite de calculs, une expression factorisée ou développée : accroche les programmes qui donnent le même résultat.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les jouets à réparer', genre: 'Glisser-déposer', resume: 'Un programme, une erreur : compteur, angle, condition ou départ ? Porte le jouet sur le bon établi.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les boules du sapin', genre: 'Jeu de tir', resume: 'Une question flash s’affiche : lance une boule de neige sur la boule qui porte la bonne réponse.' },
+              { id: 'suivi', type: 'lu-suivi', groupe: 'B', nom: 'La chaîne des jouets', genre: 'Partie I', resume: 'Remplis le tableau de suivi des variables, passage après passage, pour faire tourner la chaîne.' },
+              { id: 'colis', type: 'lu-colis', groupe: 'B', nom: 'Le tri des colis', genre: 'Jeu de rapidité', resume: 'Pair, multiple de 5, plus grand que 20 ? Suis le programme et envoie vite le colis dans le bon traîneau.' },
+              { id: 'guirlande', type: 'lu-guirlande', groupe: 'B', nom: 'La guirlande programmée', genre: 'Partie II', resume: 'Règle les nombres du programme pour que la guirlande suive exactement le modèle.' },
+              { id: 'vitrine', type: 'lu-vitrine', groupe: 'B', nom: 'La vitrine de Noël', genre: 'Partie III', resume: 'Compose un programme avec les blocs « cadeau » et « sapin » pour reproduire la vitrine.' },
+              { id: 'hotte', type: 'lu-hotte', groupe: 'B', nom: 'La hotte du hasard', genre: 'Partie IV', resume: 'Règle la condition pour fabriquer environ 300 oursons sur 1 000 jouets, puis lance la simulation.' }
+            ]
+          })
         ]
       }
     ]

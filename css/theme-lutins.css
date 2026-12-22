@@ -1,0 +1,165 @@
+/* Univers « L’Atelier des lutins de Noël » (3e · chapitre 20 Algorithmique : sujets DNB Scratch). Classes préfixées « lu- ». */
+body[data-theme="lutins"] {
+  --t-bg: #fdf3e6;
+  --t-bg2: #f7dcd0;
+  --t-accent: #b3202c;
+  --t-accent-ink: #fff;
+  --t-accent2: #14532d;
+  --t-card: #fffdf8;
+  --t-title: #3a1420;
+}
+body[data-theme="lutins"] .game-card,
+body[data-theme="lutins"] .stage { border: 3px solid #3a1420; }
+body[data-theme="lutins"] .btn { background: #b3202c; }
+body[data-theme="lutins"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="lutins"] .btn.ghost { background: #fffdf8; color: #3a1420; box-shadow: 0 5px 0 #3a142033; }
+body[data-theme="lutins"] .chap-hero { background: #b9763f; }
+body[data-theme="lutins"] .chap-hero .overlay { background: #123d24e0; border-radius: 0 0 24px 0; }
+body[data-theme="lutins"] .chap-hero .overlay h1 { color: #ffc94a; text-shadow: 0 3px 0 #0a2415; }
+body[data-theme="lutins"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #0a2415; }
+body[data-theme="lutins"] .carnet-livre { background: #fffdf8; border-color: #3a1420; }
+body[data-theme="lutins"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="lutins"] .carnet-tabs button:nth-child(1) { --tab: #b3202c; }
+body[data-theme="lutins"] .carnet-tabs button:nth-child(2) { --tab: #1f7a45; }
+body[data-theme="lutins"] .carnet-tabs button:nth-child(3) { --tab: #d6455f; }
+body[data-theme="lutins"] .carnet-tabs button:nth-child(4) { --tab: #2563a8; }
+body[data-theme="lutins"] .etiquette { background: #ffe08a; }
+body[data-theme="lutins"] .exo-board { background: linear-gradient(#fdf3e6, #f7dcd0); grid-template-columns: minmax(0, 1fr); }
+body[data-theme="lutins"] .hz-info { min-height: 3em; }
+
+/* Animations de la scène */
+.lu-lampe { animation: lu-lampe 1.8s ease-in-out infinite; }
+@keyframes lu-lampe { 50% { opacity: .35; } }
+.lu-saute { animation: lu-saute 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes lu-saute { 40% { transform: translateY(-10px); } 80% { transform: scale(1.03, .96); } }
+.lu-defile { animation: lu-defile 7s ease-in-out infinite alternate; }
+@keyframes lu-defile { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
+
+/* Exercices : scripts côte à côte */
+.lu-scripts { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: flex-start; }
+.lu-tab .q-trou { width: 3em; min-width: 0; margin: 0; }
+@media (max-width: 520px) { .lu-tab th, .lu-tab td { padding: 4px; } .lu-tab .q-trou { width: 2.4em; padding: 0; } }
+
+/* Dominos */
+body[data-theme="lutins"] .dom-board { background: linear-gradient(#fdf3e6, #cfe3d3 75%); }
+.lu-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.84rem, 1.8vw, 1.08rem); line-height: 1.15; color: #14532d; white-space: nowrap; }
+.lu-dom-txt { font-family: var(--font-body); font-weight: 800; font-size: clamp(.68rem, 1.4vw, .84rem); line-height: 1.15; color: #b3202c; }
+
+body[data-theme="lutins"] .dom-half .m-expr { font: inherit; color: inherit; line-height: inherit; }
+
+/* Tri : les jouets vont sur les établis */
+body[data-theme="lutins"] .tri-board { background: linear-gradient(#fdf3e6 0 62%, #d9a86f 62%); }
+body[data-theme="lutins"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="lutins"] .tri-coin { width: auto; max-width: 270px; height: auto; min-height: 76px; border-radius: 12px; background: #fff; border: 3px solid #3a1420; box-shadow: 0 5px 0 #0003; padding: 8px 10px; display: grid; place-items: center; }
+body[data-theme="lutins"] .tri-coin:hover { transform: rotate(-1deg) scale(1.02); }
+.lu-panne { display: grid; gap: 6px; justify-items: center; color: #3a1420; font-family: var(--font-body); font-size: .9rem; line-height: 1.2; text-align: center; min-width: 0; max-width: 100%; }
+.lu-panne .sb-script { font-size: .68rem; }
+.lu-etabli { display: grid; justify-items: center; transition: transform .2s; }
+.lu-etabli svg { width: 100%; max-width: 150px; height: auto; display: block; }
+.lu-etabli span { margin-top: -4px; background: #fffdf8; border: 3px solid #3a1420; border-radius: 8px; padding: 1px 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.78rem, 2vw, 1.05rem); color: #3a1420; text-align: center; line-height: 1.15; }
+body[data-theme="lutins"] .tri-chest.over .lu-etabli { transform: translateY(-6px) scale(1.04); }
+body[data-theme="lutins"] .tri-chest .count, body[data-theme="lutins"] .tri-chest .hint { color: #3a1420; }
+@media (max-width: 620px) {
+  body[data-theme="lutins"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-theme="lutins"] .tri-coin { max-width: 100%; }
+  .lu-panne .sb-script { font-size: .62rem; }
+  .lu-etabli svg { max-width: 92px; }
+}
+
+/* Bulles : les boules du sapin */
+body[data-theme="lutins"] .bul-question { background: #123d24; border-color: #ffc94a; color: #fff; line-height: 1.2; font-size: clamp(1.02rem, 2.5vw, 1.35rem); }
+body[data-theme="lutins"] .bul-question small { font-size: .85em; color: #ffe08a; }
+body[data-theme="lutins"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #ffb3b3 10%, #ff8f8f 70%, #f06a6a); border: 3px solid #3a1420; color: #2b0d16; }
+body[data-theme="lutins"] .bul-bubble:nth-child(3n) { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #ffe9a8 10%, #ffd15c 70%, #f0b52e); }
+body[data-theme="lutins"] .bul-bubble:nth-child(3n+1) { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #bdf0cb 10%, #86dda0 70%, #5cc47c); }
+body[data-theme="lutins"] .bul-ball { background: #fff; border: 3px solid #9db7dd; }
+.lu-bul { display: block; font-size: .95rem; line-height: 1.05; font-weight: 800; text-align: center; padding: 0 5px; }
+
+/* ----- Mini-jeux de l'atelier : commun ----- */
+body[data-theme="lutins"] .hz-stage { background: linear-gradient(#f9e3c8, #fdf3e6 60%, #dcbb90); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 16px 14px; }
+.lu-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px; width: 100%; align-items: start; }
+.lu-carte { background: #fffdf8; border: 3px solid #3a1420; border-radius: 16px; padding: 12px; min-width: 0; color: #3a1420; }
+.lu-centre { display: grid; gap: 12px; justify-items: center; }
+.lu-titre { display: flex; align-items: center; justify-content: center; gap: 12px; background: #14532d; color: #fff; border: 3px solid #3a1420; border-radius: 14px; padding: 6px 18px; font-weight: 800; font-size: clamp(1rem, 2.4vw, 1.2rem); line-height: 1.25; }
+.lu-titre img { height: 54px; width: auto; flex: none; }
+.lu-titre strong { color: #ffd76b; }
+.lu-dit { margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: #3a1420; min-height: 1.5em; }
+.lu-dit img { height: 64px; width: auto; }
+.lu-stage .lu-ok { background: #b4ebc4; border-color: #14733b; }
+.lu-stage .lu-ko { background: #ffc4c6; border-color: #b3202c; }
+@media (max-width: 800px) { .lu-2col { grid-template-columns: minmax(0, 1fr); } .lu-carte .sb-script { font-size: .84rem; } }
+@media (max-width: 520px) { .lu-carte { padding: 9px; } .lu-carte .ar-defile .sb-script, .lu-carte.ar-defile .sb-script { font-size: .74rem; } .lu-titre { padding: 6px 10px; } .lu-titre img { height: 42px; } }
+
+/* La chaîne des jouets */
+.lu-suivi { border-collapse: separate; border-spacing: 4px; font-family: var(--font-title); font-weight: 800; text-align: center; color: #3a1420; }
+.lu-suivi th { background: #14532d; color: #fff; border-radius: 6px; padding: 5px 8px; }
+.lu-suivi td { background: #f7e6cf; border-radius: 6px; min-width: 40px; padding: 3px; font-size: 1.15rem; }
+.lu-champ { width: 3.1em; height: 2.2em; font: inherit; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; text-align: center; border: 3px solid #3a1420; border-radius: 8px; background: #fff; color: #3a1420; padding: 0; }
+.lu-champ:disabled { opacity: 1; }
+.lu-chaine { position: relative; width: 100%; display: flex; align-items: flex-end; gap: 10px; }
+.lu-tapis { flex: 1; min-width: 0; display: flex; justify-content: space-around; align-items: flex-end; height: 104px; padding: 0 12px 25px; overflow: hidden; background: linear-gradient(#0000 78px, #3a1420 78px 81px, #5b6275 81px 100px, #3a1420 100px); border-radius: 0 0 16px 16px; }
+.lu-tapis img { height: 66px; width: auto; max-width: 19%; object-fit: contain; }
+.lu-roule img { animation: lu-roule 1.5s ease-in forwards; }
+@keyframes lu-roule { to { transform: translateX(900px); } }
+.lu-garde { height: 104px; width: auto; flex: none; }
+@media (max-width: 520px) { .lu-champ { width: 2.2em; font-size: 1rem; } .lu-suivi { border-spacing: 1px; font-size: .78rem; } .lu-suivi th { padding: 4px 3px; } .lu-suivi td { min-width: 30px; padding: 2px 1px; font-size: 1rem; } }
+
+/* La guirlande programmée */
+.lu-toile { min-width: 0; display: grid; justify-items: center; }
+.lu-toile svg { display: block; width: 100%; max-height: 430px; height: auto; }
+.lu-toile .ro-grille { stroke: #cdd8ea; stroke-width: 1; }
+.lu-toile .ro-trait { stroke: #1f7a45; stroke-linecap: round; }
+.lu-toile .lu-modele { stroke: #b3202c; stroke-dasharray: 1.5 7; stroke-width: 4; opacity: .85; }
+.lu-toile .ro-depart { fill: #e2434d; }
+.lu-brille .ro-trait-anim { animation: lu-brille .5s ease-in-out infinite alternate; }
+@keyframes lu-brille { from { stroke: #1f7a45; } to { stroke: #ffb300; } }
+.lu-prog { display: grid; gap: 10px; }
+
+/* La vitrine de Noël */
+.lu-vitrines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.lu-cadre { margin: 0; background: #8f5427; border: 3px solid #3a1420; border-radius: 12px; padding: 4px 8px 8px; }
+.lu-cadre figcaption { color: #fff; font-weight: 800; text-align: center; padding-bottom: 3px; }
+.lu-vit { display: block; width: 100%; height: auto; border: 4px solid #3a1420; border-radius: 6px; }
+.lu-stage .lu-vit.lu-ok { border-color: #35c46a; } .lu-stage .lu-vit.lu-ko { border-color: #ff5d6c; }
+.lu-fil { stroke: #b9cfee; stroke-width: 1; }
+.lu-palette { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.lu-bloc { background: none; border: 0; padding: 5px; border-radius: 10px; cursor: pointer; touch-action: manipulation; min-height: 44px; }
+.lu-bloc:hover, .lu-bloc:focus-visible { background: #ffc94a; }
+.lu-bloc:disabled { opacity: .4; cursor: default; background: none; }
+.lu-bloc .sb-script { pointer-events: none; }
+.lu-outils { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.lu-defs summary { font-weight: 800; cursor: pointer; min-height: 30px; }
+.lu-defs > div { margin-top: 8px; }
+@media (max-width: 620px) { .lu-vitrines { grid-template-columns: minmax(0, 1fr); } .lu-bloc { padding: 3px; } .lu-bloc .sb-script { font-size: .84rem; } }
+
+/* La hotte du hasard */
+.lu-large { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.lu-hotte { display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
+.lu-hotte img { height: 92px; width: auto; max-width: 110px; object-fit: contain; }
+.lu-hotte .lu-petit { height: 46px; }
+.lu-tube { position: relative; width: 58px; height: 200px; border: 4px solid #3a1420; border-radius: 12px; background: #e8eefb; margin-right: 44px; }
+.lu-plein { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(90deg, #d6333f, #b3202c); border-radius: 0 0 7px 7px; }
+.lu-but { position: absolute; left: -8px; right: -12px; border-top: 4px dashed #14532d; }
+.lu-but small { position: absolute; left: 100%; top: -14px; margin-left: 4px; font-weight: 800; font-size: .95rem; color: #14532d; white-space: nowrap; }
+.lu-nb { font-family: var(--font-title); font-size: 1.3rem; }
+@media (max-width: 520px) { .lu-carte.lu-machine .ar-defile .sb-script { font-size: .61rem; } .lu-machine .ar-trou { min-width: 2.5em; min-height: 2.4em; padding: .1em .3em; } }
+@media (max-width: 800px) { .lu-large { grid-template-columns: minmax(0, 1fr); } .lu-tube { height: 130px; } }
+
+/* Le tri des colis */
+.lu-regle { margin: 0 0 8px; font-weight: 800; }
+.lu-neuf { animation: lu-neuf .9s ease-out; }
+@keyframes lu-neuf { from { background: #ffc94a; } }
+.lu-tapis-colis { min-height: 190px; display: grid; place-items: end center; padding-bottom: 27px; background: linear-gradient(#0000 calc(100% - 28px), #3a1420 0 calc(100% - 25px), #5b6275 0 calc(100% - 4px), #3a1420 0); border-radius: 0 0 14px 14px; }
+.lu-colis { width: 150px; height: 124px; display: grid; place-items: center; background: linear-gradient(90deg, #0000 43%, #e2434d 43% 57%, #0000 57%), #d49a5c; border: 4px solid #3a1420; border-radius: 8px; animation: lu-arrive .3s ease-out; }
+.lu-colis span { background: #fff; border: 3px solid #3a1420; border-radius: 10px; padding: 0 16px; font-family: var(--font-title); font-weight: 800; font-size: 2.7rem; line-height: 1.25; color: #3a1420; }
+@keyframes lu-arrive { from { transform: translateX(-70px); opacity: 0; } }
+.lu-stage .lu-colis.lu-ko { animation: shake .35s; background: #ffc4c6; }
+.lu-part { transform: translateY(60px) scale(.5); opacity: 0; transition: transform .35s ease-in, opacity .35s; }
+.lu-quais { display: flex; gap: 12px; justify-content: center; width: 100%; }
+.lu-quai { flex: 1 1 0; max-width: 240px; min-width: 0; min-height: 104px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 8px 4px; background: var(--quai); color: #fff; border: 4px solid #3a1420; border-radius: 18px; box-shadow: 0 6px 0 #3a142055; font-family: var(--font-title); font-size: 1.25rem; cursor: pointer; touch-action: manipulation; }
+.lu-quai img { height: 58px; width: auto; max-width: 90%; object-fit: contain; }
+.lu-quai:disabled { cursor: default; }
+.lu-stage .lu-quai.lu-ok { background: var(--quai); border-color: #ffc94a; box-shadow: 0 0 0 5px #ffc94a; }
+.lu-stage .lu-quai.lu-ko { background: #ffc4c6; color: #3a1420; }
+@media (max-width: 800px) { .lu-tapis-colis { min-height: 140px; } .lu-colis { width: 116px; height: 96px; } .lu-colis span { font-size: 2rem; padding: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .lu-lampe, .lu-saute, .lu-defile, .lu-roule img, .lu-brille .ro-trait-anim, .lu-neuf, .lu-colis { animation: none; } }

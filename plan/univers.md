@@ -34,6 +34,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 19 · Problèmes ouverts : trigonométrie, Thalès et calcul littéral | Le Village viking des énigmes (fjord, drakkars, runes) | `vikings` | `img/vikings/` |
 | 3e | 16 · Agrandissements, réductions et sections de solides | Le Parc des dinosaures (préhistoire, fossiles, volcan) | `dinos` | `img/dinos/` |
 | 3e | 17 · Grandeurs composées : vitesses et débits | Les Super-Héros de Turboville (super-héros originaux) | `heros` | `img/heros/` |
+| 3e | 18 · Puissances et écriture scientifique | La Fourmilière des puissances (fourmilière, monde des insectes) | `insectes` | `img/insectes/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
 
@@ -43,7 +44,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - Le volcan et l'île mystérieuse
 - La banquise et les pingouins (attention, proche de la station de ski)
 - La ruche et les abeilles
-- La fourmilière et le monde des insectes
 - Le jardin japonais et les carpes koï
 - Le musée et l'archéologue
 - Le détective et l'enquête (attention, proche des agents secrets)

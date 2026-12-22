@@ -680,7 +680,31 @@
               { id: 'centrale', type: 'sh-centrale', groupe: 'B', nom: 'La centrale de Volt', genre: 'Partie I', resume: 'Puissance × durée = énergie : règle la durée des machines pour vider la batterie sans gaspiller.' }
             ]
           }),
-          ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),
+          ch(18, 'Puissances et écriture scientifique', {
+            calculatrice: true,   // cachée dans les jeux où elle donnerait la réponse
+            theme: 'insectes',
+            univers: 'La Fourmilière des puissances',
+            accroche: 'Une fourmi, puis 3, puis 9, puis 27… Du virus à la galaxie, les insectes t’apprennent à dompter les très grands et les très petits nombres !',
+            cours: {
+              titre: 'Chapitre 18 · Puissances et écriture scientifique',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1ezTp4Ck3sCYBMq9Kxdk7zQSbeoKniedg/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Puissances d’un nombre', genre: 'Partie I', resume: '2⁵, (−3)², 5⁻² ou 7⁰ : calcule de tête, repère le signe et ne tombe pas dans le piège des parenthèses.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Règles de calcul', genre: 'Partie II', resume: 'Produit, quotient, puissance de puissance : compte les facteurs pour écrire une seule puissance.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Puissances de 10 et préfixes', genre: 'Partie III', resume: 'De nano à giga : passe de 10⁻⁶ à 0,000 001, convertis des micromètres et des gigaoctets.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Écriture scientifique', genre: 'Partie IV', resume: 'Écris 45 000 ou 0,000 52 en écriture scientifique, compare et calcule avec les puissances de 10.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des ouvrières', genre: 'Glisser-associer', resume: '10³, 1 000, kilo : accroche les dominos qui désignent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois galeries', genre: 'Glisser-déposer', resume: 'Négatif, entre 0 et 1, ou 1 et plus ? Range chaque graine dans la bonne galerie.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les gouttes de rosée', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la goutte qui porte la bonne réponse avant qu’elle s’évapore.' },
+              { id: 'bonds', type: 'fm-bonds', groupe: 'B', nom: 'Les bonds de la sauterelle', genre: 'Partie III', resume: '0,001, méga, 10⁵ × 10⁻⁷ : fais vite sauter la sauterelle sur la bonne puissance de 10.' },
+              { id: 'nid', type: 'fm-nid', groupe: 'B', nom: 'Le nid qui grandit', genre: 'Partie I', calculatrice: false, resume: 'La colonie triple chaque jour : quel exposant pour 81 fourmis ? Et s’il ne reste que 1/8 de la feuille ?' },
+              { id: 'chenille', type: 'fm-chenille', groupe: 'B', nom: 'La chenille aux facteurs', genre: 'Partie II', calculatrice: false, resume: 'Un anneau par facteur : donne à la chenille la bonne longueur pour écrire une seule puissance.' },
+              { id: 'virgule', type: 'fm-virgule', groupe: 'B', nom: 'La coccinelle virgule', genre: 'Partie IV', calculatrice: false, resume: 'Pose la coccinelle après le bon chiffre et règle l’exposant : voilà l’écriture scientifique !' },
+              { id: 'defile', type: 'fm-defile', groupe: 'B', nom: 'Le défilé des tailles', genre: 'Partie IV', resume: 'Du virus au Soleil : range quatre tailles en écriture scientifique, de la plus petite à la plus grande.' }
+            ]
+          }),
           ch(19, 'Problèmes ouverts : trigonométrie, Thalès et calcul littéral', {
             calculatrice: true,
             theme: 'vikings',

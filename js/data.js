@@ -184,7 +184,31 @@
           }),
           ch(9, 'Utiliser les angles'),
           ch(10, 'Calculer avec des fractions'),
-          ch(11, 'Étudier des situations de proportionnalité'),
+          ch(11, 'Étudier des situations de proportionnalité', {
+            theme: 'grandprix',
+            univers: 'Le Grand Prix des proportions',
+            accroche: 'Deux fois plus de tours, deux fois plus de carburant : fais le plein et file vers la victoire !',
+            cours: {
+              titre: 'Chapitre 11 · Étudier des situations de proportionnalité',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1SF-ew-fMVkoxVvZ7CBfi20vMGup0mhze/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Reconnaître la proportionnalité', genre: 'Partie I', resume: 'Définition, coefficient, quotients égaux ou pas : ce tableau est-il proportionnel ?' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Quatrième proportionnelle', genre: 'Partie II', resume: 'Multiplier une colonne, en additionner deux ou passer par l’unité pour trouver la valeur manquante.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Pourcentages', genre: 'Partie III', resume: '50 %, 25 %, 10 % de tête, les soldes et les spectateurs des tribunes.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Échelles', genre: 'Partie IV', resume: 'Du plan à la réalité et retour, en mètres ou en kilomètres. Et si on cherchait l’échelle ?' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Graphiques', genre: 'Partie V', resume: 'Des points alignés avec l’origine : reconnaître la proportionnalité et lire sur la droite.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du paddock', genre: 'Glisser-associer', resume: '50 % de 24, une valeur manquante, une distance à l’échelle : accroche les dominos qui valent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le contrôle technique', genre: 'Glisser-déposer', resume: 'Situations, tableaux, graphiques : glisse chaque fiche dans le garage « proportionnel » ou « pas proportionnel ».' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'La station de lavage', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le jet la bulle de savon qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'stand', type: 'gp-stand', groupe: 'B', nom: 'L’arrêt au stand', genre: 'Partie II', resume: 'Combien de litres pour finir la course ? Verse exactement le carburant qu’il faut, ni plus ni moins.' },
+              { id: 'turbo', type: 'gp-turbo', groupe: 'B', nom: 'Le turbo des pourcentages', genre: 'Partie III', resume: 'Chaque pourcentage bien calculé donne un coup de turbo : bats la voiture bleue en 60 secondes !' },
+              { id: 'boutique', type: 'gp-boutique', groupe: 'B', nom: 'La boutique du circuit', genre: 'Partie III', resume: 'C’est les soldes ! Règle l’étiquette sur le nouveau prix, ou retrouve le pourcentage de réduction.' },
+              { id: 'plan', type: 'gp-plan', groupe: 'B', nom: 'Le plan du circuit', genre: 'Partie IV', resume: 'Mesure la ligne droite à la règle et utilise l’échelle : quelle est sa vraie longueur ?' },
+              { id: 'telemetrie', type: 'gp-telemetrie', groupe: 'B', nom: 'La télémétrie', genre: 'Partie V', resume: 'Place le bon point sur l’écran : s’il est aligné avec l’origine, la droite se trace.' }
+            ]
+          }),
           ch(12, 'Utiliser la divisibilité et les nombres premiers'),
           ch(13, 'Découvrir les nombres décimaux relatifs'),
           ch(14, "Représenter l'espace"),

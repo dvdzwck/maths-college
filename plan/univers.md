@@ -13,6 +13,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
 | 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
 | 5e | 8 · Calculer des longueurs et des aires | La Ferme des arpenteurs | `ferme` | `img/ferme/` |
+| 5e | 10 · Calculer avec des fractions | Le Grand Orchestre des fractions (salle de concert) | `orchestre` | `img/orchestre/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |
@@ -45,7 +46,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre : mer de surface et bateau
 - L'aéroport et les avions
 - Le grand prix automobile
 - Le studio de cinéma
-- L'orchestre et la musique
 - La salle d'arcade rétro (jeux originaux, sans reprendre de vrais jeux vidéo)
 - Le laboratoire de chimie
 - La clinique vétérinaire

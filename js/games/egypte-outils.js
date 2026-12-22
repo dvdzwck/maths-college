@@ -68,7 +68,7 @@
         const best = MJ.Store.record(o.scoreId, score);
         const [s2, s3] = o.seuils || [4, 8], [u1, u2] = o.unite || ['réponse juste', 'réponses justes'];
         endScreen({
-          title: P ? (o.titreFin || 'Série terminée !') : vies <= 0 ? 'Plus de vies !' : 'Fin de l’expédition !',
+          title: P ? (o.titreFin || 'Série terminée !') : vies <= 0 ? 'Plus de vies !' : (o.titreFin || 'Fin de l’expédition !'),
           message: `<strong>${justes}</strong> ${justes > 1 ? u2 : u1}, ${fautes} erreur${fautes > 1 ? 's' : ''}${P ? `, en ${P.duree()}` : ''}.`,
           score, best, stars: P ? MJ.U.etoilesSerie(justes, justes + fautes) : justes >= s3 && fautes <= 1 ? 3 : justes >= s2 ? 2 : 1, onReplay: start, backHref: o.backHref
         });

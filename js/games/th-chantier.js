@@ -13,13 +13,13 @@
     const EPREUVES = [
       () => { // la charpente : longueur de la poutre MN
         const c = cas({ k: pick([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [1, 3]]) }), L = c.L;
-        return { html: fig({ type: 'emb', n: AMNBC, k: c.k, rot: 0, sym: false, g1: -.8, g2: .8, cotes: { SM: m(L.SM), SB: m(L.SB), BC: m(L.BC), MN: '?' }, fs: 19 }),
+        return { html: fig({ type: 'emb', n: AMNBC, k: c.k, rot: 0, sym: false, g1: -.8, g2: .8, cotation: true, cotes: { SM: m(L.SM), SB: m(L.SB), BC: m(L.BC), MN: '?' }, fs: 19 }),
           q: 'Longueur de la poutre [MN] ?', txt: 'Les chevrons partent du faîte A. La poutre [MN] et le plancher [BC] sont horizontaux.',
           bon: L.MN, faux: [L.BC / c.k, L.BC - (L.SB - L.SM), L.BC / 2], why: `(MN) // (BC) : AM/AB = MN/BC, donc MN = ${fmt(L.SM)} × ${fmt(L.BC)} ÷ ${fmt(L.SB)} = ${m(L.MN)}.` };
       },
       () => { // la charpente : longueur du chevron AC
         const c = cas({ k: pick([[1, 2], [2, 3], [3, 4], [1, 3]]) }), L = c.L;
-        return { html: fig({ type: 'emb', n: AMNBC, k: c.k, rot: 0, sym: false, g1: -.8, g2: .8, cotes: { SM: m(L.SM), SB: m(L.SB), SN: m(L.SN), SC: '?' }, fs: 19 }),
+        return { html: fig({ type: 'emb', n: AMNBC, k: c.k, rot: 0, sym: false, g1: -.8, g2: .8, cotation: true, cotes: { SM: m(L.SM), SB: m(L.SB), SN: m(L.SN), SC: '?' }, fs: 19 }),
           q: 'Longueur du chevron [AC] ?', txt: 'La poutre [MN] et le plancher [BC] sont horizontaux, donc parallèles.',
           bon: L.SC, faux: [L.SN * c.k, L.SN + L.SB - L.SM, L.SC + L.SN], why: `AM/AB = AN/AC : AC = ${fmt(L.SN)} × ${fmt(L.SB)} ÷ ${fmt(L.SM)} = ${m(L.SC)}.` };
       },

@@ -423,6 +423,9 @@
     const estLettre = ch => /[A-Za-zÀ-ÿ’'_]/.test(ch || '');
     function aEnvelopper(t, i) {
       const ch = t[i];
+      /* Le produit ab (ou ba) : deux lettres collées, et rien d'autre autour */
+      const d0 = estLettre(t[i - 1]) ? i - 1 : i;
+      if (/^(ab|ba)$/.test(t.slice(d0, d0 + 2)) && !estLettre(t[d0 - 1]) && !estLettre(t[d0 + 2])) return true;
       if (estLettre(t[i - 1]) || estLettre(t[i + 1])) return false;
       if (PUR.test(t.trim()) && /[\d+\-−×÷=]/.test(t)) return true;
       if (ch === 'x' || t.trim().length === 1) return true;
@@ -455,11 +458,11 @@
     }
     function parcourir(racine) {
       if (!MJ.Lit.themesItalique.includes(document.body.dataset.theme)) return;
-      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.m-expr,svg,input,textarea')) traiter(racine); return; }
-      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,.m-expr,svg')) return;
+      if (racine.nodeType === 3) { const p = racine.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.ro-var,.m-expr,svg,input,textarea')) traiter(racine); return; }
+      if (racine.nodeType !== 1 || SAUT.test(racine.nodeName) || racine.closest('.m-var,.ro-var,.m-expr,svg')) return;
       const w = document.createTreeWalker(racine, 4, null); const liste = [];
       while (w.nextNode()) liste.push(w.currentNode);
-      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.m-expr,svg,input,textarea')) traiter(n); });
+      liste.forEach(n => { const p = n.parentNode; if (p && !SAUT.test(p.nodeName) && !p.closest('.m-var,.ro-var,.m-expr,svg,input,textarea')) traiter(n); });
     }
     let enCours = false;
     function demarrer() {

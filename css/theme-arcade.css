@@ -1,0 +1,151 @@
+/* Univers « La Salle d’arcade Pixel Club » (3e · chapitre 13 Algorithmique : instructions conditionnelles) */
+body[data-theme="arcade"] {
+  --t-bg: #f3ecff;
+  --t-bg2: #ffe6f3;
+  --t-accent: #7b3ff2;
+  --t-accent-ink: #fff;
+  --t-accent2: #e0218a;
+  --t-card: #fffcff;
+  --t-title: #2a1657;
+}
+body[data-theme="arcade"] .game-card,
+body[data-theme="arcade"] .stage { border: 3px solid #2a1657; }
+body[data-theme="arcade"] .btn { background: #7b3ff2; }
+body[data-theme="arcade"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="arcade"] .btn.ghost { background: #fffcff; color: #2a1657; box-shadow: 0 5px 0 #2a165733; }
+body[data-theme="arcade"] .chap-hero { background: #1b0f3d; }
+body[data-theme="arcade"] .chap-hero .overlay { background: #1b0f3dcc; border-radius: 0 0 24px 0; }
+body[data-theme="arcade"] .chap-hero .overlay h1 { color: #ffd23f; text-shadow: 0 3px 0 #000; }
+body[data-theme="arcade"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #000; }
+body[data-theme="arcade"] .carnet-livre { background: #fffcff; border-color: #2a1657; }
+body[data-theme="arcade"] .carnet-tabs button[aria-selected="true"] { background: #fffcff; }
+body[data-theme="arcade"] .carnet-tabs button:nth-child(1) { --tab: #3f9142; }
+body[data-theme="arcade"] .carnet-tabs button:nth-child(2) { --tab: #e69500; }
+body[data-theme="arcade"] .carnet-tabs button:nth-child(3) { --tab: #2e8eb8; }
+body[data-theme="arcade"] .etiquette { background: #ffe58a; }
+body[data-theme="arcade"] .exo-board { background: linear-gradient(#f3ecff, #ffe6f3); grid-template-columns: minmax(0, 1fr); }
+.ar-nb { white-space: nowrap; }
+@media (max-width: 520px) { .ar-nb { white-space: normal; } }
+
+/* Animations de la scène */
+.ar-clignote { animation: ar-clignote 3s steps(1) infinite; }
+@keyframes ar-clignote { 46%, 52% { opacity: .35; } 49%, 55% { opacity: 1; } }
+.ar-saute { animation: ar-saute 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ar-saute { 40% { transform: translateY(-14px) scale(.97, 1.04); } 80% { transform: scale(1.04, .95); } }
+.ar-pince-scene { animation: ar-va 5s ease-in-out infinite alternate; }
+@keyframes ar-va { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
+@media (prefers-reduced-motion: reduce) { .ar-clignote, .ar-saute, .ar-pince-scene { animation: none; } }
+
+/* Blocs : conditions seules, longues lignes qui défilent dans leur cadre, grandes cases de texte */
+.ar-cond { display: inline-flex; align-items: center; font-weight: 800; font-size: .95rem; vertical-align: middle; margin: 3px 0; max-width: 100%; }
+.ar-defile { overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+.carnet-livre .ar-defile .sb-script { font-size: .8rem; }
+@media (max-width: 520px) {
+  .ar-defile .sb-script, .carnet-livre .ar-defile .sb-script { font-size: .72rem; }
+  .ar-dom-hex .sb-h:has(.sb-oop) { font-size: .52rem; padding: .3em .5em; }
+}
+.ar-large .sb .q-trou { width: 5em; }
+body[data-theme="arcade"] .q-corps .ar-cond .q-trou { width: 3em; min-width: 0; padding: .1em .2em; border: 2px solid #2a1657; border-radius: 1em; font: inherit; text-align: center; }
+
+/* Dominos */
+body[data-theme="arcade"] .dom-board { background: linear-gradient(#f3ecff, #d9c8ff 70%); }
+body[data-theme="arcade"] .dom-half { color: #2a1657; }
+.ar-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.9rem, 2vw, 1.15rem); line-height: 1.05; color: #6a2fe0; white-space: nowrap; }
+.ar-dom-txt { font-size: clamp(.72rem, 1.5vw, .92rem); line-height: 1.12; color: #b8156c; font-weight: 800; }
+.ar-dom-hex { display: grid; justify-items: center; gap: 1px; font-family: var(--font-body); font-weight: 800; font-size: clamp(.6rem, 1.2vw, .74rem); line-height: 1.1; color: #2a1657; }
+.ar-dom-hex .sb-h { padding: .16em .8em; gap: .2em; flex-wrap: wrap; max-width: 100%; }
+.ar-dom-hex .sb-h:has(.sb-oop) { padding: .3em .7em; row-gap: 1px; }
+.ar-dom-hex .sb-oop { padding: .05em .4em; gap: .2em; }
+.ar-dom-hex .sb-o { min-width: 1.3em; padding: 0 .3em; }
+.ar-droite { width: 100%; height: auto; display: block; }
+
+/* Tri : les règles vont dans les bornes */
+body[data-theme="arcade"] .tri-board { background: linear-gradient(#e7dbff 0 55%, #cdb6ff 55%); }
+body[data-theme="arcade"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="arcade"] .tri-coin { width: 210px; height: auto; min-height: 76px; border-radius: 12px; background: #fff; border: 3px solid #2a1657; box-shadow: 0 5px 0 #0003; padding: 8px 10px; display: grid; place-items: center; }
+body[data-theme="arcade"] .tri-coin:hover { transform: rotate(-1deg) scale(1.03); }
+.ar-carte-tri { font-family: var(--font-body); font-weight: 700; font-size: .88rem; line-height: 1.25; color: #2a1657; text-align: center; }
+.ar-borne { position: relative; width: 100%; max-width: 170px; margin: 0 auto; transition: transform .2s; }
+.ar-borne svg { width: 100%; height: auto; display: block; }
+.ar-panneau { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); background: #fff; border: 3px solid #2a1657; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 1.7vw, 1.05rem); color: #2a1657; white-space: nowrap; }
+body[data-theme="arcade"] .tri-chest.over .ar-borne { transform: translateY(-6px) scale(1.04); }
+body[data-theme="arcade"] .tri-chest .count, body[data-theme="arcade"] .tri-chest .hint { color: #2a1657; }
+@media (max-width: 520px) { body[data-theme="arcade"] .tri-coin { width: 100%; min-height: 0; } }
+
+/* Bulles : les capsules */
+body[data-theme="arcade"] .bul-question { background: #fffcff; border-color: #ff4fa3; color: #2a1657; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.4rem); }
+body[data-theme="arcade"] .bul-question small { font-size: .8em; color: #6a2fe0; }
+body[data-theme="arcade"] .bul-bubble { background: linear-gradient(#fff 0 62%, #ff8cc4 62%); border: 3px solid #2a1657; color: #2a1657; }
+body[data-theme="arcade"] .bul-bubble:nth-child(odd) { background: linear-gradient(#fff 0 62%, #6fe6de 62%); }
+body[data-theme="arcade"] .bul-ball { background: #ff4fa3; border: 3px solid #fff; }
+.ar-bul { font-size: .95rem; line-height: 1.05; font-weight: 800; text-align: center; display: block; padding: 0 5px; }
+
+/* ----- Mini-jeux : commun ----- */
+.ar-stage { background: linear-gradient(#2a1657, #4b2596 75%, #5b2fb3); padding: 16px; display: grid; gap: 16px; min-height: 440px; align-content: start; }
+.ar-stage > .row, .ar-carte > .row { display: flex; justify-content: center; }
+.ar-t { font-family: var(--font-title), 'Baloo 2', sans-serif; font-weight: 800; pointer-events: none; }
+.ar-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 16px; align-items: start; }
+.ar-carte, .ar-panneau-cond { background: #fffcff; border: 3px solid #ff4fa3; border-radius: 16px; padding: 12px; display: grid; gap: 10px; min-width: 0; justify-items: start; align-content: start; }
+.ar-carte > .row { width: 100%; }
+.ar-etiq { margin: 0; font-weight: 800; color: #2a1657; font-size: .95rem; }
+@media (max-width: 800px) { .ar-2col { grid-template-columns: 1fr; } .ar-stage { padding: 10px; } .ar-carte .sb-script { font-size: .82rem; } }
+.ar-case { display: inline-flex; }
+.ar-trou { min-width: 2.7em; min-height: 2.2em; padding: .1em .55em; border-radius: 1em; border: 3px solid #2a1657; background: #ffd23f; color: #2a1657; font-weight: 800; font-size: 1.05em; line-height: 1.1; display: inline-flex; align-items: center; justify-content: center; gap: .3em; touch-action: manipulation; }
+.ar-trou:not(.ar-plein) { animation: ar-appel 1.2s ease-in-out infinite alternate; }
+@keyframes ar-appel { to { background: #fff0b3; } }
+.ar-trou:disabled { cursor: default; }
+.ar-trou .sb-coul { border-color: #2a1657; }
+.ar-corrige { background: #9df0b8; }
+@media (prefers-reduced-motion: reduce) { .ar-trou { animation: none !important; } }
+
+/* Buzzer */
+.ar-ecran { background: #1b0f3d; border: 6px solid #ff4fa3; border-radius: 22px; min-height: 210px; display: grid; gap: 16px; align-content: center; justify-items: center; padding: 16px 8px; transition: border-color .15s; }
+.ar-ecran.ar-ok { border-color: #2fd66f; }
+.ar-ecran.ar-ko { border-color: #ff3b57; animation: shake .35s; }
+.ar-vars { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.ar-var { background: #ff8c1a; color: #2a1657; border-radius: 14px; padding: 2px 18px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 4vw, 2rem); }
+.ar-buz-cond { font-weight: 800; font-size: clamp(.86rem, 3vw, 1.5rem); max-width: 100%; }
+.ar-pupitre { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; background: #efe6ff; border: 4px solid #2a1657; border-radius: 20px; padding: 16px; }
+.ar-pupitre img { width: clamp(70px, 14vw, 130px); height: auto; }
+.ar-buzzer { min-height: 92px; border-radius: 50px; border: 4px solid #2a1657; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.3rem, 4vw, 2.1rem); color: #1b0f3d; touch-action: manipulation; }
+.ar-b-vrai { background: #2fd66f; box-shadow: 0 10px 0 #0b7d3b; }
+.ar-b-faux { background: #ff7d95; box-shadow: 0 10px 0 #96153c; }
+.ar-buzzer.ar-appui, .ar-buzzer:active { transform: translateY(8px); box-shadow: 0 2px 0 #2a1657; }
+@media (max-width: 480px) { .ar-pupitre { grid-template-columns: 1fr 1fr; } .ar-pupitre img { display: none; } }
+
+/* Portique */
+.ar-regle { margin: 0; font-size: 1.15rem; font-weight: 700; color: #2a1657; }
+.ar-panneau-cond { justify-items: center; text-align: center; }
+.ar-grand { font-size: clamp(.86rem, 2.2vw, 1.2rem); gap: .5em; }
+.ar-grand .sb-h { flex: none; }
+.ar-si { color: #2a1657; flex: none; }
+.ar-file { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
+.ar-visiteur { position: relative; display: grid; justify-items: center; gap: 2px; padding: 20px 6px 6px; border: 8px solid #8f7cc4; border-bottom-width: 3px; border-radius: 20px 20px 6px 6px; background: #efe6ff; color: #2a1657; }
+.ar-visiteur img { height: 74px; width: 84px; object-fit: contain; }
+.ar-visiteur small { font-weight: 800; }
+.ar-lampe { position: absolute; top: -13px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #cfc3ee; border: 3px solid #2a1657; }
+.ar-visiteur.ar-vert { border-color: #2fd66f; } .ar-visiteur.ar-vert .ar-lampe { background: #2fd66f; }
+.ar-visiteur.ar-rouge { border-color: #ff5c7a; } .ar-visiteur.ar-rouge .ar-lampe { background: #ff5c7a; }
+.ar-visiteur.ar-erreur { background: #ffd9df; animation: shake .35s; }
+
+/* Flipper */
+.ar-flip-machine, .ar-pin-vue, .ar-lab-vue { min-width: 0; }
+.ar-flip-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.ar-rail { fill: none; stroke: #1fd1c7; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; opacity: .75; }
+.ar-bumper.ar-vert path { fill: #1fa854; } .ar-bumper.ar-rouge path { fill: #d6284b; }
+.ar-sortie, .ar-peluche { cursor: pointer; outline: none; }
+.ar-sortie:hover rect, .ar-sortie:focus-visible rect { stroke: #ffd23f; stroke-width: 5; }
+.ar-joue .ar-sortie, .ar-joue .ar-peluche { cursor: default; }
+.ar-sortie.ar-choisi rect { stroke: #ffd23f; stroke-width: 6; }
+.ar-sortie.ar-gagne rect { fill: #1fa854; }
+
+/* Pince */
+.ar-pin-vue svg, .ar-lab-vue svg { display: block; width: 100%; height: auto; }
+.ar-zone { fill: transparent; stroke: transparent; stroke-width: 4; }
+.ar-peluche:hover .ar-zone, .ar-peluche:focus-visible .ar-zone { fill: #ffffffaa; stroke: #7b3ff2; }
+.ar-joue .ar-peluche .ar-zone { fill: transparent; stroke: transparent; }
+.ar-joue .ar-peluche.ar-choisi .ar-zone { stroke: #e0218a; stroke-dasharray: 8 6; }
+.ar-journal { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+.ar-test { border-radius: 99px; padding: 2px 10px; font-weight: 800; font-size: .86rem; color: #2a1657; }
+.ar-test.ar-vert { background: #9df0b8; } .ar-test.ar-rouge { background: #ffd0d8; }
+body[data-theme="arcade"] .m-expr { font: inherit; color: inherit; line-height: inherit; }

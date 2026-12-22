@@ -1,0 +1,153 @@
+/* Univers « La Jungle du hasard » (3e · chapitre 15 Probabilités). Classes préfixées « hz- ». */
+body[data-theme="explorateurs"] {
+  --t-bg: #eaf5dc;
+  --t-bg2: #c8e4b0;
+  --t-accent: #b5422b;
+  --t-accent-ink: #fff;
+  --t-accent2: #1f6b3a;
+  --t-card: #fffdf3;
+  --t-title: #2c3a1e;
+}
+body[data-theme="explorateurs"] .game-card,
+body[data-theme="explorateurs"] .stage { border: 3px solid #2c3a1e; }
+body[data-theme="explorateurs"] .btn { background: #b5422b; }
+body[data-theme="explorateurs"] .btn.ghost { background: #fffdf3; color: #2c3a1e; box-shadow: 0 5px 0 #2c3a1e33; }
+body[data-theme="explorateurs"] .chap-hero { background: #bfe8c8; }
+body[data-theme="explorateurs"] .chap-hero .overlay { background: #22391fd9; border-radius: 0 0 24px 0; }
+body[data-theme="explorateurs"] .chap-hero .overlay h1 { color: #ffd24a; text-shadow: 0 3px 0 #16240f; }
+body[data-theme="explorateurs"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #16240f; }
+body[data-theme="explorateurs"] .carnet-livre { background: #fffdf3; border-color: #2c3a1e; }
+body[data-theme="explorateurs"] .carnet-tabs button[aria-selected="true"] { background: #fffdf3; }
+body[data-theme="explorateurs"] .carnet-tabs button:nth-child(1) { --tab: #b5422b; }
+body[data-theme="explorateurs"] .carnet-tabs button:nth-child(2) { --tab: #1f6b3a; }
+body[data-theme="explorateurs"] .carnet-tabs button:nth-child(3) { --tab: #a0620c; }
+body[data-theme="explorateurs"] .carnet-tabs button:nth-child(4) { --tab: #2f6fa8; }
+body[data-theme="explorateurs"] .etiquette { background: #ffd24a; }
+body[data-theme="explorateurs"] .exo-board { background: linear-gradient(#eaf5dc, #b9dba0); }
+.hz-barre { display: inline-block; border-top: 2px solid currentColor; line-height: 1; margin-top: 3px; }
+
+/* Animations de la scène */
+.hz-penche { animation: hz-penche 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.hz-b2 { transform-origin: 50% 0; animation-delay: -1.5s; }
+@keyframes hz-penche { 50% { transform: rotate(-4deg); } }
+.hz-vole { animation: hz-vole 9s ease-in-out infinite alternate; }
+@keyframes hz-vole { 50% { transform: translate(-40px, 14px); } to { transform: translate(50px, -8px); } }
+
+/* Figures : sacs, roues, tableaux à double entrée */
+.hz-sac { display: block; width: 100%; max-width: 220px; height: auto; }
+.hz-roue { display: block; width: 100%; max-width: 200px; height: auto; }
+.hz-duo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 24px; }
+.hz-duo > svg { flex: 0 1 190px; width: 190px; }
+.hz-duo > div:last-child { flex: 1 1 280px; min-width: 0; }
+.hz-duo > .hz-tab-wrap { flex: 0 1 auto; }
+.hz-enonce { margin: 0 0 8px; font-size: .82em; line-height: 1.5; }
+.hz-tab-wrap { max-width: 100%; overflow-x: auto; }
+.hz-tab { border-collapse: separate; border-spacing: 3px; margin: 4px auto; font-family: var(--font-title); font-weight: 800; font-size: 1.05rem; line-height: 1.2; color: #2c3a1e; text-align: center; }
+.hz-tab th { background: #1f6b3a; color: #fff; border-radius: 6px; padding: 5px 8px; white-space: nowrap; }
+.hz-tab td { background: #e2dfcb; border: 2px solid #2c3a1e; border-radius: 6px; padding: 5px 9px; white-space: nowrap; }
+.hz-tab td.hz-fav { background: #ffd24a; }
+.hz-tab td.hz-barree { background: repeating-linear-gradient(45deg, #b9b69c 0 6px, #a4a187 6px 12px); color: #2c3a1e; }
+.hz-tab .q-trou { width: 2.6em; min-width: 0; padding: 0 2px; margin: 0; }
+.hz-tab.hz-grand { font-size: .95rem; border-spacing: 2px; }
+.hz-tab.hz-grand td, .hz-tab.hz-grand th { padding: 3px 7px; }
+
+/* Dominos */
+body[data-theme="explorateurs"] .dom-board { background: linear-gradient(#eaf5dc, #a9d290); }
+.hz-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 1.7vw, 1.05rem); line-height: 1.15; color: #b5422b; text-align: center; }
+.hz-dom-sac { display: grid; justify-items: center; line-height: 1; }
+.hz-dom-sac .hz-sac { width: 58px; }
+.hz-dom-sac small { font-weight: 800; font-size: .66rem; color: #2c3a1e; }
+
+/* Tri : les tablettes vont devant les totems */
+body[data-theme="explorateurs"] .tri-board { background: linear-gradient(#eaf5dc 0 60%, #7fb868 60%); }
+body[data-theme="explorateurs"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="explorateurs"] .tri-coin { width: 190px; min-height: 64px; height: auto; border-radius: 12px; background: linear-gradient(160deg, #f0eddb, #cfcbb0); border: 3px solid #2c3a1e; box-shadow: 0 5px 0 #0003; padding: 6px 8px; display: grid; place-items: center; }
+body[data-theme="explorateurs"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+.hz-piece { font-weight: 800; font-size: clamp(.84rem, 1.8vw, .98rem); color: #2c3a1e; text-align: center; line-height: 1.2; }
+.hz-porte { display: grid; justify-items: center; transition: transform .2s; }
+.hz-porte img { height: clamp(110px, 20vw, 170px); width: auto; }
+.hz-porte span { margin-top: -16px; background: #fffdf3; border: 3px solid #2c3a1e; border-radius: 8px; padding: 2px 12px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2.4vw, 1.15rem); color: #2c3a1e; }
+body[data-theme="explorateurs"] .tri-chest.over .hz-porte { transform: translateY(-6px) scale(1.04); }
+body[data-theme="explorateurs"] .tri-chest .count, body[data-theme="explorateurs"] .tri-chest .hint { color: #16240f; }
+
+/* Lancer de noix de coco */
+body[data-theme="explorateurs"] .bul-question { background: #22391f; border-color: #16240f; color: #ffd24a; line-height: 1.25; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="explorateurs"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff4c9 0 12%, #ffcf5e 13%, #ffb03a 70%, #f08a2a); border: 3px solid #2c3a1e; color: #2c3a1e; text-align: center; line-height: 1.1; }
+body[data-theme="explorateurs"] .bul-ball { width: 34px; height: 34px; background: none; border: 0; }
+.hz-bul { font-size: 1.05rem; padding: 0 4px; }
+
+/* Mini-jeux de la jungle : commun */
+body[data-theme="explorateurs"] .hz-stage { background: linear-gradient(#d5ecc3, #eaf5dc 60%, #a9d290); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px; }
+body[data-theme="explorateurs"] .hz-info { min-height: 3em; }
+body[data-theme="explorateurs"] .fo-rep { border-color: #2c3a1e; color: #2c3a1e; box-shadow: 0 5px 0 #2c3a1e33; }
+body[data-theme="explorateurs"] .fo-rep:hover { background: #fff3c4; }
+.hz-ligne { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 100%; }
+.hz-perso { height: clamp(70px, 12vw, 116px); width: auto; flex: none; }
+.hz-panneau { display: grid; justify-items: center; gap: 2px; background: #8a5a2b; border: 4px solid #2c3a1e; border-radius: 10px; padding: 8px 22px; color: #fff; box-shadow: 0 6px 0 #2c3a1e44; text-align: center; min-width: 0; }
+.hz-panneau small { font-weight: 800; color: #ffeebf; }
+.hz-panneau strong { font-family: var(--font-title); font-size: clamp(1.1rem, 3vw, 1.6rem); line-height: 1.3; color: #fff; }
+.hz-panneau .frac { vertical-align: middle; font-size: .85em; }
+.hz-mini { height: 40px; width: auto; vertical-align: middle; }
+.hz-q { margin: 0; font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.25rem); text-align: center; color: #2c3a1e; min-height: 1.5em; }
+.hz-intro { margin: 0; font-weight: 700; text-align: center; color: #2c3a1e; max-width: 640px; }
+.hz-zone { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.hz-boutons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.hz-rien { font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; min-height: 50px; padding: 8px 20px; border: 3px solid #2c3a1e; border-radius: 14px; background: #fff3c4; color: #2c3a1e; cursor: pointer; box-shadow: 0 5px 0 #2c3a1e33; touch-action: manipulation; }
+.hz-rien:disabled { cursor: default; }
+.hz-stage .hz-ok { background: #a5e6bb; border-color: #1b8a4c; color: #16240f; }
+.hz-stage .hz-ko { background: #ffb9bb; border-color: #c23a2b; color: #16240f; }
+
+/* Le totem aux huit pierres (et les nombres du sac mystère) */
+.hz-pierres { display: grid; grid-template-columns: repeat(4, minmax(0, 96px)); gap: 14px; justify-content: center; width: 100%; }
+.hz-pierre { aspect-ratio: 1; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 5vw, 2.1rem); color: #2c3a1e; background: radial-gradient(circle at 35% 30%, #efecdb, #c4c0a4 75%); border: 4px solid #2c3a1e; border-radius: 46% 54% 50% 50% / 54% 48% 52% 46%; box-shadow: 0 6px 0 #2c3a1e55; cursor: pointer; touch-action: manipulation; padding: 0; }
+.hz-pierre.hz-pris { background: radial-gradient(circle at 35% 30%, #fff6cf, #ffd24a 70%); transform: translateY(-4px); }
+.hz-stage .hz-pierre.hz-ok { background: #a5e6bb; } .hz-stage .hz-pierre.hz-ko { background: #ffb9bb; }
+.hz-nombres { display: grid; grid-template-columns: repeat(9, minmax(0, 58px)); gap: 8px; justify-content: center; width: 100%; }
+.hz-petite { font-size: clamp(1.1rem, 3.4vw, 1.5rem); border-width: 3px; box-shadow: 0 4px 0 #2c3a1e55; }
+
+/* Le choix du gorille */
+.hz-deux-sacs { display: grid; grid-template-columns: repeat(2, minmax(0, 270px)); gap: clamp(10px, 3vw, 30px); justify-content: center; width: 100%; }
+.hz-choix-sac { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px; background: #fffdf3; border: 4px solid #2c3a1e; border-radius: 18px; color: #2c3a1e; font-family: var(--font-title); cursor: pointer; box-shadow: 0 6px 0 #2c3a1e33; touch-action: manipulation; transition: transform .15s; }
+.hz-choix-sac:hover:not(:disabled) { transform: translateY(-4px); }
+.hz-choix-sac:disabled { cursor: default; }
+.hz-choix-sac b { font-size: 1.25rem; } .hz-choix-sac small { font-weight: 800; font-size: clamp(.85rem, 2.4vw, 1rem); }
+
+/* Le sac sur mesure */
+.hz-atelier { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 30px; width: 100%; }
+.hz-dessin { flex: 0 1 220px; }
+.hz-reglages { display: grid; gap: 10px; }
+.hz-reglage { display: grid; grid-template-columns: 50px 52px 44px 50px; align-items: center; justify-items: center; gap: 6px; background: #fffdf3; border: 3px solid #2c3a1e; border-radius: 14px; padding: 6px 10px; }
+.hz-reglage img { height: 42px; width: auto; max-width: 50px; object-fit: contain; }
+.hz-reglage b { font-family: var(--font-title); font-size: 1.6rem; color: #2c3a1e; }
+.hz-fixe { grid-template-columns: 52px 44px auto; background: #e2dfcb; }
+.hz-pas { width: 48px; height: 48px; border: 3px solid #2c3a1e; border-radius: 50%; background: #ffd24a; color: #2c3a1e; font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; line-height: 1; cursor: pointer; touch-action: manipulation; padding: 0; }
+.hz-pas:disabled { opacity: .35; cursor: default; }
+
+/* Les dalles du temple */
+.hz-sol { max-width: 100%; background: #a9a587; border: 4px solid #2c3a1e; border-radius: 14px; padding: 8px; }
+.hz-sol .hz-tab { margin: 0; }
+.hz-sol .hz-tab td:not(.hz-barree) { padding: 0; border: 0; background: none; }
+.hz-dalle { width: 100%; min-width: clamp(38px, 11vw, 74px); min-height: clamp(38px, 8vw, 52px); padding: 2px 6px; font: inherit; font-size: clamp(.95rem, 2.8vw, 1.25rem); color: #2c3a1e; background: #e2dfcb; border: 3px solid #2c3a1e; border-radius: 8px; cursor: pointer; touch-action: manipulation; }
+.hz-grand .hz-dalle { min-width: clamp(36px, 9vw, 54px); min-height: 38px; }
+.hz-dalle:hover { background: #f3f0de; }
+.hz-dalle.hz-pris { background: #ffd24a; }
+.hz-stage .hz-dalle.hz-ok { background: #a5e6bb; } .hz-stage .hz-dalle.hz-ko { background: #ffb9bb; }
+
+/* Le sac mystère */
+.hz-graphe { flex: 1 1 340px; max-width: 520px; min-width: 0; background: #fffdf3; border: 3px solid #2c3a1e; border-radius: 14px; padding: 6px; }
+.hz-courbe { display: block; width: 100%; height: auto; font-family: var(--font-title); }
+.hz-mystere .hz-dessin { flex-basis: 150px; }
+.hz-lots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-weight: 800; color: #2c3a1e; }
+.hz-lot { font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; min-height: 46px; padding: 4px 14px; background: #ffd24a; color: #2c3a1e; border: 3px solid #2c3a1e; border-radius: 12px; box-shadow: 0 4px 0 #2c3a1e44; cursor: pointer; touch-action: manipulation; }
+
+@media (max-width: 620px) {
+  .hz-perso { height: 64px; } .hz-panneau { padding: 6px 12px; }
+  .hz-duo > svg { flex-basis: 150px; width: 150px; }
+  body[data-theme="explorateurs"] .tri-coin { width: 150px; }
+  .hz-nombres { gap: 4px; }
+  .hz-mystere .hz-dessin { flex-basis: 96px; }
+  .hz-lot { padding: 4px 10px; font-size: 1rem; }
+  .hz-tab th, .hz-tab td { padding: 4px 5px; }
+  .q-corps .hz-tab { font-size: .84rem; border-spacing: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .hz-penche, .hz-vole { animation: none; } }

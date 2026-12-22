@@ -27,20 +27,43 @@
      Un script est une liste de blocs :
      { op: 'drapeau' } · { op: 'aller', x, y } · { op: 'orienter', d } · { op: 'avancer', n } · { op: 'droite', a } · { op: 'gauche', a }
      { op: 'ajx', n } · { op: 'ajy', n } · { op: 'stylo' } · { op: 'lever' } · { op: 'effacer' }
-     { op: 'repeter', n, corps: [...] } · { op: 'mettre', v, n } · { op: 'ajouter', v, n } · { op: 'dire', n } · { op: 'demander', q }
+     { op: 'repeter', n, corps: [...] } · { op: 'mettre', v, n } · { op: 'ajouter', v, n } · { op: 'dire', n, s? } · { op: 'demander', q }
+     { op: 'si', c, corps } · { op: 'sinon', c, corps, autre } (si… alors… sinon) · { op: 'jusqua', c, corps } (répéter jusqu’à)
      Une valeur est un nombre, { v: 'côté' } (variable), { rep: true } (réponse), { div: [a, b] } (a / b),
-     ou du HTML déjà prêt (chaîne qui commence par « < », par exemple un champ à compléter). */
+     { plus: [a, b] }, { moins: [a, b] }, { fois: [a, b] }, { mod: [a, b] } (modulo), { hasard: [a, b] }, { regrouper: [a, b] },
+     ou du HTML déjà prêt (chaîne qui commence par « < », par exemple un champ à compléter).
+     Une condition (c) est { cmp: [a, '<' | '=' | '>', b] }, { et: [c, d] }, { ou: [c, d] }, { non: c }, { vide: true },
+     un capteur { touche: 'espace' }, { couleur: '#e03131', nom: 'rouge' }, { lutin: 'Lutin 2' }, ou du HTML déjà prêt. */
   const DRAPEAU = '<svg class="sb-flag" viewBox="0 0 20 20" aria-label="drapeau vert"><path d="M4 2 v17" stroke="#3d7a1a" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3 q4 -2 7 0 t7 0 v8 q-4 2 -7 0 t-7 0 z" fill="#4cbf56" stroke="#3d7a1a" stroke-width="1.4"/></svg>';
+  const OPS = { plus: '+', moins: '−', fois: '*', mod: 'modulo' };
   const ovale = val => {
     if (typeof val === 'string' && val.startsWith('<')) return `<span class="sb-o sb-trou">${val}</span>`;
     if (val && typeof val === 'object') {
-      if (val.v) return `<span class="sb-o sb-ov">${val.v}</span>`;
+      if (val.v) return `<span class="sb-o sb-ov">${val.v.length === 1 ? `<i class="ro-var">${val.v}</i>` : val.v}</span>`;
       if (val.rep) return `<span class="sb-o sb-oc">réponse</span>`;
       if (val.div) return `<span class="sb-o sb-oop">${ovale(val.div[0])} / ${ovale(val.div[1])}</span>`;
+      const op = Object.keys(OPS).find(k => val[k]);
+      if (op) return `<span class="sb-o sb-oop">${ovale(val[op][0])} ${OPS[op]} ${ovale(val[op][1])}</span>`;
+      if (val.hasard) return `<span class="sb-o sb-oop">nombre aléatoire entre ${ovale(val.hasard[0])} et ${ovale(val.hasard[1])}</span>`;
+      if (val.regrouper) return `<span class="sb-o sb-oop">regrouper ${ovale(val.regrouper[0])} et ${ovale(val.regrouper[1])}</span>`;
     }
     return `<span class="sb-o">${typeof val === 'number' ? fr(val) : val}</span>`;
   };
   const menu = v => `<span class="sb-menu">${v} ▾</span>`;
+  /* Condition : bloc hexagonal, comme dans Scratch */
+  const hexa = (html, cl = 'sb-hop') => `<span class="sb-h ${cl}">${html}</span>`;
+  function condition(c) {
+    if (typeof c === 'string') return hexa(c, 'sb-hop sb-htrou');
+    if (c.cmp) return hexa(`${ovale(c.cmp[0])} ${{ '<': '&lt;', '>': '&gt;' }[c.cmp[1]] || c.cmp[1]} ${ovale(c.cmp[2])}`);
+    if (c.et) return hexa(`${condition(c.et[0])} et ${condition(c.et[1])}`);
+    if (c.ou) return hexa(`${condition(c.ou[0])} ou ${condition(c.ou[1])}`);
+    if (c.non) return hexa(`non ${condition(c.non)}`);
+    if (c.touche) return hexa(`touche <span class="sb-menu sb-mcap">${c.touche} ▾</span> pressée ?`, 'sb-hcap');
+    if (c.lutin) return hexa(`<span class="sb-menu sb-mcap">${c.lutin} ▾</span> touché ?`, 'sb-hcap');
+    if (c.couleur) return hexa(`couleur <span class="sb-coul" style="background:${c.couleur}" role="img" aria-label="${c.nom || ''}"></span> touchée ?`, 'sb-hcap');
+    return hexa('&nbsp;', 'sb-hvide');
+  }
+  const vide = '<div class="sb-rien"></div>';
   function bloc(b) {
     const B = (cl, html) => `<div class="sb sb-${cl}">${html}</div>`;
     switch (b.op) {
@@ -57,9 +80,12 @@
       case 'effacer': return B('pen', '✏️ effacer tout');
       case 'mettre': return B('var', `mettre ${menu(b.v)} à ${ovale(b.n)}`);
       case 'ajouter': return B('var', `ajouter ${ovale(b.n)} à ${menu(b.v)}`);
-      case 'dire': return B('look', `dire ${ovale(b.n)}`);
+      case 'dire': return B('look', `dire ${ovale(b.n)}${b.s ? ` pendant ${ovale(b.s)} seconde${b.s > 1 ? 's' : ''}` : ''}`);
       case 'demander': return B('sense', `demander ${ovale(b.q)} et attendre`);
       case 'repeter': return `<div class="sb-c"><div class="sb sb-ctl sb-tete">répéter ${ovale(b.n)} fois</div><div class="sb-corps">${b.corps.map(bloc).join('')}</div><div class="sb-pied"></div></div>`;
+      case 'si': return `<div class="sb-c"><div class="sb sb-ctl sb-tete">si ${condition(b.c)} alors</div><div class="sb-corps">${b.corps.map(bloc).join('') || vide}</div><div class="sb-pied"></div></div>`;
+      case 'sinon': return `<div class="sb-c"><div class="sb sb-ctl sb-tete">si ${condition(b.c)} alors</div><div class="sb-corps">${b.corps.map(bloc).join('') || vide}</div><div class="sb sb-ctl sb-sinon">sinon</div><div class="sb-corps">${b.autre.map(bloc).join('') || vide}</div><div class="sb-pied"></div></div>`;
+      case 'jusqua': return `<div class="sb-c"><div class="sb sb-ctl sb-tete">répéter jusqu’à ${condition(b.c)}</div><div class="sb-corps">${b.corps.map(bloc).join('') || vide}</div><div class="sb-pied"></div></div>`;
       default: return '';
     }
   }
@@ -67,10 +93,12 @@
   const script = (blocs, o = {}) => `<div class="sb-script${o.petit ? ' sb-petit' : ''}${o.classe ? ' ' + o.classe : ''}">${blocs.map(bloc).join('')}</div>`;
 
   /* ================= Exécution d'un script =================
-     executer(blocs, { x, y, d, stylo, vars, reponse }) -> { x, y, d, stylo, vars, traits, etats, longueur, dits }
+     executer(blocs, { x, y, d, stylo, vars, reponse, capteur }) -> { x, y, d, stylo, vars, traits, etats, longueur, dits, tests }
+     capteur(c, E) -> vrai ou faux : la réponse d’un bloc capteur (touche, couleur, lutin).
+     tests : les conditions évaluées, dans l’ordre ({ b, vrai, vars }).
      etats : la suite des états (x, y, d, stylo, trait) après chaque instruction élémentaire, pour l’animation. */
   function executer(blocs, init = {}) {
-    const E = { x: init.x ?? 0, y: init.y ?? 0, d: norm(init.d ?? 90), stylo: init.stylo ?? true, vars: { ...(init.vars || {}) }, traits: [], longueur: 0, dits: [] };
+    const E = { x: init.x ?? 0, y: init.y ?? 0, d: norm(init.d ?? 90), stylo: init.stylo ?? true, vars: { ...(init.vars || {}) }, traits: [], longueur: 0, dits: [], tests: [] };
     E.etats = [{ x: E.x, y: E.y, d: E.d, stylo: E.stylo }];
     let garde = 0;
     const val = v => {
@@ -78,8 +106,20 @@
       if (v && v.v) return E.vars[v.v] ?? 0;
       if (v && v.rep) return init.reponse ?? 0;
       if (v && v.div) return val(v.div[0]) / val(v.div[1]);
+      if (v && v.plus) return arr(val(v.plus[0]) + val(v.plus[1]));
+      if (v && v.moins) return arr(val(v.moins[0]) - val(v.moins[1]));
+      if (v && v.fois) return arr(val(v.fois[0]) * val(v.fois[1]));
+      if (v && v.mod) { const m = val(v.mod[1]); return arr(((val(v.mod[0]) % m) + m) % m); }
       return Number(String(v).replace(',', '.').replace('−', '-')) || 0;
     };
+    const vraie = c => {
+      if (c.cmp) { const a = val(c.cmp[0]), b = val(c.cmp[2]); return c.cmp[1] === '<' ? a < b : c.cmp[1] === '>' ? a > b : Math.abs(a - b) < 1e-9; }
+      if (c.et) return vraie(c.et[0]) && vraie(c.et[1]);
+      if (c.ou) return vraie(c.ou[0]) || vraie(c.ou[1]);
+      if (c.non) return !vraie(c.non);
+      return !!(init.capteur && init.capteur(c, E));
+    };
+    const tester = b => { const vrai = vraie(b.c); E.tests.push({ b, vrai, vars: { ...E.vars } }); return vrai; };
     const deplacer = (x, y) => {
       x = arr(x); y = arr(y);
       const trait = E.stylo && (x !== E.x || y !== E.y);
@@ -105,13 +145,18 @@
         case 'effacer': E.traits = []; break;
         case 'mettre': E.vars[b.v] = val(b.n); break;
         case 'ajouter': E.vars[b.v] = arr((E.vars[b.v] ?? 0) + val(b.n)); break;
-        case 'dire': E.dits.push(val(b.n)); break;
+        case 'dire': E.dits.push(typeof b.n === 'string' ? b.n : val(b.n)); break;
+        case 'si': if (tester(b)) run(b.corps); break;
+        case 'sinon': run(tester(b) ? b.corps : b.autre); break;
+        case 'jusqua': while (garde <= 5000 && !tester(b)) { garde++; run(b.corps); } break;
         case 'repeter': { const n = Math.round(val(b.n)); for (let i = 0; i < n; i++) run(b.corps); break; }
       }
     });
     run(blocs);
     return E;
   }
+  /* Une condition est-elle vraie pour ces variables ? evaluer(c, { x: 5 }) */
+  const evaluer = (c, vars = {}, init = {}) => executer([{ op: 'si', c, corps: [] }], { ...init, vars }).tests[0].vrai;
   /* Le tracé se referme-t-il ? (le robot revient à son point de départ) */
   const referme = (E, x0 = 0, y0 = 0) => Math.abs(E.x - x0) < 1e-6 && Math.abs(E.y - y0) < 1e-6;
 
@@ -218,7 +263,7 @@
   const nomCourt = n => NOMS[n] || `polygone à ${n} côtés`;
   const poly = (n, L, sens = 'droite') => [{ op: 'repeter', n, corps: [{ op: 'avancer', n: L }, { op: sens, a: 360 / n }] }];
 
-  MJ.Scr = { norm, arr, fr, pt, pttxt, xi, yi, DIR, FLECHE, dirMot, bloc, script, ovale, executer, referme, scene, figure, ROBOT, nombres, coord, num, orient, mot, vraiFaux, NOMS, nomPoly, nomCourt, poly, DRAPEAU };
+  MJ.Scr = { norm, arr, fr, pt, pttxt, xi, yi, DIR, FLECHE, dirMot, bloc, script, ovale, condition, executer, evaluer, referme, scene, figure, ROBOT, nombres, coord, num, orient, mot, vraiFaux, NOMS, nomPoly, nomCourt, poly, DRAPEAU };
 
   /* ================= Données du chapitre ================= */
   const C = {};

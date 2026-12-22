@@ -276,7 +276,7 @@
             cours: {
               titre: 'Chapitre 1 · Arithmétique et nombres premiers',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1Ppe6Qag0Xh_4p1ZmjJ9RcTTFHfrKwXg6/view'
+              url: 'https://drive.google.com/file/d/1-yf_4szzX_Up6TS4WLnMfsSZRo13lYX0/view'
             },
             games: [
               { id: 'partie1', type: 'exo', calculatrice: false, partie: 'p1', groupe: 'A', nom: 'Multiples, diviseurs et divisibilité', genre: 'Partie I', resume: 'Division euclidienne, multiple ou diviseur, liste des diviseurs, critères de divisibilité et chiffre manquant.' },
@@ -301,7 +301,7 @@
             cours: {
               titre: 'Chapitre 2 · Le théorème de Thalès',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1eLS_NYNaMVQ13GAHeycV6Xo5upqhxBio/view'
+              url: 'https://drive.google.com/file/d/1uikOuHoF9UFacnm5-EUevbo7QcDbHKC2/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
@@ -324,7 +324,7 @@
             cours: {
               titre: 'Chapitre 3 · Fonctions : image et antécédent',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1gVB6XHLx3sqRdLP27tsD3k2ol8Gi1t0E/view'
+              url: 'https://drive.google.com/file/d/1hOrMFwndkkXWUvzA54fa-lDMwJr4_G6t/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Notion de fonction', genre: 'Partie I', resume: 'Programmes de calcul, notation f(x), la variable, la courbe de température du randonneur.' },
@@ -348,7 +348,7 @@
             cours: {
               titre: 'Chapitre 4 · Scratch, déplacements et boucles',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1K8BgBMBCw1whBuFVPoibWWFL2JKsul2W/view'
+              url: 'https://drive.google.com/file/d/1pYh59WFyNXKJ6bIHJA5QBX-qsNc27UYi/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer sur la scène', genre: 'Partie I', resume: 'Coins de la scène, position du robot sur le quadrillage, orientations 0, 90, 180 et −90.' },
@@ -372,7 +372,7 @@
             cours: {
               titre: 'Chapitre 5 · Calcul littéral : distributivité simple et double',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1QEnoSLRkJGOAYyF-dGYGmAlk8lbOd4_j/view'
+              url: 'https://drive.google.com/file/d/103tnqcPqhwRYciAYGkw7EUS34YyZa3RL/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Réduire une expression', genre: 'Partie I', resume: 'Regroupe les termes de même famille (x², x, nombres), réduis des sommes et des produits comme 3x × 4x.' },
@@ -398,7 +398,7 @@
             cours: {
               titre: 'Chapitre 6 · Trigonométrie',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1sKJ1I2I7DG7j0XZBjz4wDX-4je0R3w7F/view'
+              url: 'https://drive.google.com/file/d/1Rep91gy7GkYUBn1S9Ow-Bu2BsqCAichI/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vocabulaire du triangle rectangle', genre: 'Partie I', resume: 'Hypoténuse, côté adjacent, côté opposé : nomme les côtés par rapport à l’angle marqué, et gare quand l’angle change !' },
@@ -448,7 +448,7 @@
             cours: {
               titre: 'Chapitre 8 · Se repérer dans l’espace',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1mNnrylBrXC3fagiAfCYJqxOcoS3s25ND/view'
+              url: 'https://drive.google.com/file/d/1rJv5x0cSBfR6yao79XtrIj5TDn-vMFmj/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Se repérer dans un pavé droit', genre: 'Partie I', resume: 'Abscisse, ordonnée, altitude : lis et écris les coordonnées des sommets, des milieux et du centre d’un pavé.' },
@@ -470,7 +470,7 @@
             cours: {
               titre: 'Chapitre 9 · Fonctions affines et linéaires',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1Xm6Y4P6pHMmq0ZhAyLwSV2DrMlw8uxRj/view'
+              url: 'https://drive.google.com/file/d/1lFHnsPTIAnEweNAXWnUWS-90o3fJy4Jj/view'
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Fonctions linéaires', genre: 'Partie I', resume: 'Reconnaître une fonction linéaire, son coefficient, images, antécédents, pourcentages et lecture graphique.' },

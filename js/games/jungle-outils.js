@@ -7,7 +7,8 @@
      api  : { n (numéro du tour, dès 1), nb, stage, consigne(html), essai(ok, options), plus(ms, fn), vivant() }
      api.essai(ok, { indice, explique, corrige, essais }) → 'juste' | 'encore' | 'fini'
        faux et il reste un essai : affiche « indice » ; faux au dernier essai : appelle corrige() et affiche « explique ».
-       Une fois le tour terminé, le bouton « Continuer » passe au tour suivant. */
+       Bonne réponse : le tour suivant arrive tout seul, une fois le message lisible, l'animation et la voix finies
+       (toucher le message passe tout de suite à la suite). Correction après une erreur : bouton « Continuer ». */
 (function (MJ) {
   const { h, sound, endScreen } = MJ.U;
   const J = {};
@@ -55,8 +56,9 @@
   /* ---------- Moteur commun d'une partie ---------- */
   J.jeu = function (root, o) {
     const { ctx } = o;
-    let minuteurs = [], alive = true, nettoyer = [];
-    const stop = () => { minuteurs.forEach(clearTimeout); minuteurs = []; nettoyer.forEach(f => f()); nettoyer = []; J.taire(); };
+    let minuteurs = [], enAttente = 0, alive = true, nettoyer = []; // enAttente : animations du jeu pas encore finies
+    const oublier = () => { minuteurs.forEach(clearTimeout); minuteurs = []; enAttente = 0; };
+    const stop = () => { oublier(); nettoyer.forEach(f => f()); nettoyer = []; J.taire(); };
 
     function start() {
       stop();
@@ -77,7 +79,7 @@
         get n() { return n; },
         vivant: () => alive && stage.isConnected,
         consigne(html) { texte.innerHTML = html; },
-        plus(ms, fn) { minuteurs.push(setTimeout(() => { if (api.vivant()) fn(); }, ms)); },
+        plus(ms, fn) { enAttente++; minuteurs.push(setTimeout(() => { enAttente--; if (api.vivant()) fn(); }, ms)); },
         quandFini(fn) { nettoyer.push(fn); },
         dire(html, ton = 'info') { retour.className = 'jg-retour ' + ton; retour.innerHTML = ''; retour.append(h('div', { class: 'jg-retour-txt', html })); },
         essai(ok, { indice = '', explique = '', corrige, essais = 2, bravo } = {}) {
@@ -102,14 +104,30 @@
         pas[n - 1].className = couleur;
         api.dire(html, ton);
         const txt = retour.firstChild;
-        const btn = h('button', { class: 'btn jg-continuer', onclick: suivant }, n < nb ? 'Continuer' : 'Voir mon score');
-        retour.append(J.boutonLire(() => txt) || '', btn);
-        btn.focus({ preventScroll: true });
+        retour.append(J.boutonLire(() => txt) || '');
+        if (ton === 'bien') enchainer(txt);
+        else {
+          const btn = h('button', { class: 'btn jg-continuer', onclick: suivant }, n < nb ? 'Continuer' : 'Voir mon score');
+          retour.append(btn);
+          btn.focus({ preventScroll: true });
+        }
         api.plus(60, () => { const r = retour.getBoundingClientRect(); if (r.bottom > innerHeight) retour.scrollIntoView({ block: 'end', behavior: 'smooth' }); });
       }
 
+      /* Passe seul à la suite : environ 2 s pour un message court, jusqu'à 7 s pour une longue explication. */
+      function enchainer(txt) {
+        const mots = (txt.textContent.match(/\p{L}{2,}/gu) || []).length, duree = Math.min(7000, 1700 + 330 * mots);
+        retour.append(h('i', { class: 'jg-suite', style: `animation-duration:${duree}ms` }));
+        txt.onclick = suivant;
+        const attendre = ms => minuteurs.push(setTimeout(() => {
+          if (!api.vivant()) return;
+          if (enAttente || MJ.Sons.parle() || document.hidden || document.querySelector('.carnet')) attendre(700); else suivant();
+        }, ms));
+        attendre(duree);
+      }
+
       function suivant() {
-        J.taire(); nettoyer.forEach(f => f()); nettoyer = [];
+        oublier(); J.taire(); nettoyer.forEach(f => f()); nettoyer = [];
         if (n >= nb) return fin();
         n++; rates = 0; termine = false;
         pas[n - 1].className = 'ici';

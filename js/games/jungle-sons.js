@@ -1,6 +1,7 @@
 /* Sons de l'univers jungle : MJ.Sons. Aucun son ne vient d'un autre site.
      MJ.Sons.parler(texte)   lit un texte avec la voix enregistrée (fichiers sons/voix-*.mp3, faits par outils/voix.py)
      MJ.Sons.taire()         arrête la voix
+     MJ.Sons.parle()         vrai pendant que la voix parle ou se charge
    Les sons des jeux (bien, raté, clic…) remplacent ceux du site quand la page est dans la jungle.
    L'ambiance (oiseaux et ruisseau) démarre au premier toucher et baisse pendant que la voix parle.
    Les sons des jeux et l'ambiance sont rangés dans des fichiers .js pour marcher aussi quand on ouvre index.html
@@ -50,13 +51,15 @@
   /* ---------- Voix ---------- */
   /* Découpe un texte en phrases ; chaque phrase a son enregistrement. outils/voix.py utilise les mêmes phrases. */
   S.phrases = texte => texte.replace(/’/g, "'").replace(/\s+/g, ' ').split(/(?<=[.?!])\s+/).map(p => p.trim()).filter(p => /[\p{L}\d]/u.test(p));
-  let parole = 0, enCours = [];
-  S.taire = () => { parole++; enCours.forEach(s => { try { s.stop(); } catch { /* déjà fini */ } }); enCours = []; if (window.speechSynthesis) speechSynthesis.cancel(); volume(FORT); };
+  let parole = 0, enCours = [], occupe = false;
+  S.parle = () => occupe || !!(window.speechSynthesis && speechSynthesis.speaking);
+  S.taire = () => { parole++; occupe = false; enCours.forEach(s => { try { s.stop(); } catch { /* déjà fini */ } }); enCours = []; if (window.speechSynthesis) speechSynthesis.cancel(); volume(FORT); };
   S.parler = async texte => {
     S.taire();
     if (!S.peutParler) return;
     const moi = parole, c = audio(), l = S.phrases(texte), manque = l.filter(p => !S.index[p]);
     if (manque.length) { console.warn('Phrase non enregistrée :', manque); return secours(texte); }
+    occupe = true;
     try {
       const sons = await Promise.all(l.map(phrase));
       if (moi !== parole) return;
@@ -64,9 +67,9 @@
       let t = c.currentTime + .08;
       sons.forEach((b, i) => {
         const s = c.createBufferSource(); s.buffer = b; s.connect(sortie); s.start(t); t += b.duration + .22; enCours.push(s);
-        if (i === sons.length - 1) s.onended = () => { if (moi === parole) { enCours = []; volume(FORT); } };
+        if (i === sons.length - 1) s.onended = () => { if (moi === parole) { enCours = []; occupe = false; volume(FORT); } };
       });
-    } catch { if (moi === parole) secours(texte); }
+    } catch { if (moi === parole) { occupe = false; secours(texte); } }
   };
   /* Texte pas encore enregistré (nouveau chapitre) : voix de l'appareil */
   const secours = texte => {

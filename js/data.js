@@ -489,7 +489,30 @@
             ]
           }),
           ch(10, 'Équations, équation produit nul et factorisation'),
-          ch(11, 'Réciproque de Thalès', { calculatrice: true }),
+          ch(11, 'Réciproque de Thalès', {
+            calculatrice: true,
+            theme: 'chantier',
+            univers: 'Le Grand Chantier des parallèles',
+            accroche: 'Cette poutre est-elle bien parallèle au sol ? Sur un chantier, on ne juge pas à l’œil : mesure, compare les rapports et prouve-le !',
+            cours: {
+              titre: 'Chapitre 11 · Réciproque et contraposée du théorème de Thalès',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1Dc-p6lcdYRumYmKfdDtj7SqtOBBVx0a6/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Rappel : le théorème', genre: 'Partie I', resume: 'Les droites sont parallèles : écris l’égalité des rapports et calcule une longueur, comme l’ombre du lampadaire.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La réciproque', genre: 'Partie II', resume: 'Compare deux quotients sans arrondir, vérifie l’ordre des points et prouve que deux droites sont parallèles.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La contraposée', genre: 'Partie III', resume: 'Rapports différents ? Prouve que les droites ne sont pas parallèles, et choisis le bon outil.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du maçon', genre: 'Glisser-associer', resume: '2,1/3 ; 7/10 ; 0,7 ; AM = 14 et AB = 20 : accroche les dominos dont les quotients sont égaux.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bennes', genre: 'Glisser-déposer', resume: 'Théorème, réciproque ou contraposée ? Glisse chaque plan dans la benne du bon outil.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du niveau', genre: 'Jeu de tir', resume: 'Le niveau à bulle s’est ouvert ! Vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'inspecteur', type: 'rcinspecteur', groupe: 'B', nom: 'L’inspecteur du chantier', genre: 'Jeu de rapidité', resume: 'Parallèles ou pas ? Compare vite les rapports, et gare à l’ordre des points !' },
+              { id: 'etagere', type: 'rcetagere', groupe: 'B', nom: 'L’étagère du menuisier', genre: 'Partie II', resume: 'Choisis le trou N pour que l’étagère soit parallèle au sol. Si elle penche, la bille roule !' },
+              { id: 'grue', type: 'rcgrue', groupe: 'B', nom: 'La grue des produits en croix', genre: 'Parties II et III', resume: 'Calcule les deux produits en croix, pèse-les avec la grue, puis conclus.' },
+              { id: 'mur', type: 'rcmur', groupe: 'B', nom: 'Le mur de la démonstration', genre: 'Parties II et III', resume: 'Monte la démonstration brique par brique, sans te laisser piéger par les briques fêlées.' },
+              { id: 'missions', type: 'rcmissions', groupe: 'B', nom: 'Les missions du chef de chantier', genre: 'Problèmes', resume: 'Étagère, toboggan, pupitre, pont : prouve que c’est parallèle, puis calcule la longueur manquante.' }
+            ]
+          }),
           ch(12, 'Homothéties'),
           ch(13, 'Algorithmique : instructions conditionnelles'),
           ch(14, 'Identités remarquables'),

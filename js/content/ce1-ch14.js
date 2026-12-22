@@ -3,7 +3,7 @@
 (function (MJ) {
   const J = MJ.Jungle, { rand, pick, shuffle } = MJ.U;
   const { seg, Geo } = J, { svg, croix, trait, droite, code, milieu, angle, carre, part, equerre, bout } = Geo, L = J.lireHtml;
-  const duo = (a, b) => `<div class="nl-duo-fig cf-trois">${a.map((x, i) => `<div>${x}<p>${b[i]}</p></div>`).join('')}</div>`;
+  const duo = (a, b) => `<div class="nl-duo-fig cv-trois">${a.map((x, i) => `<div>${x}<p>${b[i]}</p></div>`).join('')}</div>`;
   const regle = (y, l) => `<rect x="6" y="${y}" width="${l - 12}" height="34" fill="#ffe89a" stroke="#a87a00" stroke-width="2"/>${Array.from({ length: Math.floor((l - 24) / 12) }, (_, i) => `<path d="M${14 + i * 12} ${y} v${i % 5 ? 7 : 13}" stroke="#a87a00" stroke-width="2"/>`).join('')}`;
   const S = [100, 110];
   const dessins = { aigu: angle(S, 0, 40, 90, 90), droit: angle(S, 0, 90, 80, 84), obtus: angle(S, 0, 130, 80, 84) };

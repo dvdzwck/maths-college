@@ -10,7 +10,7 @@
   const { h } = MJ.U, CLE = 'mj.ambiance', FORT = .34, BAS = .09;
   const Contexte = window.AudioContext || window.webkitAudioContext;
   const S = { index: {}, effets: {}, boucles: {} };
-  const UNIVERS = { jungle: 'les bruits de la jungle', noel: 'l’ambiance de Noël', chateau: 'l’ambiance du château' }; // sons/ambiance-<univers>.js
+  const UNIVERS = { jungle: 'les bruits de la jungle', noel: 'l’ambiance de Noël', chevaliers: 'l’ambiance du château' }; // sons/ambiance-<univers>.js
   MJ.Sons = S;
   S.peutParler = !!Contexte;
   let ctx = null, sortie = null;

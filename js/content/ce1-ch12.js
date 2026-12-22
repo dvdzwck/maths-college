@@ -20,7 +20,7 @@
       { t: 'ex', titre: 'La retenue vient des dizaines', html: `${L}${soustractionFaite(638, 274)}<p>${U('8 − 4 = 4')}.</p><p>${D('3 − 7')}, c’est impossible. ${D('13 − 7 = 6')}.</p><p>${C('2 + 1 = 3')}, puis ${C('6 − 3 = 3')}.</p>` },
       { t: 'att', titre: 'Attention, piège !', html: `${L}<p>Pour 42 − 27, je ne calcule pas 7 − 2. Je fais toujours <strong>le haut moins le bas</strong>.</p>` }] },
     { id: 'p3', num: 'III', titre: 'Vérifier avec une addition', court: 'Vérifier', blocs: [
-      { t: 'ex', titre: 'Le compte est-il bon ?', html: `${L}<p>Malo a trouvé 452 − 138 = 314. Pour vérifier, il ajoute ce qu’il a retiré.</p><div class="cf-deux">${soustractionFaite(452, 138)}${J.additionFaite([314, 138])}</div><p>Il retrouve 452, le nombre du départ. <strong>Son calcul est juste.</strong></p>` },
+      { t: 'ex', titre: 'Le compte est-il bon ?', html: `${L}<p>Malo a trouvé 452 − 138 = 314. Pour vérifier, il ajoute ce qu’il a retiré.</p><div class="cv-deux">${soustractionFaite(452, 138)}${J.additionFaite([314, 138])}</div><p>Il retrouve 452, le nombre du départ. <strong>Son calcul est juste.</strong></p>` },
       { t: 'ret', titre: '', html: `${L}<p>La soustraction est le contraire de l’addition.</p><p>Pour <strong>vérifier</strong>, j’ajoute le résultat et le nombre du bas. Je dois retrouver le <strong>nombre du haut</strong>.</p>` }] }
   ];
 

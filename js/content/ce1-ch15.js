@@ -17,7 +17,7 @@
       { t: 'ex', titre: 'La bannière de Zoé', html: `${L}<p>Zoé coud une bannière en 8 parts égales. Elle colorie une part, puis une autre, puis encore une autre.</p><p>${bande(8, [0, 1, 2], null, 400)}</p><p>${lu(`${somme(3, 8)} = ${frac(3, 8)}`)}</p><p>Trois huitièmes, c’est <strong>3 fois un huitième</strong>.</p>` },
       { t: 'ret', titre: '', html: `${L}<p>Le ${D('numérateur')} dit <strong>combien de fois</strong> je prends la part.</p><p>${lu(`${frac(2, 3)} = ${somme(2, 3)}`)}</p><p>${lu(`${frac(4, 5)} = ${somme(4, 5)}`)}</p>` }] },
     { id: 'p3', num: 'III', titre: 'Quand la fraction vaut 1', court: 'La fraction 1', blocs: [
-      { t: 'ex', titre: 'Toute la galette', html: `${L}<p>Une galette est coupée en 5 parts égales. Malo et ses amis mangent les 5 parts.</p><div class="cf-suite">${[1, 2, 3, 4, 5].map(n => `<div>${disque(5, premiers(n))}<br>${lu(`${frac(n, 5)}${n === 5 ? ' = 1' : ''}`)}</div>`).join('')}</div><p>Il ne reste rien. Cinq cinquièmes, c’est <strong>le tout</strong>.</p>` },
+      { t: 'ex', titre: 'Toute la galette', html: `${L}<p>Une galette est coupée en 5 parts égales. Malo et ses amis mangent les 5 parts.</p><div class="cv-suite">${[1, 2, 3, 4, 5].map(n => `<div>${disque(5, premiers(n))}<br>${lu(`${frac(n, 5)}${n === 5 ? ' = 1' : ''}`)}</div>`).join('')}</div><p>Il ne reste rien. Cinq cinquièmes, c’est <strong>le tout</strong>.</p>` },
       { t: 'ret', titre: '', html: `${L}<p>Quand le numérateur est <strong>égal</strong> au dénominateur, j’ai pris toutes les parts. La fraction vaut <strong>1</strong>.</p><p>${lu(`${frac(2, 2)} = ${frac(4, 4)} = ${frac(8, 8)} = 1`)}</p><p>Quand le numérateur est plus petit que le dénominateur, la fraction est plus petite que 1.</p>` }] }
   ];
 
@@ -42,7 +42,7 @@
       const petit = (sauf = []) => { const d = pick(TOUS.filter(x => !sauf.includes(x))); return [rand(2, Math.min(d - 1, 5)), d]; };
       const a = petit(), b = petit([a[1]]), c = petit([a[1], b[1]]), e = petit([c[1]]), f = petit([e[1]]), g = petit([f[1]]);
       const fois = ([n, d]) => ({ consigne: 'Combien de fois prend-on la part ?', fig: bande(d, premiers(n), null, 280), html: `${lu(`${frac(n, d)} =`)} {0} fois ${lu(frac(1, d))}`, rep: [n], indice: 'Regarde le numérateur.', pourquoi: `${maj(nomFr(n, d))}, c’est ${n} fois ${nomFr(1, d)}.` });
-      const add = ([n, d]) => ({ consigne: 'Écris le résultat.', html: `<span class="cf-somme">${lu(`${somme(n, d)} =`)} ${J.trouFr()}</span>`, rep: [n, d], indice: 'Compte combien de fois on prend la part. Le nombre du bas ne change pas.', pourquoi: `${n} fois ${nomFr(1, d)}, c’est ${nomFr(n, d)}.` });
+      const add = ([n, d]) => ({ consigne: 'Écris le résultat.', html: `<span class="cv-somme">${lu(`${somme(n, d)} =`)} ${J.trouFr()}</span>`, rep: [n, d], indice: 'Compte combien de fois on prend la part. Le nombre du bas ne change pas.', pourquoi: `${n} fois ${nomFr(1, d)}, c’est ${nomFr(n, d)}.` });
       const l = shuffle([[somme(e[0], e[1]), 1], [somme(e[0] === 2 ? 3 : e[0] - 1, e[1]), 0]]);
       return [fois(a), add(b), fois(c), { consigne: `Touche l’addition qui fait ${nomFr(...e)}.`, html: '', choix: l.map(x => x[0]), bon: l.findIndex(x => x[1]), indice: 'Compte les parts.', pourquoi: `Il faut ${e[0]} fois ${nomFr(1, e[1])}.` }, add(f),
         { consigne: 'Écris la fraction.', html: `${g[0]} fois ${nomFr(1, g[1])}, c’est ${J.trouFr()}`, gauche: true, rep: g, indice: 'Le nombre de fois va en haut.', pourquoi: `${g[0]} fois ${nomFr(1, g[1])}, c’est ${nomFr(...g)}.` }];

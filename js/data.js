@@ -493,7 +493,30 @@
           ch(12, 'Homothéties'),
           ch(13, 'Algorithmique : instructions conditionnelles'),
           ch(14, 'Identités remarquables'),
-          ch(15, 'Probabilités'),
+          ch(15, 'Probabilités', {
+            theme: 'explorateurs',
+            univers: 'La Jungle du hasard',
+            accroche: 'Totems, sacs de fruits, dalles du temple : dans la jungle, tout est affaire de chances. Calcule les probabilités pour guider l’expédition !',
+            cours: {
+              titre: 'Chapitre 15 · Probabilités',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1VF5OlfcyWWaSTf1rggWKwSXopPwPZcIo/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les mots du hasard', genre: 'Partie I', resume: 'Issue, événement, contraire, incompatibles : apprends le vocabulaire avec un dé, une roue et des lettres.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une probabilité', genre: 'Partie II', resume: 'Issues favorables ÷ total, événement contraire, fraction, décimal ou pourcentage : pioche dans les sacs de fruits.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Deux épreuves', genre: 'Partie III', resume: 'Pièces, dés, cadenas, tirage sans remise : compte les cases d’un tableau à double entrée.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie IV', resume: 'Estime une probabilité avec un grand nombre d’essais et démasque les dés truqués.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la jungle', genre: 'Glisser-associer', resume: '3/4 ; 0,75 ; 75 % ; un sac de fruits : accroche les dominos qui donnent la même probabilité.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois totems', genre: 'Glisser-déposer', resume: 'Impossible, possible ou certain ? Glisse chaque tablette devant le bon totem.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le lancer de noix de coco', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise le fruit géant qui porte la bonne réponse avant qu’il s’envole.' },
+              { id: 'totem', type: 'hz-totem', groupe: 'B', nom: 'Le totem aux huit pierres', genre: 'Partie I', resume: 'Le totem annonce un événement ou son contraire : allume vite toutes les issues favorables.' },
+              { id: 'sacs', type: 'hz-sacs', groupe: 'B', nom: 'Le choix du gorille', genre: 'Partie II', resume: 'Sac A ou sac B ? Trouve celui qui donne le plus de chances au gorille. Attention aux pièges !' },
+              { id: 'recette', type: 'hz-recette', groupe: 'B', nom: 'Le sac sur mesure', genre: 'Partie II', resume: 'Ajoute ou retire des fruits pour obtenir exactement la probabilité demandée.' },
+              { id: 'temple', type: 'hz-temple', groupe: 'B', nom: 'Les dalles du temple', genre: 'Partie III', resume: 'Allume toutes les dalles favorables du tableau à double entrée, puis donne la probabilité.' },
+              { id: 'mystere', type: 'hz-mystere', groupe: 'B', nom: 'Le sac mystère', genre: 'Partie IV', resume: 'Pioche 10, 100, 1 000 fois, regarde la fréquence se stabiliser et devine ce que cache le sac.' }
+            ]
+          }),
           ch(16, 'Agrandissements, réductions et sections de solides', { calculatrice: true }),
           ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
           ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),

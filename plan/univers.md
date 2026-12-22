@@ -27,6 +27,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 9 · Fonctions affines et linéaires | La base spatiale Affine (espace, fusées) | `espace` | `img/espace/` |
 | 3e | 10 · Équations, équation produit nul et factorisation | La Ruée vers l’inconnue (Far West, ruée vers l’or) | `farwest` | `img/farwest/` |
 | 3e | 11 · Réciproque de Thalès | Le Grand Chantier des parallèles (chantier de construction) | `chantier` | `img/chantier/` |
+| 3e | 12 · Homothéties | Le Studio Grand Écran (studio de cinéma) | `cinema` | `img/cinema/` |
 | 3e | 15 · Probabilités | La Jungle du hasard (jungle, explorateurs, totems) | `explorateurs` | `img/explorateurs/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
@@ -45,7 +46,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - Le détective et l'enquête (attention, proche des agents secrets)
 - Les super-héros de la ville
 - L'aéroport et les avions
-- Le studio de cinéma
 - La salle d'arcade rétro (jeux originaux, sans reprendre de vrais jeux vidéo)
 - Le laboratoire de chimie
 - La clinique vétérinaire

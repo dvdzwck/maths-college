@@ -488,31 +488,6 @@
               { id: 'carburant', type: 'carburant', groupe: 'off', nom: 'Le ravitaillement', genre: 'Pourcentages', resume: 'Hausse de 20 %, baisse de 15 % : trouve le bon coefficient pour remplir le réservoir et faire décoller la fusée.' }
             ]
           }),
-          ch(10, 'Équations, équation produit nul et factorisation'),
-          ch(11, 'Réciproque de Thalès', {
-            calculatrice: true,
-            theme: 'chantier',
-            univers: 'Le Grand Chantier des parallèles',
-            accroche: 'Cette poutre est-elle bien parallèle au sol ? Sur un chantier, on ne juge pas à l’œil : mesure, compare les rapports et prouve-le !',
-            cours: {
-              titre: 'Chapitre 11 · Réciproque et contraposée du théorème de Thalès',
-              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1Dc-p6lcdYRumYmKfdDtj7SqtOBBVx0a6/view'
-            },
-            games: [
-              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Rappel : le théorème', genre: 'Partie I', resume: 'Les droites sont parallèles : écris l’égalité des rapports et calcule une longueur, comme l’ombre du lampadaire.' },
-              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La réciproque', genre: 'Partie II', resume: 'Compare deux quotients sans arrondir, vérifie l’ordre des points et prouve que deux droites sont parallèles.' },
-              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La contraposée', genre: 'Partie III', resume: 'Rapports différents ? Prouve que les droites ne sont pas parallèles, et choisis le bon outil.' },
-              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du maçon', genre: 'Glisser-associer', resume: '2,1/3 ; 7/10 ; 0,7 ; AM = 14 et AB = 20 : accroche les dominos dont les quotients sont égaux.' },
-              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bennes', genre: 'Glisser-déposer', resume: 'Théorème, réciproque ou contraposée ? Glisse chaque plan dans la benne du bon outil.' },
-              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du niveau', genre: 'Jeu de tir', resume: 'Le niveau à bulle s’est ouvert ! Vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
-              { id: 'inspecteur', type: 'rcinspecteur', groupe: 'B', nom: 'L’inspecteur du chantier', genre: 'Jeu de rapidité', resume: 'Parallèles ou pas ? Compare vite les rapports, et gare à l’ordre des points !' },
-              { id: 'etagere', type: 'rcetagere', groupe: 'B', nom: 'L’étagère du menuisier', genre: 'Partie II', resume: 'Choisis le trou N pour que l’étagère soit parallèle au sol. Si elle penche, la bille roule !' },
-              { id: 'grue', type: 'rcgrue', groupe: 'B', nom: 'La grue des produits en croix', genre: 'Parties II et III', resume: 'Calcule les deux produits en croix, pèse-les avec la grue, puis conclus.' },
-              { id: 'mur', type: 'rcmur', groupe: 'B', nom: 'Le mur de la démonstration', genre: 'Parties II et III', resume: 'Monte la démonstration brique par brique, sans te laisser piéger par les briques fêlées.' },
-              { id: 'missions', type: 'rcmissions', groupe: 'B', nom: 'Les missions du chef de chantier', genre: 'Problèmes', resume: 'Étagère, toboggan, pupitre, pont : prouve que c’est parallèle, puis calcule la longueur manquante.' }
-            ]
-          }),
           ch(10, 'Équations, équation produit nul et factorisation', {
             theme: 'farwest',
             univers: 'La Ruée vers l’inconnue',
@@ -538,7 +513,30 @@
               { id: 'telegraphe', type: 'fw-telegraphe', groupe: 'B', nom: 'Le télégraphe', genre: 'Partie V', resume: 'Un message arrive : choisis l’équation qui le traduit, résous-la et envoie la réponse.' }
             ]
           }),
-          ch(11, 'Réciproque de Thalès', { calculatrice: true }),
+          ch(11, 'Réciproque de Thalès', {
+            calculatrice: true,
+            theme: 'chantier',
+            univers: 'Le Grand Chantier des parallèles',
+            accroche: 'Cette poutre est-elle bien parallèle au sol ? Sur un chantier, on ne juge pas à l’œil : mesure, compare les rapports et prouve-le !',
+            cours: {
+              titre: 'Chapitre 11 · Réciproque et contraposée du théorème de Thalès',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1Dc-p6lcdYRumYmKfdDtj7SqtOBBVx0a6/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Rappel : le théorème', genre: 'Partie I', resume: 'Les droites sont parallèles : écris l’égalité des rapports et calcule une longueur, comme l’ombre du lampadaire.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La réciproque', genre: 'Partie II', resume: 'Compare deux quotients sans arrondir, vérifie l’ordre des points et prouve que deux droites sont parallèles.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La contraposée', genre: 'Partie III', resume: 'Rapports différents ? Prouve que les droites ne sont pas parallèles, et choisis le bon outil.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du maçon', genre: 'Glisser-associer', resume: '2,1/3 ; 7/10 ; 0,7 ; AM = 14 et AB = 20 : accroche les dominos dont les quotients sont égaux.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bennes', genre: 'Glisser-déposer', resume: 'Théorème, réciproque ou contraposée ? Glisse chaque plan dans la benne du bon outil.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du niveau', genre: 'Jeu de tir', resume: 'Le niveau à bulle s’est ouvert ! Vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'inspecteur', type: 'rcinspecteur', groupe: 'B', nom: 'L’inspecteur du chantier', genre: 'Jeu de rapidité', resume: 'Parallèles ou pas ? Compare vite les rapports, et gare à l’ordre des points !' },
+              { id: 'etagere', type: 'rcetagere', groupe: 'B', nom: 'L’étagère du menuisier', genre: 'Partie II', resume: 'Choisis le trou N pour que l’étagère soit parallèle au sol. Si elle penche, la bille roule !' },
+              { id: 'grue', type: 'rcgrue', groupe: 'B', nom: 'La grue des produits en croix', genre: 'Parties II et III', resume: 'Calcule les deux produits en croix, pèse-les avec la grue, puis conclus.' },
+              { id: 'mur', type: 'rcmur', groupe: 'B', nom: 'Le mur de la démonstration', genre: 'Parties II et III', resume: 'Monte la démonstration brique par brique, sans te laisser piéger par les briques fêlées.' },
+              { id: 'missions', type: 'rcmissions', groupe: 'B', nom: 'Les missions du chef de chantier', genre: 'Problèmes', resume: 'Étagère, toboggan, pupitre, pont : prouve que c’est parallèle, puis calcule la longueur manquante.' }
+            ]
+          }),
           ch(12, 'Homothéties', {
             theme: 'cinema',
             univers: 'Le Studio Grand Écran',
@@ -562,8 +560,6 @@
               { id: 'doublures', type: 'cidoublures', groupe: 'B', nom: 'Le casting des doublures', genre: 'Partie III', resume: 'La vedette est un triangle : engage la doublure qui a la même forme, le triangle semblable.' }
             ]
           }),
-          ch(13, 'Algorithmique : instructions conditionnelles'),
-          ch(12, 'Homothéties'),
           ch(13, 'Algorithmique : instructions conditionnelles', {
             theme: 'arcade',
             univers: 'La Salle d’arcade Pixel Club',
@@ -585,31 +581,6 @@
               { id: 'flipper', type: 'ar-flipper', groupe: 'B', nom: 'Le flipper à tickets', genre: 'Partie II', resume: 'La bille part vers vrai ou vers faux à chaque bumper : dans quelle sortie va-t-elle tomber ?' },
               { id: 'pince', type: 'ar-pince', groupe: 'B', nom: 'La pince à peluches', genre: 'Partie III', resume: 'La pince avance jusqu’à ce que la condition soit vraie : quelle peluche va-t-elle attraper ?' },
               { id: 'labyrinthe', type: 'ar-laby', groupe: 'B', nom: 'Le labyrinthe des néons', genre: 'Parties II et III', resume: 'Complète le programme de Bip : tourner à chaque dalle de couleur, et s’arrêter sur le trophée.' }
-            ]
-          }),
-          ch(14, 'Identités remarquables'),
-          ch(15, 'Probabilités', {
-            theme: 'explorateurs',
-            univers: 'La Jungle du hasard',
-            accroche: 'Totems, sacs de fruits, dalles du temple : dans la jungle, tout est affaire de chances. Calcule les probabilités pour guider l’expédition !',
-            cours: {
-              titre: 'Chapitre 15 · Probabilités',
-              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1VF5OlfcyWWaSTf1rggWKwSXopPwPZcIo/view'
-            },
-            games: [
-              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les mots du hasard', genre: 'Partie I', resume: 'Issue, événement, contraire, incompatibles : apprends le vocabulaire avec un dé, une roue et des lettres.' },
-              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une probabilité', genre: 'Partie II', resume: 'Issues favorables ÷ total, événement contraire, fraction, décimal ou pourcentage : pioche dans les sacs de fruits.' },
-              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Deux épreuves', genre: 'Partie III', resume: 'Pièces, dés, cadenas, tirage sans remise : compte les cases d’un tableau à double entrée.' },
-              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie IV', resume: 'Estime une probabilité avec un grand nombre d’essais et démasque les dés truqués.' },
-              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la jungle', genre: 'Glisser-associer', resume: '3/4 ; 0,75 ; 75 % ; un sac de fruits : accroche les dominos qui donnent la même probabilité.' },
-              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois totems', genre: 'Glisser-déposer', resume: 'Impossible, possible ou certain ? Glisse chaque tablette devant le bon totem.' },
-              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le lancer de noix de coco', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise le fruit géant qui porte la bonne réponse avant qu’il s’envole.' },
-              { id: 'totem', type: 'hz-totem', groupe: 'B', nom: 'Le totem aux huit pierres', genre: 'Partie I', resume: 'Le totem annonce un événement ou son contraire : allume vite toutes les issues favorables.' },
-              { id: 'sacs', type: 'hz-sacs', groupe: 'B', nom: 'Le choix du gorille', genre: 'Partie II', resume: 'Sac A ou sac B ? Trouve celui qui donne le plus de chances au gorille. Attention aux pièges !' },
-              { id: 'recette', type: 'hz-recette', groupe: 'B', nom: 'Le sac sur mesure', genre: 'Partie II', resume: 'Ajoute ou retire des fruits pour obtenir exactement la probabilité demandée.' },
-              { id: 'temple', type: 'hz-temple', groupe: 'B', nom: 'Les dalles du temple', genre: 'Partie III', resume: 'Allume toutes les dalles favorables du tableau à double entrée, puis donne la probabilité.' },
-              { id: 'mystere', type: 'hz-mystere', groupe: 'B', nom: 'Le sac mystère', genre: 'Partie IV', resume: 'Pioche 10, 100, 1 000 fois, regarde la fréquence se stabiliser et devine ce que cache le sac.' }
             ]
           }),
           ch(14, 'Identités remarquables', {
@@ -636,7 +607,30 @@
               { id: 'thermo', type: 'labthermo', groupe: 'B', nom: 'Le thermomètre à solutions', genre: 'Partie IV', resume: 'Place toutes les solutions de l’équation sur le thermomètre gradué, ou prouve qu’il n’y en a aucune.' }
             ]
           }),
-          ch(15, 'Probabilités'),
+          ch(15, 'Probabilités', {
+            theme: 'explorateurs',
+            univers: 'La Jungle du hasard',
+            accroche: 'Totems, sacs de fruits, dalles du temple : dans la jungle, tout est affaire de chances. Calcule les probabilités pour guider l’expédition !',
+            cours: {
+              titre: 'Chapitre 15 · Probabilités',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1VF5OlfcyWWaSTf1rggWKwSXopPwPZcIo/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les mots du hasard', genre: 'Partie I', resume: 'Issue, événement, contraire, incompatibles : apprends le vocabulaire avec un dé, une roue et des lettres.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une probabilité', genre: 'Partie II', resume: 'Issues favorables ÷ total, événement contraire, fraction, décimal ou pourcentage : pioche dans les sacs de fruits.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Deux épreuves', genre: 'Partie III', resume: 'Pièces, dés, cadenas, tirage sans remise : compte les cases d’un tableau à double entrée.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie IV', resume: 'Estime une probabilité avec un grand nombre d’essais et démasque les dés truqués.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la jungle', genre: 'Glisser-associer', resume: '3/4 ; 0,75 ; 75 % ; un sac de fruits : accroche les dominos qui donnent la même probabilité.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois totems', genre: 'Glisser-déposer', resume: 'Impossible, possible ou certain ? Glisse chaque tablette devant le bon totem.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le lancer de noix de coco', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise le fruit géant qui porte la bonne réponse avant qu’il s’envole.' },
+              { id: 'totem', type: 'hz-totem', groupe: 'B', nom: 'Le totem aux huit pierres', genre: 'Partie I', resume: 'Le totem annonce un événement ou son contraire : allume vite toutes les issues favorables.' },
+              { id: 'sacs', type: 'hz-sacs', groupe: 'B', nom: 'Le choix du gorille', genre: 'Partie II', resume: 'Sac A ou sac B ? Trouve celui qui donne le plus de chances au gorille. Attention aux pièges !' },
+              { id: 'recette', type: 'hz-recette', groupe: 'B', nom: 'Le sac sur mesure', genre: 'Partie II', resume: 'Ajoute ou retire des fruits pour obtenir exactement la probabilité demandée.' },
+              { id: 'temple', type: 'hz-temple', groupe: 'B', nom: 'Les dalles du temple', genre: 'Partie III', resume: 'Allume toutes les dalles favorables du tableau à double entrée, puis donne la probabilité.' },
+              { id: 'mystere', type: 'hz-mystere', groupe: 'B', nom: 'Le sac mystère', genre: 'Partie IV', resume: 'Pioche 10, 100, 1 000 fois, regarde la fréquence se stabiliser et devine ce que cache le sac.' }
+            ]
+          }),
           ch(16, 'Agrandissements, réductions et sections de solides', { calculatrice: true }),
           ch(17, 'Grandeurs composées : vitesses et débits', { calculatrice: true }),
           ch(18, 'Puissances et écriture scientifique', { calculatrice: true }),

@@ -48,9 +48,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - Le détective et l'enquête (attention, proche des agents secrets)
 - Les super-héros de la ville
 - L'aéroport et les avions
-- La salle d'arcade rétro (jeux originaux, sans reprendre de vrais jeux vidéo)
-- Le studio de cinéma
-- Le laboratoire de chimie
 - La clinique vétérinaire
 - Le marché de Noël et les lutins
 - Les contes et les dragons (attention, proche de la magie)

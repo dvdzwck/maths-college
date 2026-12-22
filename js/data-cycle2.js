@@ -5,9 +5,9 @@
 (function (MJ) {
   const ch = (num, titre, extra = {}) => ({ num, titre, id: `ch${String(num).padStart(2, '0')}`, ...extra });
   const appli = (n, nom, resume) => ({ id: `partie${n}`, type: 'jg-appli', partie: `p${n}`, groupe: 'A', nom, genre: 'Partie ' + ['I', 'II', 'III'][n - 1], resume });
-  const jeu = (type, nom, genre, resume) => ({ id: type.replace(/^(jg|nl)-/, ''), type, groupe: 'B', nom, genre, resume });
+  const jeu = (type, nom, genre, resume) => ({ id: type.replace(/^(jg|nl|cv)-/, ''), type, groupe: 'B', nom, genre, resume });
   const univers = (theme, univers) => (accroche, titre, pdf, games) => ({ theme, univers, accroche, cours: { titre, url: `https://drive.google.com/file/d/${pdf}/view` }, games });
-  const jungle = univers('jungle', 'La jungle des explorateurs'), noel = univers('noel', 'Le marché de Noël et les lutins');
+  const jungle = univers('jungle', 'La jungle des explorateurs'), noel = univers('noel', 'Le marché de Noël et les lutins'), chevaliers = univers('chevaliers', 'Le château fort et les chevaliers');
 
   const ce1 = {
     id: 'ce1', nom: 'CE1', ecole: 'primaire', couleur: 'linear-gradient(135deg,#2f9e57,#14603f)', ouvert: true,
@@ -94,8 +94,47 @@
         jeu('nl-ruban', 'Couper le ruban', 'Partager', 'Coupe le ruban en parts égales.'),
         jeu('nl-vitrail', 'Les vitraux', 'Colorier', 'Colorie la fraction demandée.'),
         jeu('nl-etiquette', 'L’étiquette du gâteau', 'Écrire', 'Écris la fraction coloriée.')])),
-      ch(11, 'Les euros et les centimes'),
-      ch(12, 'La soustraction en colonnes'), ch(13, 'Ajouter et soustraire de tête'), ch(14, 'Points, segments et angles droits'), ch(15, 'Fractions : prendre plusieurs parts'), ch(16, 'Les longueurs'), ch(17, 'Les prix à virgule'),
+      ch(11, 'Les euros et les centimes', noel('Pièces, billets et tirelire : fais tes achats au marché de Noël !', 'Chapitre 11 · Les euros et les centimes', '1jn76L0vilfvA7HdzrCsIRwpKnyyXhklr', [
+        appli(1, 'Pièces et billets', 'Compte les euros d’une bourse.'),
+        appli(2, '1 euro, 100 centimes', 'Échange des euros et des centimes.'),
+        appli(3, 'Compter, comparer', 'Qui a le plus d’argent ?'),
+        jeu('nl-tirelire', 'La tirelire de Nino', 'Compter', 'Compte les billets et les pièces.'),
+        jeu('nl-comptoir', 'Au comptoir du marché', 'Payer', 'Donne juste le bon prix.'),
+        jeu('nl-euro', 'Un euro tout rond', 'Compléter', 'Trouve les pièces qui manquent pour faire 1 €.'),
+        jeu('nl-bourses', 'La bourse la plus riche', 'Comparer', 'Zoé ou Malo : qui a le plus d’argent ?')])),
+      ch(12, 'La soustraction en colonnes', chevaliers('Baisse le pont-levis, allume les torches et corrige le dragon Filou !', 'Chapitre 12 · La soustraction en colonnes', '1nBKKl9uysbg0kSk9mMbhKuuaaU0YwwjU', [
+        appli(1, 'Sans retenue', 'Aligne les chiffres, puis calcule.'),
+        appli(2, 'La retenue', 'Un petit 1 en haut, un +1 en bas.'),
+        appli(3, 'Vérifier', 'Contrôle le résultat avec une addition.'),
+        jeu('cv-pont', 'Le pont-levis', 'Calculer', 'Une soustraction juste, et le pont descend !'),
+        jeu('cv-torches', 'Les torches du couloir', 'Observer', 'Allume une torche là où il faut une retenue.'),
+        jeu('cv-verifie', 'Filou a-t-il raison ?', 'Vérifier', 'Vérifie les calculs du dragon.'),
+        jeu('cv-brule', 'Le parchemin brûlé', 'Énigme', 'Retrouve les chiffres brûlés.')])),
+      ch(13, 'Ajouter et soustraire de tête', chevaliers('Des calculs rapides comme des flèches, sans rien poser !', 'Chapitre 13 · Ajouter et soustraire de tête', '1DcvltYVxaPweQ5mRNXrAym4xcmtx6Gw2', [
+        appli(1, 'Dizaines, centaines', '234 + 60, 765 − 200…'),
+        appli(2, 'Ajouter 9, retirer 9', 'Ajoute 10, puis retire 1.'),
+        appli(3, 'Passer par la dizaine', '52 − 7, c’est 52 − 2 − 5.'),
+        jeu('cv-escalier', 'Les marches du donjon', 'Étape par étape', 'Saute de 10, puis recule de 1.'),
+        jeu('cv-arc', 'Le tir à l’arc', 'Viser', 'Touche la cible du bon résultat.'),
+        jeu('cv-chemin', 'Le chemin du trésor', 'Enchaîner', 'Huit calculs pour atteindre le diamant.'),
+        jeu('cv-pommes', 'Filou le gourmand', 'Passer par la dizaine', 'Combien de pommes reste-t-il ?')])),
+      ch(14, 'Points, segments et angles droits', chevaliers('Prends ta règle et ton équerre : le château a besoin de bâtisseurs !', 'Chapitre 14 · Points, segments et angles droits', '1GVrPjF7eSWqoH_YzKeaAm1PpFYleV2Mw', [
+        appli(1, 'Points et segments', 'Point, droite, segment, points alignés.'),
+        appli(2, 'Le milieu', 'Deux longueurs égales.'),
+        appli(3, 'Les angles', 'Aigu, droit ou obtus ?'),
+        jeu('cv-alignes', 'Les boucliers alignés', 'Aligner', 'Trouve le bouclier sur la même droite.'),
+        jeu('cv-milieu', 'Le milieu de la corde', 'Placer', 'Accroche le drapeau au milieu.'),
+        jeu('cv-equerre', 'L’équerre du bâtisseur', 'Vérifier', 'Pose l’équerre et nomme l’angle.'),
+        jeu('cv-tracer', 'Les plans du château', 'Tracer', 'Trace des segments et des droites.')])),
+      ch(15, 'Fractions : prendre plusieurs parts', chevaliers('Tartes, bannières et blasons : trois quarts, deux tiers, cinq huitièmes !', 'Chapitre 15 · Fractions : prendre plusieurs parts', '1e4i_ICiWpUhSSMt8Zv2sHdi9dnlrNkmR', [
+        appli(1, 'Haut et bas', 'Numérateur et dénominateur.'),
+        appli(2, 'Plusieurs fois la part', 'Trois huitièmes, c’est 3 fois un huitième.'),
+        appli(3, 'La fraction 1', 'Quand on prend toutes les parts.'),
+        jeu('cv-tarte', 'Les tartes du banquet', 'Servir', 'Sers la bonne fraction de tarte.'),
+        jeu('cv-banniere', 'La bannière de Zoé', 'Construire', 'Couds plusieurs fois le même morceau.'),
+        jeu('cv-blasons', 'Les blasons jumeaux', 'Associer', 'Retrouve la même fraction.'),
+        jeu('cv-entier', 'La galette entière', 'Compléter', 'Est-ce que la fraction vaut 1 ?')])),
+      ch(16, 'Les longueurs'), ch(17, 'Les prix à virgule'),
       ch(18, 'Les tables de multiplication'), ch(19, 'Comparer et additionner des fractions'), ch(20, 'Les figures planes et le cercle'), ch(21, 'L’heure et les durées'), ch(22, 'Problèmes : comparer, puis enchaîner deux étapes'),
       ch(23, 'Multiplier de tête'), ch(24, 'Problèmes : multiplier et partager'), ch(25, 'Les masses'), ch(26, 'Les solides'), ch(27, 'Rangs et suites'), ch(28, 'Tableaux et diagrammes en barres')
     ]

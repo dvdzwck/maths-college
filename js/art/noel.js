@@ -3,7 +3,7 @@
    Une image absente de img/noel/ est cherchée dans img/jungle/ (Zoé, Malo…). */
 (function (MJ) {
   const O = '#2b2a33';
-  const NOEL = 'sapin cadeau renne traineau biscuit bougie chaussettes botte bonbon sucette nounours etoile cloche flocon bonhomme maison tarte ruban chocolat tasse pomme locomotive ciseaux lettre boite cadenas ouvert cle gants zoe-hiver malo-hiver nino-lutin nino'.split(' ');
+  const NOEL = 'sapin cadeau renne traineau biscuit bougie chaussettes botte bonbon sucette nounours etoile cloche flocon bonhomme maison tarte ruban chocolat tasse pomme locomotive ciseaux lettre boite cadenas ouvert cle gants zoe-hiver malo-hiver nino-lutin nino porte-monnaie'.split(' ');
   const img = nom => `img/${NOEL.includes(nom) ? 'noel' : 'jungle'}/${nom}.svg`;
   const ART = { primaire: true, image: img, tete: 'nino', prix: 'cadeau', fin: ['Cadeau gagné !', 'Partie terminée !'] };
   ART.img = { carnet: img('sapin'), guide: img('nino-lutin') };
@@ -32,7 +32,8 @@
     ch07: [['cadeau', 500, 192, 48], ['cadeau', 566, 192, 48], ['bougie', 722, 190, 48], ['renne', 610, 270, 120, 'jg-respire'], ['traineau', 726, 306, 90]],
     ch08: [['biscuit', 498, 196, 42], ['biscuit', 544, 196, 42], ['biscuit', 590, 196, 42], ['chaussettes', 712, 192, 46], ['chaussettes', 770, 192, 46], ['bonhomme', 640, 278, 108, 'jg-respire']],
     ch09: [['bonbon', 500, 196, 42], ['bonbon', 550, 196, 42], ['sucette', 716, 190, 48], ['sucette', 766, 190, 48], ['botte', 640, 330, 58], ['botte', 704, 330, 58]],
-    ch10: [['tarte', 506, 190, 54], ['tarte', 574, 190, 54], ['ruban', 720, 190, 48], ['ciseaux', 772, 194, 44], ['bonhomme', 650, 278, 108, 'jg-respire']]
+    ch10: [['tarte', 506, 190, 54], ['tarte', 574, 190, 54], ['ruban', 720, 190, 48], ['ciseaux', 772, 194, 44], ['bonhomme', 650, 278, 108, 'jg-respire']],
+    ch11: [['nounours', 500, 188, 50], ['bougie', 566, 190, 48], ['cloche', 716, 192, 46], ['sucette', 770, 190, 48], ['porte-monnaie', 640, 318, 74]]
   };
   const GENERAL = [['biscuit', 500, 196, 42], ['bougie', 556, 190, 48], ['nounours', 712, 190, 48], ['cadeau', 768, 192, 48], ['bonhomme', 650, 278, 108, 'jg-respire']];
 
@@ -54,7 +55,7 @@
     ${Array.from({ length: 34 }, (_, i) => `<circle class="nl-neige" style="animation-delay:-${(i * 1.7) % 9}s;animation-duration:${7 + i % 5}s" cx="${470 + (i * 211) % 730}" cy="${(i * 97) % 400}" r="${2 + i % 4}" fill="#fff" opacity=".85"/>`).join('')}
   </svg>`;
 
-  const ICONES = { ch06: 'lettre', ch07: 'renne', ch08: 'biscuit', ch09: 'botte', ch10: 'tarte' };
+  const ICONES = { ch06: 'lettre', ch07: 'renne', ch08: 'biscuit', ch09: 'botte', ch10: 'tarte', ch11: 'porte-monnaie' };
   ART.chapIcon = c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#dfeaf6"/><path d="M8 68 q42 -18 84 0 a46 46 0 0 1 -84 0 z" fill="#fff"/>${im((c && ICONES[c.id]) || 'sapin', 19, 16, 62)}</svg>`;
 
   /* ----- Icônes des jeux ----- */
@@ -62,6 +63,7 @@
   const boite = (x, y, w, h, c, t, col = '#fff', ts = 20) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}" stroke="${O}" stroke-width="3"/>${t !== '' ? txt(x + w / 2, y + h / 2 + ts * .36, t, ts, col) : ''}`;
   const U = '#1969be', D = '#cf4a10', C = '#14823c', R = '#c62f2f', BLEU = '#d5e6f7', ROSE = '#ffe0dc', JAUNE = '#fff0c2', VERT = '#d6efdc';
   const part = (a, b, c) => { const p = t => `${50 + 34 * Math.sin(t * 2 * Math.PI)} ${50 - 34 * Math.cos(t * 2 * Math.PI)}`; return `<path d="M50 50 L${p(a)} A34 34 0 0 1 ${p(b)} Z" fill="${c}" stroke="${O}" stroke-width="3"/>`; };
+  const piece = (x, y, r, t, c = '#ffd84a') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${O}" stroke-width="3"/>${t ? txt(x, y + r * .3, t, r * .85) : ''}`;
   ART.icon = {
     'jg-appli': g => fond(JAUNE, `<path d="M24 14 h42 l14 14 v58 h-56 z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${txt(50, 60, ((g && g.genre) || '').replace('Partie ', '') || '?', 30, R)}<path d="M34 74 h32" stroke="${U}" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 7"/>`),
     'nl-lettre': () => fond(BLEU, im('boite', 40, 32, 54) + im('lettre', 6, 10, 46)),
@@ -83,7 +85,11 @@
     'nl-gateau': () => fond(ROSE, part(0, .25, '#ef8a4a') + part(.25, .5, '#fff') + part(.5, .75, '#fff') + part(.75, 1, '#fff')),
     'nl-ruban': () => fond(JAUNE, `<rect x="8" y="52" width="84" height="24" fill="${R}" stroke="${O}" stroke-width="3"/><path d="M36 46 v36 M64 46 v36" stroke="${O}" stroke-width="4" stroke-dasharray="6 5"/>${im('ciseaux', 46, 8, 36)}`),
     'nl-vitrail': () => fond(BLEU, [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${14 + (i % 4) * 18}" y="${30 + (i > 3 ? 20 : 0)}" width="18" height="20" fill="${[1, 6].includes(i) ? '#ffb03a' : '#fff'}" stroke="${O}" stroke-width="3"/>`).join('')),
-    'nl-etiquette': () => fond(VERT, `<path d="M20 12 h46 l18 18 v58 h-64 z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${txt(50, 45, '1', 26, R)}<path d="M36 53 h28" stroke="${O}" stroke-width="5"/>${txt(50, 80, '6', 26, U)}`)
+    'nl-etiquette': () => fond(VERT, `<path d="M20 12 h46 l18 18 v58 h-64 z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${txt(50, 45, '1', 26, R)}<path d="M36 53 h28" stroke="${O}" stroke-width="5"/>${txt(50, 80, '6', 26, U)}`),
+    'nl-tirelire': () => fond(ROSE, im('porte-monnaie', 22, 4, 56) + piece(24, 74, 15, '2 €') + piece(52, 78, 13, '1 €') + piece(78, 76, 11, '20', '#f0b429')),
+    'nl-comptoir': () => fond(BLEU, im('nounours', 6, 10, 44) + `<rect x="44" y="34" width="50" height="26" rx="4" fill="#ffd9a0" stroke="${O}" stroke-width="3"/>${txt(69, 53, '10 €', 16)}<rect x="6" y="66" width="88" height="22" rx="4" fill="#a56a30" stroke="${O}" stroke-width="3"/>` + piece(30, 66, 11, '') + piece(56, 66, 11, '')),
+    'nl-euro': () => fond(JAUNE, piece(50, 40, 28, '1 €') + txt(50, 90, '= 100 c', 20, R)),
+    'nl-bourses': () => fond(VERT, im('zoe', 6, 8, 38) + im('malo', 56, 8, 38) + piece(25, 70, 17, '2 €') + [60, 74, 88].map(x => piece(x, 72, 9, '', '#d98a5a')).join('') + txt(47, 80, '&gt;', 24, R))
   };
 
   const TW = { auteur: 'Twitter, Inc. et contributeurs de Twemoji', site: 'Twemoji', url: 'https://github.com/jdecked/twemoji', licence: 'CC BY 4.0' };

@@ -29,21 +29,20 @@
   function pageAccueil() {
     document.body.dataset.theme = 'accueil';
     setCrumbs([]);
-    const niveaux = MJ.DATA.niveaux.map(n => {
+    const carteNiveau = n => {
       const nbJeux = n.chapitres.filter(c => c.games).length;
       return h(n.ouvert ? 'a' : 'div', { class: 'level-card' + (n.ouvert ? '' : ' locked'), href: n.ouvert ? `#/${n.id}` : null, style: `background:${n.couleur}` },
         h('span', { class: 'tag' }, n.ouvert ? `${nbJeux} chapitre${nbJeux > 1 ? 's' : ''} jouable${nbJeux > 1 ? 's' : ''}` : 'Bientôt'),
         h('div', { class: 'big' }, n.nom),
         h('div', { class: 'sub' }, n.ouvert ? `${n.chapitres.length} chapitres` : 'En préparation'));
-    });
+    };
     app.append(
       h('section', { class: 'hero' },
         h('div', {},
           h('h1', {}, 'Les maths, ça se joue !'),
           h('p', {}, 'Choisis ton niveau, puis un chapitre : chaque chapitre a son univers et ses mini-jeux pour réviser le cours en t’amusant.')),
         h('div', { class: 'hero-art float', html: heroArt() })),
-      h('h2', {}, 'Choisis ton niveau'),
-      h('div', { class: 'levels' }, niveaux)
+      ...MJ.Ecoles.bloc(carteNiveau)
     );
   }
 
@@ -56,7 +55,7 @@
       const ok = !!c.games;
       const art = ok && MJ.ART[c.theme];
       return h(ok ? 'a' : 'div', { class: 'chap-card' + (ok ? '' : ' soon'), href: ok ? `#/${nid}/${c.id}` : null },
-        h('div', { class: 'num', html: art ? art.chapIcon() : String(c.num) }),
+        h('div', { class: 'num', html: art ? art.chapIcon(c) : String(c.num) }),
         h('div', {},
           h('div', { class: 'title' }, `${c.num}. ${c.titre}`),
           h('div', { class: 'meta' }, ok ? `${c.univers} · ${c.games.filter(g => g.groupe !== 'off').length} jeux` : 'Jeux bientôt disponibles')));
@@ -72,7 +71,7 @@
     setCrumbs([['Accueil', '#/'], [n.nom, `#/${nid}`], [`Ch. ${c.num}`]]);
     const carte = g => {
       const best = MJ.Store.best(`${nid}/${cid}/${g.id}`);
-      const icone = g.type === 'exo' ? art.icon.exo(g.genre.replace('Partie ', '')) : art.icon[g.type]();
+      const icone = g.type === 'exo' ? art.icon.exo(g.genre.replace('Partie ', '')) : art.icon[g.type](g);
       return h('a', { class: 'game-card' + (g.type === 'exo' ? ' exo' : ''), href: `#/${nid}/${cid}/${g.id}` },
         h('div', { class: 'icon', html: icone }),
         h('span', { class: 'kind' }, g.genre),
@@ -95,15 +94,15 @@
     MJ.Calc.set({ actif: c.calculatrice });
     app.append(
       h('section', { class: 'chap-hero' },
-        h('div', { html: art.scene() }),
-        art.mascot ? h('img', { class: 'hero-mascot', src: art.mascot, alt: art.mascotAlt || 'Le perroquet pirate, mascotte du chapitre' }) : null,
+        h('div', { html: art.scene(c) }),
+        art.mascot && n.ecole !== 'primaire' ? h('img', { class: 'hero-mascot', src: art.mascot, alt: art.mascotAlt || 'Le perroquet pirate, mascotte du chapitre' }) : null,
         h('div', { class: 'overlay' },
           h('p', {}, `${n.nom} · Chapitre ${c.num} · ${c.titre}`),
           h('h1', {}, c.univers),
           h('p', {}, c.accroche))),
       carnet,
       ...bloc('S’entraîner sur le cours', 'Un exercice par grande partie du cours : complète avec les étiquettes ou tape ta réponse.', groupe('A')),
-      ...bloc('Mini-jeux', 'Associer, ranger, viser, piloter : huit jeux pour réviser en s’amusant.', B, ' mini')
+      ...bloc('Mini-jeux', n.ecole === 'primaire' ? 'Quatre jeux pour apprendre en s’amusant.' : 'Associer, ranger, viser, piloter : huit jeux pour réviser en s’amusant.', B, ' mini')
     );
   }
 
@@ -132,14 +131,14 @@
     });
     app.append(
       h('h1', {}, 'Crédits'),
-      h('p', {}, 'Les illustrations dessinées pour le site sont originales. Les autres images viennent de banques d’images libres de droits, sous licence CC0 (domaine public) : on peut les utiliser et les modifier librement, même sans citer l’auteur. Nous les citons quand même pour les remercier.'),
+      h('p', {}, 'Les illustrations dessinées pour le site sont originales. Les autres images viennent de banques d’images libres de droits, sous licence CC0 (domaine public) : on peut les utiliser et les modifier librement, même sans citer l’auteur. Nous les citons quand même pour les remercier. Les images du CE1 et du CE2 viennent de Twemoji, sous licence Creative Commons BY 4.0 : il faut citer leur auteur. Les sons de la jungle et la voix de synthèse sont cités avec elles.'),
       ...blocs,
       h('section', { class: 'credits-bloc' },
         h('h2', {}, 'Données géographiques'),
         h('p', {}, 'Les contours des continents du planisphère et des globes viennent de ', h('a', { href: 'https://www.naturalearthdata.com/', target: '_blank', rel: 'noopener' }, 'Natural Earth'), ' (échelle 1:110 000 000), dans le domaine public.')),
       h('section', { class: 'credits-bloc' },
         h('h2', {}, 'Polices de caractères'),
-        h('p', {}, 'Baloo 2, Nunito et STIX Two Text (lettres des formules), via ', h('a', { href: 'https://fonts.google.com/', target: '_blank', rel: 'noopener' }, 'Google Fonts'), ', sous licence SIL Open Font License 1.1.')),
+        h('p', {}, 'Andika, Baloo 2, Nunito et STIX Two Text (lettres des formules), via ', h('a', { href: 'https://fonts.google.com/', target: '_blank', rel: 'noopener' }, 'Google Fonts'), ', sous licence SIL Open Font License 1.1.')),
       h('p', {}, h('a', { class: 'btn ghost', href: '#/' }, 'Retour à l’accueil')));
   }
 

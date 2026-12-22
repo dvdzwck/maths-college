@@ -5,7 +5,7 @@
 (function (MJ) {
   const O = '#3b2a1a';
   const IMG = 'img/jungle/';
-  const ART = {};
+  const ART = { primaire: true };
   const img = nom => IMG + nom + '.svg';
 
   ART.img = { carnet: img('boussole'), guide: img('zoe-exploratrice') };

@@ -1,4 +1,5 @@
-/* Outils communs aux mini-jeux de la jungle (CE1, période 1), réutilisables pour tout le cycle 2 : MJ.Jungle.
+/* Outils communs aux mini-jeux du cycle 2, écrits d'abord pour la jungle (CE1, période 1) : MJ.Jungle.
+   Les images viennent de l'univers de la page (MJ.ART[thème] avec « primaire: true »).
    Pensés pour des élèves de 7-8 ans : peu de texte, lecture à voix haute, pavé de chiffres à l'écran,
    aucun chronomètre, un deuxième essai après chaque erreur, puis la correction expliquée.
 
@@ -12,7 +13,8 @@
 (function (MJ) {
   const { h, sound, endScreen } = MJ.U;
   const J = {};
-  const img = nom => MJ.ART.jungle.image(nom);
+  const art = () => { const a = MJ.ART[document.body.dataset.theme]; return a && a.primaire ? a : MJ.ART.jungle; };
+  const img = nom => art().image(nom);
   J.img = (nom, attrs = {}) => h('img', { src: img(nom), alt: '', draggable: 'false', ...attrs });
   J.src = img;
 
@@ -27,6 +29,7 @@
     d.querySelectorAll('[data-dire]').forEach(n => { n.textContent = n.dataset.dire; });
     d.querySelectorAll('p, br, li, tr, h3, div, .jg-sommes span').forEach(n => n.after(document.createTextNode('. ')));
     return d.textContent
+      .replace(/(\d)\u00a0(?=\d{3})/g, '$1').replace(/\s*×\s*/g, ' fois ').replace(/\s*<\s*/g, ' est plus petit que ').replace(/\s*>\s*/g, ' est plus grand que ')
       .replace(/▢\s*€/g, 'combien d’euros').replace(/▢(?=\s+unité)/g, 'combien d’').replace(/▢(?=\s+(?!et\s)\p{Ll}{2})/gu, 'combien de').replace(/▢/g, 'combien') // ▢ : case à remplir
       .replace(/([=+−]\s*)…|…(?=\s*[=+−])|\?(?=\s*[=+−])/g, '$1 combien ').replace(/\s*…/g, ', ').replace(/(\d)\s*[−–-]\s*(?=\d)/g, '$1 moins ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ')
       .replace(/→/g, ', ').replace(/[«»]/g, ' ').replace(/\s+/g, ' ').replace(/d’ unité/g, 'd’unité').replace(/(\s*\.)+/g, '.').replace(/([?!:,])\./g, '$1').trim();
@@ -39,6 +42,8 @@
      Les phrases lues contiennent les nombres tirés au sort : pour pouvoir toutes les enregistrer, chaque tirage
      choisit une variante parmi « nb », et la même variante redonne toujours les mêmes nombres. */
   J.variante = nb => Math.floor(Math.random() * nb);
+  /* Un jeu annonce ici les phrases qui dépendent des gestes de l'élève : outils/phrases.js les relève pour les enregistrer. */
+  J.prevoir = () => {};
   J.tirer = (cle, nb, fn) => {
     let g = 2166136261; for (const c of `${cle}/${J.variante(nb)}`) g = Math.imul(g ^ c.charCodeAt(0), 16777619);
     const vrai = Math.random;
@@ -65,10 +70,10 @@
       const nb = o.nb || 6;
       let n = 0, score = 0, parfaits = 0, rates = 0, termine = false;
       const pas = Array.from({ length: nb }, () => h('i'));
-      const piste = h('div', { class: 'jg-piste-score', role: 'img', 'aria-label': `Manche 1 sur ${nb}` }, pas, J.img('diamant'));
+      const piste = h('div', { class: 'jg-piste-score', role: 'img', 'aria-label': `Manche 1 sur ${nb}` }, pas, J.img(art().prix || 'diamant'));
       const hudS = h('span', { class: 'pill' }, 'Score : 0');
       const texte = h('div', { class: 'jg-consigne-txt', 'aria-live': 'polite' });
-      const barre = h('div', { class: 'jg-consigne' }, J.img('zoe', { class: 'jg-tete' }), texte, J.boutonLire(() => texte));
+      const barre = h('div', { class: 'jg-consigne' }, J.img(art().tete || 'zoe', { class: 'jg-tete' }), texte, J.boutonLire(() => texte));
       const stage = h('div', { class: 'stage jg-stage ' + (o.classe || '') });
       const retour = h('div', { class: 'jg-retour', 'aria-live': 'polite' });
       root.innerHTML = '';
@@ -145,7 +150,7 @@
       function fin() {
         const best = MJ.Store.record(ctx.scoreId, score);
         endScreen({
-          title: parfaits === nb ? 'Trésor trouvé !' : 'Expédition terminée !',
+          title: (art().fin || ['Trésor trouvé !', 'Expédition terminée !'])[parfaits === nb ? 0 : 1],
           message: `<strong>${parfaits} sur ${nb}</strong> du premier coup.`,
           score, best, stars: parfaits >= nb - 1 ? 3 : parfaits >= nb * .5 ? 2 : 1, onReplay: start, backHref: ctx.backHref
         });
@@ -153,7 +158,7 @@
 
       const regles = h('div', {}, (o.regles || []).map(r => h('p', { html: r })));
       const intro = h('div', { class: 'jg-intro' }, h('div', { class: 'jg-intro-carte' },
-        h('img', { src: MJ.ART.jungle.img.guide, alt: '', class: 'jg-intro-perso' }),
+        h('img', { src: art().img.guide, alt: '', class: 'jg-intro-perso' }),
         h('div', {}, h('div', { class: 'jg-intro-txt' }, regles, J.boutonLire(() => regles)),
           h('button', { class: 'btn', onclick: () => { intro.remove(); barre.hidden = false; suivant(); } }, 'C’est parti !'))));
       barre.hidden = true;
@@ -279,7 +284,7 @@
   J.boite10 = (a, b = 0) => `<span class="jg-boite" role="img" aria-label="Boîte de 10 cases" data-dire="">${Array.from({ length: 10 }, (_, i) => `<i class="${i < a ? 'a' : i < a + b ? 'b' : ''}"></i>`).join('')}</span>`;
 
   /* ---------- Application directe : une série de questions sur une partie du cours ----------
-     content.exos[partie]() → [{ consigne, html, rep: [nombres], fig?, choix?: [textes], bon?: index, indice?, pourquoi }]
+     content.exos[partie]() → [{ consigne, html, rep: [nombres], fig?, choix?: [textes], bon?: index, max?: chiffres par case, indice?, pourquoi }]
      Avec « choix », l'élève touche une étiquette ; sinon il remplit les cases {0}, {1}… au pavé. */
   function appli(root, ctx) {
     const { content, game, chapitre } = ctx;
@@ -297,7 +302,7 @@
         if (lire && /\p{L}{3}/u.test((q.html || '').replace(/<[^>]*>/g, ''))) corps.append(lire);
         api.stage.append(h('div', { class: 'jg-duo' }, corps, q.choix
           ? J.choix(q.choix.map((t, i) => ({ html: t, ok: i === q.bon })), op => api.essai(op.ok, { indice: q.indice, explique: q.pourquoi }))
-          : J.reponse(api, corps, q.rep, { retour: { indice: q.indice, explique: q.pourquoi } })));
+          : J.reponse(api, corps, q.rep, { max: q.max, retour: { indice: q.indice, explique: q.pourquoi } })));
       }
     });
   }

@@ -1,0 +1,179 @@
+/* Univers « Le Grand Prix des proportions » (5e · chapitre 11 Étudier des situations de proportionnalité) */
+body[data-theme="grandprix"] {
+  --t-bg: #e4f4fd;
+  --t-bg2: #f4f6fa;
+  --t-accent: #d7263d;
+  --t-accent-ink: #fff;
+  --t-accent2: #1d8fd1;
+  --t-card: #fff;
+  --t-title: #1f2430;
+}
+body[data-theme="grandprix"] .game-card,
+body[data-theme="grandprix"] .stage { border: 3px solid #1f2430; }
+body[data-theme="grandprix"] .btn { background: #d7263d; }
+body[data-theme="grandprix"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="grandprix"] .btn.ghost { background: #fff; color: #1f2430; box-shadow: 0 5px 0 #1f243033; }
+body[data-theme="grandprix"] .chap-hero { background: #8fd6ff; }
+body[data-theme="grandprix"] .chap-hero .overlay h1, body[data-theme="grandprix"] .chap-hero .overlay p { color: #1f2430; text-shadow: 0 0 6px #fff, 0 2px 0 #ffffffcc; }
+body[data-theme="grandprix"] .carnet-livre { background: #fdfdfd; border-color: #1f2430; }
+body[data-theme="grandprix"] .carnet-tabs button[aria-selected="true"] { background: #fdfdfd; }
+body[data-theme="grandprix"] .carnet-tabs button:nth-child(1) { --tab: #d7263d; }
+body[data-theme="grandprix"] .carnet-tabs button:nth-child(2) { --tab: #1d8fd1; }
+body[data-theme="grandprix"] .carnet-tabs button:nth-child(3) { --tab: #2f8f3e; }
+body[data-theme="grandprix"] .carnet-tabs button:nth-child(4) { --tab: #c77700; }
+body[data-theme="grandprix"] .carnet-tabs button:nth-child(5) { --tab: #7a3fb0; }
+body[data-theme="grandprix"] .etiquette { background: #ffd23f; }
+body[data-theme="grandprix"] .exo-board { background: linear-gradient(#e4f4fd, #f4f6fa); }
+
+/* Animations de la scène */
+.gp-nuages { animation: gp-nuages 22s ease-in-out infinite alternate; }
+@keyframes gp-nuages { to { transform: translateX(50px); } }
+.gp-roule { animation: gp-roule 4s ease-in-out infinite alternate; }
+.gp-r2 { animation-duration: 5.5s; } .gp-r3 { animation-duration: 3.2s; }
+@keyframes gp-roule { to { transform: translateX(70px); } }
+.gp-feu { animation: gp-feu 3s steps(1) infinite; opacity: .25; }
+.gp-f2 { animation-delay: 1s; } .gp-f3 { animation-delay: 2s; }
+@keyframes gp-feu { 0% { opacity: 1; } 34% { opacity: .25; } }
+.gp-bande { animation: gp-bande 1.2s linear infinite; }
+@keyframes gp-bande { to { stroke-dashoffset: 74; } }
+
+/* Tableaux de proportionnalité */
+.gp-tab { border-collapse: collapse; margin: 8px auto; background: #fff; color: #1f2430; font-weight: 700; font-size: 1rem; line-height: 1.4; }
+.gp-tab th, .gp-tab td { border: 2px solid #1f2430; padding: 4px 12px; text-align: center; min-width: 2.6em; }
+.gp-tab th { text-align: left; font-weight: 800; }
+.gp-tab tr:first-child :is(th, td) { background: #e4f4fd; }
+.gp-tab tr + tr :is(th, td) { background: #fff6d6; }
+.gp-tab-coef { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.gp-tab-coef .gp-tab { margin: 8px 0; }
+.gp-fleche { font-family: var(--font-title); font-weight: 800; color: #d7263d; background: #fff; border: 2px solid #d7263d; border-radius: 99px; padding: 0 12px; white-space: nowrap; }
+.gp-fleche::before { content: '↓ '; }
+.q-corps .gp-tab { font-size: .8em; margin: 4px auto 8px; }
+.q-corps .gp-tab .q-trou { font-size: 1em; margin: 0; width: 4.4em; min-width: 0; padding: 0 2px; }
+.gp-tab.gp-mini { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: .95rem; line-height: 1.15; }
+.gp-tab.gp-mini td { padding: 2px 7px; min-width: 0; }
+.gp-tab.gp-mini-dom { font-size: clamp(.8rem, 1.6vw, 1rem); }
+.gp-tab.gp-mini-dom td { padding: 2px 5px; }
+.gp-inconnu { color: #d7263d; font-size: 1.2em; }
+.gp-oui { color: #2f8f3e; } .gp-non { color: #d7263d; }
+.gp-note { color: #1d6fa3; font-weight: 700; margin-left: .4em; }
+.gp-calcul { font-size: .85em; line-height: 1.5; display: inline-block; }
+
+/* Graphiques et règle */
+.gp-graphe { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px auto; }
+.gp-graphe-petit { max-width: 250px; }
+.gp-grad { font-family: var(--font-title); font-weight: 700; font-size: 14px; fill: #1f2430; }
+.gp-axe { font-family: var(--font-title); font-weight: 800; font-size: 15px; fill: #1d6fa3; }
+.gp-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.gp-regle { display: block; width: 100%; max-width: 520px; height: auto; margin: 6px auto; }
+.gp-pt { font-family: var(--font-title); font-weight: 800; font-size: 14px; fill: #d7263d; }
+.gp-cm { font-family: var(--font-title); font-weight: 800; font-size: 13px; fill: #1f2430; }
+
+/* Dominos */
+body[data-theme="grandprix"] .dom-board { background: linear-gradient(#e4f4fd, #dfe5ee); }
+.gp-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 3vw, 1.9rem); color: #d7263d; }
+.gp-dom-txt { font-family: var(--font-title); font-weight: 800; font-size: clamp(.95rem, 2vw, 1.2rem); line-height: 1.1; color: #1d6fa3; }
+.gp-dom-ech { font-size: clamp(.8rem, 1.6vw, .98rem); color: #2f8f3e; white-space: nowrap; }
+
+/* Tri : les fiches vont dans les garages */
+body[data-theme="grandprix"] .tri-board { background: linear-gradient(#e4f4fd 0 62%, #8a92a1 62%); }
+body[data-theme="grandprix"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body[data-theme="grandprix"] .tri-coin { width: 142px; min-height: 92px; height: auto; border-radius: 10px; background: #fff; border: 3px solid #1f2430; box-shadow: 0 5px 0 #0003; padding: 6px; display: grid; place-items: center; text-align: center; }
+body[data-theme="grandprix"] .tri-coin:hover { transform: rotate(-2deg) scale(1.05); }
+body[data-theme="grandprix"] .tri-coin .gp-graphe { max-width: 84px; margin: 0; }
+.gp-carte-txt { font-family: var(--font-title); font-weight: 800; font-size: .92rem; line-height: 1.12; color: #1f2430; }
+.gp-garage { position: relative; width: 100%; max-width: 230px; margin: 0 auto; transition: transform .2s; }
+.gp-garage svg { width: 100%; height: auto; display: block; }
+.gp-enseigne { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); background: #ffd23f; border: 3px solid #1f2430; border-radius: 8px; padding: 0 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.78rem, 1.8vw, 1.05rem); color: #1f2430; white-space: nowrap; }
+body[data-theme="grandprix"] .tri-chest.over .gp-garage { transform: translateY(-6px) scale(1.04); }
+body[data-theme="grandprix"] .tri-chest .count, body[data-theme="grandprix"] .tri-chest .hint { color: #1f2430; }
+
+/* Bulles de la station de lavage */
+body[data-theme="grandprix"] .bul-question { background: #fff; border-color: #1f2430; color: #1f2430; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); }
+body[data-theme="grandprix"] .bul-question small { font-size: .85em; color: #d7263d; }
+body[data-theme="grandprix"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #ffffffd9 13%, #d8f1ff 70%, #ffd9ef); border: 3px solid #1f2430; color: #1f2430; }
+.gp-bul { font-size: 1.12rem; white-space: nowrap; font-weight: 800; }
+body[data-theme="grandprix"] .bul-ball { width: 16px; height: 16px; background: #1d8fd1; border: 3px solid #1f2430; }
+
+/* Mini-jeux : commun */
+.gp-stage { background: linear-gradient(#e4f4fd, #f4f6fa); }
+.gp-stage > .btn, .gp-stage .gp-reglage > .btn, .gp-commandes > .btn { justify-self: center; }
+.gp-stage .fo-rep { border-color: #1f2430; color: #1f2430; box-shadow: 0 5px 0 #1f243033; }
+.gp-stage .fo-rep:hover { background: #fff6d6; }
+.gp-panneau { display: grid; justify-items: center; gap: 2px; margin: 0 auto; background: #1f2430; border: 4px solid #1f2430; outline: 3px solid #ffd23f; outline-offset: -7px; border-radius: 12px; padding: 12px 24px; color: #fff; text-align: center; max-width: 100%; box-sizing: border-box; }
+.gp-panneau small { font-weight: 800; color: #cfe6f5; font-size: 1rem; }
+.gp-panneau strong { font-family: var(--font-title); font-size: clamp(1.1rem, 3vw, 1.5rem); line-height: 1.3; color: #ffd23f; }
+.gp-panneau .gp-gros { font-size: clamp(1.5rem, 4.6vw, 2.2rem); }
+.gp-panneau s { color: #fff; opacity: .75; }
+
+/* L'arrêt au stand */
+.gp-pompe { display: flex; justify-content: center; align-items: stretch; gap: 20px; flex-wrap: wrap; }
+.gp-reservoir { position: relative; width: 90px; min-height: 170px; border: 4px solid #1f2430; border-radius: 14px; background: repeating-linear-gradient(0deg, #fff 0 calc(100% / 6 - 2px), #c9d1dc calc(100% / 6 - 2px) calc(100% / 6)); overflow: hidden; }
+.gp-niveau { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(90deg, #ff9f1c, #ffd23f); border-top: 3px solid #1f2430; transition: height .25s; }
+.gp-commandes { display: grid; gap: 10px; align-content: center; }
+.gp-compteur { justify-self: center; min-width: 150px; text-align: center; background: #1f2430; color: #7dff9a; border-radius: 10px; padding: 4px 16px; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; }
+.gp-verses { display: grid; grid-template-columns: repeat(3, minmax(74px, 1fr)); gap: 8px; }
+.gp-verse { min-height: 46px; min-width: 46px; border: 3px solid #1f2430; border-radius: 12px; background: #ffd23f; color: #1f2430; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; cursor: pointer; box-shadow: 0 4px 0 #1f243033; touch-action: manipulation; }
+.gp-verse:active { transform: translateY(2px); box-shadow: none; }
+.gp-moins { background: #fff; }
+.gp-ligne { position: relative; height: 66px; border-radius: 12px; border: 3px solid #1f2430; background: linear-gradient(#5b6270, #5b6270); overflow: hidden; }
+.gp-ligne::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dashed #ffffffaa; }
+.gp-auto { position: absolute; left: 10px; top: 8px; height: 44px; width: auto; transition: left 1.3s ease-in; }
+.gp-arrivee { position: absolute; right: 8px; top: 6px; height: 46px; width: auto; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+.gp-gagne .gp-auto { left: calc(100% - 96px); }
+.gp-panne .gp-auto { left: 48%; transition-timing-function: ease-out; filter: grayscale(.8); }
+.gp-lourd .gp-auto { left: 24%; transition: left 2.6s linear; top: 14px; }
+
+/* Le turbo */
+.gp-piste { border: 3px solid #1f2430; border-radius: 14px; overflow: hidden; background: #5b6270; border-top: 12px solid #1f2430; box-shadow: inset 0 6px 0 #d7263d; }
+.gp-couloir { position: relative; height: 62px; background: linear-gradient(90deg, transparent calc(100% - 26px), #fff 0), transparent; }
+.gp-couloir::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 24px; background: conic-gradient(#1f2430 25%, #fff 0 50%, #1f2430 0 75%, #fff 0) 0 0 / 24px 24px; }
+.gp-couloir + .gp-couloir { border-top: 3px dashed #ffffffaa; }
+.gp-couloir img { position: absolute; z-index: 1; top: 10px; height: 42px; width: 85px; }
+.gp-moi { --p: 0; left: calc((100% - 85px) * var(--p)); transition: left .45s cubic-bezier(.3, 1.4, .6, 1); }
+.gp-rival { left: 0; animation: gp-rival 60s linear forwards; }
+@keyframes gp-rival { to { left: calc(100% - 85px); } }
+.gp-boost { animation: gp-boost .45s; }
+@keyframes gp-boost { 40% { filter: drop-shadow(-18px 0 6px #ff9f1c) brightness(1.2); } }
+.gp-zone { display: grid; gap: 14px; }
+
+/* La boutique */
+.gp-article { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; }
+.gp-article > img { width: 130px; height: 130px; object-fit: contain; }
+.gp-article .gp-panneau { margin: 0; }
+.gp-solde { background: #d7263d; color: #fff; border-radius: 99px; padding: 2px 14px; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; }
+.gp-vendu > img { animation: gp-saute .5s 2; }
+@keyframes gp-saute { 50% { transform: translateY(-14px) rotate(6deg); } }
+.gp-reglage { display: grid; gap: 8px; justify-items: center; width: min(520px, 100%); margin: 0 auto; }
+.gp-reglage small { font-weight: 800; font-size: 1rem; }
+.gp-etiquette { background: #ffd23f; border: 4px solid #1f2430; border-radius: 10px 26px 26px 10px; padding: 0 28px 0 18px; font-family: var(--font-title); font-weight: 800; font-size: 2rem; color: #1f2430; }
+.gp-juste { background: #bff0cf; } .gp-fausse { background: #ffc9cb; }
+.gp-glissiere { display: flex; gap: 10px; align-items: center; width: 100%; }
+.gp-curseur { flex: 1; min-width: 0; height: 40px; accent-color: #d7263d; cursor: grab; }
+.gp-bornes { display: flex; justify-content: space-between; width: calc(100% - 112px); font-weight: 800; }
+
+/* Le plan */
+.gp-feuille { background: #fff; border: 3px dashed #1d8fd1; border-radius: 14px; padding: 8px; }
+.gp-plan .fo-rep { min-width: 110px; }
+
+/* La télémétrie */
+.gp-ecran { background: #1f2430; border-radius: 18px; padding: 12px; width: min(390px, 100%); margin: 0 auto; box-sizing: border-box; }
+.gp-ecran .gp-graphe { max-width: none; margin: 0; background: #f4f6fa; border-radius: 10px; cursor: crosshair; touch-action: manipulation; }
+.gp-p-moi { fill: #ffd23f; stroke: #1f2430; stroke-width: 3; }
+.gp-p-juste { fill: #3fdc6a; stroke: #1f2430; stroke-width: 3; }
+.gp-p-faux { fill: #ff5a6a; stroke: #1f2430; stroke-width: 3; }
+.gp-droite { stroke: #d7263d; stroke-width: 4; stroke-dasharray: 600; animation: gp-trace .8s ease-out; }
+@keyframes gp-trace { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+
+body[data-theme="grandprix"] .exo-board { grid-template-columns: minmax(0, 1fr); }
+body[data-theme="grandprix"] .q-carte { min-width: 0; width: min(720px, 100%); box-sizing: border-box; }
+
+/* Téléphone */
+@media (max-width: 560px) {
+  .q-corps .gp-tab { font-size: .68em; }
+  .q-corps .gp-tab :is(th, td) { padding: 3px 5px; min-width: 0; }
+  .q-corps .gp-tab .q-trou { width: 3.6em; }
+  .gp-pompe { flex-wrap: nowrap; gap: 12px; }
+  .gp-reservoir { width: 54px; flex: none; }
+  .gp-verses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gp-verse { font-size: 1rem; padding: 0 8px; }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maths en jeux</title>
-  <meta name="claude:search" content="Site de mini-jeux de mathématiques pour le collège, classé par niveau puis par chapitre. Chaque chapitre a son univers illustré : des pirates pour les fractions de 5e, le chemin de fer pour les droites de 6e, une base spatiale pour les fonctions affines de 3e, une académie de magie pour le calcul littéral de 5e, des globe-trotteurs pour le repérage dans l’espace de 3e, une pâtisserie pour la proportionnalité de 6e, un stade pour les nombres décimaux de 6e, une fête foraine pour les statistiques de 3e, une ferme pour les longueurs et les aires de 5e, une agence de codes secrets pour l’arithmétique de 3e, une expédition en Égypte pour le théorème de Thalès, un atelier d’inventeurs pour les fonctions de 3e, un atelier de robots pour Scratch, un récif sous la mer avec une pieuvre pour la distributivité et une station de ski pour la trigonométrie. Chaque chapitre a un carnet de cours à onglets, un exercice à trous par partie du cours, des dominos, un jeu de tri par glisser-déposer et des mini-jeux. Une page de crédits liste les images libres de droits utilisées.">
+  <meta name="claude:search" content="Site de mini-jeux de mathématiques pour le collège, classé par niveau puis par chapitre. Chaque chapitre a son univers illustré : des pirates pour les fractions de 5e, le chemin de fer pour les droites de 6e, une base spatiale pour les fonctions affines de 3e, une académie de magie pour le calcul littéral de 5e, des globe-trotteurs pour le repérage dans l’espace de 3e, une pâtisserie pour la proportionnalité de 6e, un stade pour les nombres décimaux de 6e, une fête foraine pour les statistiques de 3e, une ferme pour les longueurs et les aires de 5e, une agence de codes secrets pour l’arithmétique de 3e, une expédition en Égypte pour le théorème de Thalès, un atelier d’inventeurs pour les fonctions de 3e, un atelier de robots pour Scratch, un récif sous la mer avec une pieuvre pour la distributivité, une station de ski pour la trigonométrie, un château fort pour les angles de 5e, un grand orchestre pour les calculs de fractions de 5e et un grand prix automobile pour la proportionnalité de 5e. Chaque chapitre a un carnet de cours à onglets, un exercice à trous par partie du cours, des dominos, un jeu de tri par glisser-déposer et des mini-jeux. Une page de crédits liste les images libres de droits utilisées.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&family=STIX+Two+Text:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
@@ -19,12 +19,15 @@
   <link rel="stylesheet" href="css/theme-stade.css">
   <link rel="stylesheet" href="css/theme-foire.css">
   <link rel="stylesheet" href="css/theme-ferme.css">
+  <link rel="stylesheet" href="css/theme-grandprix.css">
   <link rel="stylesheet" href="css/theme-ocean.css">
   <link rel="stylesheet" href="css/theme-agents.css">
   <link rel="stylesheet" href="css/theme-egypte.css">
   <link rel="stylesheet" href="css/theme-inventeurs.css">
   <link rel="stylesheet" href="css/theme-robots.css">
   <link rel="stylesheet" href="css/theme-montagne.css">
+  <link rel="stylesheet" href="css/theme-chateau.css">
+  <link rel="stylesheet" href="css/theme-orchestre.css">
   <link rel="stylesheet" href="css/polices.css">
   <link rel="stylesheet" href="css/ecoles.css">
   <link rel="stylesheet" href="css/theme-jungle.css">
@@ -70,12 +73,15 @@
   <script src="js/art/stade.js"></script>
   <script src="js/art/foire.js"></script>
   <script src="js/art/ferme.js"></script>
+  <script src="js/art/grandprix.js"></script>
   <script src="js/art/ocean.js"></script>
   <script src="js/art/agents.js"></script>
   <script src="js/art/egypte.js"></script>
   <script src="js/art/inventeurs.js"></script>
   <script src="js/art/robots.js"></script>
   <script src="js/art/montagne.js"></script>
+  <script src="js/art/chateau.js"></script>
+  <script src="js/art/orchestre.js"></script>
   <script src="js/content/5e-ch07-fractions.js"></script>
   <script src="js/content/5e-ch07-carnet.js"></script>
   <script src="js/content/5e-ch07-exos.js"></script>
@@ -104,6 +110,12 @@
   <script src="js/content/5e-ch08-aires.js"></script>
   <script src="js/content/5e-ch08-carnet.js"></script>
   <script src="js/content/5e-ch08-exos.js"></script>
+  <script src="js/content/5e-ch09-angles.js"></script>
+  <script src="js/content/5e-ch09-carnet.js"></script>
+  <script src="js/content/5e-ch09-exos.js"></script>
+  <script src="js/content/5e-ch11-propor.js"></script>
+  <script src="js/content/5e-ch11-carnet.js"></script>
+  <script src="js/content/5e-ch11-exos.js"></script>
   <script src="js/content/3e-ch05-distributivite.js"></script>
   <script src="js/content/3e-ch05-carnet.js"></script>
   <script src="js/content/3e-ch05-exos.js"></script>
@@ -122,6 +134,9 @@
   <script src="js/content/3e-ch06-trigo.js"></script>
   <script src="js/content/3e-ch06-carnet.js"></script>
   <script src="js/content/3e-ch06-exos.js"></script>
+  <script src="js/content/5e-ch10-calculs.js"></script>
+  <script src="js/content/5e-ch10-carnet.js"></script>
+  <script src="js/content/5e-ch10-exos.js"></script>
   <script src="js/carnet.js"></script>
   <script src="js/games/exo.js"></script>
   <script src="js/games/dominos.js"></script>
@@ -185,6 +200,11 @@
   <script src="js/games/parcelles.js"></script>
   <script src="js/games/galettes.js"></script>
   <script src="js/games/terrains.js"></script>
+  <script src="js/games/gp-stand.js"></script>
+  <script src="js/games/gp-turbo.js"></script>
+  <script src="js/games/gp-boutique.js"></script>
+  <script src="js/games/gp-plan.js"></script>
+  <script src="js/games/gp-telemetrie.js"></script>
   <script src="js/games/ocean-outils.js"></script>
   <script src="js/games/banc.js"></script>
   <script src="js/games/pieuvre.js"></script>
@@ -221,6 +241,17 @@
   <script src="js/games/telesiege.js"></script>
   <script src="js/games/pentes.js"></script>
   <script src="js/games/slalom.js"></script>
+  <script src="js/games/pontlevis.js"></script>
+  <script src="js/games/epees.js"></script>
+  <script src="js/games/trebuchet.js"></script>
+  <script src="js/games/messager.js"></script>
+  <script src="js/games/macon.js"></script>
+  <script src="js/games/orchestre-outils.js"></script>
+  <script src="js/games/or-faussenote.js"></script>
+  <script src="js/games/or-accord.js"></script>
+  <script src="js/games/or-mesure.js"></script>
+  <script src="js/games/or-pyramide.js"></script>
+  <script src="js/games/or-billets.js"></script>
   <script src="js/calculatrice.js"></script>
   <script src="js/ecoles.js"></script>
   <script src="js/art/jungle.js"></script>

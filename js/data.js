@@ -182,9 +182,76 @@
               { id: 'terrains', type: 'terrains', groupe: 'B', nom: 'La foire aux terrains', genre: 'Partie III', resume: 'Hectares, ares, m² : compare les terrains à vendre et achète le plus grand… ou le plus petit !' }
             ]
           }),
-          ch(9, 'Utiliser les angles'),
-          ch(10, 'Calculer avec des fractions'),
-          ch(11, 'Étudier des situations de proportionnalité'),
+          ch(9, 'Utiliser les angles', {
+            theme: 'chateau',
+            univers: 'La Forteresse des angles',
+            accroche: 'Abaisse le pont-levis, croise les épées et redresse les remparts, chevalier !',
+            cours: {
+              titre: 'Chapitre 9 · Utiliser les angles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1vaZuVO_4DVcB6gv8wLP-wxGP_mM9QWB6/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Angles particuliers', genre: 'Partie I', resume: 'Adjacents, complémentaires, supplémentaires, opposés par le sommet : reconnais-les et calcule leur mesure.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Deux droites et une sécante', genre: 'Partie II', resume: 'Alternes-internes, correspondants, droites parallèles : calcule des angles et démontre que des droites sont parallèles.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des chevaliers', genre: 'Glisser-associer', resume: 'Une figure, une mesure ou « supplémentaire de 120° » : accroche les dominos qui donnent la même mesure.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les bannières', genre: 'Glisser-déposer', resume: 'Angle rouge, angle bleu : glisse chaque blason sous la bannière alternes-internes, correspondants ou opposés.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du dragon', genre: 'Jeu de tir', resume: 'Regarde la figure, puis tire à l’arbalète sur la bulle de feu qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'pontlevis', type: 'pontlevis', groupe: 'B', nom: 'Le pont-levis', genre: 'Partie I', resume: 'Angle droit ou angle plat ? Tape vite la mesure manquante pour abaisser le pont du château.' },
+              { id: 'epees', type: 'epees', groupe: 'B', nom: 'Le duel des épées', genre: 'Partie I', resume: 'Deux épées se croisent, un seul angle est connu : pose la bonne mesure sur les trois autres.' },
+              { id: 'trebuchet', type: 'trebuchet', groupe: 'B', nom: 'Le tir au trébuchet', genre: 'Partie II', resume: 'Vise l’angle alterne-interne, correspondant ou opposé par le sommet à l’angle rouge, avant la fin du temps.' },
+              { id: 'messager', type: 'messager', groupe: 'B', nom: 'Le parchemin du roi', genre: 'Partie II', resume: 'Complète la démonstration : choisis la bonne raison, puis la mesure de l’angle cherché.' },
+              { id: 'macon', type: 'macon', groupe: 'B', nom: 'Le maître maçon', genre: 'Partie II', resume: 'Parallèles ou pas ? Contrôle les remparts, puis fais-les tourner jusqu’à ce que les angles le prouvent.' }
+            ]
+          }),
+          ch(10, 'Calculer avec des fractions', {
+            theme: 'orchestre',
+            univers: 'Le Grand Orchestre des fractions',
+            accroche: 'Blanche, noire, croche : pour jouer juste, additionne les fractions. Accorde les violons, compose tes mesures, et en scène !',
+            cours: {
+              titre: 'Chapitre 10 · Calculer avec des fractions',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1iV2s6zP4SII2A5jpA7T8vyBI_hOGTyiv/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Même dénominateur', genre: 'Partie I', resume: 'Additionner et soustraire les numérateurs, garder le dénominateur, puis simplifier quand c’est possible.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Dénominateurs différents', genre: 'Partie II', resume: 'Chercher un dénominateur commun, transformer les fractions, puis calculer : 1/2 + 1/3, 2 − 5/7…' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Résoudre des problèmes', genre: 'Partie III', resume: 'Le budget de Léna, le collège, le réservoir, la partition : quelle part reste-t-il, et combien cela fait-il ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du soliste', genre: 'Glisser-associer', resume: 'Un calcul d’un côté, un résultat de l’autre : accroche à chaque somme ou différence le domino qui donne sa valeur.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les pupitres', genre: 'Glisser-déposer', resume: 'La somme est-elle plus petite que 1, égale à 1 ou plus grande que 1 ? Pose chaque partition sur le bon pupitre.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la trompette', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise avec la trompette la bulle qui porte le bon résultat avant qu’elle s’envole.' },
+              { id: 'faussenote', type: 'or-faussenote', groupe: 'B', nom: 'La fausse note', genre: 'Jeu de rapidité', resume: 'Le chef lit une égalité : juste ou fausse note ? Gare aux dénominateurs additionnés !' },
+              { id: 'accord', type: 'or-accord', groupe: 'B', nom: 'Accorder les violons', genre: 'Partie II', resume: 'Tourne les chevilles jusqu’à un dénominateur commun : les cordes sonnent juste, et tu peux calculer.' },
+              { id: 'mesure', type: 'or-mesure', groupe: 'B', nom: 'Compose ta mesure', genre: 'Notes et fractions', resume: 'Blanche 1/2, noire 1/4, croche 1/8 : ajoute les notes qui manquent pour compléter la mesure, puis écoute-la.' },
+              { id: 'pyramide', type: 'or-pyramide', groupe: 'B', nom: 'Les gradins de l’orchestre', genre: 'Additionner, soustraire', resume: 'Chaque case est la somme des deux cases du dessous : place les fractions manquantes sur les gradins.' },
+              { id: 'billets', type: 'or-billets', groupe: 'B', nom: 'La billetterie du concert', genre: 'Partie III', resume: 'Abonnés, familles, élèves : trouve la part de places qui reste, puis le nombre de places.' }
+            ]
+          }),
+          ch(11, 'Étudier des situations de proportionnalité', {
+            theme: 'grandprix',
+            univers: 'Le Grand Prix des proportions',
+            accroche: 'Deux fois plus de tours, deux fois plus de carburant : fais le plein et file vers la victoire !',
+            cours: {
+              titre: 'Chapitre 11 · Étudier des situations de proportionnalité',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1SF-ew-fMVkoxVvZ7CBfi20vMGup0mhze/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Reconnaître la proportionnalité', genre: 'Partie I', resume: 'Définition, coefficient, quotients égaux ou pas : ce tableau est-il proportionnel ?' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Quatrième proportionnelle', genre: 'Partie II', resume: 'Multiplier une colonne, en additionner deux ou passer par l’unité pour trouver la valeur manquante.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Pourcentages', genre: 'Partie III', resume: '50 %, 25 %, 10 % de tête, les soldes et les spectateurs des tribunes.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Échelles', genre: 'Partie IV', resume: 'Du plan à la réalité et retour, en mètres ou en kilomètres. Et si on cherchait l’échelle ?' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Graphiques', genre: 'Partie V', resume: 'Des points alignés avec l’origine : reconnaître la proportionnalité et lire sur la droite.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du paddock', genre: 'Glisser-associer', resume: '50 % de 24, une valeur manquante, une distance à l’échelle : accroche les dominos qui valent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le contrôle technique', genre: 'Glisser-déposer', resume: 'Situations, tableaux, graphiques : glisse chaque fiche dans le garage « proportionnel » ou « pas proportionnel ».' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'La station de lavage', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le jet la bulle de savon qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'stand', type: 'gp-stand', groupe: 'B', nom: 'L’arrêt au stand', genre: 'Partie II', resume: 'Combien de litres pour finir la course ? Verse exactement le carburant qu’il faut, ni plus ni moins.' },
+              { id: 'turbo', type: 'gp-turbo', groupe: 'B', nom: 'Le turbo des pourcentages', genre: 'Partie III', resume: 'Chaque pourcentage bien calculé donne un coup de turbo : bats la voiture bleue en 60 secondes !' },
+              { id: 'boutique', type: 'gp-boutique', groupe: 'B', nom: 'La boutique du circuit', genre: 'Partie III', resume: 'C’est les soldes ! Règle l’étiquette sur le nouveau prix, ou retrouve le pourcentage de réduction.' },
+              { id: 'plan', type: 'gp-plan', groupe: 'B', nom: 'Le plan du circuit', genre: 'Partie IV', resume: 'Mesure la ligne droite à la règle et utilise l’échelle : quelle est sa vraie longueur ?' },
+              { id: 'telemetrie', type: 'gp-telemetrie', groupe: 'B', nom: 'La télémétrie', genre: 'Partie V', resume: 'Place le bon point sur l’écran : s’il est aligné avec l’origine, la droite se trace.' }
+            ]
+          }),
           ch(12, 'Utiliser la divisibilité et les nombres premiers'),
           ch(13, 'Découvrir les nombres décimaux relatifs'),
           ch(14, "Représenter l'espace"),
@@ -200,6 +267,9 @@
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
         chapitres: [
           ch(1, 'Arithmétique et nombres premiers', {
+            /* Calculatrice avec la touche DÉCOMP, seulement pour les applications (partie IV, messages chiffrés, rendez-vous) :
+               dans les autres jeux, elle donnerait directement la réponse. */
+            calculatrice: { decomp: true },
             theme: 'agents',
             univers: 'L’Agence des codes secrets',
             accroche: 'Les codes secrets d’Internet reposent sur les nombres premiers. Diviseurs, critères, décompositions : casse les codes de l’agence avec l’inspecteur Pingouin !',
@@ -209,16 +279,16 @@
               url: 'https://drive.google.com/file/d/1Ppe6Qag0Xh_4p1ZmjJ9RcTTFHfrKwXg6/view'
             },
             games: [
-              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Multiples, diviseurs et divisibilité', genre: 'Partie I', resume: 'Division euclidienne, multiple ou diviseur, liste des diviseurs, critères de divisibilité et chiffre manquant.' },
-              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les nombres premiers', genre: 'Partie II', resume: 'Définition, premier ou pas, nombres premiers entre deux nombres, la méthode des carrés et le code 221 = 13 × 17.' },
-              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Décomposer en facteurs premiers', genre: 'Partie III', resume: 'Décomposer avec des puissances, retrouver le nombre, divisions successives, divisible sans calculer.' },
+              { id: 'partie1', type: 'exo', calculatrice: false, partie: 'p1', groupe: 'A', nom: 'Multiples, diviseurs et divisibilité', genre: 'Partie I', resume: 'Division euclidienne, multiple ou diviseur, liste des diviseurs, critères de divisibilité et chiffre manquant.' },
+              { id: 'partie2', type: 'exo', calculatrice: false, partie: 'p2', groupe: 'A', nom: 'Les nombres premiers', genre: 'Partie II', resume: 'Définition, premier ou pas, nombres premiers entre deux nombres, la méthode des carrés et le code 221 = 13 × 17.' },
+              { id: 'partie3', type: 'exo', calculatrice: false, partie: 'p3', groupe: 'A', nom: 'Décomposer en facteurs premiers', genre: 'Partie III', resume: 'Décomposer avec des puissances, retrouver le nombre, divisions successives, divisible sans calculer.' },
               { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fractions et problèmes', genre: 'Partie IV', resume: 'Rendre une fraction irréductible, partager en paquets identiques, phares et engrenages.' },
-              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de l’agence', genre: 'Glisser-associer', resume: '72 ; 2³ × 3² ; 8 × 9 ; 2 × 2 × 2 × 3 × 3 : accroche les dominos qui codent le même nombre.' },
-              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le classement des dossiers', genre: 'Glisser-déposer', resume: 'Premier, pair non premier ou impair non premier ? Range chaque nombre dans le bon tiroir. Gare à 1, 2 et 91 !' },
+              { id: 'dominos', type: 'dominos', calculatrice: false, groupe: 'B', nom: 'Les dominos de l’agence', genre: 'Glisser-associer', resume: '72 ; 2³ × 3² ; 8 × 9 ; 2 × 2 × 2 × 3 × 3 : accroche les dominos qui codent le même nombre.' },
+              { id: 'tri', type: 'tri', calculatrice: false, groupe: 'B', nom: 'Le classement des dossiers', genre: 'Glisser-déposer', resume: 'Premier, pair non premier ou impair non premier ? Range chaque nombre dans le bon tiroir. Gare à 1, 2 et 91 !' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du laboratoire', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise avec le projecteur la bulle qui porte la bonne réponse.' },
               { id: 'crible', type: 'crible', groupe: 'B', nom: 'Le scanner des nombres premiers', genre: 'Partie II', resume: 'Neuf écrans, neuf nombres : touche vite tous les nombres premiers, sans te faire piéger par 51 ou 91.' },
-              { id: 'serrures', type: 'serrures', groupe: 'B', nom: 'Les serrures du coffre', genre: 'Partie I', resume: 'Active exactement les serrures 2, 3, 4, 5, 9 ou 10 qui divisent le code du jour, puis ouvre le coffre.' },
-              { id: 'casseur', type: 'casseur', groupe: 'B', nom: 'Le casseur de code', genre: 'Partie III', resume: 'Divise le code par des nombres premiers jusqu’à 1 : le tableau se remplit et la décomposition apparaît.' },
+              { id: 'serrures', type: 'serrures', calculatrice: false, groupe: 'B', nom: 'Les serrures du coffre', genre: 'Partie I', resume: 'Active exactement les serrures 2, 3, 4, 5, 9 ou 10 qui divisent le code du jour, puis ouvre le coffre.' },
+              { id: 'casseur', type: 'casseur', calculatrice: false, groupe: 'B', nom: 'Le casseur de code', genre: 'Partie III', resume: 'Divise le code par des nombres premiers jusqu’à 1 : le tableau se remplit et la décomposition apparaît.' },
               { id: 'messages', type: 'messages', groupe: 'B', nom: 'Les messages chiffrés', genre: 'Partie IV', resume: 'Barre les facteurs premiers communs en haut et en bas pour rendre la fraction irréductible.' },
               { id: 'rendezvous', type: 'rendezvous', groupe: 'B', nom: 'Le rendez-vous des agents', genre: 'Problèmes', resume: 'Partage ou répétition ? Diviseur commun ou multiple commun ? Résous les missions de tête.' }
             ]

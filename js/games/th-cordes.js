@@ -40,7 +40,7 @@
         const titre = E.quoi === 'NC' ? `Longueur ${seg(E.n, 'NC')} ?` : `Longueur ${seg(E.n, E.quoi)} ?`;
         const panneau = h('div', { class: 'eg-cartel' }, h('strong', {}, titre), h('small', {}, `${E.donnees} (en m) · (${seg(E.n, 'MN')}) // (${seg(E.n, 'BC')})`));
         const terrain = h('div', { class: 'eg-terrain' },
-          h('div', { class: 'eg-figzone', html: fig({ type: E.t, n: E.n, k: E.t === 'pap' ? Math.min(1.1, E.c.k + .2) : E.c.k, cotes: E.lab, fs: 20 }) }),
+          h('div', { class: 'eg-figzone', html: fig({ type: E.t, n: E.n, k: E.t === 'pap' ? Math.min(1.1, E.c.k + .2) : E.c.k, cotes: E.lab, cotation: true, fs: 20 }) }),
           h('img', { src: art.img.pyramides, alt: '', class: 'eg-deco-pyr' }));
         const reps = [{ html: fmt(E.bon) + ' m', bon: true }, ...shuffle([...new Set(E.faux.filter(x => x > 0 && Math.abs(x - E.bon) > 1e-9).map(x => Math.round(x * 100) / 100))]).slice(0, 3).map(x => ({ html: fmt(x) + ' m', bon: false }))];
         const zone = MJ.Egy.choix(reps, ok => {

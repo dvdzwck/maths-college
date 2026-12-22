@@ -109,13 +109,13 @@
     },
     () => { // calculer un côté du grand triangle (emboîtée)
       const c = cas(), n = noms(true);
-      return { consigne: 'Calcule la longueur.', html: `${fig({ type: 'emb', n, k: c.k, cotes: { SM: fmt(c.L.SM), SN: fmt(c.L.SN), SB: fmt(c.L.SB) } })}<p class="eg-leg">(${seg(n, 'MN')}) // (${seg(n, 'BC')}), longueurs en cm.</p>${rap(fmt(c.L.SM), fmt(c.L.SB))} = ${rap(fmt(c.L.SN), seg(n, 'SC'))} &nbsp; donc &nbsp; ${seg(n, 'SC')} = {0} cm`,
+      return { consigne: 'Calcule la longueur.', html: `${fig({ type: 'emb', n, k: c.k, cotation: true, cotes: { SM: fmt(c.L.SM), SN: fmt(c.L.SN), SB: fmt(c.L.SB) } })}<p class="eg-leg">(${seg(n, 'MN')}) // (${seg(n, 'BC')}), longueurs en cm.</p>${rap(fmt(c.L.SM), fmt(c.L.SB))} = ${rap(fmt(c.L.SN), seg(n, 'SC'))} &nbsp; donc &nbsp; ${seg(n, 'SC')} = {0} cm`,
         trous: [nb(c.L.SC, { [c.L.SN * c.k]: 'Le produit en croix : ' + seg(n, 'SC') + ' = ' + fmt(c.L.SN) + ' × ' + fmt(c.L.SB) + ' ÷ ' + fmt(c.L.SM) + '.', [c.L.SN + c.L.SB - c.L.SM]: 'Thalès, c’est de la proportionnalité : on multiplie, on n’ajoute pas.' }, { genre: L })],
         pourquoi: `${seg(n, 'SC')} = ${fmt(c.L.SN)} × ${fmt(c.L.SB)} ÷ ${fmt(c.L.SM)} = ${fmt(c.L.SC)} cm.` };
     },
     () => { // calculer MN (emboîtée)
       const c = cas({ demi: true }), n = noms(true);
-      return { consigne: 'Calcule la longueur.', html: `${fig({ type: 'emb', n, k: c.k, cotes: { SM: fmt(c.L.SM), BC: fmt(c.L.BC), MN: '?' } })}<p class="eg-leg">(${seg(n, 'MN')}) // (${seg(n, 'BC')}), ${seg(n, 'SB')} = ${fmt(c.L.SB)} cm.</p>${seg(n, 'MN')} = {0} cm`,
+      return { consigne: 'Calcule la longueur.', html: `${fig({ type: 'emb', n, k: c.k, cotation: true, cotes: { SM: fmt(c.L.SM), BC: fmt(c.L.BC), MN: '?' } })}<p class="eg-leg">(${seg(n, 'MN')}) // (${seg(n, 'BC')}), ${seg(n, 'SB')} = ${fmt(c.L.SB)} cm.</p>${seg(n, 'MN')} = {0} cm`,
         trous: [nb(c.L.MN, { [c.L.BC / c.k]: 'Le petit côté MN est plus court que BC.', [c.L.BC - (c.L.SB - c.L.SM)]: 'On ne soustrait pas : on utilise le rapport.' }, { genre: L })],
         pourquoi: `${rap(seg(n, 'SM'), seg(n, 'SB'))} = ${rap(seg(n, 'MN'), seg(n, 'BC'))} : ${seg(n, 'MN')} = ${fmt(c.L.SM)} × ${fmt(c.L.BC)} ÷ ${fmt(c.L.SB)} = ${fmt(c.L.MN)} cm.` };
     },
@@ -133,7 +133,7 @@
     },
     () => { // M sur [AB] : AB = AM + MB
       const c = cas(), n = noms(true);
-      return { consigne: 'Attention au piège !', html: `${fig({ type: 'emb', n, k: c.k, cotes: { SM: fmt(c.L.SM), MB: fmt(c.L.MB), MN: fmt(c.L.MN), BC: '?' } })}<p class="eg-leg">(${seg(n, 'MN')}) // (${seg(n, 'BC')}), longueurs en cm.</p>${seg(n, 'SB')} = {0} cm, donc ${seg(n, 'BC')} = {1} cm.`,
+      return { consigne: 'Attention au piège !', html: `${fig({ type: 'emb', n, k: c.k, cotation: true, cotes: { SM: fmt(c.L.SM), MB: fmt(c.L.MB), MN: fmt(c.L.MN), BC: '?' } })}<p class="eg-leg">(${seg(n, 'MN')}) // (${seg(n, 'BC')}), longueurs en cm.</p>${seg(n, 'SB')} = {0} cm, donc ${seg(n, 'BC')} = {1} cm.`,
         trous: [nb(c.L.SB, { [c.L.MB]: `${seg(n, 'SB')} = ${seg(n, 'SM')} + ${seg(n, 'MB')}.` }, { genre: L }), nb(c.L.BC, { [c.L.MN * c.L.MB / c.L.SM]: `Le rapport utilise ${seg(n, 'SB')}, pas ${seg(n, 'MB')}.` }, { genre: L })],
         pourquoi: `${seg(n, 'SB')} = ${fmt(c.L.SM)} + ${fmt(c.L.MB)} = ${fmt(c.L.SB)} cm, puis ${seg(n, 'BC')} = ${fmt(c.L.MN)} × ${fmt(c.L.SB)} ÷ ${fmt(c.L.SM)} = ${fmt(c.L.BC)} cm.` };
     },
@@ -174,7 +174,7 @@
     },
     () => { // charpente : la poutre
       const c = cas({ k: pick([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5]]) });
-      return { consigne: 'La charpente.', html: `${fig({ type: 'emb', n: { S: 'A', M: 'M', N: 'N', B: 'B', C: 'C' }, k: c.k, rot: 0, sym: false, g1: -.75, g2: .75, cotes: { SM: fmt(c.L.SM / 10) + ' m', SB: fmt(c.L.SB / 10) + ' m', BC: fmt(c.L.BC / 10) + ' m', MN: '?' } })}Les chevrons partent du faîte A ; la poutre [MN] et le plancher [BC] sont horizontaux. La poutre mesure {0} m.`,
+      return { consigne: 'La charpente.', html: `${fig({ type: 'emb', n: { S: 'A', M: 'M', N: 'N', B: 'B', C: 'C' }, k: c.k, rot: 0, sym: false, g1: -.75, g2: .75, cotation: true, cotes: { SM: fmt(c.L.SM / 10) + ' m', SB: fmt(c.L.SB / 10) + ' m', BC: fmt(c.L.BC / 10) + ' m', MN: '?' } })}Les chevrons partent du faîte A ; la poutre [MN] et le plancher [BC] sont horizontaux. La poutre mesure {0} m.`,
         trous: [nb(c.L.MN / 10, { [c.L.BC / 10 / c.k]: 'La poutre est plus courte que le plancher.' }, { genre: L })], pourquoi: `AM/AB = MN/BC : MN = ${fmt(c.L.SM / 10)} × ${fmt(c.L.BC / 10)} ÷ ${fmt(c.L.SB / 10)} = ${fmt(c.L.MN / 10)} m.` };
     },
     () => { // rampe du chantier : hauteur d'un support

@@ -1,0 +1,159 @@
+/* Univers « Le Grand Orchestre des fractions » (5e · chapitre 10 Calculer avec des fractions) */
+body[data-theme="orchestre"] {
+  --t-bg: #f3e9fb;
+  --t-bg2: #fff3dc;
+  --t-accent: #b3202e;
+  --t-accent-ink: #fff;
+  --t-accent2: #f2b632;
+  --t-card: #fffdf8;
+  --t-title: #2a1633;
+}
+body[data-theme="orchestre"] .game-card,
+body[data-theme="orchestre"] .stage { border: 3px solid #2a1633; }
+body[data-theme="orchestre"] .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+body[data-theme="orchestre"] .btn.ghost { background: #fffdf8; color: #2a1633; box-shadow: 0 5px 0 #2a163333; }
+body[data-theme="orchestre"] .chap-hero { background: #4a2570; }
+body[data-theme="orchestre"] .chap-hero .overlay { padding-left: clamp(18px, 12.5%, 150px); padding-top: clamp(20px, 5vw, 58px); padding-right: 0; max-width: 38.5%; }
+body[data-theme="orchestre"] .chap-hero .overlay h1 { font-size: clamp(1.5rem, 3.1vw, 2.35rem); }
+body[data-theme="orchestre"] .chap-hero .overlay p { font-size: clamp(.82rem, 1.35vw, 1rem); }
+body[data-theme="orchestre"] .carnet-card-img { width: clamp(50px, 8vw, 78px); }
+body[data-theme="orchestre"] .carnet-livre { background: #fffdf8; border-color: #2a1633; }
+body[data-theme="orchestre"] .carnet-head img { width: 34px; }
+body[data-theme="orchestre"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="orchestre"] .carnet-tabs button:nth-child(1) { --tab: #b3202e; }
+body[data-theme="orchestre"] .carnet-tabs button:nth-child(2) { --tab: #6b34a0; }
+body[data-theme="orchestre"] .carnet-tabs button:nth-child(3) { --tab: #1d6fa3; }
+body[data-theme="orchestre"] .exo-board { background: linear-gradient(#e9dcf7, #fff3dc); }
+@media (max-width: 700px) {
+  body[data-theme="orchestre"] .chap-hero .overlay { padding: 16px; max-width: 100%; }
+  body[data-theme="orchestre"] .chap-hero .overlay h1 { font-size: 1.9rem; }
+  body[data-theme="orchestre"] .chap-hero .overlay p { font-size: 1rem; }
+}
+
+/* Animations de la scène */
+.or-spot { animation: or-spot 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.or-s2 { animation-delay: -2.5s; }
+@keyframes or-spot { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.or-notes-scene > g { animation: or-flotte 2.4s ease-in-out infinite; }
+.or-notes-scene .or-n1 { animation-delay: -.6s; } .or-notes-scene .or-n2 { animation-delay: -1.2s; } .or-notes-scene .or-n3 { animation-delay: -1.8s; }
+@keyframes or-flotte { 50% { transform: translateY(-9px); } }
+.or-balance { animation: or-balance 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.or-b2 { animation-delay: -1s; }
+@keyframes or-balance { 50% { transform: rotate(-4deg); } }
+.or-chef-scene { animation: or-chef 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes or-chef { 50% { transform: scaleY(1.03) rotate(2deg); } }
+
+/* Écritures */
+.or-var { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; padding: 0 .04em; }
+.or-calc { white-space: nowrap; }
+.or-info { line-height: 1.9; flex: 1 1 320px; }
+.or-liste li { line-height: 2.5; }
+.or-q { color: #2e7d32; font-weight: 700; }
+.or-fig { max-width: 420px; margin: 8px auto; }
+.or-clavier { display: block; width: 100%; height: auto; }
+.or-svg-txt { font-family: var(--font-title); font-weight: 800; fill: #2a1633; }
+.or-note { overflow: visible; vertical-align: middle; }
+.or-valeurs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.or-valeurs > span { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid #d9c2f0; border-radius: 12px; padding: 4px 10px; font-size: 1rem; line-height: 1.2; }
+
+/* Dominos */
+body[data-theme="orchestre"] .dom-board { background: linear-gradient(#e9dcf7, #fff3dc 70%); }
+body[data-theme="orchestre"] .dom-half { color: #b3202e; }
+.or-dom { color: #5b2a80; font-size: clamp(.95rem, 2vw, 1.25rem); }
+.or-clavier-dom { width: 92%; }
+
+/* Tri : les partitions vont sur les pupitres */
+body[data-theme="orchestre"] .tri-board { background: linear-gradient(#e9dcf7 0 58%, #e8b67f 58%); }
+body[data-theme="orchestre"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="orchestre"] .tri-coin { width: 122px; height: 78px; border-radius: 6px; background: repeating-linear-gradient(#fffdf8 0 10px, #e6dcf0 10px 11px); border: 3px solid #2a1633; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; color: #2a1633; font-size: 1.25rem; font-weight: 800; }
+body[data-theme="orchestre"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+.or-pupitre { position: relative; width: 100%; max-width: 200px; margin: 0 auto; transition: transform .2s; }
+.or-pupitre svg { width: 100%; height: auto; display: block; }
+.or-pancarte { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 4vw, 2.2rem); color: #b3202e; white-space: nowrap; }
+body[data-theme="orchestre"] .tri-chest.over .or-pupitre { transform: translateY(-6px) scale(1.04); }
+body[data-theme="orchestre"] .tri-chest .count, body[data-theme="orchestre"] .tri-chest .hint { color: #2a1633; }
+
+/* Bulles */
+body[data-theme="orchestre"] .bul-question { background: #fffdf8; border-color: #2a1633; color: #2a1633; line-height: 1.2; }
+body[data-theme="orchestre"] .bul-question small { font-size: .8em; color: #6b34a0; }
+body[data-theme="orchestre"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #fff8e3 11%, #ffe09a 75%, #f2b632); border: 3px solid #2a1633; color: #2a1633; }
+.or-bul { font-weight: 800; font-size: 1.25rem; }
+body[data-theme="orchestre"] .bul-ball { width: 16px; height: 16px; background: #b3202e; border: 3px solid #2a1633; }
+
+/* Mini-jeux : commun */
+body[data-theme="orchestre"] .or-stage { background: linear-gradient(#e9dcf7, #fff3dc); }
+.or-lutrin { display: grid; justify-items: center; gap: 2px; margin: 0 auto; padding: 8px 26px; background: #fffaf0; color: #2a1633; border: 4px solid #2a1633; border-bottom: 12px solid #8a4f2a; border-radius: 10px; text-align: center; }
+.or-lutrin small { font-weight: 800; color: #6b34a0; }
+.or-lutrin strong { font-family: var(--font-title); font-size: clamp(1.3rem, 3.4vw, 1.9rem); }
+.or-bas { display: grid; justify-items: center; gap: 10px; }
+.or-question { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 2.8vw, 1.5rem); text-align: center; }
+.or-question small { font-size: .8em; color: #6b34a0; }
+.or-suite { justify-self: center; }
+.or-centre { text-align: center; margin: 0; }
+body[data-theme="orchestre"] .fo-rep { border-color: #2a1633; color: #2a1633; box-shadow: 0 5px 0 #2a163333; }
+body[data-theme="orchestre"] .fo-rep:hover { background: #fff3c4; }
+body[data-theme="orchestre"] .fo-rep:focus-visible, .or-carte-note:focus-visible, .or-case:focus-visible, .or-cheville button:focus-visible { outline: 4px solid #6b34a0; outline-offset: 2px; }
+
+/* Accorder les violons */
+.or-violon { display: grid; justify-items: center; gap: 6px; }
+.or-violon > img { width: clamp(120px, 22vw, 190px); height: auto; }
+.or-cordes { width: min(680px, 100%); display: grid; gap: 12px; }
+.or-corde { display: grid; grid-template-columns: minmax(150px, auto) 1fr auto; align-items: center; gap: 14px; background: #a8653a; border: 4px solid #2a1633; border-radius: 16px; padding: 8px 14px; }
+.or-corde-calc { background: #fffaf0; border-radius: 10px; padding: 6px 12px; font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.35rem); text-align: center; white-space: nowrap; }
+.or-fil { height: 5px; border-radius: 9px; background: linear-gradient(#fff, #cfcfcf); box-shadow: 0 2px 0 #0004; }
+.or-cheville { display: flex; align-items: center; gap: 8px; }
+.or-cheville strong { min-width: 2.4em; text-align: center; color: #fff; font-family: var(--font-title); font-size: 1.4rem; }
+.or-cheville button { width: 48px; height: 48px; border-radius: 50%; border: 4px solid #2a1633; background: #f2b632; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; color: #2a1633; touch-action: manipulation; }
+.or-vibre .or-fil { animation: or-vibre .08s linear 8; }
+@keyframes or-vibre { 25% { transform: translateY(-4px); } 75% { transform: translateY(4px); } }
+.or-juste .or-corde { background: #3aa76d; }
+.or-juste .or-cheville button { visibility: hidden; }
+@media (max-width: 560px) { .or-corde { grid-template-columns: 1fr auto; padding: 8px; gap: 8px; } .or-fil { grid-row: 2; grid-column: 1 / -1; } .or-corde-calc { padding: 6px; } .or-cheville { gap: 2px; } .or-cheville button { width: 44px; height: 44px; } .or-cheville strong { font-size: 1.15rem; min-width: 2em; } }
+
+/* La fausse note */
+.or-portee { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 30px); flex-wrap: wrap; min-height: 230px; border: 4px solid #2a1633; border-radius: 16px; padding: 14px; background: repeating-linear-gradient(#fffaf0 0 26px, #d9c9e6 26px 29px); }
+.or-chef { height: 190px; width: 200px; object-fit: contain; }
+.or-egalite { background: #fffaf0; border-radius: 14px; padding: 10px 18px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.6rem); white-space: nowrap; }
+.or-ok .or-egalite { background: #bff0cf; } .or-ko .or-egalite { background: #ffc9cb; }
+.or-vf .fo-rep { min-width: 170px; }
+
+/* Compose ta mesure */
+.or-mesure-portee { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; min-height: 142px; padding: 12px 18px; border: 4px solid #2a1633; border-right: 14px double #2a1633; border-radius: 12px; background: repeating-linear-gradient(#fffaf0 0 22px, #d9c9e6 22px 24px); }
+.or-carte-note { display: grid; justify-items: center; align-content: center; gap: 4px; width: 72px; height: 116px; border: 3px solid #2a1633; border-radius: 12px; background: #fff; color: #2a1633; padding: 4px; font-size: 1.05rem; touch-action: manipulation; }
+.or-carte-note.or-fixe { background: #eadcf6; opacity: 1; cursor: default; }
+.or-carte-note.or-ajout { background: #fff3c4; animation: pop .2s; }
+.or-carte-note.or-joue { animation: or-joue .4s ease-out both; }
+@keyframes or-joue { 40% { transform: translateY(-14px); background: #bff0cf; } }
+.or-duree { line-height: 1; }
+.or-trou-note { display: grid; place-items: center; width: 72px; height: 116px; border: 4px dashed #6b34a0; border-radius: 12px; background: #ffffffb0; font-family: var(--font-title); font-weight: 800; font-size: 2rem; color: #6b34a0; }
+.or-compte { margin: 0; text-align: center; font-weight: 700; }
+.or-palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.or-pal { display: grid; justify-items: center; gap: 4px; font-weight: 800; }
+.or-pal .or-carte-note { box-shadow: 0 5px 0 #2a163333; }
+.or-pal .or-carte-note:hover { background: #fff3c4; transform: translateY(-2px); }
+
+/* Les gradins (pyramide) */
+.or-gradins { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 10px; width: min(620px, 100%); margin: 0 auto; }
+.or-case { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 104px; border: 4px solid #2a1633; border-radius: 12px; background: #a8653a; color: #2a1633; padding: 6px; font: inherit; }
+.or-case img { height: 34px; width: 70%; object-fit: contain; }
+.or-val { display: grid; place-items: center; min-width: 58px; min-height: 48px; padding: 2px 10px; border-radius: 8px; background: #fffaf0; font-family: var(--font-title); font-weight: 800; font-size: 1.3rem; }
+.or-vide { cursor: pointer; background: #d9a878; }
+.or-vide .or-val { outline: 3px dashed #6b34a0; color: #6b34a0; }
+.or-vide.drop-over, .or-attend:hover { background: #f2b632; }
+.or-attend .or-val { background: #fff3c4; }
+.or-remplie .or-val { outline-style: solid; color: #2a1633; }
+.or-mal .or-val { background: #ffc9cb; outline: 3px solid #c0262c; }
+.or-bonne { background: #3aa76d; } .or-corrigee .or-val { background: #fff8da; outline: 3px solid #c79a00; }
+.or-banque { justify-content: center; margin: 0; min-height: 62px; }
+.or-banque .etiquette.or-choisie { outline: 4px solid #6b34a0; transform: translateY(-4px); }
+.or-banque .etiquette.or-prise { display: none; }
+@media (max-width: 560px) { .or-gradins { gap: 6px; } .or-case { min-height: 88px; padding: 3px; } .or-case img { height: 24px; } .or-val { min-width: 44px; } }
+
+/* La billetterie */
+.or-probleme { display: flex; align-items: center; gap: 16px; background: #fffaf0; border: 4px solid #2a1633; border-radius: 16px; padding: 10px 16px; }
+.or-probleme img { width: clamp(64px, 12vw, 110px); height: 110px; object-fit: contain; flex: none; }
+.or-probleme p { margin: 0; font-weight: 700; font-size: clamp(1.02rem, 2.4vw, 1.25rem); line-height: 2; }
+.or-schema { width: min(640px, 100%); margin: 0 auto; }
+.or-barre { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) { .or-spot, .or-notes-scene > g, .or-balance, .or-chef-scene, .or-vibre .or-fil, .or-carte-note { animation: none; } }

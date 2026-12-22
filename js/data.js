@@ -204,7 +204,29 @@
               { id: 'macon', type: 'macon', groupe: 'B', nom: 'Le maître maçon', genre: 'Partie II', resume: 'Parallèles ou pas ? Contrôle les remparts, puis fais-les tourner jusqu’à ce que les angles le prouvent.' }
             ]
           }),
-          ch(10, 'Calculer avec des fractions'),
+          ch(10, 'Calculer avec des fractions', {
+            theme: 'orchestre',
+            univers: 'Le Grand Orchestre des fractions',
+            accroche: 'Blanche, noire, croche : pour jouer juste, additionne les fractions. Accorde les violons, compose tes mesures, et en scène !',
+            cours: {
+              titre: 'Chapitre 10 · Calculer avec des fractions',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1iV2s6zP4SII2A5jpA7T8vyBI_hOGTyiv/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Même dénominateur', genre: 'Partie I', resume: 'Additionner et soustraire les numérateurs, garder le dénominateur, puis simplifier quand c’est possible.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Dénominateurs différents', genre: 'Partie II', resume: 'Chercher un dénominateur commun, transformer les fractions, puis calculer : 1/2 + 1/3, 2 − 5/7…' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Résoudre des problèmes', genre: 'Partie III', resume: 'Le budget de Léna, le collège, le réservoir, la partition : quelle part reste-t-il, et combien cela fait-il ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du soliste', genre: 'Glisser-associer', resume: 'Un calcul d’un côté, un résultat de l’autre : accroche à chaque somme ou différence le domino qui donne sa valeur.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les pupitres', genre: 'Glisser-déposer', resume: 'La somme est-elle plus petite que 1, égale à 1 ou plus grande que 1 ? Pose chaque partition sur le bon pupitre.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la trompette', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise avec la trompette la bulle qui porte le bon résultat avant qu’elle s’envole.' },
+              { id: 'faussenote', type: 'or-faussenote', groupe: 'B', nom: 'La fausse note', genre: 'Jeu de rapidité', resume: 'Le chef lit une égalité : juste ou fausse note ? Gare aux dénominateurs additionnés !' },
+              { id: 'accord', type: 'or-accord', groupe: 'B', nom: 'Accorder les violons', genre: 'Partie II', resume: 'Tourne les chevilles jusqu’à un dénominateur commun : les cordes sonnent juste, et tu peux calculer.' },
+              { id: 'mesure', type: 'or-mesure', groupe: 'B', nom: 'Compose ta mesure', genre: 'Notes et fractions', resume: 'Blanche 1/2, noire 1/4, croche 1/8 : ajoute les notes qui manquent pour compléter la mesure, puis écoute-la.' },
+              { id: 'pyramide', type: 'or-pyramide', groupe: 'B', nom: 'Les gradins de l’orchestre', genre: 'Additionner, soustraire', resume: 'Chaque case est la somme des deux cases du dessous : place les fractions manquantes sur les gradins.' },
+              { id: 'billets', type: 'or-billets', groupe: 'B', nom: 'La billetterie du concert', genre: 'Partie III', resume: 'Abonnés, familles, élèves : trouve la part de places qui reste, puis le nombre de places.' }
+            ]
+          }),
           ch(11, 'Étudier des situations de proportionnalité', {
             theme: 'grandprix',
             univers: 'Le Grand Prix des proportions',

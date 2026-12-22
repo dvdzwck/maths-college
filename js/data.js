@@ -490,7 +490,29 @@
           }),
           ch(10, 'Équations, équation produit nul et factorisation'),
           ch(11, 'Réciproque de Thalès', { calculatrice: true }),
-          ch(12, 'Homothéties'),
+          ch(12, 'Homothéties', {
+            theme: 'cinema',
+            univers: 'Le Studio Grand Écran',
+            accroche: 'Une petite image sur la pellicule, une géante sur l’écran : c’est la magie du projecteur… et des homothéties. Silence, moteur, action !',
+            cours: {
+              titre: 'Chapitre 12 · Homothéties',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/15OWx8Ej5kSsvL5XpxV1h8qzAG-TZ_-1T/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Définition', genre: 'Partie I', resume: 'Centre, rapport positif ou négatif : place l’image d’un point, calcule OM′ et retrouve le rapport.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Propriétés', genre: 'Partie II', resume: 'Ce qui est conservé, et ce qui change : longueurs × |k|, aires × k², volumes × |k|³.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Triangles semblables', genre: 'Partie III', resume: 'Longueurs proportionnelles, angles égaux : reconnais des triangles semblables et mesure un immeuble.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du clap', genre: 'Glisser-associer', resume: 'k = −2, une fraction, une figure, deux distances : accroche les dominos qui donnent le même rapport.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les boîtes à bobines', genre: 'Glisser-déposer', resume: 'Agrandissement, réduction ou même taille ? Range chaque homothétie dans sa boîte.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'La fontaine à soda', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise la bulle de soda qui porte la bonne réponse.' },
+              { id: 'projecteur', type: 'ciprojecteur', groupe: 'B', nom: 'Le projecteur du studio', genre: 'Partie I', resume: 'Place A′, B′ et C′ sur le quadrillage, puis allume le projecteur : l’image est-elle parfaite ?' },
+              { id: 'centre', type: 'cicentre', groupe: 'B', nom: 'Le projecteur caché', genre: 'Parties I et II', resume: 'Un triangle et son image : retrouve où se cache le centre, puis le rapport.' },
+              { id: 'ecran', type: 'ciecran', groupe: 'B', nom: 'Règle l’écran', genre: 'Parties I et II', resume: 'Fais glisser l’écran à la bonne distance de la lampe pour que l’ombre du dinosaure ait la taille voulue.' },
+              { id: 'effets', type: 'cieffets', groupe: 'B', nom: 'Les effets spéciaux', genre: 'Partie II', resume: 'Le monstre change de taille : complète sa nouvelle hauteur, son aire et son volume.' },
+              { id: 'doublures', type: 'cidoublures', groupe: 'B', nom: 'Le casting des doublures', genre: 'Partie III', resume: 'La vedette est un triangle : engage la doublure qui a la même forme, le triangle semblable.' }
+            ]
+          }),
           ch(13, 'Algorithmique : instructions conditionnelles'),
           ch(14, 'Identités remarquables'),
           ch(15, 'Probabilités'),

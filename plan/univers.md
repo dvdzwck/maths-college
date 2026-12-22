@@ -25,6 +25,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 7 · Statistiques | La Fête foraine des statistiques | `foire` | `img/foire/` |
 | 3e | 8 · Repérage dans l’espace | Les Globe-Trotteurs (voyage, drone, globe) | `globe` | `img/globe/` |
 | 3e | 9 · Fonctions affines et linéaires | La base spatiale Affine (espace, fusées) | `espace` | `img/espace/` |
+| 3e | 12 · Homothéties | Le Studio Grand Écran (studio de cinéma) | `cinema` | `img/cinema/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
 
@@ -45,7 +46,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - Les super-héros de la ville
 - Le chantier de construction (grues, bétonnière)
 - L'aéroport et les avions
-- Le studio de cinéma
 - La salle d'arcade rétro (jeux originaux, sans reprendre de vrais jeux vidéo)
 - Le laboratoire de chimie
 - La clinique vétérinaire

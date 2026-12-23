@@ -83,7 +83,29 @@
               { id: 'vitrine', type: 'vitrine', groupe: 'B', nom: 'L’étiquette ratée', genre: 'Partie III', resume: 'Une étiquette de la vitrine n’est pas proportionnelle aux autres : trouve-la !' }
             ]
           }),
-          ch(7, 'Distance, cercle et triangles'),
+          ch(7, 'Distance, cercle et triangles', {
+            theme: 'cirque',
+            univers: 'Le Cirque des compas',
+            accroche: 'Entre en piste avec Pépino le clown : trace des cercles de lumière, fais sauter le tigre dans le bon cerceau et monte des chapiteaux en triangle !',
+            cours: {
+              titre: 'Chapitre 7 · Distance, cercle et triangles',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » (lecture). */
+              url: 'https://drive.google.com/file/d/1KgPNu9jMn2xWbzzisrMYw9wJcBS8G9Ln/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Distance entre deux points', genre: 'Partie I', resume: 'Milieu d’un segment, chemin direct ou détour : calcule des distances.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Cercle et disque', genre: 'Partie II', resume: 'Rayon, diamètre, corde, cercle ou disque : le bon mot et le bon nombre.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire des triangles', genre: 'Partie III', resume: 'Isocèle, équilatéral, rectangle… et peut-on vraiment construire ce triangle ?' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois chapiteaux', genre: 'Glisser-déposer', resume: 'Isocèle, équilatéral ou rectangle ? Glisse chaque triangle vers son chapiteau.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons du clown', genre: 'Jeu de tir', resume: 'Une question s’affiche : fais éclater le ballon qui porte la bonne réponse.' },
+              { id: 'piste', type: 'cq-piste', groupe: 'B', nom: 'La piste aux étoiles', genre: 'Partie II', resume: 'Vite ! Touche un rayon, un diamètre, une corde… et évite les pièges.' },
+              { id: 'cerceaux', type: 'cq-cerceaux', groupe: 'B', nom: 'Le saut du tigre', genre: 'Partie II', resume: 'Rayon ou diamètre ? Choisis le cerceau à la bonne taille pour le tigre.' },
+              { id: 'projecteur', type: 'cq-projecteur', groupe: 'B', nom: 'Le projecteur', genre: 'Partie II', resume: 'Compare les distances au rayon : quels artistes seront dans la lumière ?' },
+              { id: 'lapins', type: 'cq-lapins', groupe: 'B', nom: 'Les lapins du magicien', genre: 'Partie II', resume: 'À 4 m de A et à 3 m de B : trouve les deux chapeaux où se cachent les lapins.' },
+              { id: 'funambule', type: 'cq-funambule', groupe: 'B', nom: 'Le funambule', genre: 'Partie I', resume: 'Milieu, morceaux du fil, détour : calcule la distance et le funambule avance.' },
+              { id: 'chapiteau', type: 'cq-chapiteau', groupe: 'B', nom: 'Monter le chapiteau', genre: 'Partie III', resume: 'Choisis la troisième perche pour que le triangle se ferme et tienne debout.' }
+            ]
+          }),
           ch(8, 'Fractions décimales et nombres décimaux', {
             theme: 'stade',
             univers: 'Les Olympiades des décimaux',

@@ -1,0 +1,149 @@
+/* Univers « Le Labo de Litron » (5e · chapitre 15 Calculer des volumes). Classes préfixées « lv- ». */
+body[data-theme="labo"] {
+  --t-bg: #e2f6fb;
+  --t-bg2: #fff1df;
+  --t-accent: #12708a;
+  --t-accent-ink: #fff;
+  --t-accent2: #ff9a3c;
+  --t-card: #fff;
+  --t-title: #123441;
+}
+body[data-theme="labo"] .game-card,
+body[data-theme="labo"] .stage { border: 3px solid #123441; }
+body[data-theme="labo"] .btn { background: #12708a; }
+body[data-theme="labo"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="labo"] .btn.ghost { background: #fff; color: #123441; box-shadow: 0 5px 0 #12344133; }
+body[data-theme="labo"] .chap-hero { background: #e2f6fb; }
+body[data-theme="labo"] .chap-hero .overlay { background: #123441e0; border-radius: 0 0 24px 0; }
+body[data-theme="labo"] .chap-hero .overlay h1 { color: #ffc78a; text-shadow: 0 3px 0 #0a1f28; }
+body[data-theme="labo"] .chap-hero .overlay p { color: #fff; }
+body[data-theme="labo"] .carnet-livre { background: #fdfeff; border-color: #123441; }
+body[data-theme="labo"] .carnet-tabs button[aria-selected="true"] { background: #fdfeff; }
+body[data-theme="labo"] .carnet-tabs button:nth-child(1) { --tab: #12708a; }
+body[data-theme="labo"] .carnet-tabs button:nth-child(2) { --tab: #b3530a; }
+body[data-theme="labo"] .carnet-tabs button:nth-child(3) { --tab: #c2321f; }
+body[data-theme="labo"] .carnet-tabs button:nth-child(4) { --tab: #2c7a45; }
+body[data-theme="labo"] .course-pirate { width: auto; height: 130px; }
+body[data-theme="labo"] .etiquette { background: #ffc78a; }
+body[data-theme="labo"] .exo-board { background: linear-gradient(#e2f6fb, #fff1df); }
+
+/* Animations de la scène */
+.lv-monte { animation: lv-monte 4s linear infinite; }
+@keyframes lv-monte { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-46px); opacity: 0; } }
+.lv-goutte { animation: lv-goutte 2.4s ease-in infinite; }
+@keyframes lv-goutte { from { transform: translateY(-14px); opacity: 0; } 20% { transform: none; opacity: 1; } 80%, to { transform: translateY(140px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lv-monte, .lv-goutte, .lv-trop { animation: none; } }
+
+/* Figures */
+.lv-fig { display: block; width: calc(var(--w) * 1.1); max-width: 100%; height: auto; margin: 6px auto; overflow: visible; }
+.lv-cote { font-family: var(--font-title); font-weight: 800; }
+.lv-cote-a-cote { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; }
+.lv-cote-a-cote > .lv-fig { flex: none; margin: 4px 0; }
+.lv-cote-a-cote > div { flex: 1 1 230px; }
+.lv-q { color: #12708a; font-weight: 700; }
+
+/* Tableau de conversion */
+.lv-tab-wrap { width: 100%; max-width: 700px; margin: 6px auto; }
+.lv-conv { width: 100%; table-layout: fixed; border-collapse: collapse; background: #fff; font-family: var(--font-title); font-weight: 800; text-align: center; color: #123441; border: 3px solid #123441; }
+.lv-conv th { background: #123441; color: #fff; padding: 3px 0; border-right: 3px solid #fff; }
+.lv-conv th:last-child { border-right: 0; }
+.lv-conv td { height: 1.9em; padding: 0; border-right: 1px dashed #7d95a0; line-height: 1; }
+.lv-conv td.lv-fin { border-right: 3px solid #123441; }
+.lv-grand { font-size: clamp(1.1rem, 4vw, 1.7rem); }
+.lv-grand td { height: 2em; }
+.lv-grand th.lv-de { background: #b3530a; }
+.lv-grand th.lv-vers { background: #12708a; }
+.lv-grand td.lv-ch { background: #bdeaf5; }
+.lv-grand td.lv-unite { background: #ff9a3c; }
+.lv-grand td.lv-zero { color: #12708a; background: #eefaff; }
+.lv-litres td { height: 1.7em; font-size: .62em; background: #f3f7f8; border-top: 2px solid #123441; }
+.lv-litres td.lv-de { background: #b3530a; color: #fff; }
+.lv-litres td.lv-vers { background: #12708a; color: #fff; }
+
+/* Dominos */
+body[data-theme="labo"] .dom-board { background: linear-gradient(#e2f6fb, #fff1df 70%); }
+body[data-theme="labo"] .dom-half { padding: 2px; overflow: hidden; }
+.lv-dom { font-size: clamp(.98rem, 2vw, 1.25rem); line-height: 1.1; color: #0b5cad; }
+.lv-dom-calc { font-size: clamp(.95rem, 1.9vw, 1.15rem); color: #b3530a; white-space: nowrap; }
+.lv-dom-t { display: block; font-size: clamp(.7rem, 1.3vw, .84rem); line-height: 1.15; color: #a3260f; }
+.lv-fig-dom { width: 100%; height: 100%; max-height: 92px; margin: 0; }
+
+/* Tri : les volumes vont sur les étagères */
+body[data-theme="labo"] .tri-board { background: linear-gradient(#e2f6fb 0 60%, #f6d3a8 60%); }
+body[data-theme="labo"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="labo"] .tri-coin { width: 142px; height: 88px; border-radius: 12px; background: #fff; border: 3px solid #123441; box-shadow: 0 5px 0 #12344133; padding: 3px; display: grid; place-items: center; align-content: center; }
+.lv-piece { font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; color: #0b5cad; white-space: nowrap; }
+.lv-fig-tri { width: 130px; height: 62px; margin: 0; }
+.lv-encm { font-weight: 800; font-size: .68rem; line-height: 1; color: #46606b; }
+.lv-etagere { position: relative; width: 100%; max-width: 210px; margin: 0 auto; transition: transform .2s; }
+.lv-etagere svg { width: 100%; height: auto; display: block; }
+.lv-etiq { position: absolute; left: 50%; top: 79%; transform: translate(-50%, -50%); font-family: var(--font-title); font-weight: 800; font-size: clamp(.74rem, 2vw, 1.12rem); color: #123441; white-space: nowrap; }
+body[data-theme="labo"] .tri-chest.over .lv-etagere { transform: translateY(-6px) scale(1.04); }
+body[data-theme="labo"] .tri-chest .count, body[data-theme="labo"] .tri-chest .hint { color: #123441; }
+
+/* Bulles du ballon */
+body[data-theme="labo"] .bul-question { background: #fff; border-color: #123441; color: #123441; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); max-width: calc(100% - 16px); }
+body[data-theme="labo"] .bul-question small { font-size: .78em; color: #12708a; }
+body[data-theme="labo"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #f6fdff 11%, #cdf0f9 70%, #8fd9ea); border: 3px solid #123441; color: #123441; }
+.lv-bul { font-size: .98rem; line-height: 1.05; font-weight: 800; text-align: center; }
+body[data-theme="labo"] .bul-ball { width: 18px; height: 18px; background: #ff9a3c; border: 3px solid #123441; }
+
+/* Mini-jeux : commun */
+.lv-stage { background: linear-gradient(#e2f6fb, #fff1df); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="labo"] .hz-info { min-height: 3em; }
+.lv-ordre { display: flex; align-items: center; gap: 14px; max-width: 100%; padding: 6px 20px 6px 12px; background: #123441; color: #fff; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.4rem); line-height: 1.3; }
+.lv-ordre strong { color: #ffc78a; }
+.lv-ordre img { height: 62px; width: auto; max-width: 74px; object-fit: contain; flex: none; background: #e2f6fb; border-radius: 10px; padding: 3px; }
+.lv-aide { margin: 0; font-weight: 700; text-align: center; font-size: 1.1rem; }
+.lv-form { display: flex; align-items: center; justify-content: center; gap: 12px 18px; flex-wrap: wrap; }
+.lv-champ { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 3.4vw, 1.35rem); }
+.lv-champ input { width: 5em; min-height: 48px; font: inherit; text-align: center; border: 3px solid #123441; border-radius: 10px; background: #fff; color: #123441; }
+.lv-champ input.lv-ok { background: #bff0cf; border-color: #1b8a4c; }
+.lv-champ input.lv-corr { background: #fff0c4; border-color: #b7791f; }
+.lv-fleche { min-width: 52px; min-height: 52px; border: 3px solid #123441; border-radius: 14px; background: #ffc78a; color: #123441; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; box-shadow: 0 4px 0 #12344133; cursor: pointer; touch-action: manipulation; }
+.lv-fleche:hover { background: #ffb566; }
+.lv-off { pointer-events: none; }
+.lv-reglages.lv-off { opacity: .6; }
+body[data-theme="labo"] .fo-rep { border-color: #123441; color: #123441; box-shadow: 0 5px 0 #12344133; }
+body[data-theme="labo"] .fo-rep:hover { background: #e2f6fb; }
+
+/* Ça déborde ? */
+.lv-cuve { width: 100%; min-height: 210px; display: grid; place-items: center; }
+.lv-trop { animation: shake .35s; }
+.lv-trop::after { content: "💦 💦 💦"; font-size: 1.4rem; line-height: 1; }
+
+/* La réglette à unités */
+.lv-bas { display: flex; align-items: center; justify-content: center; gap: 14px; }
+
+/* Le cristal sur mesure */
+.lv-atelier { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 40px; width: 100%; }
+.lv-cristal { width: min(100%, 290px); }
+.lv-pousse { width: 100%; margin: 0; }
+.lv-reglages { display: grid; gap: 10px; }
+.lv-reglage { display: grid; grid-template-columns: 5.2em 52px 3.4em 52px; align-items: center; gap: 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; text-align: center; }
+.lv-reglage > span { text-align: left; }
+.lv-reglage b { font-size: 1.35rem; color: #0b5cad; white-space: nowrap; }
+
+/* La presse à prismes */
+.lv-presse { width: 100%; min-height: 220px; display: grid; place-items: center; background: #fff; border: 3px solid #123441; border-radius: 14px; max-width: 560px; box-sizing: border-box; padding: 8px; }
+.lv-zone { display: grid; gap: 10px; justify-items: center; }
+
+/* Jusqu'où monte le liquide ? */
+.lv-eprouvette { width: min(100%, 300px); height: auto; max-height: 62vh; display: block; }
+.lv-grad { font-family: var(--font-title); font-weight: 800; font-size: 17px; fill: #123441; }
+.lv-cran { fill: #ff9a3c; fill-opacity: 0; cursor: pointer; touch-action: manipulation; }
+.lv-cran:hover, .lv-cran:focus-visible { fill-opacity: .28; outline: none; }
+
+@media (max-width: 620px) {
+  body[data-theme="labo"] .tri-coin { width: 104px; height: 78px; }
+  .lv-piece { font-size: 1.05rem; }
+  .lv-fig-tri { width: 94px; height: 52px; }
+  body[data-theme="labo"] .tri-chest .hint { font-size: .8rem; }
+  .lv-ordre { padding: 6px 12px 6px 8px; gap: 10px; }
+  .lv-ordre img { height: 50px; }
+  .lv-cristal { width: min(100%, 220px); }
+  .lv-reglage { grid-template-columns: 5em 48px 3.2em 48px; gap: 6px; }
+  .lv-presse { min-height: 190px; }
+}
+.lv-var-svg { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 1.25em; }
+.lv-cote { paint-order: stroke; stroke: rgba(255, 255, 255, .85); stroke-width: 4px; stroke-linejoin: round; }

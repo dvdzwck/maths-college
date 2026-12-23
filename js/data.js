@@ -101,11 +101,126 @@
       {
         id: '5e', nom: '5e', couleur: 'linear-gradient(135deg,#ff8a3d,#e5484d)', ouvert: true,
         chapitres: [
-          ch(1, 'Utiliser les nombres décimaux'),
-          ch(2, 'Utiliser les triangles'),
-          ch(3, 'Calculer avec les nombres décimaux'),
-          ch(4, 'Traiter des données statistiques', { calculatrice: true }),
-          ch(5, 'Utiliser une symétrie'),
+          ch(1, 'Utiliser les nombres décimaux', {
+            theme: 'clinique',
+            univers: 'La Clinique des virgules',
+            accroche: 'Une virgule mal placée, et le remède ne marche plus ! Pèse, mesure et repère avec Biscuit, le chiot de la clinique.',
+            cours: {
+              titre: 'Chapitre 1 · Utiliser les nombres décimaux',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1USDcd7aY2rwA4VztWAc7gXmu2H3FFKGP/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Écrire un nombre décimal', genre: 'Partie I', resume: 'Chiffre ou nombre de dixièmes, fractions décimales, décompositions, chèques : chaque chiffre à son rang.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Comparer et ranger', genre: 'Partie II', resume: 'Place <, > ou =, range, encadre, intercale… et ne crois pas que 1,789 est plus grand que 1,8 !' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La droite graduée', genre: 'Partie III', resume: 'Combien vaut une graduation ? Lis l’abscisse d’un point, même entre deux graduations.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Se repérer dans le plan', genre: 'Partie IV', resume: 'Abscisse puis ordonnée : lis des coordonnées, retrouve l’os caché et le sommet manquant du carré.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du véto', genre: 'Glisser-associer', resume: '2,35, 235/100 ou 235 centièmes : accroche les dominos qui désignent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les paniers', genre: 'Glisser-déposer', resume: 'Plus léger, égal ou plus lourd que la masse de référence ? Glisse chaque médaille dans le bon panier.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le bain moussant', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la douche la bulle de savon qui porte la bonne réponse.' },
+              { id: 'dose', type: 'vet-dose', groupe: 'B', nom: 'La dose exacte', genre: 'Partie I', resume: '« 235 centièmes » de sirop : remplis la seringue avec des unités, des dixièmes, des centièmes et des millièmes.' },
+              { id: 'file', type: 'vet-file', groupe: 'B', nom: 'La file d’attente', genre: 'Partie II', resume: 'Un nouveau patient arrive : intercale-le au bon endroit dans la file rangée selon la masse.' },
+              { id: 'thermo', type: 'vet-thermo', groupe: 'B', nom: 'Le thermomètre', genre: 'Partie III', resume: 'Lis la température ou règle le mercure. Attention, la graduation change à chaque patient !' },
+              { id: 'radio', type: 'vet-radio', groupe: 'B', nom: 'La radio de Biscuit', genre: 'Partie IV', resume: 'Clé, chaussette, grelot… Biscuit a tout avalé ! Repère les objets grâce à leurs coordonnées.' },
+              { id: 'puces', type: 'vet-puces', groupe: 'B', nom: 'La chasse aux puces', genre: 'Partie IV', resume: '(2 ; 5) ou (5 ; 2) ? Attrape vite la puce qui a les bonnes coordonnées, en 60 secondes.' }
+            ]
+          }),
+          ch(2, 'Utiliser les triangles', {
+            theme: 'ruche',
+            univers: 'La Ruche des triangles',
+            accroche: 'Tends les fils de cire, répare les alvéoles et partage le miel : dans cette ruche, tout est affaire de triangles !',
+            cours: {
+              titre: 'Chapitre 2 · Utiliser les triangles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/10KzV9BKI-ZA4rtE82lBxCm2nzzFSAhLW/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Construire un triangle', genre: 'Partie I', resume: 'Compas ou rapporteur ? Constructible, aplati ou impossible ? Prépare chaque construction.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La somme des angles', genre: 'Partie II', resume: 'Calcule l’angle qui manque dans un triangle quelconque, rectangle, isocèle ou équilatéral.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les droites remarquables', genre: 'Partie III', resume: 'Médiatrices, hauteurs, médianes, cercle circonscrit et aire d’un triangle.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la ruche', genre: 'Glisser-associer', resume: 'Un triangle, une mesure ou une phrase : accroche les dominos qui donnent le même angle.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les baguettes de cire', genre: 'Glisser-déposer', resume: 'Trois baguettes : le triangle est-il constructible, aplati ou impossible ? Range chaque lot dans le bon pot.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les gouttes de miel', genre: 'Jeu de tir', resume: 'Regarde la figure, puis envoie l’abeille sur la bulle de miel qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'danse', type: 'ru-danse', groupe: 'B', nom: 'La danse des abeilles', genre: 'Partie III', resume: 'Médiatrice, hauteur, médiane… ou aucune ? Lis vite le codage de la droite rouge, avant la fin du temps.' },
+              { id: 'fils', type: 'ru-fils', groupe: 'B', nom: 'Les fils de cire', genre: 'Partie I', resume: 'Deux abeilles tournent au bout d’un fil, comme un compas : règle les longueurs. Les arcs se coupent-ils ?' },
+              { id: 'coins', type: 'ru-coins', groupe: 'B', nom: 'Les coins de cire', genre: 'Partie II', resume: 'Un triangle s’est cassé : pose le coin manquant pour que les trois angles forment un angle plat.' },
+              { id: 'fontaine', type: 'ru-fontaine', groupe: 'B', nom: 'La fontaine des trois fleurs', genre: 'Partie III', resume: 'Place la fontaine à égale distance des trois fleurs : c’est le centre du cercle circonscrit.' },
+              { id: 'miel', type: 'ru-miel', groupe: 'B', nom: 'Le partage du miel', genre: 'Partie III', resume: 'Trace la hauteur ou la médiane issue de C, puis calcule l’aire du champ ou d’une part.' }
+            ]
+          }),
+          ch(3, 'Calculer avec les nombres décimaux', {
+            theme: 'aeroport',
+            univers: 'L’Aéroport des calculs',
+            accroche: 'Quelle opération atterrit en premier ? Guide les avions, prépare les plans de vol et fais le plein : embarquement immédiat !',
+            cours: {
+              titre: 'Chapitre 3 · Calculer avec les nombres décimaux',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/12Z6nllp_e_vVCAmVuMxkesvCN54aS7cs/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vocabulaire et priorités', genre: 'Partie I', resume: 'Somme, différence, produit ou quotient ? Calcule dans le bon ordre et place les parenthèses magiques.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Traduire par une expression', genre: 'Partie II', resume: 'Une phrase, un programme de calcul ou un problème : écris tout en une seule ligne.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La distributivité', genre: 'Partie III', resume: 'Développe 7 × 102, factorise 4,7 × 13 + 4,7 × 87 et calcule de tête comme un caissier.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Diviser par un décimal', genre: 'Partie IV', resume: 'Multiplie le dividende et le diviseur par 10 ou 100 : 6 ÷ 0,75 devient 600 ÷ 75.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Carrés et cubes', genre: 'Partie V', resume: '7², 5³, 0,3² : calcule, retrouve le nombre caché et respecte la priorité des puissances.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du tarmac', genre: 'Glisser-associer', resume: '7², 7 × 7, 49 : accroche les dominos dont les calculs donnent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les tapis à bagages', genre: 'Glisser-déposer', resume: 'Somme, différence, produit ou quotient ? Pose chaque bagage sur le bon tapis.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le meeting des montgolfières', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : souffle sur la montgolfière qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'tour', type: 'av-tour', groupe: 'B', nom: 'La tour de contrôle', genre: 'Partie I', resume: 'Chaque avion transporte une opération : fais atterrir en premier celle qui a la priorité.' },
+              { id: 'plan', type: 'av-plan', groupe: 'B', nom: 'Le plan de vol', genre: 'Partie II', resume: 'Compose l’expression avec les étiquettes, parenthèses comprises, et l’avion décolle.' },
+              { id: 'soute', type: 'av-soute', groupe: 'B', nom: 'La soute à bagages', genre: 'Partie III', resume: 'Coupe la soute en deux ou réunis deux compartiments pour calculer de tête.' },
+              { id: 'plein', type: 'av-plein', groupe: 'B', nom: 'Le plein de kérosène', genre: 'Partie IV', resume: 'Rends le diviseur entier sans changer le quotient, puis compte les jerricans.' },
+              { id: 'radar', type: 'av-radar', groupe: 'B', nom: 'Le radar des carrés', genre: 'Partie V', resume: 'La tour annonce 49 : touche vite l’avion qui porte 7², et pas 7 × 2 !' }
+            ]
+          }),
+          ch(4, 'Traiter des données statistiques', {
+            theme: 'savane',
+            univers: 'Le Safari photo des données',
+            accroche: 'Combien de zèbres, combien de girafes ? Pars en safari avec Suri, le suricate photographe : compte, dessine des graphiques et calcule des moyennes.',
+            calculatrice: true,
+            cours: {
+              titre: 'Chapitre 4 · Traiter des données statistiques',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1cd47Sj1ByE89x6oTSwVFzjOGOATiEV8a/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Organiser des données', genre: 'Partie I', resume: 'Population, caractère, effectif, fréquence : compte les animaux et complète les tableaux.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Représenter des données', genre: 'Partie II', resume: 'Barres, disque ou courbe : lis les graphiques, calcule les angles et choisis la bonne représentation.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer une moyenne', genre: 'Partie III', resume: 'Additionne, divise, égalise… et retrouve la note qui manque.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la savane', genre: 'Glisser-associer', resume: '25 %, 0,25, 5 animaux sur 20 ou un secteur de 90° : accroche les dominos de même fréquence.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois albums', genre: 'Glisser-déposer', resume: 'Comparer, montrer une part ou une évolution ? Glisse chaque légende dans l’album du bon graphique.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’hippopotame', genre: 'Jeu de tir', resume: 'Une question s’affiche : photographie la bulle qui porte la bonne réponse.' },
+              { id: 'cadre', type: 'sf-cadre', groupe: 'B', nom: 'Le bon cadrage', genre: 'Partie I', resume: '« Une photo avec 60 % de zèbres » : fais glisser le viseur au bon endroit, puis déclenche.' },
+              { id: 'girafes', type: 'sf-girafes', groupe: 'B', nom: 'Les cous de girafes', genre: 'Partie II', resume: 'Les barres du diagramme sont des cous de girafes : étire-les jusqu’au bon effectif.' },
+              { id: 'lac', type: 'sf-lac', groupe: 'B', nom: 'Le partage du lac', genre: 'Partie II', resume: 'Le lac est un disque de 360° : donne à chaque espèce un secteur du bon angle.' },
+              { id: 'journee', type: 'sf-journee', groupe: 'B', nom: 'La journée au campement', genre: 'Partie II', resume: 'Quand fait-il le plus chaud ? Touche vite le bon point du graphique, en 60 secondes.' },
+              { id: 'partage', type: 'sf-partage', groupe: 'B', nom: 'Le partage des pastèques', genre: 'Partie III', resume: 'Tous les éléphants veulent autant de pastèques : trouve la moyenne, ou le tas qui manque.' }
+            ]
+          }),
+          ch(5, 'Utiliser une symétrie', {
+            theme: 'jardin',
+            univers: 'Le Jardin des reflets',
+            accroche: 'Fais sauter la grenouille, allume les lanternes et pose les galets : dans ce jardin japonais, tout est question de pliage et de demi-tour !',
+            cours: {
+              titre: 'Chapitre 5 · Utiliser une symétrie',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1-sofl7HsnF9USZMs2SDrP4L0O1-nmXDy/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La symétrie axiale', genre: 'Partie I', resume: 'Pliage, médiatrice, distances à l’axe : retrouve le symétrique d’un point par rapport à une droite.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La symétrie centrale', genre: 'Partie II', resume: 'Demi-tour, milieu, déplacement sur quadrillage : retrouve le symétrique par rapport à un point.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les propriétés', genre: 'Partie III', resume: 'Longueurs, angles, aires, droites parallèles : donne les mesures de l’image sans mesurer.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Centre de symétrie', genre: 'Partie IV', resume: 'Figures, lettres, mots et dominos : combien d’axes ? Y a-t-il un centre de symétrie ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du jardin', genre: 'Glisser-associer', resume: 'Une figure, une longueur ou une phrase : accroche les dominos qui donnent la même longueur.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les bassins de pierre', genre: 'Glisser-déposer', resume: 'Axe de symétrie, centre, les deux ou aucun ? Glisse chaque galet dans le bon bassin.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la carpe', genre: 'Jeu de tir', resume: 'Regarde la figure, puis touche la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'reflet', type: 'jk-reflet', groupe: 'B', nom: 'Le miroir du bassin', genre: 'Parties I et II', resume: 'Pliage, demi-tour… ou aucun des deux ? Compare vite l’animal et son image, avant la fin du temps.' },
+              { id: 'saut', type: 'jk-saut', groupe: 'B', nom: 'Le saut de la grenouille', genre: 'Parties I et II', resume: 'Fais sauter la grenouille sur son symétrique, par rapport au point O ou à la droite (d).' },
+              { id: 'lanterne', type: 'jk-lanterne', groupe: 'B', nom: 'La lanterne du milieu', genre: 'Partie II', resume: 'Deux massifs ont fait un demi-tour : retrouve le centre de la symétrie et allume la lanterne.' },
+              { id: 'mesures', type: 'jk-mesures', groupe: 'B', nom: 'Le pont des mesures', genre: 'Partie III', resume: 'Longueur, angle, aire, périmètre : pose sur le pont les mesures du triangle symétrique.' },
+              { id: 'galets', type: 'jk-galets', groupe: 'B', nom: 'Le jardin de galets', genre: 'Partie IV', resume: 'Pose les galets qui manquent pour que le jardin ait un centre ou un axe de symétrie.' }
+            ]
+          }),
           ch(6, 'Utiliser le calcul littéral', {
             theme: 'magie',
             univers: 'L’Académie des formules magiques',
@@ -252,11 +367,125 @@
               { id: 'telemetrie', type: 'gp-telemetrie', groupe: 'B', nom: 'La télémétrie', genre: 'Partie V', resume: 'Place le bon point sur l’écran : s’il est aligné avec l’origine, la droite se trace.' }
             ]
           }),
-          ch(12, 'Utiliser la divisibilité et les nombres premiers'),
-          ch(13, 'Découvrir les nombres décimaux relatifs'),
-          ch(14, "Représenter l'espace"),
-          ch(15, 'Calculer des volumes', { calculatrice: true }),
-          ch(16, 'Additionner et soustraire les nombres relatifs'),
+          ch(12, 'Utiliser la divisibilité et les nombres premiers', {
+            theme: 'detective',
+            univers: 'L’Enquête des nombres suspects',
+            accroche: 'Des bijoux ont disparu ! Avec l’inspecteur Minuit, suis les nombres à la trace et démasque les premiers.',
+            cours: {
+              titre: 'Chapitre 12 · Utiliser la divisibilité et les nombres premiers',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1J4NBvueRm9cq39Ws5jfVRgHs9xgE3Gcx/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Multiples et diviseurs', genre: 'Partie I', resume: 'Quotient, reste, multiple ou diviseur, liste des diviseurs : remets de l’ordre dans les preuves.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Critères de divisibilité', genre: 'Partie II', resume: 'Par 2, 3, 5, 9 ou 10 ? Réponds sans poser de division, et retrouve les chiffres effacés.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Nombres premiers', genre: 'Partie III', resume: 'Reconnais les nombres premiers et décompose les autres en produit de facteurs premiers.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du détective', genre: 'Glisser-associer', resume: '47, 6 × 7 + 5, 2 × 2 × 3 : accroche les dominos qui cachent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les boîtes à preuves', genre: 'Glisser-déposer', resume: 'Divisible par 9, par 3 seulement, ou ni l’un ni l’autre ? Additionne les chiffres et range chaque preuve.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du brouillard', genre: 'Jeu de tir', resume: 'Éclaire avec ta lampe la bulle qui porte la bonne réponse avant qu’elle disparaisse dans la nuit.' },
+              { id: 'filature', type: 'dt-filature', groupe: 'B', nom: 'La filature', genre: 'Jeu de rapidité', resume: 'Multiple de 7, diviseur de 36, nombre premier… Par quelle porte le voleur est-il passé ? Vite, il s’enfuit !' },
+              { id: 'coffrets', type: 'dt-coffrets', groupe: 'B', nom: 'Les perles retrouvées', genre: 'Partie I', resume: 'Range les perles par écrins pleins. Combien d’écrins ? Combien de perles restent ? C’est une division euclidienne.' },
+              { id: 'portrait', type: 'dt-portrait', groupe: 'B', nom: 'Le portrait-robot', genre: 'Parties I à III', resume: 'Huit suspects, trois témoins : barre ceux que chaque indice innocente et démasque le coupable.' },
+              { id: 'plaques', type: 'dt-plaques', groupe: 'B', nom: 'Les plaques effacées', genre: 'Partie II', resume: 'Un chiffre est caché sous la boue : trouve toutes les possibilités grâce aux critères de divisibilité.' },
+              { id: 'tableau', type: 'dt-tableau', groupe: 'B', nom: 'Le tableau d’enquête', genre: 'Partie III', resume: 'Tends les fils rouges d’un nombre à ses diviseurs, jusqu’à ne plus avoir que des nombres premiers.' }
+            ]
+          }),
+          ch(13, 'Découvrir les nombres décimaux relatifs', {
+            theme: 'banquise',
+            univers: 'La Banquise des relatifs',
+            accroche: 'Au-dessus de la mer ou sous la glace ? Avec Flocon, le petit manchot, plonge dans les nombres négatifs !',
+            cours: {
+              titre: 'Chapitre 13 · Découvrir les nombres décimaux relatifs',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1P0V8uKQBATyHG0tO_QZjr3UPjPF5TFvH/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les nombres relatifs', genre: 'Partie I', resume: 'Signe, distance à zéro, opposé : fais la carte d’identité d’un nombre relatif.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La droite graduée', genre: 'Partie II', resume: 'À gauche ou à droite de zéro ? Lis l’abscisse d’un point, quelle que soit la graduation.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Comparer des relatifs', genre: 'Partie III', resume: '−15 est plus petit que −8 ! Compare, range et encadre des nombres relatifs.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Se repérer dans le plan', genre: 'Partie IV', resume: 'Abscisse puis ordonnée, avec les bons signes : lis des coordonnées et suis les trajets de Flocon.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de glace', genre: 'Glisser-associer', resume: '−3, l’opposé de 3 ou 3 °C sous zéro : accroche les dominos qui désignent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois icebergs', genre: 'Glisser-déposer', resume: 'Au fond de l’eau, juste sous la glace ou à l’air libre ? Glisse chaque glaçon sur le bon iceberg.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du phoque', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec une boule de neige la bulle qui porte la bonne réponse.' },
+              { id: 'plongee', type: 'bq-plongee', groupe: 'B', nom: 'La plongée de Flocon', genre: 'Partie I', resume: 'Opposé, distance à zéro, devinettes : place Flocon à la bonne altitude, au-dessus ou au-dessous de la mer.' },
+              { id: 'peche', type: 'bq-peche', groupe: 'B', nom: 'La pêche au trou', genre: 'Partie II', resume: 'La banquise est une droite graduée : perce le trou à la bonne abscisse pour attraper le poisson.' },
+              { id: 'froid', type: 'bq-froid', groupe: 'B', nom: 'Alerte au blizzard', genre: 'Partie III', resume: 'Où fait-il le plus froid ? Compare les températures des stations polaires, en 60 secondes.' },
+              { id: 'escalier', type: 'bq-escalier', groupe: 'B', nom: 'L’escalier de glace', genre: 'Partie III', resume: 'Touche les blocs dans l’ordre croissant ou décroissant pour construire l’escalier de Flocon.' },
+              { id: 'sonar', type: 'bq-sonar', groupe: 'B', nom: 'Le sonar du sous-marin', genre: 'Partie IV', resume: 'Bip… bip… Repère les échos grâce à leurs coordonnées, dans les quatre coins de l’écran.' }
+            ]
+          }),
+          ch(14, "Représenter l'espace", {
+            theme: 'batisseurs',
+            univers: 'Le Chantier des solides',
+            accroche: 'Avec Rabot, le chien charpentier, reconnais les solides, dessine leurs plans en perspective et découpe leurs patrons.',
+            cours: {
+              titre: "Chapitre 14 · Représenter l'espace",
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1i-O-4Xq8QLGPrP1q3S_QOiqloIBbeHa2/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les solides usuels', genre: 'Partie I', resume: 'Pavé droit, cube, prisme droit ou cylindre ? Nomme-les et compte leurs faces, arêtes et sommets.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La perspective cavalière', genre: 'Partie II', resume: 'Vraie grandeur, fuyantes, pointillés : retrouve les règles du dessin et les arêtes cachées.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Patrons', genre: 'Partie III', resume: 'Reconnais les vrais patrons, retrouve les faces opposées et calcule les dimensions.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du chantier', genre: 'Glisser-associer', resume: 'Un dessin, un nom, un nombre de faces, un patron : accroche les dominos du même solide.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les palettes à solides', genre: 'Glisser-déposer', resume: 'Pavé droit, autre prisme, cylindre ou autre solide ? Range la livraison sur les bonnes palettes.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de peinture', genre: 'Jeu de tir', resume: 'Vise la bulle qui porte la bonne réponse avant qu’elle s’envole au-dessus du chantier.' },
+              { id: 'plieuse', type: 'bt-plieuse', groupe: 'B', nom: 'La plieuse de carton', genre: 'Jeu de rapidité', resume: 'Patron du cube ou pas ? Réponds vite, puis regarde la machine plier le carton.' },
+              { id: 'de', type: 'bt-de', groupe: 'B', nom: 'Le dé géant', genre: 'Partie III', resume: 'Place les nombres sur le patron du dé : les faces opposées doivent faire 7.' },
+              { id: 'dessin', type: 'bt-dessin', groupe: 'B', nom: 'La table à dessin', genre: 'Partie II', resume: 'Termine le dessin en perspective cavalière, avec les arêtes cachées en pointillés.' },
+              { id: 'blocs', type: 'bt-parpaings', groupe: 'B', nom: 'Les blocs empilés', genre: 'Parties I et II', resume: 'Compte tous les blocs de la livraison, même ceux qu’on ne voit pas.' },
+              { id: 'toles', type: 'bt-toles', groupe: 'B', nom: 'La découpe des tôles', genre: 'Partie III', resume: 'Trouve les longueurs qui manquent sur le patron d’un pavé, d’un prisme ou d’un cylindre.' }
+            ]
+          }),
+          ch(15, 'Calculer des volumes', {
+            calculatrice: true,
+            theme: 'labo',
+            univers: 'Le Labo de Litron',
+            accroche: 'Verse, dose, fais pousser des cristaux… et surtout, ne fais rien déborder ! Litron la goutte d’eau t’attend au labo.',
+            cours: {
+              titre: 'Chapitre 15 · Calculer des volumes',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1Y6NgjbqzVqkXi9QZXf0L80xfRls04CRA/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Unités de volume', genre: 'Partie I', resume: 'm³, dm³, cm³, mm³, litres et millilitres : passe d’une unité à l’autre sans perdre un zéro.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Pavé droit et cube', genre: 'Partie II', resume: 'Compte les petits cubes, applique L × ℓ × h, retrouve une hauteur et remplis la piscine.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Prisme droit', genre: 'Partie III', resume: 'Aire de la base, puis volume : triangle, parallélogramme, part de gâteau et tente.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Cylindre', genre: 'Partie IV', resume: 'π × r × r × h : valeur exacte, valeur approchée, et le piège du diamètre.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du labo', genre: 'Glisser-associer', resume: 'Un pavé, un calcul, des cm³, des mL ou des litres : accroche les dominos qui ont le même volume.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les étagères du labo', genre: 'Glisser-déposer', resume: 'Moins de 1 litre, 1 litre pile ou plus de 1 litre ? Range chaque volume sur la bonne étagère.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du ballon', genre: 'Jeu de tir', resume: 'Ça bouillonne ! Vise avec le compte-gouttes la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'deborde', type: 'lv-deborde', groupe: 'B', nom: 'Ça déborde ?', genre: 'Jeu de rapidité', resume: 'Un liquide, un récipient : ça rentre ou ça déborde ? Calcule le volume et décide vite.' },
+              { id: 'reglette', type: 'lv-reglette', groupe: 'B', nom: 'La réglette à unités', genre: 'Partie I', resume: 'Fais glisser les chiffres dans le tableau de conversion, puis lis le nombre dans la nouvelle unité.' },
+              { id: 'cristal', type: 'lv-cristal', groupe: 'B', nom: 'Le cristal sur mesure', genre: 'Partie II', resume: 'Règle la longueur, la largeur et la hauteur pour faire pousser un cristal du volume commandé.' },
+              { id: 'presse', type: 'lv-presse', groupe: 'B', nom: 'La presse à prismes', genre: 'Partie III', resume: 'Calcule l’aire du trou et regarde le prisme sortir de la presse. Quel est son volume ?' },
+              { id: 'niveau', type: 'lv-niveau', groupe: 'B', nom: 'Jusqu’où monte le liquide ?', genre: 'Parties II et IV', resume: 'On verse 36π cm³ dans l’éprouvette : touche la graduation où le liquide va s’arrêter.' }
+            ]
+          }),
+          ch(16, 'Additionner et soustraire les nombres relatifs', {
+            theme: 'jetons',
+            univers: 'L’Arcade Plus ou Moins',
+            accroche: 'Un jeton + et un jeton − s’annulent ! Avec Cubo l’ours, additionne, soustrais et fais exploser les scores, même en dessous de zéro.',
+            cours: {
+              titre: 'Chapitre 16 · Additionner et soustraire les nombres relatifs',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1H4HM6rbpqYXOukb3iPYKksqQkvYmJ5gP/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Additionner deux relatifs', genre: 'Partie I', resume: 'Même signe ou signes contraires ? Applique la bonne règle : comptes, températures et scores.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Soustraire un relatif', genre: 'Partie II', resume: 'Soustraire, c’est ajouter l’opposé : transforme, calcule et trouve des écarts de température.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les sommes algébriques', genre: 'Partie III', resume: 'Supprime les parenthèses, regroupe les positifs et les négatifs, puis calcule.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La distance entre deux points', genre: 'Partie IV', resume: 'Le plus grand moins le plus petit : droite graduée, frise historique, plongeur et goéland.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos plus ou moins', genre: 'Glisser-associer', resume: '+6, (−4) + (+10) ou (+2) − (−4) : accroche les dominos qui ont le même résultat.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bornes', genre: 'Glisser-déposer', resume: 'Négatif, nul ou positif ? Devine le signe du résultat et glisse le ticket dans la bonne borne.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles pixels', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise avec le joystick la bulle qui porte le bon résultat.' },
+              { id: 'choc', type: 'jt-choc', groupe: 'B', nom: 'Le choc des jetons', genre: 'Partie I', resume: 'Les jetons + et − s’annulent deux par deux : prévois ce qui restera, même derrière le rideau.' },
+              { id: 'inverseur', type: 'jt-inverseur', groupe: 'B', nom: 'L’inverseur', genre: 'Partie II', resume: 'Frappe vite l’addition égale à la soustraction affichée, puis son résultat, en 60 secondes.' },
+              { id: 'ascenseur', type: 'jt-ascenseur', groupe: 'B', nom: 'L’ascenseur de la tour', genre: 'Partie III', resume: 'Étage 2, +5, −9, +3 : à quel étage l’ascenseur va-t-il s’arrêter ? Gare aux sous-sols !' },
+              { id: 'carre', type: 'jt-carre', groupe: 'B', nom: 'Le carré magique', genre: 'Parties I et II', resume: 'Chaque ligne, colonne et diagonale a la même somme : retrouve les nombres effacés.' },
+              { id: 'pont', type: 'jt-pont', groupe: 'B', nom: 'Le pont de pixels', genre: 'Partie IV', resume: 'Calcule la distance entre A et B et construis un pont de la bonne longueur. Trop court : plouf !' }
+            ]
+          }),
           ch(17, 'Connaître le parallélogramme'),
           ch(18, "S'initier aux probabilités")
         ]

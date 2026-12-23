@@ -1,0 +1,176 @@
+/* Univers « L’Enquête des nombres suspects » (5e · chapitre 12 Utiliser la divisibilité et les nombres premiers). Classes préfixées « dt- ». */
+body[data-theme="detective"] {
+  --t-bg: #f3e8cf;
+  --t-bg2: #dfe8dc;
+  --t-accent: #8c2f39;
+  --t-accent-ink: #fff;
+  --t-accent2: #f2c14e;
+  --t-card: #fffaf0;
+  --t-title: #2a1f1a;
+}
+body[data-theme="detective"] .game-card,
+body[data-theme="detective"] .stage { border: 3px solid #2a1f1a; }
+body[data-theme="detective"] .btn { background: #8c2f39; }
+body[data-theme="detective"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="detective"] .btn.ghost { background: #fffaf0; color: #2a1f1a; box-shadow: 0 5px 0 #2a1f1a33; }
+body[data-theme="detective"] .chap-hero { background: #1f4d45; }
+body[data-theme="detective"] .chap-hero .overlay { background: #2a1f1ae0; border-radius: 0 0 24px 0; }
+body[data-theme="detective"] .chap-hero .overlay h1 { color: #f2c14e; text-shadow: 0 3px 0 #120c09; }
+body[data-theme="detective"] .chap-hero .overlay p { color: #fff; }
+body[data-theme="detective"] .carnet-livre { background: #fffaf0; border-color: #2a1f1a; }
+body[data-theme="detective"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="detective"] .carnet-tabs button:nth-child(1) { --tab: #8c2f39; }
+body[data-theme="detective"] .carnet-tabs button:nth-child(2) { --tab: #1f6b5e; }
+body[data-theme="detective"] .carnet-tabs button:nth-child(3) { --tab: #946200; }
+body[data-theme="detective"] .course-pirate { width: auto; height: 130px; }
+body[data-theme="detective"] .etiquette { background: #f2c14e; }
+body[data-theme="detective"] .exo-board { background: linear-gradient(#f3e8cf, #dfe8dc); }
+
+/* Animations de la scène */
+.dt-fuite { animation: dt-fuite 1.1s ease-in-out infinite; }
+@keyframes dt-fuite { 50% { transform: translateY(-9px); } }
+.dt-guette { animation: dt-guette 3.6s ease-in-out infinite; }
+@keyframes dt-guette { 50% { transform: translateX(8px); } }
+/* Sur grand écran, la grande mascotte est déjà là : on ne la montre pas deux fois */
+@media (min-width: 701px) { .dt-guette { display: none; } }
+.dt-brume { animation: dt-brume 18s ease-in-out infinite alternate; }
+@keyframes dt-brume { from { transform: translateX(-40px); } to { transform: translateX(50px); } }
+@media (prefers-reduced-motion: reduce) { .dt-fuite, .dt-guette, .dt-brume, .dt-ecrin { animation: none; } }
+
+/* Carnet et exercices */
+.dt-q { color: #1f6b5e; font-weight: 700; }
+.dt-barre { text-decoration: line-through; text-decoration-color: #c9303f; text-decoration-thickness: 3px; }
+.dt-crit { border-collapse: collapse; width: 100%; background: #fff; }
+.dt-crit td { border: 2px solid #2a1f1a; padding: 4px 10px; }
+.dt-crit td:first-child { width: 4.6em; text-align: center; white-space: nowrap; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: #8c2f39; }
+.dt-crible { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-width: 420px; margin: 8px auto; }
+.dt-crible span { text-align: center; font-weight: 700; font-size: .85rem; padding: 2px 0; color: #6f655c; text-decoration: line-through; background: #f1e9d8; border-radius: 5px; }
+.dt-crible span.dt-p { background: #f2c14e; color: #2a1f1a; font-weight: 800; text-decoration: none; box-shadow: inset 0 0 0 2px #2a1f1a; }
+.dt-oeufs { display: block; width: 100%; max-width: 340px; margin: 6px auto; }
+.dt-carreaux { display: inline-block; max-width: 100%; height: auto; }
+.dt-rects { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: end; justify-content: center; line-height: 1.2; margin: 6px 0; }
+.dt-rects figure { margin: 0; text-align: center; font-family: var(--font-title); font-weight: 800; }
+.dt-cote { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.dt-cote > div { flex: 1 1 220px; }
+.dt-tabdiv { border-collapse: collapse; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; }
+.dt-tabdiv td { padding: 1px 12px; text-align: right; min-width: 2.4em; }
+.dt-tabdiv td:first-child { border-right: 3px solid #2a1f1a; }
+.dt-tabdiv td:last-child { text-align: left; color: #8c2f39; }
+.dt-trou { display: inline-block; min-width: 1.05em; margin: 0 2px; background: #6b4a2c; color: #fff; border-radius: 6px; text-align: center; line-height: 1.25; }
+
+/* Dominos */
+body[data-theme="detective"] .dom-board { background: linear-gradient(#f3e8cf, #dfe8dc 70%); }
+body[data-theme="detective"] .dom-half { color: #2a1f1a; }
+.dt-dom-nb { font-size: clamp(1.4rem, 2.8vw, 1.8rem); color: #8c2f39; }
+.dt-dom-calc { font-size: clamp(.92rem, 1.9vw, 1.12rem); }
+.dt-dom-fact { font-size: clamp(.86rem, 1.7vw, 1.05rem); line-height: 1.1; color: #1f6b5e; }
+.dt-dom-txt { display: block; font-size: clamp(.68rem, 1.3vw, .82rem); line-height: 1.1; color: #7a4f00; }
+
+/* Tri : les preuves vont dans les boîtes */
+body[data-theme="detective"] .tri-board { background: linear-gradient(#dfe8dc 0 58%, #cbb38a 58%); }
+body[data-theme="detective"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="detective"] .tri-coin { width: 108px; height: 72px; border-radius: 6px; background: #fff8e6 url(../img/detective/empreinte.png) right 4px bottom 4px / auto 34px no-repeat; background-blend-mode: normal; border: 3px solid #2a1f1a; box-shadow: 0 5px 0 #2a1f1a33; display: grid; place-items: center start; padding: 0 0 12px 10px; }
+body[data-theme="detective"] .tri-coin:hover { transform: rotate(-2deg) scale(1.05); }
+.dt-indice-num { font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; color: #8c2f39; white-space: nowrap; }
+.dt-boite { position: relative; width: 100%; max-width: 220px; margin: 0 auto; transition: transform .2s; }
+.dt-boite svg { width: 100%; height: auto; display: block; }
+.dt-boite-nom { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%); background: #fff8e6; border: 3px solid #2a1f1a; border-radius: 6px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.66rem, 1.8vw, 1.05rem); color: #8c2f39; white-space: nowrap; }
+body[data-theme="detective"] .tri-chest.over .dt-boite { transform: translateY(-6px) scale(1.04); }
+body[data-theme="detective"] .tri-chest .count, body[data-theme="detective"] .tri-chest .hint { color: #2a1f1a; }
+
+/* Bulles du brouillard */
+body[data-theme="detective"] .bul-question { background: #fffaf0; border-color: #2a1f1a; color: #2a1f1a; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); max-width: calc(100% - 16px); }
+body[data-theme="detective"] .bul-question small { font-size: .78em; color: #1f6b5e; }
+body[data-theme="detective"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #f4faf6 11%, #d3e6da 70%, #a9c9b8); border: 3px solid #2a1f1a; color: #2a1f1a; }
+.dt-bul { font-size: 1.05rem; line-height: 1.05; font-weight: 800; text-align: center; }
+body[data-theme="detective"] .bul-ball { width: 18px; height: 18px; background: #ffe9a3; border: 3px solid #e0a526; box-shadow: 0 0 14px 6px #ffe9a3aa; }
+
+/* Mini-jeux : commun */
+.dt-stage { background: linear-gradient(#f3e8cf, #dfe8dc); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="detective"] .hz-info { min-height: 3em; }
+.dt-ordre { max-width: 100%; padding: 8px 20px; text-align: center; background: #2a1f1a; color: #f6ead2; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.4rem); line-height: 1.3; }
+.dt-ordre strong { color: #f2c14e; }
+.dt-ligne { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.dt-petit { height: 84px; width: auto; }
+.dt-aide { margin: 0; font-weight: 700; text-align: center; font-size: 1.1rem; }
+
+/* La filature */
+.dt-portes { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: clamp(10px, 4vw, 34px); justify-content: center; width: 100%; background: #7a4b45; border: 4px solid #2a1f1a; border-radius: 14px 14px 0 0; padding: 18px 12px 0; }
+.dt-porte { position: relative; height: clamp(140px, 24vw, 180px); padding: 0; border: 4px solid #2a1f1a; border-bottom: 0; border-radius: 80px 80px 0 0; background: #1f4d45; cursor: pointer; touch-action: manipulation; }
+.dt-porte:hover { background: #296457; }
+.dt-porte b { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); background: #fff8e6; color: #2a1f1a; border: 3px solid #e0a526; border-radius: 10px; padding: 0 12px; font-family: var(--font-title); font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.3; }
+.dt-porte i { position: absolute; right: 14%; bottom: 26%; width: 13px; height: 13px; border-radius: 50%; background: #e0a526; border: 2px solid #2a1f1a; }
+.dt-porte.dt-ouverte { background: #ffe08a; box-shadow: 0 0 22px 4px #ffe08a; }
+.dt-porte.dt-fermee { background: #c9303f; animation: shake .35s; }
+.dt-ruelle { position: relative; width: 100%; height: 118px; margin-top: -14px; background: #5b5550; border: 4px solid #2a1f1a; border-radius: 0 0 14px 14px; overflow: hidden; }
+.dt-minuit, .dt-raton { position: absolute; bottom: 6px; height: 98px; width: auto; }
+.dt-minuit { transition: left .5s ease-out; }
+.dt-raton { right: 4%; animation: dt-fuite .7s ease-in-out infinite; }
+.dt-raton.dt-file { transform: translateX(14px); }
+.dt-sac { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; min-height: 40px; font-weight: 800; }
+.dt-sac img { height: 34px; width: auto; }
+
+/* Les perles retrouvées */
+.dt-form { display: flex; align-items: center; justify-content: center; gap: 12px 20px; flex-wrap: wrap; }
+.dt-champ { font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; white-space: nowrap; }
+.dt-champ input { width: 3.2em; min-height: 48px; font: inherit; font-size: 1.4rem; text-align: center; border: 3px solid #2a1f1a; border-radius: 10px; background: #fff; color: #2a1f1a; }
+.dt-perles { width: 100%; max-width: 680px; background: #fffaf0; border: 3px solid #2a1f1a; border-radius: 14px; padding: 10px; }
+.dt-perles svg { display: block; width: 100%; height: auto; }
+.dt-ecrin { animation: pop .3s backwards; transform-box: fill-box; transform-origin: center; }
+
+/* Le portrait-robot */
+.dt-enquete { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; min-height: 128px; }
+.dt-perso { height: 124px; width: auto; flex: none; }
+.dt-temoins { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; flex: 0 1 460px; }
+.dt-temoins li { background: #fffaf0; border: 2px solid #2a1f1a55; border-radius: 12px; padding: 4px 14px; font-size: 1rem; color: #5d5148; }
+.dt-temoins li.dt-actif { border: 3px solid #8c2f39; color: #2a1f1a; font-size: clamp(1.05rem, 2.6vw, 1.25rem); }
+.dt-suspects { display: grid; grid-template-columns: repeat(4, minmax(0, 128px)); gap: 12px; justify-content: center; width: 100%; }
+.dt-suspect { position: relative; display: grid; justify-items: center; padding: 6px 4px 4px; background: #fffaf0; border: 3px solid #2a1f1a; border-radius: 12px; box-shadow: 0 5px 0 #2a1f1a33; cursor: pointer; touch-action: manipulation; }
+.dt-suspect > span { width: 74%; }
+.dt-suspect svg { display: block; width: 100%; height: auto; }
+.dt-suspect b { font-family: var(--font-title); font-size: clamp(1.25rem, 4vw, 1.7rem); line-height: 1.15; color: #8c2f39; }
+.dt-suspect[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border-radius: 9px; background: linear-gradient(to top right, transparent 47%, #c9303f 47% 53%, transparent 53%), linear-gradient(to bottom right, transparent 47%, #c9303f 47% 53%, transparent 53%), #f3e8cf88; }
+.dt-suspect:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.dt-suspect.dt-doute { outline: 5px solid #e0a526; }
+.dt-suspect.dt-coupable { background: #ffe08a; outline: 5px solid #8c2f39; }
+
+/* Les plaques effacées */
+.dt-plaque { display: flex; align-items: center; gap: 6px; background: #fff; border: 4px solid #2a1f1a; border-radius: 12px; padding: 4px 14px 4px 34px; position: relative; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 5.4vw, 2.6rem); line-height: 1.3; color: #2a1f1a; }
+.dt-plaque > i { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: #24559b; color: #fff; font-style: normal; font-size: 1rem; display: grid; place-items: end center; border-radius: 7px 0 0 7px; }
+.dt-plaque > span { color: #8a8078; }
+.dt-plaque b.dt-boue { min-width: 1.15em; text-align: center; background: #6b4a2c; color: #fff; border-radius: 45% 55% 50% 60%; }
+.dt-chiffres { display: grid; grid-template-columns: repeat(10, minmax(0, 58px)); gap: 8px; justify-content: center; width: 100%; }
+.dt-chiffre { min-height: 58px; padding: 0; border: 3px solid #2a1f1a; border-radius: 12px; background: #fff; color: #2a1f1a; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; box-shadow: 0 4px 0 #2a1f1a33; cursor: pointer; touch-action: manipulation; }
+.dt-chiffre[aria-pressed="true"] { background: #f2c14e; }
+.dt-chiffre.dt-ko { background: #ffb9bb; border-color: #c9303f; }
+.dt-chiffre.dt-ok { background: #a5e6bb; border-color: #1b8a4c; }
+
+/* Le tableau d'enquête */
+.dt-liege { width: 100%; max-width: 760px; background: #d3a566 radial-gradient(#b98646 1.5px, transparent 2px) 0 0 / 14px 14px; border: 8px solid #5b3a1e; border-radius: 10px; padding: 6px; box-sizing: border-box; }
+.dt-liege svg { display: block; width: 100%; max-height: 380px; margin: 0 auto; }
+.dt-fiche rect { fill: #fff8e6; stroke: #2a1f1a; stroke-width: 3; }
+.dt-fiche text { font-family: var(--font-title); font-weight: 800; font-size: 25px; fill: #2a1f1a; }
+.dt-fiche[role="button"] { cursor: pointer; }
+.dt-fiche:focus { outline: none; }
+.dt-fiche.dt-actif rect { fill: #ffe08a; stroke: #8c2f39; stroke-width: 5; }
+.dt-fiche.dt-premier rect { fill: #a5e6bb; }
+.dt-fiche.dt-coupee rect { fill: #efe3cb; }
+.dt-fiche .dt-tampon { font-size: 11px; fill: #0f5c30; paint-order: stroke; stroke: #f6ead2; stroke-width: 3px; }
+.dt-outils { display: grid; justify-items: center; gap: 10px; }
+.dt-diviseurs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.dt-div, .dt-tamponner { min-width: 62px; min-height: 48px; border: 3px solid #2a1f1a; border-radius: 12px; background: #fff; color: #2a1f1a; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; box-shadow: 0 4px 0 #2a1f1a33; cursor: pointer; touch-action: manipulation; }
+.dt-div:hover { background: #ffe9b0; }
+.dt-tamponner { padding: 4px 18px; background: #1f6b5e; color: #fff; }
+.dt-bilan { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.3rem, 4vw, 1.8rem); color: #8c2f39; }
+
+@media (max-width: 620px) {
+  .dt-chiffres { grid-template-columns: repeat(5, minmax(0, 60px)); }
+  .dt-suspects { gap: 8px; }
+  .dt-enquete { gap: 8px; min-height: 116px; }
+  .dt-perso { height: 92px; }
+  .dt-petit { height: 58px; }
+  body[data-theme="detective"] .tri-coin { width: 96px; }
+  body[data-theme="detective"] .tri-chest .hint { font-size: .8rem; }
+  .dt-minuit, .dt-raton { height: 78px; }
+  .dt-ruelle { height: 94px; }
+}

@@ -22,6 +22,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 10 · Calculer avec des fractions | Le Grand Orchestre des fractions (salle de concert) | `orchestre` | `img/orchestre/` |
 | 5e | 11 · Étudier des situations de proportionnalité | Le Grand Prix des proportions (course automobile) | `grandprix` | `img/grandprix/` |
 | 5e | 16 · Additionner et soustraire les nombres relatifs | L’Arcade Plus ou Moins (salle d’arcade au coucher du soleil, jetons + et −, animaux en carrés) | `jetons` | `img/jetons/` |
+| 5e | 12 · Utiliser la divisibilité et les nombres premiers | L’Enquête des nombres suspects (détective, vieille ville dans le brouillard) | `detective` | `img/detective/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |
@@ -50,7 +51,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - Le volcan et l'île mystérieuse
 - La banquise et les pingouins (attention, proche de la station de ski)
 - Le musée et l'archéologue
-- Le détective et l'enquête (attention, proche des agents secrets)
 - Les contes et les dragons (attention, proche de la magie)
 
 ## Règles techniques pour un nouvel univers

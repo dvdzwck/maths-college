@@ -10,6 +10,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 6e | 4 · Droites parallèles et perpendiculaires | Le Grand Express des droites (chemin de fer) | `rails` | `img/rails/` |
 | 6e | 6 · Notion de proportionnalité | La Pâtisserie des proportions | `patisserie` | `img/patisserie/` |
 | 6e | 8 · Fractions décimales et nombres décimaux | Les Olympiades des décimaux (stade d'athlétisme) | `stade` | `img/stade/` |
+| 5e | 3 · Calculer avec les nombres décimaux | L’Aéroport des calculs (aéroport, avions) | `aeroport` | `img/aeroport/` |
 | 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
 | 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
 | 5e | 8 · Calculer des longueurs et des aires | La Ferme des arpenteurs | `ferme` | `img/ferme/` |
@@ -48,7 +49,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - Le jardin japonais et les carpes koï
 - Le musée et l'archéologue
 - Le détective et l'enquête (attention, proche des agents secrets)
-- L'aéroport et les avions
 - La clinique vétérinaire
 - Les contes et les dragons (attention, proche de la magie)
 

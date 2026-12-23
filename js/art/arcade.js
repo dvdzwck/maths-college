@@ -70,6 +70,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'ar-jetons': () => `<svg viewBox="0 0 100 100">${fond('#e8dcff')}<path d="M12 32 L24 16 H76 L88 32 L76 48 H24 Z" fill="#59c059" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>${txt(50, 40, 'x &gt; 5', 22, '#fff')}<circle cx="24" cy="72" r="13" fill="#ffd43b" stroke="${O}" stroke-width="3"/>${txt(24, 79, '4', 18)}<circle cx="50" cy="72" r="13" fill="#8ce99a" stroke="${O}" stroke-width="3"/>${txt(50, 79, '6', 18)}<circle cx="76" cy="72" r="13" fill="#8ce99a" stroke="${O}" stroke-width="3"/>${txt(76, 79, '8', 18)}</svg>`,
     exo: num => `<svg viewBox="0 0 100 100">${fond('#efe6ff')}${hexa(12, 28, 76, 44, VERT)}${txt(50, 60, num, String(num).length > 2 ? 24 : 30, '#fff')}</svg>`,
     dominos: () => `<svg viewBox="0 0 100 100">
       <g transform="rotate(-10 34 40)"><rect x="4" y="24" width="60" height="30" rx="6" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M34 26 v26" stroke="${O}" stroke-width="3"/>${txt(19, 44, 'x⩾5', 12, VIOLET)}${hexa(37, 31, 25, 15, VERT)}${txt(49, 42, '&gt;4', 10, '#fff')}</g>

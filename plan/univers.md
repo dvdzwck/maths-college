@@ -11,6 +11,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 6e | 6 · Notion de proportionnalité | La Pâtisserie des proportions | `patisserie` | `img/patisserie/` |
 | 6e | 8 · Fractions décimales et nombres décimaux | Les Olympiades des décimaux (stade d'athlétisme) | `stade` | `img/stade/` |
 | 5e | 1 · Utiliser les nombres décimaux | La Clinique des virgules (clinique vétérinaire) | `clinique` | `img/clinique/` |
+| 5e | 2 · Utiliser les triangles | La Ruche des triangles (ruche, abeilles) | `ruche` | `img/ruche/` |
 | 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
 | 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
 | 5e | 8 · Calculer des longueurs et des aires | La Ferme des arpenteurs | `ferme` | `img/ferme/` |
@@ -46,7 +47,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 - La savane et le safari photo
 - Le volcan et l'île mystérieuse
 - La banquise et les pingouins (attention, proche de la station de ski)
-- La ruche et les abeilles
 - Le jardin japonais et les carpes koï
 - Le musée et l'archéologue
 - Le détective et l'enquête (attention, proche des agents secrets)

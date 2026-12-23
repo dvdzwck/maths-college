@@ -125,7 +125,29 @@
               { id: 'puces', type: 'vet-puces', groupe: 'B', nom: 'La chasse aux puces', genre: 'Partie IV', resume: '(2 ; 5) ou (5 ; 2) ? Attrape vite la puce qui a les bonnes coordonnées, en 60 secondes.' }
             ]
           }),
-          ch(2, 'Utiliser les triangles'),
+          ch(2, 'Utiliser les triangles', {
+            theme: 'ruche',
+            univers: 'La Ruche des triangles',
+            accroche: 'Tends les fils de cire, répare les alvéoles et partage le miel : dans cette ruche, tout est affaire de triangles !',
+            cours: {
+              titre: 'Chapitre 2 · Utiliser les triangles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/10KzV9BKI-ZA4rtE82lBxCm2nzzFSAhLW/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Construire un triangle', genre: 'Partie I', resume: 'Compas ou rapporteur ? Constructible, aplati ou impossible ? Prépare chaque construction.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La somme des angles', genre: 'Partie II', resume: 'Calcule l’angle qui manque dans un triangle quelconque, rectangle, isocèle ou équilatéral.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les droites remarquables', genre: 'Partie III', resume: 'Médiatrices, hauteurs, médianes, cercle circonscrit et aire d’un triangle.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la ruche', genre: 'Glisser-associer', resume: 'Un triangle, une mesure ou une phrase : accroche les dominos qui donnent le même angle.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les baguettes de cire', genre: 'Glisser-déposer', resume: 'Trois baguettes : le triangle est-il constructible, aplati ou impossible ? Range chaque lot dans le bon pot.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les gouttes de miel', genre: 'Jeu de tir', resume: 'Regarde la figure, puis envoie l’abeille sur la bulle de miel qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'danse', type: 'ru-danse', groupe: 'B', nom: 'La danse des abeilles', genre: 'Partie III', resume: 'Médiatrice, hauteur, médiane… ou aucune ? Lis vite le codage de la droite rouge, avant la fin du temps.' },
+              { id: 'fils', type: 'ru-fils', groupe: 'B', nom: 'Les fils de cire', genre: 'Partie I', resume: 'Deux abeilles tournent au bout d’un fil, comme un compas : règle les longueurs. Les arcs se coupent-ils ?' },
+              { id: 'coins', type: 'ru-coins', groupe: 'B', nom: 'Les coins de cire', genre: 'Partie II', resume: 'Un triangle s’est cassé : pose le coin manquant pour que les trois angles forment un angle plat.' },
+              { id: 'fontaine', type: 'ru-fontaine', groupe: 'B', nom: 'La fontaine des trois fleurs', genre: 'Partie III', resume: 'Place la fontaine à égale distance des trois fleurs : c’est le centre du cercle circonscrit.' },
+              { id: 'miel', type: 'ru-miel', groupe: 'B', nom: 'Le partage du miel', genre: 'Partie III', resume: 'Trace la hauteur ou la médiane issue de C, puis calcule l’aire du champ ou d’une part.' }
+            ]
+          }),
           ch(3, 'Calculer avec les nombres décimaux'),
           ch(4, 'Traiter des données statistiques', { calculatrice: true }),
           ch(5, 'Utiliser une symétrie'),

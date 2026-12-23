@@ -173,7 +173,30 @@
               { id: 'radar', type: 'av-radar', groupe: 'B', nom: 'Le radar des carrés', genre: 'Partie V', resume: 'La tour annonce 49 : touche vite l’avion qui porte 7², et pas 7 × 2 !' }
             ]
           }),
-          ch(4, 'Traiter des données statistiques', { calculatrice: true }),
+          ch(4, 'Traiter des données statistiques', {
+            theme: 'savane',
+            univers: 'Le Safari photo des données',
+            accroche: 'Combien de zèbres, combien de girafes ? Pars en safari avec Suri, le suricate photographe : compte, dessine des graphiques et calcule des moyennes.',
+            calculatrice: true,
+            cours: {
+              titre: 'Chapitre 4 · Traiter des données statistiques',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1cd47Sj1ByE89x6oTSwVFzjOGOATiEV8a/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Organiser des données', genre: 'Partie I', resume: 'Population, caractère, effectif, fréquence : compte les animaux et complète les tableaux.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Représenter des données', genre: 'Partie II', resume: 'Barres, disque ou courbe : lis les graphiques, calcule les angles et choisis la bonne représentation.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer une moyenne', genre: 'Partie III', resume: 'Additionne, divise, égalise… et retrouve la note qui manque.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de la savane', genre: 'Glisser-associer', resume: '25 %, 0,25, 5 animaux sur 20 ou un secteur de 90° : accroche les dominos de même fréquence.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois albums', genre: 'Glisser-déposer', resume: 'Comparer, montrer une part ou une évolution ? Glisse chaque légende dans l’album du bon graphique.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’hippopotame', genre: 'Jeu de tir', resume: 'Une question s’affiche : photographie la bulle qui porte la bonne réponse.' },
+              { id: 'cadre', type: 'sf-cadre', groupe: 'B', nom: 'Le bon cadrage', genre: 'Partie I', resume: '« Une photo avec 60 % de zèbres » : fais glisser le viseur au bon endroit, puis déclenche.' },
+              { id: 'girafes', type: 'sf-girafes', groupe: 'B', nom: 'Les cous de girafes', genre: 'Partie II', resume: 'Les barres du diagramme sont des cous de girafes : étire-les jusqu’au bon effectif.' },
+              { id: 'lac', type: 'sf-lac', groupe: 'B', nom: 'Le partage du lac', genre: 'Partie II', resume: 'Le lac est un disque de 360° : donne à chaque espèce un secteur du bon angle.' },
+              { id: 'journee', type: 'sf-journee', groupe: 'B', nom: 'La journée au campement', genre: 'Partie II', resume: 'Quand fait-il le plus chaud ? Touche vite le bon point du graphique, en 60 secondes.' },
+              { id: 'partage', type: 'sf-partage', groupe: 'B', nom: 'Le partage des pastèques', genre: 'Partie III', resume: 'Tous les éléphants veulent autant de pastèques : trouve la moyenne, ou le tas qui manque.' }
+            ]
+          }),
           ch(5, 'Utiliser une symétrie'),
           ch(6, 'Utiliser le calcul littéral', {
             theme: 'magie',

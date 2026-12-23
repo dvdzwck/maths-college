@@ -1,0 +1,148 @@
+/* Univers « Le Safari photo des données » (5e · chapitre 4 Traiter des données statistiques) */
+body[data-theme="savane"] {
+  --t-bg: #fff1d3;
+  --t-bg2: #ffe0b0;
+  --t-accent: #a83c17;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc93c;
+  --t-card: #fff;
+  --t-title: #3a2416;
+}
+body[data-theme="savane"] .game-card,
+body[data-theme="savane"] .stage { border: 3px solid #3a2416; }
+body[data-theme="savane"] .btn { background: #a83c17; }
+body[data-theme="savane"] .btn.ghost { background: #fff; color: #3a2416; box-shadow: 0 5px 0 #3a241633; }
+body[data-theme="savane"] .chap-hero { background: #3a2416; }
+body[data-theme="savane"] .chap-hero .overlay { background: #3a2416e0; border-radius: 0 0 24px 0; max-width: 38%; }
+body[data-theme="savane"] .chap-hero .overlay h1 { color: #ffc93c; text-shadow: 0 3px 0 #1d1008; }
+body[data-theme="savane"] .carnet-livre { background: #fffdf6; border-color: #3a2416; }
+body[data-theme="savane"] .carnet-tabs button[aria-selected="true"] { background: #fffdf6; }
+body[data-theme="savane"] .carnet-tabs button:nth-child(1) { --tab: #a83c17; }
+body[data-theme="savane"] .carnet-tabs button:nth-child(2) { --tab: #4b6b1c; }
+body[data-theme="savane"] .carnet-tabs button:nth-child(3) { --tab: #1f7186; }
+body[data-theme="savane"] .course-pirate { width: auto; height: 110px; }
+body[data-theme="savane"] .exo-board,
+body[data-theme="savane"] .dom-board { background: linear-gradient(#fff1d3, #ffdca4); }
+@media (max-width: 700px) { body[data-theme="savane"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Tableaux */
+.sf-tab-wrap { max-width: 100%; overflow-x: auto; }
+.sf-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; color: #3a2416; line-height: 1.35; }
+.sf-tab th, .sf-tab td { border: 2px solid #3a2416; padding: 4px 9px; }
+.sf-tab th { background: #ffe6b8; }
+.sf-tab tr > th:first-child { background: #ffd48a; text-align: left; }
+.sf-tab .frac { font-size: .85em; }
+.q-corps .sf-tab { font-size: .8em; }
+.q-corps .sf-tab .q-trou { width: 3.6em; min-width: 0; margin: 0; }
+
+/* Figures : barres, disque, courbe */
+.sf-fig { display: block; width: 100%; height: auto; margin: 4px auto 8px; font-family: var(--font-title); font-weight: 800; }
+.sf-barres { max-width: 470px; } .sf-cam { max-width: 370px; } .sf-courbe { max-width: 560px; }
+.sf-lig { stroke: #dccba6; stroke-width: 1.8; fill: none; }
+.sf-axe { stroke: #3a2416; stroke-width: 3.5; fill: none; stroke-linecap: round; }
+.sf-num { font-size: 16px; fill: #3a2416; }
+.sf-lab { font-size: 16px; fill: #3a2416; }
+.sf-axe-nom { font-size: 15px; fill: #a83c17; }
+.sf-trace { fill: none; stroke: #c2371f; stroke-width: 4; stroke-linejoin: round; }
+.sf-pt { fill: #3a2416; }
+.sf-rang { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; padding: 10px; background: #f3cd7e; border: 3px solid #3a2416; border-radius: 14px; }
+.sf-mini { height: 54px; width: 54px; object-fit: contain; }
+
+/* Animations de la scène */
+.sf-respire { animation: sf-respire 3s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes sf-respire { 50% { transform: scaleY(1.03); } }
+.sf-oiseaux { animation: sf-vole 12s ease-in-out infinite alternate; }
+@keyframes sf-vole { to { transform: translate(60px, 14px); } }
+.sf-soleil { animation: sf-brille 4s ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+@keyframes sf-brille { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .sf-respire, .sf-oiseaux, .sf-soleil, .sf-flash, .sf-ko { animation: none !important; } }
+@media (min-width: 701px) { body[data-theme="savane"] .hero-mascot { width: 11%; right: 2%; } }
+
+/* Dominos */
+.sf-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.2vw, 1.35rem); line-height: 1.1; color: #a83c17; text-align: center; }
+.sf-dom.sf-dom-txt { font-size: clamp(.78rem, 1.5vw, .95rem); line-height: 1.2; color: #3f5c16; }
+.sf-dom-part { display: grid; justify-items: center; line-height: 1; }
+.sf-dom-part svg { width: clamp(44px, 6.6vw, 62px); height: auto; }
+.sf-dom-part small { font-weight: 800; font-size: .85rem; color: #3a2416; }
+
+/* Tri : les légendes vont dans les albums */
+body[data-theme="savane"] .tri-board { background: linear-gradient(#fff1d3 0 60%, #e8b86a 60%); }
+body[data-theme="savane"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="savane"] .tri-coin { width: 172px; min-height: 76px; height: auto; border-radius: 6px; background: #fffdf6; border: 3px solid #3a2416; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 6px 8px; }
+.sf-carte { font-weight: 800; font-size: .95rem; line-height: 1.2; color: #3a2416; text-align: center; }
+.sf-album { position: relative; width: 100%; max-width: 215px; margin: 0 auto; transition: transform .2s; }
+.sf-album svg { width: 100%; height: auto; display: block; }
+.sf-etiq { position: absolute; left: 54.5%; top: 82%; transform: translate(-50%, -50%); background: #ffc93c; border: 3px solid #3a2416; border-radius: 8px; padding: 1px 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2.2vw, 1.1rem); line-height: 1.2; color: #3a2416; white-space: nowrap; }
+body[data-theme="savane"] .tri-chest.over .sf-album { transform: translateY(-6px) scale(1.04); }
+body[data-theme="savane"] .tri-chest .count, body[data-theme="savane"] .tri-chest .hint { color: #3a2416; }
+
+/* Les bulles de l'hippopotame */
+body[data-theme="savane"] .bul-question { background: #3a2416; border-color: #3a2416; color: #ffc93c; line-height: 1.25; }
+body[data-theme="savane"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f4feff 13%, #d3f2f8 72%, #93cfdd); border: 3px solid #3a2416; color: #3a2416; text-align: center; }
+.sf-bul { font-size: 1.08rem; font-weight: 800; line-height: 1.15; }
+body[data-theme="savane"] .bul-ball { width: 16px; height: 16px; background: #fff6c9; border: 3px solid #3a2416; }
+
+/* Mini-jeux du safari : commun */
+body[data-theme="savane"] .sf-stage { background: linear-gradient(#fff1d3, #ffdca4); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="savane"] .hz-info { min-height: 3em; }
+body[data-theme="savane"] .fo-panneau-q { background: #3a2416; border-color: #3a2416; max-width: 100%; }
+body[data-theme="savane"] .fo-panneau-q small { color: #ffe6b8; }
+body[data-theme="savane"] .fo-panneau-q strong { color: #ffc93c; line-height: 1.3; }
+body[data-theme="savane"] .fo-panneau-q .frac { vertical-align: middle; }
+.sf-q { margin: 0; font-weight: 700; font-size: 1.1rem; text-align: center; color: #3a2416; }
+.sf-pm { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.sf-pas { width: 48px; height: 48px; flex: none; border: 3px solid #3a2416; border-radius: 50%; background: #ffc93c; color: #3a2416; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; padding: 0; }
+.sf-pas:hover { filter: brightness(1.06); }
+.sf-lu { min-width: 3.2em; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; color: #3a2416; background: #fff; border: 3px solid #3a2416; border-radius: 12px; padding: 0 8px; }
+.sf-zone { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.sf-atelier { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; width: 100%; }
+.sf-toile { position: relative; flex: 0 1 460px; min-width: 0; background: #fffdf6; border: 3px solid #3a2416; border-radius: 16px; padding: 6px; }
+.sf-toile .sf-fig { margin: 0; max-width: none; }
+.sf-toile .sf-regler { cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sf-cote { flex: 1 1 260px; max-width: 400px; display: grid; gap: 16px; justify-items: center; min-width: 0; }
+.sf-ok { background: #bff0cf !important; border-color: #1b7a42 !important; }
+.sf-ko { background: #ffc9cb !important; border-color: #b3261a !important; animation: shake .35s; }
+
+/* Le bon cadrage */
+.sf-savane { width: 100%; max-width: 860px; background: linear-gradient(#ffd07a 0 45%, #dfa744 45%); border: 4px solid #3a2416; border-radius: 16px; padding: 22px 12px; }
+.sf-piste { position: relative; display: grid; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sf-bete { display: grid; place-items: center; aspect-ratio: .8; pointer-events: none; }
+.sf-lig2 .sf-bete { aspect-ratio: 1; }
+.sf-bete img { width: 90%; height: 100%; object-fit: contain; }
+.sf-viseur { position: absolute; top: -14px; bottom: -14px; border: 5px solid #c2371f; border-radius: 14px; box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; transition: left .15s; pointer-events: none; }
+.sf-viseur.sf-ok { background: #bff0cf66 !important; }
+.sf-flash { animation: sf-flash .45s; }
+@keyframes sf-flash { 20% { background: #fff; } }
+
+/* Les cous de girafes */
+.sf-donnees { flex: 0 1 490px; min-width: 0; max-width: 100%; }
+.sf-reglages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+.sf-reglage { display: grid; grid-template-columns: 44px 44px; justify-content: center; gap: 4px 6px; justify-items: center; background: #fff; border: 3px solid #3a2416; border-radius: 14px; padding: 5px 10px; color: #3a2416; }
+.sf-reglage span { grid-column: 1 / -1; font-weight: 800; line-height: 1.1; }
+.sf-reglage .sf-pas { width: 44px; height: 44px; }
+.sf-cache { display: none; }
+
+/* La journée au campement */
+.sf-entete { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 100%; }
+.sf-tente { height: 74px; width: auto; flex: none; }
+.sf-releves { flex: none; width: 100%; max-width: 680px; padding: 0; }
+.sf-point { position: absolute; width: 7.6%; min-width: 34px; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; border: 3px solid transparent; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.sf-point:hover { background: #ffc93c77; border-color: #3a2416; }
+.sf-point.sf-ok { background: #7fe0a088 !important; } .sf-point.sf-ko { background: #ff9a9d88 !important; animation: none; }
+
+@media (max-width: 700px) {
+  .sf-mini { height: 42px; width: 42px; }
+  .q-corps .sf-tab { font-size: .68em; }
+  .sf-tab th, .sf-tab td { padding: 3px 5px; }
+  .q-corps .sf-tab .q-trou { width: 3em; padding: 2px; }
+  .sf-donnees .sf-tab { font-size: .74rem; }
+  .sf-donnees .sf-tab th, .sf-donnees .sf-tab td { padding: 3px; }
+  body[data-theme="savane"] .sf-stage { padding: 10px; gap: 10px; }
+  .sf-savane { padding: 20px 6px; }
+  .sf-tente { display: none; }
+  body[data-theme="savane"] .tri-coin { width: 142px; min-height: 66px; }
+  .sf-carte { font-size: .82rem; }
+  .sf-etiq { padding: 0 5px; border-width: 2px; }
+  body[data-theme="savane"] .tri-board { background: linear-gradient(#fff1d3, #e8b86a); }
+}
+@media (max-width: 380px) { .sf-donnees .sf-tab { font-size: .64rem; } }

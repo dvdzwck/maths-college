@@ -47,8 +47,9 @@
           }));
         }
 
-        /* Touches d'aide (facultatif) : content.touches = [{ texte, ajoute }], pour les signes difficiles à trouver sur un téléphone */
-        const touches = !q.etiquettes && content.touches ? h('div', { class: 'q-touches' }, content.touches.map(t => {
+        /* Touches d'aide (facultatif) : content.touches (ou q.touches pour une seule question) = [{ texte, ajoute }], pour les signes difficiles à trouver sur un téléphone */
+        const aides = q.touches || content.touches;
+        const touches = !q.etiquettes && aides ? h('div', { class: 'q-touches' }, aides.map(t => {
           const b = h('button', { class: 'q-touche', type: 'button' }, t.texte);
           b.addEventListener('pointerdown', e => e.preventDefault());   // le champ garde le curseur
           b.addEventListener('click', () => {

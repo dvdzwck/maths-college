@@ -1,0 +1,151 @@
+/* Univers « L'Observatoire des étoiles » (6e · chapitre 2 Points et droites). Classes ob-*. */
+body[data-theme="observatoire"] {
+  --t-bg: #e3e6ff;
+  --t-bg2: #f6ecff;
+  --t-accent: #4338a8;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd84a;
+  --t-card: #fffefa;
+  --t-title: #1b2145;
+}
+body[data-theme="observatoire"] .game-card,
+body[data-theme="observatoire"] .stage { border: 3px solid #1b2145; }
+body[data-theme="observatoire"] .btn { background: #4338a8; }
+body[data-theme="observatoire"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="observatoire"] .btn.ghost { background: #fffefa; color: #1b2145; box-shadow: 0 5px 0 #1b214533; }
+body[data-theme="observatoire"] .chap-hero { background: #232a6b; }
+body[data-theme="observatoire"] .chap-hero .overlay h1, body[data-theme="observatoire"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #141a4d, 0 0 10px #141a4d; }
+body[data-theme="observatoire"] .carnet-livre { background: #fffefa; border-color: #1b2145; }
+body[data-theme="observatoire"] .carnet-tabs button[aria-selected="true"] { background: #fffefa; }
+body[data-theme="observatoire"] .carnet-tabs button:nth-child(1) { --tab: #1c5fc4; }
+body[data-theme="observatoire"] .carnet-tabs button:nth-child(2) { --tab: #2b7a3e; }
+body[data-theme="observatoire"] .carnet-tabs button:nth-child(3) { --tab: #c2255c; }
+body[data-theme="observatoire"] .carnet-tabs button:nth-child(4) { --tab: #4338a8; }
+body[data-theme="observatoire"] .etiquette { background: #ffe58a; }
+body[data-theme="observatoire"] .exo-board { background: linear-gradient(#e3e6ff, #f6ecff); }
+
+/* Animations de la scène */
+.ob-scintille { animation: ob-scintille 3s ease-in-out infinite alternate; }
+@keyframes ob-scintille { to { opacity: .45; } }
+.ob-flotte { animation: ob-flotte 5s ease-in-out infinite; }
+@keyframes ob-flotte { 50% { transform: translateY(-8px); } }
+.ob-file { animation: ob-file 7s ease-in-out infinite alternate; }
+@keyframes ob-file { to { transform: translate(-46px, 12px); } }
+.ob-laser { filter: drop-shadow(0 0 5px currentColor); }
+@media (prefers-reduced-motion: reduce) { .ob-scintille, .ob-flotte, .ob-file { animation: none; } }
+
+/* Notations : lettres en italique arrondi, crochets droits */
+.ob-n { white-space: nowrap; font-weight: 700; line-height: 1; }
+.ob-n i { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-size: 1.12em; }
+.ob-n sub { font-size: .65em; line-height: 0; }
+
+/* Figures */
+.ob-fig { display: block; width: 100%; height: auto; margin: 0 auto; }
+.ob-nom { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; paint-order: stroke; stroke-linejoin: round; }
+.ob-nd { font-family: var(--font-title); font-style: normal; }
+.ob-nd tspan { font-family: 'STIX Two Text', 'Cambria Math', Cambria, serif; }
+.ob-mes { font-family: var(--font-title); font-weight: 800; paint-order: stroke; stroke-linejoin: round; }
+.ob-q { max-width: 440px; border: 2px solid var(--line); border-radius: 12px; }
+.q-corps .ob-q { margin-bottom: 4px; }
+.ob-c-fig { flex: 0 1 300px; min-width: 0; }
+.ob-c-fig .ob-fig { border: 2px solid var(--line); border-radius: 12px; }
+.ob-cote > div:last-child { flex: 1 1 260px; }
+.ob-cote { flex-wrap: wrap; }
+.ob-tab { overflow-x: auto; }
+.ob-tab table { width: 100%; border-collapse: collapse; background: #fff; }
+.ob-tab th, .ob-tab td { border: 2px solid #1b214544; padding: 4px 10px; text-align: center; }
+.ob-tab th { background: #e3e6ff; }
+.ob-tab-fig { width: 170px; }
+
+/* Étoiles à toucher (figures de nuit) */
+.ob-ciel { width: 100%; max-width: 800px; justify-self: center; background: linear-gradient(#141a4d, #3a3a90); border: 3px solid #0d1236; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.ob-et { fill: #ffd84a; }
+.ob-aura { fill: #ffd84a; opacity: .13; }
+.ob-pt[data-p], .ob-grad { cursor: pointer; }
+.ob-pt[data-p]:hover .ob-aura { opacity: .4; }
+.ob-pt[data-p]:focus-visible, .ob-grad:focus-visible { outline: none; }
+.ob-pt[data-p]:focus-visible .ob-aura { opacity: .55; stroke: #fff; stroke-width: 3; }
+.ob-grad:hover line, .ob-grad:focus-visible line { stroke: #ffd84a; stroke-width: 7; }
+.ob-choisi .ob-et { fill: #ff9ec4; }
+.ob-choisi .ob-aura { fill: #ff9ec4; opacity: .5; }
+.ob-juste .ob-et { fill: #7ff29a; }
+.ob-juste .ob-aura { fill: #7ff29a; opacity: .5; }
+.ob-faux .ob-et { fill: #ff6b6b; }
+.ob-faux .ob-aura { fill: #ff6b6b; opacity: .5; }
+
+/* Mini-jeux : commun */
+.stage.ob-stage { background: linear-gradient(#2a3180, #6a55ae); justify-items: center; }
+.ob-stage .fo-rep { border-color: #1b2145; color: #1b2145; box-shadow: 0 5px 0 #0d123688; }
+.ob-stage .fo-rep:hover { background: #fff3bf; }
+body[data-theme="observatoire"] .ob-stage .hz-suite { justify-self: center; background: #ffd84a; color: #1b2145; }
+.ob-question { padding: 6px 26px; background: #fffefa; border: 3px solid #1b2145; border-radius: 14px; color: #1b2145; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 5vw, 2.1rem); text-align: center; }
+.ob-question.ob-phrase { font-size: clamp(1.05rem, 2.8vw, 1.35rem); padding: 8px 20px; line-height: 1.35; }
+.ob-trou { display: inline-block; min-width: 1.5em; margin: 0 .2em; border: 3px dashed #4338a8; border-radius: 10px; color: #4338a8; line-height: 1.15; }
+.ob-deux .fo-rep { min-width: 130px; font-size: 2rem; }
+
+/* Le message codé */
+.ob-radio { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; max-width: 760px; }
+.ob-radio img { width: clamp(70px, 13vw, 120px); height: auto; }
+.ob-bulle-txt { flex: 0 1 auto; margin: 0; padding: 14px 20px; background: #fffefa; border: 3px solid #1b2145; border-radius: 18px 18px 18px 4px; font-weight: 800; font-size: clamp(1.1rem, 2.8vw, 1.4rem); line-height: 1.35; }
+.ob-ecran { min-width: min(420px, 100%); min-height: 74px; display: flex; align-items: center; justify-content: center; padding: 6px 20px; background: #0f1542; border: 4px solid #aab6ff; border-radius: 14px; color: #8ff0ff; font-size: clamp(1.7rem, 6vw, 2.3rem); }
+.ob-ecran.ob-ko { border-color: #ff6b6b; animation: shake .35s; }
+.ob-ecran.ob-ok { border-color: #7ff29a; color: #9dffb4; }
+.ob-ecran.ob-corrige { border-color: #ffd84a; color: #ffe58a; }
+.ob-vide { opacity: .5; }
+.ob-pupitre { display: grid; gap: 10px; justify-items: center; }
+.ob-pupitre > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ob-touche { min-width: 62px; min-height: 56px; padding: 2px 12px; border: 3px solid #1b2145; border-radius: 12px; background: #fff; color: #1b2145; font-family: inherit; font-weight: 700; font-size: 1.6rem; box-shadow: 0 4px 0 #0d123688; cursor: pointer; touch-action: manipulation; }
+.ob-touche:active { transform: translateY(3px); box-shadow: none; }
+.ob-touche:hover { background: #fff3bf; }
+.ob-touche.ob-lettre { background: #ffe58a; }
+.ob-touche.ob-gomme { background: #ffd0d6; }
+
+/* Le crayon laser */
+.ob-msg { display: flex; align-items: center; gap: 14px; padding: 8px 18px; background: #fffefa; border: 3px solid #1b2145; border-radius: 16px; }
+.ob-msg img { width: 62px; height: auto; }
+.ob-ordres { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 0; padding: 0; list-style: none; font-weight: 700; font-size: 1.08rem; }
+.ob-ordres li { padding: 3px 12px; border-radius: 10px; border: 2px solid transparent; }
+.ob-ordres .ob-ici { background: #ffe58a; border-color: #1b2145; }
+.ob-ordres .ob-fait { background: #d3f9d8; }
+.ob-ordres .ob-fait::before { content: "✔ "; color: #1b7a3c; }
+.ob-outils { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ob-outils .fo-rep { display: grid; justify-items: center; min-width: 128px; min-height: 66px; font-size: 1.05rem; padding: 4px 12px; }
+.ob-outil { width: 84px; }
+
+/* Tri : les fiches vont sous les coupoles */
+body[data-theme="observatoire"] .tri-board { background: linear-gradient(#232a6b 0 62%, #33407f 62%); }
+body[data-theme="observatoire"] .tri-coin { width: 146px; height: 92px; border-radius: 14px; background: #fffefa; border: 3px solid #1b2145; box-shadow: 0 5px 0 #0d123688; padding: 4px 8px; display: grid; place-items: center; color: #1b2145; }
+body[data-theme="observatoire"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="observatoire"] .tri-coin svg { pointer-events: none; }
+.ob-gros { font-size: 1.7rem; }
+.ob-vie { font-weight: 800; font-size: .92rem; line-height: 1.15; text-align: center; }
+.ob-mini { max-height: 82px; }
+.ob-coupole { position: relative; width: 100%; max-width: 200px; margin: 0 auto; transition: transform .2s; }
+.ob-coupole svg { display: block; width: 100%; height: auto; }
+.ob-coupole-nom { position: absolute; left: 0; right: 0; top: 80%; transform: translateY(-50%); text-align: center; color: #1b2145; font-family: var(--font-title); font-weight: 800; font-size: clamp(.82rem, 2.2vw, 1.2rem); white-space: nowrap; }
+body[data-theme="observatoire"] .tri-chest.over { background: #ffffff33; }
+body[data-theme="observatoire"] .tri-chest .count, body[data-theme="observatoire"] .tri-chest .hint { color: #fff; }
+
+/* Bulles */
+body[data-theme="observatoire"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="observatoire"] .bul-question { background: #fffefa; border-color: #1b2145; color: #1b2145; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.25; max-width: calc(100% - 16px); }
+body[data-theme="observatoire"] .bul-bubble { background: radial-gradient(circle at 34% 28%, #fffef0 0 12%, #ffe98f 40%, #ffc93c 78%, #f2a900); border: 3px solid #1b2145; color: #1b2145; box-shadow: 0 0 18px #ffd84a99; }
+body[data-theme="observatoire"] .bul-ball { width: 14px; height: 14px; background: #8ff0ff; box-shadow: 0 0 10px #8ff0ff; }
+.ob-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.ob-bul.ob-petit { font-size: .88rem; }
+.ob-bul-q { display: grid; justify-items: center; gap: 2px; }
+.ob-fig-bul { width: auto; height: 104px; max-width: 56vw; }
+
+@media (max-width: 620px) {
+  .ob-c-fig { flex-basis: 100%; }
+  body[data-theme="observatoire"] .tri-coin { width: 104px; height: 76px; padding: 2px 5px; }
+  .ob-vie { font-size: .74rem; }
+  .ob-gros { font-size: 1.35rem; }
+  .ob-outils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 6px; }
+  .ob-outils .fo-rep { min-width: 0; font-size: .86rem; padding: 4px 2px; }
+  .ob-outil { width: 70px; }
+  .ob-msg img { display: none; }
+  .ob-touche { min-width: 52px; min-height: 50px; }
+  .ob-tab th, .ob-tab td { padding: 4px 5px; font-size: .9rem; }
+  .ob-tab-fig { width: 110px; }
+}

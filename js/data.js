@@ -36,7 +36,30 @@
               { id: 'fouilles', type: 'mu-fouilles', groupe: 'B', nom: 'Les couches de fouilles', genre: 'Partie IV', resume: 'Plus c’est ancien, plus c’est profond : range les objets dans la terre selon leur âge.' }
             ]
           }),
-          ch(2, 'Points et droites'),
+          ch(2, 'Points et droites', {
+            theme: 'observatoire',
+            univers: 'L’Observatoire des étoiles',
+            accroche: 'Relie les étoiles, décode les messages du ciel et suis la route de la comète avec Galilou, le hibou astronome !',
+            cours: {
+              titre: 'Chapitre 2 · Points et droites',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1iQR7AgR68RX4ZxIellFokxDHFINNtt8T/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Points et droites', genre: 'Partie I', resume: 'La notation (AB), les symboles ∈ et ∉ : le point est-il sur la droite ?' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Points alignés', genre: 'Partie II', resume: 'Trouve trois points alignés, complète la définition et la méthode avec la règle.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Segments et demi-droites', genre: 'Partie III', resume: 'Crochet ou parenthèse ? Nomme les tracés et calcule avec le milieu d’un segment.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Droites sécantes', genre: 'Partie IV', resume: 'Trouve le point d’intersection de deux droites, même quand il faut prolonger les tracés.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois coupoles', genre: 'Glisser-déposer', resume: 'Droite, demi-droite ou segment ? Glisse chaque fiche sous la bonne coupole.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'La pluie d’étoiles filantes', genre: 'Jeu de tir', resume: 'Une question s’affiche : pointe la lunette vers l’étoile qui porte la bonne réponse.' },
+              { id: 'message', type: 'ob-message', groupe: 'B', nom: 'Le message codé', genre: 'Notations', resume: 'Traduis chaque phrase avec les symboles : [AB], (AB), [AB), ∈, ∉.' },
+              { id: 'comete', type: 'ob-comete', groupe: 'B', nom: 'La route de la comète', genre: 'Parties I et III', resume: 'La comète suit [AB) : passera-t-elle par l’étoile M ? Réponds vite avec ∈ ou ∉.' },
+              { id: 'alignes', type: 'ob-alignes', groupe: 'B', nom: 'Les étoiles alignées', genre: 'Partie II', resume: 'Trois étoiles sont alignées, et trois seulement : trouve-les avec la règle laser.' },
+              { id: 'trace', type: 'ob-trace', groupe: 'B', nom: 'Le crayon laser', genre: 'Partie III', resume: 'Suis le message : trace la droite, la demi-droite et le segment demandés entre les étoiles.' },
+              { id: 'satellite', type: 'ob-satellite', groupe: 'B', nom: 'Le satellite du milieu', genre: 'Partie III', resume: 'Compte les graduations et place le satellite au milieu du segment… ou retrouve l’extrémité.' },
+              { id: 'rayons', type: 'ob-rayons', groupe: 'B', nom: 'Le carrefour des rayons', genre: 'Partie IV', resume: 'Où se coupent ces deux droites ? Prolonge-les dans ta tête et touche la bonne étoile.' }
+            ]
+          }),
           ch(3, 'Notion de multiple et de diviseur'),
           ch(4, 'Droites parallèles et perpendiculaires', {
             theme: 'rails',

@@ -16,6 +16,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 9 · Utiliser les angles | La Forteresse des angles (château fort, chevaliers) | `chateau` | `img/chateau/` |
 | 5e | 10 · Calculer avec des fractions | Le Grand Orchestre des fractions (salle de concert) | `orchestre` | `img/orchestre/` |
 | 5e | 11 · Étudier des situations de proportionnalité | Le Grand Prix des proportions (course automobile) | `grandprix` | `img/grandprix/` |
+| 5e | 13 · Découvrir les nombres décimaux relatifs | La Banquise des relatifs (banquise, manchots) | `banquise` | `img/banquise/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |
@@ -43,7 +44,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 
 - La savane et le safari photo
 - Le volcan et l'île mystérieuse
-- La banquise et les pingouins (attention, proche de la station de ski)
 - La ruche et les abeilles
 - Le jardin japonais et les carpes koï
 - Le musée et l'archéologue

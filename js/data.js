@@ -253,7 +253,30 @@
             ]
           }),
           ch(12, 'Utiliser la divisibilité et les nombres premiers'),
-          ch(13, 'Découvrir les nombres décimaux relatifs'),
+          ch(13, 'Découvrir les nombres décimaux relatifs', {
+            theme: 'banquise',
+            univers: 'La Banquise des relatifs',
+            accroche: 'Au-dessus de la mer ou sous la glace ? Avec Flocon, le petit manchot, plonge dans les nombres négatifs !',
+            cours: {
+              titre: 'Chapitre 13 · Découvrir les nombres décimaux relatifs',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1P0V8uKQBATyHG0tO_QZjr3UPjPF5TFvH/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les nombres relatifs', genre: 'Partie I', resume: 'Signe, distance à zéro, opposé : fais la carte d’identité d’un nombre relatif.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La droite graduée', genre: 'Partie II', resume: 'À gauche ou à droite de zéro ? Lis l’abscisse d’un point, quelle que soit la graduation.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Comparer des relatifs', genre: 'Partie III', resume: '−15 est plus petit que −8 ! Compare, range et encadre des nombres relatifs.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Se repérer dans le plan', genre: 'Partie IV', resume: 'Abscisse puis ordonnée, avec les bons signes : lis des coordonnées et suis les trajets de Flocon.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de glace', genre: 'Glisser-associer', resume: '−3, l’opposé de 3 ou 3 °C sous zéro : accroche les dominos qui désignent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois icebergs', genre: 'Glisser-déposer', resume: 'Au fond de l’eau, juste sous la glace ou à l’air libre ? Glisse chaque glaçon sur le bon iceberg.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du phoque', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec une boule de neige la bulle qui porte la bonne réponse.' },
+              { id: 'plongee', type: 'bq-plongee', groupe: 'B', nom: 'La plongée de Flocon', genre: 'Partie I', resume: 'Opposé, distance à zéro, devinettes : place Flocon à la bonne altitude, au-dessus ou au-dessous de la mer.' },
+              { id: 'peche', type: 'bq-peche', groupe: 'B', nom: 'La pêche au trou', genre: 'Partie II', resume: 'La banquise est une droite graduée : perce le trou à la bonne abscisse pour attraper le poisson.' },
+              { id: 'froid', type: 'bq-froid', groupe: 'B', nom: 'Alerte au blizzard', genre: 'Partie III', resume: 'Où fait-il le plus froid ? Compare les températures des stations polaires, en 60 secondes.' },
+              { id: 'escalier', type: 'bq-escalier', groupe: 'B', nom: 'L’escalier de glace', genre: 'Partie III', resume: 'Touche les blocs dans l’ordre croissant ou décroissant pour construire l’escalier de Flocon.' },
+              { id: 'sonar', type: 'bq-sonar', groupe: 'B', nom: 'Le sonar du sous-marin', genre: 'Partie IV', resume: 'Bip… bip… Repère les échos grâce à leurs coordonnées, dans les quatre coins de l’écran.' }
+            ]
+          }),
           ch(14, "Représenter l'espace"),
           ch(15, 'Calculer des volumes', { calculatrice: true }),
           ch(16, 'Additionner et soustraire les nombres relatifs'),

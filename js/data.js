@@ -292,7 +292,30 @@
               { id: 'gouter', type: 'rn-gouter', groupe: 'B', nom: 'Le partage du ravitaillement', genre: 'Partie III', resume: '10 kg de fromage pour 3 marmottes : déroule la division. S’arrête-t-elle ? Sinon, arrondis !' }
             ]
           }),
-          ch(13, 'Unités de longueur, de masse et de contenance'),
+          ch(13, 'Unités de longueur, de masse et de contenance', {
+            theme: 'zoo',
+            univers: 'Le Zoo des mesures',
+            accroche: 'Grande visite médicale au zoo ! Aide Filou le panda roux à mesurer la girafe, peser le bébé panda et remplir le bain du petit hippo.',
+            cours: {
+              titre: 'Chapitre 13 · Unités de longueur, de masse et de contenance',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1dfLVJ5yvhjyM68wQ1WIPKPb3a6f1HmqC/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les longueurs', genre: 'Partie I', resume: 'Convertis, compare et ajoute des longueurs, du kilomètre au millimètre.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les masses', genre: 'Partie II', resume: 'Du milligramme à la tonne : convertis et résous les problèmes des soigneurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les contenances', genre: 'Partie III', resume: 'Litres, centilitres, millilitres : la carafe va-t-elle déborder ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Choisir une unité', genre: 'Partie IV', resume: 'Possible ou absurde ? Utilise tes repères pour estimer une mesure.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les brouettes du soigneur', genre: 'Glisser-déposer', resume: '950 g, 12 hg, 0,002 t : moins ou plus que 1 kg ? Range les sacs de nourriture.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du phoque', genre: 'Jeu de tir', resume: 'Une conversion s’affiche : vise la bonne bulle avec le jet d’eau.' },
+              { id: 'unite', type: 'zo-unite', groupe: 'B', nom: 'Quelle unité ?', genre: 'Jeu de rapidité', resume: 'Un éléphant de 5 kg ? Absurde ! Rends vite la bonne unité à chaque pancarte.' },
+              { id: 'python', type: 'zo-python', groupe: 'B', nom: 'Le python à conversions', genre: 'Parties I à III', resume: 'Pose les chiffres sur le dos du python, place la virgule et lis la conversion.' },
+              { id: 'toise', type: 'zo-toise', groupe: 'B', nom: 'La grande toise', genre: 'Partie I', resume: 'La girafe mesure 460 cm : règle la barre de la toise, graduée en mètres.' },
+              { id: 'balance', type: 'zo-balance', groupe: 'B', nom: 'La balance du zoo', genre: 'Partie II', resume: 'Le bébé panda pèse 1,35 kg : pose les bons poids pour équilibrer la balance.' },
+              { id: 'bain', type: 'zo-bain', groupe: 'B', nom: 'Le bain du petit hippo', genre: 'Partie III', resume: '30 cL, 0,7 L, 250 mL… Choisis les récipients qui remplissent pile la bassine.' },
+              { id: 'photo', type: 'zo-photo', groupe: 'B', nom: 'La photo de groupe', genre: 'Ranger', resume: '1,9 m, 185 cm, 18 dm : place les animaux dans l’ordre croissant.' }
+            ]
+          }),
           ch(14, 'Symétrie axiale'),
           ch(15, 'Nombres en écriture fractionnaire'),
           ch(16, 'Aires et périmètres', {

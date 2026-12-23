@@ -218,18 +218,18 @@
       { html: `<span class="dc-dom-txt">${decomp(m)}</span>` },
       { html: `<span class="dc-dom-txt">${enUnites(m)}</span>` }
     ];
-    if (d < 1000) w.push({ html: `<span class="dc-dom">${fd(m, d * 10)}</span>` });
+    if (d === 10) w.push({ html: `<span class="dc-dom">${fd(m, 100)}</span>` });
     return shuffle(w).slice(0, 3);
   }
   C.dominos = function (nb = 8, intrus = 2) {
     // des nombres qui se ressemblent (2,35 ; 2,035 ; 23,5…) pour obliger à bien lire
     const vus = new Set(), vals = [];
     while (vals.length < nb + 2 + intrus) {
-      let m = tirer(12);
+      let m = tirer(9, rand(1, 2));   // moins de 10, au plus deux décimales : on lit les écritures sans se perdre
       if (vals.length && Math.random() < .4) {
         const base = pick(vals);
-        m = pick([base * 10, Math.round(base / 10), base + 1000, base + pick([1, 10, 100])]);
-        if (m <= 0 || m > 120000 || m % 1000 === 0) continue;
+        m = pick([base * 10, Math.round(base / 10), base + 1000, base + pick([10, 100])]);
+        if (m <= 0 || m >= 10000 || m % 10 || m % 1000 === 0) continue;
       }
       if (!vus.has(m)) { vus.add(m); vals.push(m); }
     }

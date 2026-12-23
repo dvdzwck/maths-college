@@ -413,12 +413,12 @@
     pyramide: () => [{ pic: 1, html: pyramide(4, D) }, { html: dt('pyramide à base carrée') }, { html: fas(5, 8, 5) }],
     cone: () => [{ pic: 1, html: cone({ px: 88 }) }, { html: dt('cône') }]
   };
-  C.dominos = function (nb = 8) {
+  C.dominos = function (nb = 8, intrus = 2) {
     /* 10 solides différents : une chaîne de 9 dominos (le premier est posé) et deux intrus qui commencent par les solides des extrémités */
     const cles = shuffle(Object.keys(fiche)), W = cles.map(k => shuffle(fiche[k]()));
     const moitie = i => W[i][0], autre = i => W[i][1], dominos = [];
     for (let i = 0; i <= nb; i++) dominos.push({ g: autre(i), d: moitie(i + 1), vg: cles[i], vd: cles[i + 1] });
-    const pieges = [0, nb + 1].map(i => { const j = rand(2, nb - 1); return { g: i ? autre(i) : moitie(i), d: moitie(j), vg: cles[i], vd: cles[j], intrus: true }; });
+    const pieges = [0, nb + 1].slice(0, intrus).map(i => { const j = rand(2, nb - 1); return { g: i ? autre(i) : moitie(i), d: moitie(j), vg: cles[i], vd: cles[j], intrus: true }; });
     return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: nb };
   };
   C.dominosTextes = { consigne: 'Accroche au bout le domino dont la moitié gauche présente le même solide : son dessin, son nom, ses faces ou son patron.', faux: 'Ces deux moitiés ne parlent pas du même solide.' };

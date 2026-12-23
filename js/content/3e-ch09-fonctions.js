@@ -221,8 +221,7 @@
       { html: `<span class="dom-expr">f(x) =<br>${expr(a, b)}</span>` },
       { html: `<span class="dom-txt">a = ${nb(a)}<br>b = ${nb(b)}</span>` },
       { html: miniGraphe(a, b), pic: true },
-      { html: `<span class="dom-txt">f(0) = ${nb(b)}<br>f(1) = ${nb(a + b)}</span>` },
-      { html: `<span class="dom-txt">f(2) = ${nb(2 * a + b)}<br>f(−1) = ${nb(-a + b)}</span>` }
+      { html: `<span class="dom-txt">f(0) = ${nb(b)}<br>f(1) = ${nb(a + b)}</span>` }
     ];
     if (b !== 0 && a !== 0) L.push({ html: `<span class="dom-expr">f(x) =<br>${nb(b)} ${a > 0 ? '+' : '−'} ${Math.abs(a) === 1 ? '' : nb(Math.abs(a))}x</span>` });
     return shuffle(L);

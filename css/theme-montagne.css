@@ -65,8 +65,8 @@ body[data-theme="montagne"] .exo-board { background: linear-gradient(#e3f4ff, #f
 /* Dominos */
 body[data-theme="montagne"] .dom-board { background: linear-gradient(#e3f4ff, #f4fbff 70%); }
 body[data-theme="montagne"] .dom-half { color: #1d3557; }
-.tr-dom-fig { display: grid; justify-items: center; width: 100%; }
-.tr-fig-dom { max-width: 92%; margin: 0; }
+.tr-dom-fig { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; width: 100%; height: calc(clamp(78px, 11vw, 100px) - 14px); }
+.tr-fig-dom { width: 100%; height: 100%; max-width: 100%; min-height: 0; margin: 0; }
 .tr-dom-q { font-family: var(--font-title); font-weight: 800; font-size: clamp(.7rem, 1.5vw, .9rem); color: #e63946; line-height: 1; }
 .tr-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.9rem, 1.9vw, 1.15rem); line-height: 1.05; color: #1d6fa3; text-align: center; }
 .tr-dom-txt { font-family: var(--font-title); font-weight: 800; font-size: clamp(.85rem, 1.8vw, 1.05rem); color: #e63946; text-align: center; }

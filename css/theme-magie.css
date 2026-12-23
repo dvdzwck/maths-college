@@ -38,6 +38,7 @@ body[data-theme="magie"] .carnet-card-img { transform: rotate(-6deg); }
 .m-expr { font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; color: #2d1846; line-height: 1.15; }
 .m-dom { font-family: var(--font-title); font-size: clamp(.85rem, 1.9vw, 1.15rem); line-height: 1.15; color: #7b4cc2; }
 .m-dom-txt { font-family: var(--font-body, Nunito, sans-serif); font-size: clamp(.72rem, 1.5vw, .9rem); color: #13806b; }
+.m-dom-txt .m-expr { font: inherit; color: inherit; line-height: inherit; }
 body[data-theme="magie"] .dom-half { color: #7b4cc2; }
 body[data-theme="magie"] .dom-board { background: radial-gradient(circle at 20% 10%, #2c5e3f, #0d2a2a 75%); }
 body[data-theme="magie"] .dom-label { color: #fff; }

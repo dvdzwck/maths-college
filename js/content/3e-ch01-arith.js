@@ -170,9 +170,9 @@
   };
 
   /* ---------- Dominos : un même nombre, plusieurs écritures ---------- */
-  const VALS_DOM = [12, 18, 20, 24, 28, 30, 36, 40, 42, 44, 45, 48, 50, 54, 56, 60, 63, 66, 70, 72, 75, 80, 84, 90, 96, 98, 100];
+  const VALS_DOM = [12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48, 50, 54, 56, 60, 63, 70, 72, 100];
   function ecrituresDom(n) {
-    const div = diviseurs(n).filter(k => k > 2 && k * k <= n && n / k > 2);
+    const div = diviseurs(n).filter(k => k > 2 && k * k <= n && k <= 10 && n / k <= 10);   // un produit des tables
     const k = div.length ? pick(div) : 2;
     const w = [
       { html: `<span class="ag-dom-nb">${fmt(n)}</span>` },
@@ -180,7 +180,7 @@
       { html: `<span class="ag-dom-txt">${k} × ${n / k}</span>` },
       { html: `<span class="ag-dom-dec">${ecrDecomp(n, { developpe: true })}</span>` }
     ];
-    return [w[1], ...shuffle([w[0], w[2], facteurs(n).length <= 4 ? w[3] : w[2]])];
+    return [w[1], ...shuffle([w[0], w[2], facteurs(n).length <= 4 && ecrDecomp(n, { developpe: true }) !== ecrDecomp(n) ? w[3] : w[2]])];
   }
   C.dominos = function (nb = 8, intrus = 2) {
     const vals = shuffle(VALS_DOM).slice(0, nb + 2 + intrus);

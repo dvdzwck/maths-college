@@ -138,27 +138,26 @@
     consigne: 'Glisse chaque commande dans la bonne boîte : proportionnel ou pas ?', choisir: 'Choisis maintenant une boîte.', rate: 'Pas cette boîte !', nomCible: 'Boîte'
   };
 
-  /* ---------- Dominos : un même prix au kilo, plusieurs écritures ---------- */
+  /* ---------- Dominos : à droite un prix pour plusieurs kilos, à gauche toujours le prix d'un kilo (un seul calcul par domino) ---------- */
   function ecrituresTarif(k) {
     const [a, b] = shuffle([2, 3, 4, 5, 10]).slice(0, 2).sort((x, y) => x - y);
-    return shuffle([
-      { html: `<span class="pt-dom">${prix(k)}<br><small>le kilo</small></span>` },
+    return [{ html: `<span class="pt-dom">${prix(k)}<br><small>le kilo</small></span>` }, ...shuffle([
       { html: `<span class="pt-dom-txt">${a} kg<br>→ ${prix(a * k)}</span>` },
       { html: `<span class="pt-dom-txt">${prix(b * k)}<br>pour ${b} kg</span>` },
       { html: `<table class="pt-mini pt-mini-dom"><tr><td>${a}</td><td>${b}</td></tr><tr><td>${nb(a * k)}</td><td>${nb(b * k)}</td></tr></table>`, pic: true }
-    ]).slice(0, 3);
+    ])];
   }
   C.dominos = function (nb_ = 8, intrus = 2) {
     const tarifs = shuffle(COEFS).slice(0, nb_ + 2 + intrus);
     const chaine = tarifs.slice(0, nb_ + 2), autres = tarifs.slice(nb_ + 2);
     const W = chaine.map(ecrituresTarif);
     const dominos = [];
-    for (let i = 0; i <= nb_; i++) dominos.push({ g: i === 0 ? W[0][0] : W[i][1], d: W[i + 1][0], vg: chaine[i], vd: chaine[i + 1] });
-    const pieges = autres.map(k => { const cible = pick(chaine.slice(2)); return { g: ecrituresTarif(k)[0], d: ecrituresTarif(cible)[0], vg: k, vd: cible, intrus: true }; });
+    for (let i = 0; i <= nb_; i++) dominos.push({ g: W[i][0], d: W[i + 1][1], vg: chaine[i], vd: chaine[i + 1] });
+    const pieges = autres.map(k => { const cible = pick(chaine.slice(2)); return { g: ecrituresTarif(k)[0], d: ecrituresTarif(cible)[1], vg: k, vd: cible, intrus: true }; });
     return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: nb_ };
   };
   C.dominosTextes = {
-    consigne: 'Accroche au bout le domino dont la moitié gauche donne le même prix au kilo que la moitié qui l’attend. Dans les petits tableaux : kg en haut, € en bas.',
+    consigne: 'Calcule le prix d’un kilo au bout de la chaîne, puis accroche le domino qui porte ce prix à gauche. Dans les petits tableaux : kg en haut, € en bas.',
     faux: 'Ces deux moitiés ne donnent pas le même prix au kilo : cherche le prix d’un kilo (retour à l’unité).'
   };
 

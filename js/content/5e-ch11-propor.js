@@ -149,23 +149,23 @@
   const VALEURS = [6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 24, 30, 36, 40];
   function ecritures(v) {
     const out = [{ html: `<span class="gp-dom">${v}</span>` }];
-    const P = [10, 20, 25, 50, 75].filter(p => Number.isInteger(v * 100 / p) && v * 100 / p <= 200);
+    const P = [10, 20, 25, 50].filter(p => Number.isInteger(v * 100 / p) && v * 100 / p <= (p === 10 ? 200 : p === 50 ? 80 : 60));
     if (P.length) { const p = pick(P); out.push({ html: `<span class="gp-dom-txt">${p} %<br>de ${v * 100 / p}</span>` }); }
     const B = [2, 3, 4, 5, 6, 7].filter(b => v % b === 0 && v / b >= 2);
     if (B.length) { const b = pick(B), a = pick([1, 2, 3, 4, 5, 10].filter(a => a !== b)); out.push({ html: mini([a, b], [a * v / b, '?'], 'gp-mini-dom'), pic: true }); }
     const E = [200, 500, 1000].filter(N => Number.isInteger(v * 100 / N) && v * 100 / N <= 12);
     if (E.length) { const N = pick(E); out.push({ html: `<span class="gp-dom-txt gp-dom-ech">${v * 100 / N} cm<br>au 1/${nb(N)}<br>→ ? m</span>` }); }
-    return shuffle(out).slice(0, 3);
+    return [out[0], ...shuffle(out.slice(1))];   // d'abord le nombre, puis les calculs
   }
   C.dominos = function (n = 8, intrus = 2) {
     const vals = shuffle(VALEURS).slice(0, n + 2 + intrus), chaine = vals.slice(0, n + 2), autres = vals.slice(n + 2);
     const W = chaine.map(ecritures), dominos = [];
-    for (let i = 0; i <= n; i++) dominos.push({ g: i ? W[i][1] : W[0][0], d: W[i + 1][0], vg: chaine[i], vd: chaine[i + 1] });
-    const pieges = autres.map(v => { const c = pick(chaine.slice(2)); return { g: ecritures(v)[0], d: ecritures(c)[0], vg: v, vd: c, intrus: true }; });
+    for (let i = 0; i <= n; i++) dominos.push({ g: W[i][0], d: W[i + 1][1], vg: chaine[i], vd: chaine[i + 1] });
+    const pieges = autres.map(v => { const c = pick(chaine.slice(2)); return { g: ecritures(v)[0], d: ecritures(c)[1], vg: v, vd: c, intrus: true }; });
     return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: n };
   };
   C.dominosTextes = {
-    consigne: 'Accroche au bout le domino dont la moitié gauche vaut le même nombre. Le « ? » est la valeur manquante d’un tableau de proportionnalité, ou la distance réelle en mètres.',
+    consigne: 'Fais le calcul au bout de la chaîne, puis accroche le domino qui porte le résultat à gauche. Le « ? » est la valeur manquante d’un tableau de proportionnalité, ou la distance réelle en mètres.',
     faux: 'Ces deux moitiés ne valent pas le même nombre : refais le calcul.'
   };
 

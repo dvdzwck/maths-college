@@ -182,7 +182,7 @@
 
   /* ---------- Dominos : une même fréquence, plusieurs écritures ---------- */
   /* Fréquences en pourcentage entier p, avec un effectif total N pour lequel l'effectif p × N / 100 est entier */
-  const TOTAUX = [20, 25, 40, 50, 30, 60, 80];
+  const TOTAUX = [10, 20, 50];
   const totalPour = p => shuffle(TOTAUX).find(N => (p * N) % 100 === 0) || 100;
   function ecrituresDom(p) {
     const N = totalPour(p), k = p * N / 100, [a, d] = reduce(p, 100);
@@ -192,11 +192,10 @@
       { html: `<span class="st-dom">${frac(a, d)}</span>` },
       { html: `<span class="st-dom-txt">${k} sur ${N}</span>` }
     ];
-    if (k !== a) w.push({ html: `<span class="st-dom">${frac(k, N)}</span>` });
     return shuffle(w).slice(0, 3);
   }
   C.dominos = function (nb = 8, intrus = 2) {
-    const P = shuffle([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 65, 70, 75, 80, 85, 90, 12, 8, 24, 36, 48, 4, 16]);
+    const P = shuffle([5, 10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 75, 80, 90]);
     const chaine = P.slice(0, nb + 2), autres = P.slice(nb + 2, nb + 2 + intrus);
     const W = chaine.map(ecrituresDom), dominos = [];
     for (let i = 0; i <= nb; i++) dominos.push({ g: i === 0 ? W[0][0] : W[i][1], d: W[i + 1][0], vg: chaine[i], vd: chaine[i + 1] });

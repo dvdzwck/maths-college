@@ -160,23 +160,23 @@
   function ecrituresDom(n) {
     const m = n * K, t = (s, petit) => ({ html: `<span class="jt-dom${petit ? ' jt-petit' : ''}">${s}</span>` });
     const autre = (...non) => { let x; do { x = nz(-9, 9); } while (non.includes(x)); return x; };
-    const a = autre(n), b = autre(-n), L = [t(plus(m)), t(add(a * K, m - a * K), true), t(sou((n - b) * K, -b * K), true)];
-    const c = rand(Math.max(1, n + 1), 12), d = nz(-6, 6); if (c - n !== d && n - c - d) L.push(t([c * K, d * K, (n - c - d) * K].map((x, i) => (i ? `${signe(x)}\u00a0${ecr(Math.abs(x))}` : ecr(x))).join(' '), true));
+    const a = autre(n), b = autre(-n), L = [t(add(a * K, m - a * K), true), t(sou((n - b) * K, -b * K), true)];
+    const c = rand(Math.max(1, n + 1), 10), d = nz(-6, 6), e = n - c - d; if (e && Math.abs(e) <= 10) L.push(t([c * K, d * K, e * K].map((x, i) => (i ? `${signe(x)}\u00a0${ecr(Math.abs(x))}` : ecr(x))).join(' '), true));
     if (Math.abs(n) <= 4) { const k = rand(1, 5 - Math.abs(n) + 0) || 1, g = n < 0 ? -1 : 1; L.push(t(rangees(g * (Math.abs(n) + k), -g * k, { r: 14 }))); }
     if (n > 1) { const g = rand(1, n - 1); L.push(t(`distance entre ${ecr(-g * K)} et ${ecr((n - g) * K)}`, true)); }
-    return shuffle(L);
+    return [t(plus(m)), ...shuffle(L)];   // d'abord le résultat, puis les calculs
   }
   C.dominos = function (nbD = 8, intrus = 2) {
     const L = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, Math.ceil((nbD + 2 + intrus) / 2));   // toujours un nombre et son opposé
     const vals = shuffle(L.flatMap(x => [x, -x])).slice(0, nbD + 2 + intrus), chaine = vals.slice(0, nbD + 2), autres = vals.slice(nbD + 2);
     const W = chaine.map(ecrituresDom), dominos = [];
-    for (let i = 0; i <= nbD; i++) dominos.push({ g: i === 0 ? W[0][0] : W[i][1], d: W[i + 1][0], vg: chaine[i], vd: chaine[i + 1] });
-    const pieges = autres.map(k => { const c = pick(chaine.slice(2)); return { g: ecrituresDom(k)[0], d: ecrituresDom(c)[0], vg: k, vd: c, intrus: true }; });
+    for (let i = 0; i <= nbD; i++) dominos.push({ g: W[i][0], d: W[i + 1][1], vg: chaine[i], vd: chaine[i + 1] });
+    const pieges = autres.map(k => { const c = pick(chaine.slice(2)); return { g: ecrituresDom(k)[0], d: ecrituresDom(c)[1], vg: k, vd: c, intrus: true }; });
     return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: nbD };
   };
   C.dominosTextes = {
-    consigne: 'Accroche au bout le domino dont la moitié gauche a le même résultat. Un jeton + et un jeton − s’annulent.',
-    faux: 'Ces deux moitiés n’ont pas le même résultat. Refais les deux calculs et vérifie les signes.'
+    consigne: 'Fais le calcul au bout de la chaîne, puis accroche le domino qui porte le résultat à gauche. Un jeton + et un jeton − s’annulent.',
+    faux: 'Ce n’est pas le résultat du calcul. Refais-le et vérifie les signes.'
   };
 
   /* ---------- Bulles (questions de tout le chapitre) ---------- */

@@ -195,15 +195,18 @@
   /* ================= Dominos : une même grandeur, plusieurs écritures ================= */
   const dom = t => ({ html: `<span class="sh-dom">${t.replace(/ en /, '<br>en ')}</span>` });
   const FORMES = [
-    ...KMH.map(([k, m]) => [`${k} km/h`, `${m} m/s`, `${nb(k / 2)} km en 30 min`, `${nb(k * 2)} km en 2 h`, `${nb(m * 10)} m en 10 s`]),
-    ...[1, 2, 3, 5].map(l => [`${l} L/s`, `${l * 60} L/min`, `${l * 10} L en 10 s`, `${nb(l * 3.6)} m³/h`]),
-    ['1,5 h', '1 h 30 min', '90 min'], ['0,75 h', '45 min', '2 700 s'], ['1,2 h', '1 h 12 min', '72 min'], ['0,1 h', '6 min', '360 s'], ['2,25 h', '2 h 15 min', '135 min'],
-    ['1,5 kWh', '1 500 Wh', '3 kW pendant 0,5 h'], ['3 kWh', '1 kW pendant 3 h', '3 000 Wh']
+    /* la réponse simple d'abord, puis les écritures à calculer ; aucune vitesse n'apparaît dans deux familles */
+    ...[20, 60, 80, 100, 120].map(k => [`${k} km/h`, `${k / 2} km en 30 min`, `${k * 2} km en 2 h`]),
+    ...[5, 15, 30, 40].map(m => [`${m} m/s`, `${m * 10} m en 10 s`, `${m * 2} m en 2 s`]),
+    ['36 km/h', '10 m/s'], ['72 km/h', '20 m/s'], ['90 km/h', '25 m/s'],
+    ...[1, 2, 3, 5].map(l => [`${l * 60} L/min`, `${l} L/s`, `${l * 10} L en 10 s`]),
+    ['1,5 h', '1 h 30 min', '90 min'], ['0,75 h', '45 min'], ['0,1 h', '6 min'], ['2,25 h', '2 h 15 min'],
+    ['1,5 kWh', '1 500 Wh'], ['3 kWh', '1 kW pendant 3 h', '3 000 Wh']
   ];
   C.dominos = function (n = 8, intrus = 2) {
-    const idx = shuffle(FORMES.map((_, i) => i)), ch = idx.slice(0, n + 2), autres = idx.slice(n + 2, n + 2 + intrus), F = FORMES.map(f => shuffle(f).map(dom)), dominos = [];
-    for (let k = 0; k <= n; k++) dominos.push({ g: F[ch[k]][k === 0 ? 0 : 1], d: F[ch[k + 1]][0], vg: ch[k], vd: ch[k + 1] });
-    const pieges = autres.map(v => { const cible = pick(ch.slice(2)); return { g: F[v][0], d: F[cible][2], vg: v, vd: cible, intrus: true }; });
+    const idx = shuffle(FORMES.map((_, i) => i)), ch = idx.slice(0, n + 2), autres = idx.slice(n + 2, n + 2 + intrus), F = FORMES.map(([s, ...L]) => ({ g: dom(s), d: dom(pick(L)) })), dominos = [];
+    for (let k = 0; k <= n; k++) dominos.push({ g: F[ch[k]].g, d: F[ch[k + 1]].d, vg: ch[k], vd: ch[k + 1] });
+    const pieges = autres.map(v => { const cible = pick(ch.slice(2)); return { g: F[v].g, d: F[cible].d, vg: v, vd: cible, intrus: true }; });
     return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: n };
   };
   C.dominosTextes = {

@@ -13,6 +13,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 1 · Utiliser les nombres décimaux | La Clinique des virgules (clinique vétérinaire) | `clinique` | `img/clinique/` |
 | 5e | 2 · Utiliser les triangles | La Ruche des triangles (ruche, abeilles) | `ruche` | `img/ruche/` |
 | 5e | 3 · Calculer avec les nombres décimaux | L’Aéroport des calculs (aéroport, avions) | `aeroport` | `img/aeroport/` |
+| 5e | 5 · Utiliser une symétrie | Le Jardin des reflets (jardin japonais, carpes koï) | `jardin` | `img/jardin/` |
 | 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
 | 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
 | 5e | 4 · Traiter des données statistiques | Le Safari photo des données (savane, safari photo) | `savane` | `img/savane/` |
@@ -48,7 +49,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 
 - Le volcan et l'île mystérieuse
 - La banquise et les pingouins (attention, proche de la station de ski)
-- Le jardin japonais et les carpes koï
 - Le musée et l'archéologue
 - Le détective et l'enquête (attention, proche des agents secrets)
 - Les contes et les dragons (attention, proche de la magie)

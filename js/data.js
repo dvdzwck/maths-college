@@ -197,7 +197,30 @@
               { id: 'partage', type: 'sf-partage', groupe: 'B', nom: 'Le partage des pastèques', genre: 'Partie III', resume: 'Tous les éléphants veulent autant de pastèques : trouve la moyenne, ou le tas qui manque.' }
             ]
           }),
-          ch(5, 'Utiliser une symétrie'),
+          ch(5, 'Utiliser une symétrie', {
+            theme: 'jardin',
+            univers: 'Le Jardin des reflets',
+            accroche: 'Fais sauter la grenouille, allume les lanternes et pose les galets : dans ce jardin japonais, tout est question de pliage et de demi-tour !',
+            cours: {
+              titre: 'Chapitre 5 · Utiliser une symétrie',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1-sofl7HsnF9USZMs2SDrP4L0O1-nmXDy/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La symétrie axiale', genre: 'Partie I', resume: 'Pliage, médiatrice, distances à l’axe : retrouve le symétrique d’un point par rapport à une droite.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La symétrie centrale', genre: 'Partie II', resume: 'Demi-tour, milieu, déplacement sur quadrillage : retrouve le symétrique par rapport à un point.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les propriétés', genre: 'Partie III', resume: 'Longueurs, angles, aires, droites parallèles : donne les mesures de l’image sans mesurer.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Centre de symétrie', genre: 'Partie IV', resume: 'Figures, lettres, mots et dominos : combien d’axes ? Y a-t-il un centre de symétrie ?' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du jardin', genre: 'Glisser-associer', resume: 'Une figure, une longueur ou une phrase : accroche les dominos qui donnent la même longueur.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les bassins de pierre', genre: 'Glisser-déposer', resume: 'Axe de symétrie, centre, les deux ou aucun ? Glisse chaque galet dans le bon bassin.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la carpe', genre: 'Jeu de tir', resume: 'Regarde la figure, puis touche la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'reflet', type: 'jk-reflet', groupe: 'B', nom: 'Le miroir du bassin', genre: 'Parties I et II', resume: 'Pliage, demi-tour… ou aucun des deux ? Compare vite l’animal et son image, avant la fin du temps.' },
+              { id: 'saut', type: 'jk-saut', groupe: 'B', nom: 'Le saut de la grenouille', genre: 'Parties I et II', resume: 'Fais sauter la grenouille sur son symétrique, par rapport au point O ou à la droite (d).' },
+              { id: 'lanterne', type: 'jk-lanterne', groupe: 'B', nom: 'La lanterne du milieu', genre: 'Partie II', resume: 'Deux massifs ont fait un demi-tour : retrouve le centre de la symétrie et allume la lanterne.' },
+              { id: 'mesures', type: 'jk-mesures', groupe: 'B', nom: 'Le pont des mesures', genre: 'Partie III', resume: 'Longueur, angle, aire, périmètre : pose sur le pont les mesures du triangle symétrique.' },
+              { id: 'galets', type: 'jk-galets', groupe: 'B', nom: 'Le jardin de galets', genre: 'Partie IV', resume: 'Pose les galets qui manquent pour que le jardin ait un centre ou un axe de symétrie.' }
+            ]
+          }),
           ch(6, 'Utiliser le calcul littéral', {
             theme: 'magie',
             univers: 'L’Académie des formules magiques',

@@ -1,0 +1,130 @@
+/* Univers « Le Jardin des reflets » (5e · chapitre 5 Utiliser une symétrie).
+   Les noms de points et les mesures reprennent les classes cf-* du chapitre 9 (css/theme-chateau.css). */
+body[data-theme="jardin"] {
+  --t-bg: #fff0ec;
+  --t-bg2: #d8f0ea;
+  --t-accent: #b03024;
+  --t-accent-ink: #fff;
+  --t-accent2: #f5b041;
+  --t-card: #fffdf8;
+  --t-title: #1f3a3d;
+}
+body[data-theme="jardin"] .game-card,
+body[data-theme="jardin"] .stage { border: 3px solid #1f3a3d; }
+body[data-theme="jardin"] .btn { background: #b03024; }
+body[data-theme="jardin"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="jardin"] .btn.ghost { background: #fffdf8; color: #1f3a3d; box-shadow: 0 5px 0 #1f3a3d33; }
+body[data-theme="jardin"] .chap-hero { background: #a5dfe0; }
+body[data-theme="jardin"] .chap-hero .overlay h1, body[data-theme="jardin"] .chap-hero .overlay p { color: #1f3a3d; text-shadow: 0 0 6px #fff, 0 2px 0 #ffffffcc; }
+body[data-theme="jardin"] .carnet-livre { background: #fffaf3; border-color: #1f3a3d; }
+body[data-theme="jardin"] .carnet-tabs button[aria-selected="true"] { background: #fffaf3; }
+body[data-theme="jardin"] .carnet-tabs button:nth-child(1) { --tab: #6741d9; }
+body[data-theme="jardin"] .carnet-tabs button:nth-child(2) { --tab: #b03024; }
+body[data-theme="jardin"] .carnet-tabs button:nth-child(3) { --tab: #1864ab; }
+body[data-theme="jardin"] .carnet-tabs button:nth-child(4) { --tab: #2b7a4b; }
+body[data-theme="jardin"] .etiquette { background: #ffd1c9; }
+body[data-theme="jardin"] .exo-board { background: linear-gradient(#fff0ec, #d8f0ea); }
+
+/* Animations de la scène */
+.jk-nage { animation: jk-nage 9s ease-in-out infinite; transform-origin: 430px 318px; }
+@keyframes jk-nage { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+.jk-onde { animation: jk-onde 4s ease-in-out infinite; }
+@keyframes jk-onde { 50% { transform: translateX(4px); } }
+.jk-vole { animation: jk-vole 3s ease-in-out infinite; }
+@keyframes jk-vole { 50% { transform: translate(8px, -10px); } }
+.jk-petales { animation: jk-petales 12s linear infinite; }
+@keyframes jk-petales { to { transform: translate(-90px, 210px); opacity: 0; } }
+.jk-halo { animation: jk-halo 1.2s ease-in-out infinite alternate; }
+@keyframes jk-halo { to { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .jk-nage, .jk-onde, .jk-vole, .jk-petales, .jk-halo { animation: none; } }
+
+/* Figures */
+.jk-fig, .jk-forme, .jk-mot { display: block; width: 100%; height: auto; margin: 6px auto; }
+.jk-fig { max-width: 400px; }
+.jk-t { paint-order: stroke; stroke: #ffffffe0; stroke-width: 4px; stroke-linejoin: round; }
+.jk-sur { stroke: #fffdf8; stroke-width: 9px; }
+.jk-forme { max-width: 120px; }
+.jk-mot { max-width: 210px; max-height: 84px; }
+.q-corps .jk-fig { max-width: 430px; max-height: 270px; }
+.q-corps .jk-forme-q { max-width: 150px; }
+.q-corps .jk-mot-q { max-width: 230px; }
+.jk-lettres { display: flex; justify-content: center; align-items: center; gap: 30px; }
+.jk-lettres .jk-mot { width: auto; height: 90px; margin: 6px 0; }
+.cf-cote > .jk-fig { flex: 0 1 320px; margin: 0; }
+.jk-large { max-width: 520px; }
+.jk-exemples { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; text-align: center; }
+.jk-exemples .jk-mot, .jk-exemples .jk-forme { height: 92px; width: auto; max-width: 100%; max-height: none; }
+.jk-exemples p { margin: 0; font-weight: 700; }
+.jk-tab { overflow-x: auto; }
+.jk-tab table { border-collapse: collapse; width: 100%; }
+.jk-tab th, .jk-tab td { border: 2px solid #1f3a3d55; padding: 4px 10px; text-align: left; }
+.jk-tab th { background: #ffd1c9; }
+
+/* Dominos */
+body[data-theme="jardin"] .dom-board { background: linear-gradient(#fff0ec, #d8f0ea 70%); }
+body[data-theme="jardin"] .dom-half { color: #1f3a3d; }
+.jk-fig-dom { width: 100%; height: auto; display: block; }
+.jk-dom { color: #b03024; }
+.jk-dom-txt { font-size: clamp(.72rem, 1.4vw, .88rem); line-height: 1.15; color: #1864ab; }
+
+/* Tri : les galets vont dans les bassins de pierre */
+body[data-theme="jardin"] .tri-board { background: linear-gradient(#f3e7c8 0 60%, #a9cf8e 60%); }
+body[data-theme="jardin"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="jardin"] .tri-coin { width: 124px; height: 92px; border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%; background: #fffdf8; border: 3px solid #1f3a3d; box-shadow: 0 5px 0 #1f3a3d44; padding: 6px 14px; display: grid; place-items: center; }
+body[data-theme="jardin"] .tri-coin:hover { transform: rotate(-3deg) scale(1.05); }
+body[data-theme="jardin"] .tri-coin svg { margin: 0; pointer-events: none; }
+body[data-theme="jardin"] .tri-coin .jk-forme { width: 68px; }
+body[data-theme="jardin"] .tri-coin .jk-mot { width: 100%; height: 52px; }
+.jk-bassin { position: relative; width: 100%; max-width: 210px; margin: 0 auto; transition: transform .2s; }
+.jk-bassin svg { width: 100%; height: auto; display: block; }
+.jk-bassin-nom { position: absolute; left: 50%; top: 70%; transform: translate(-50%, -50%); background: #fffdf8; border: 3px solid #1f3a3d; border-radius: 8px; padding: 0 10px; color: #1f3a3d; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2vw, 1.15rem); white-space: nowrap; }
+body[data-theme="jardin"] .tri-chest.over .jk-bassin { transform: translateY(-6px) scale(1.04); }
+body[data-theme="jardin"] .tri-chest .count, body[data-theme="jardin"] .tri-chest .hint { color: #1f3a3d; }
+@media (max-width: 620px) {
+  body[data-theme="jardin"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-theme="jardin"] .tri-coin { width: 96px; height: 74px; }
+  body[data-theme="jardin"] .tri-coin .jk-forme { width: 52px; }
+}
+
+/* Bulles */
+body[data-theme="jardin"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="jardin"] .bul-question { background: #fffdf8; border-color: #1f3a3d; color: #1f3a3d; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.2; max-width: calc(100% - 16px); }
+body[data-theme="jardin"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #f2fdffd9 11%, #bfeef5d9 70%, #7fcfdc); border: 3px solid #1f3a3d; color: #1f3a3d; }
+.jk-bul { font-size: 1.1rem; line-height: 1.05; text-align: center; font-weight: 800; }
+body[data-theme="jardin"] .bul-ball { width: 14px; height: 14px; background: #e7fbff; border: 3px solid #1f3a3d; }
+.jk-fig-bul { width: auto; height: 128px; max-width: 56vw; max-height: none; margin: 0; }
+.jk-mot.jk-fig-bul { height: 84px; }
+
+/* Mini-jeux du jardin : commun */
+body[data-theme="jardin"] .jk-stage { background: linear-gradient(#fff0ec, #d8f0ea); }
+body[data-theme="jardin"] .fo-rep { border-color: #1f3a3d; color: #1f3a3d; box-shadow: 0 5px 0 #1f3a3d33; }
+body[data-theme="jardin"] .fo-rep:hover { background: #ffe9e4; }
+.jk-ordre { justify-self: center; max-width: 100%; padding: 8px 20px; text-align: center; background: #1f3a3d; color: #fff8ef; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.02rem, 2.6vw, 1.3rem); line-height: 1.3; }
+.jk-ordre strong { color: #ffc27a; }
+.jk-plan { width: 100%; max-width: 660px; justify-self: center; background: #fffdf8; border: 3px solid #1f3a3d; border-radius: 16px; overflow: hidden; }
+.jk-plan svg { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.jk-centre { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+.jk-noeud { fill: #b03024; fill-opacity: 0; cursor: pointer; }
+.jk-noeud:hover { fill-opacity: .4; }
+.jk-trois .fo-rep { font-size: clamp(1rem, 2.5vw, 1.25rem); line-height: 1.15; min-width: 150px; }
+@media (max-width: 620px) { .jk-trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .jk-trois .fo-rep { min-width: 0; padding: 6px 4px; } }
+
+/* Le jardin de galets */
+.jk-libre { cursor: pointer; }
+.jk-libre:hover rect { fill: #ffe9b8; }
+.jk-compte { font-family: var(--font-title); font-weight: 800; }
+
+/* Le pont des mesures */
+.jk-duo { display: flex; justify-content: center; align-items: center; gap: 16px; }
+.jk-perso { width: clamp(50px, 8vw, 84px); height: auto; }
+.jk-plan-paire { flex: 0 1 560px; padding: 4px; }
+.jk-plan-paire svg { max-height: 280px; }
+.jk-pont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px 0; border-top: 8px solid #b03024; border-bottom: 8px solid #b03024; border-radius: 10px; }
+.jk-planche { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 78px; padding: 6px; background: #e8b98a; border: 3px solid #1f3a3d; border-radius: 8px; color: #1f3a3d; font: inherit; font-weight: 800; font-size: clamp(.95rem, 2.4vw, 1.2rem); cursor: pointer; }
+.jk-planche b { min-width: 4.4em; padding: 2px 8px; background: #fff; border: 2px dashed #1f3a3d; border-radius: 8px; color: #b03024; font-size: 1.1em; }
+.jk-planche.jk-pleine b { border-style: solid; }
+.jk-planche.drop-over { background: #ffd9a8; }
+.jk-planche.jk-juste { background: #b2f2bb; }
+.jk-planche.jk-fausse { background: #ffc9c9; }
+.jk-planche s { color: #868e96; }
+@media (max-width: 620px) { .jk-perso { display: none; } }

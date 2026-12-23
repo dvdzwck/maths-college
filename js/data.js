@@ -178,7 +178,29 @@
           ch(9, 'Les angles'),
           ch(10, 'Opérations avec les nombres décimaux'),
           ch(11, 'La médiatrice d’un segment'),
-          ch(12, 'Arrondi et valeur approchée d’un nombre'),
+          ch(12, 'Arrondi et valeur approchée d’un nombre', {
+            theme: 'sentier',
+            univers: 'Le Sentier des arrondis',
+            accroche: 'Entre deux refuges, lequel est le plus proche ? Chausse tes bottines et suis Siffle la marmotte : arrondir, c’est comme rejoindre le bon refuge avant la nuit !',
+            cours: {
+              titre: 'Chapitre 12 · Arrondi et valeur approchée d’un nombre',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1BV8Yy1PvAHxb4KKkbJxiRtvAjNi8tjHw/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Valeurs approchées', genre: 'Partie I', resume: 'Encadre un nombre, puis donne sa valeur approchée par défaut et par excès.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Arrondir', genre: 'Partie II', resume: 'À l’unité, au dixième, au centième ou à la centaine : le chiffre suivant décide !' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Quotients sans fin', genre: 'Partie III', resume: '10 ÷ 3 ne tombe pas juste : écris la fraction, puis la valeur arrondie avec ≈.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois refuges', genre: 'Glisser-déposer', resume: 'La nuit tombe ! Glisse chaque randonneur vers le refuge le plus proche : km 7, km 8 ou km 9.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du torrent', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ta gourde la bulle qui porte la bonne réponse.' },
+              { id: 'panneau', type: 'rn-panneau', groupe: 'B', nom: 'Le panneau du carrefour', genre: 'Partie I', resume: 'Le vent a arraché les planches : remets la valeur par défaut à gauche et la valeur par excès à droite.' },
+              { id: 'refuge', type: 'rn-refuge', groupe: 'B', nom: 'Le refuge le plus proche', genre: 'Partie II', resume: 'Place le randonneur sur le sentier gradué, puis envoie-le au refuge le plus proche.' },
+              { id: 'chiffre', type: 'rn-chiffre', groupe: 'B', nom: 'Le caillou qui décide', genre: 'Partie II', resume: 'Un seul chiffre décide de l’arrondi : touche le bon caillou, puis choisis par défaut ou par excès.' },
+              { id: 'pont', type: 'rn-pont', groupe: 'B', nom: 'Le pont suspendu', genre: 'Partie II', resume: 'Choisis vite la planche qui porte le bon arrondi : les autres cassent ! Tu as 60 secondes.' },
+              { id: 'sommets', type: 'rn-sommets', groupe: 'B', nom: 'La table d’orientation', genre: 'Partie II', resume: 'Le mont Blanc, environ 4 800 m : arrondis l’altitude des sommets, ou retrouve le sommet caché.' },
+              { id: 'gouter', type: 'rn-gouter', groupe: 'B', nom: 'Le partage du ravitaillement', genre: 'Partie III', resume: '10 kg de fromage pour 3 marmottes : déroule la division. S’arrête-t-elle ? Sinon, arrondis !' }
+            ]
+          }),
           ch(13, 'Unités de longueur, de masse et de contenance'),
           ch(14, 'Symétrie axiale'),
           ch(15, 'Nombres en écriture fractionnaire'),

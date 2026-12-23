@@ -293,7 +293,30 @@
             ]
           }),
           ch(13, 'Unités de longueur, de masse et de contenance'),
-          ch(14, 'Symétrie axiale'),
+          ch(14, 'Symétrie axiale', {
+            theme: 'carnaval',
+            univers: 'Le Carnaval des miroirs',
+            accroche: 'Ce soir, toute la rue défile en double ! Enfile ton masque et suis Plumette le paon : de l’autre côté de l’axe, chaque costume a son reflet.',
+            cours: {
+              titre: 'Chapitre 14 · Symétrie axiale',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1H-W_UdKE7rYDnR3q9CpDGle85NrIhdBM/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Figures symétriques', genre: 'Partie I', resume: 'Vrai reflet ou simple glissement ? Reconnais deux figures symétriques et l’axe d’une figure.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Symétrique d’un point', genre: 'Partie II', resume: 'Médiatrice, même distance, de l’autre côté : trouve et construis le point A′.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Propriétés', genre: 'Partie III', resume: 'Longueurs, angles, périmètres et aires : ce que la symétrie conserve.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Figures usuelles', genre: 'Partie IV', resume: 'Carré, rectangle, losange, triangles, cercle : compte leurs axes de symétrie.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois loges', genre: 'Glisser-déposer', resume: 'Aucun axe, un seul ou plusieurs ? Glisse chaque dessin dans la bonne loge.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons de la parade', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise le ballon qui porte la bonne réponse avec ton canon à confettis.' },
+              { id: 'reflet', type: 'ca-reflet', groupe: 'B', nom: 'Vrai reflet ou imposteur ?', genre: 'Partie I', resume: 'Image retournée, glissée ou décalée ? Démasque les imposteurs en 60 secondes.' },
+              { id: 'masque', type: 'ca-masque', groupe: 'B', nom: 'Les masques à compléter', genre: 'Parties I et II', resume: 'Peins les carreaux qui manquent pour que le masque soit symétrique.' },
+              { id: 'pas', type: 'ca-pas', groupe: 'B', nom: 'La danse en miroir', genre: 'Partie II', resume: 'Touche le croisement où danse le partenaire masqué, symétrique de A.' },
+              { id: 'corde', type: 'ca-corde', groupe: 'B', nom: 'Où est l’axe ?', genre: 'Parties I et II', resume: 'Quatre cordes, un seul axe : retrouve celui qui échange les deux bannières.' },
+              { id: 'costumes', type: 'ca-costumes', groupe: 'B', nom: 'Les costumes jumeaux', genre: 'Partie III', resume: 'Donne les mesures du costume symétrique sans rien mesurer.' },
+              { id: 'papier', type: 'ca-papier', groupe: 'B', nom: 'Les papiers découpés', genre: 'Partie I', resume: 'La feuille est pliée puis découpée : devine ce qu’on voit en la dépliant.' }
+            ]
+          }),
           ch(15, 'Nombres en écriture fractionnaire'),
           ch(16, 'Aires et périmètres'),
           ch(17, 'Repérage sur une demi-droite graduée'),

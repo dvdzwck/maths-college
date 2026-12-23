@@ -88,7 +88,11 @@
             theme: 'rails',
             univers: 'Le Grand Express des droites',
             accroche: 'Rails parallèles, traverses perpendiculaires, aiguillages sécants : en voiture pour réviser le chapitre !',
-            cours: { titre: 'Chapitre 4 · Droites parallèles et perpendiculaires' },
+            cours: {
+              titre: 'Chapitre 4 · Droites parallèles et perpendiculaires',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1qI461briAz80vZ9v-qV0b3rAio2wvQIW/view'
+            },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Positions relatives', genre: 'Partie I', resume: 'Sécantes, perpendiculaires ou parallèles ? Reconnais-les sur une figure et complète les définitions.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Tracer à l’équerre', genre: 'Partie II', resume: 'Trouve la bonne droite sur le quadrillage et complète les méthodes de tracé.' },

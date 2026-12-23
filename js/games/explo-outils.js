@@ -10,6 +10,8 @@
      faux(msg)         question ratée ;
      plus(ms, fn)      fait fn plus tard ; suivant(ms) pose la question suivante ; continuer() affiche le bouton « Question suivante »,
                        pour laisser le temps de lire la correction.
+   MJ.Explo.essais(api, reponses, { classe, indice, pourquoi, fin }) : des réponses ({ html, bon, indice? }) avec deux essais ;
+     indice : aide après le premier essai raté (texte, ou fonction de la réponse touchée), pourquoi : correction, fin(juste) : dernier dessin ; rate(i) : appelé après le premier essai raté. Renvoie { el, repondre(i) }.
    MJ.Explo.choix(reponses, onRep, classe) : la rangée de boutons-réponses de la fête foraine (MJ.Foire.choix). */
 (function (MJ) {
   const { h, sound, endScreen } = MJ.U;
@@ -95,5 +97,29 @@
     return () => { alive = false; stop(); };
   }
 
-  MJ.Explo = { jeu, choix: (...a) => MJ.Foire.choix(...a) };
+  /* Réponses avec deux essais : la réponse fausse est barrée, on donne un indice, puis la correction */
+  function essais(api, reponses, o = {}) {
+    let rates = 0, fait = false;
+    const bts = reponses.map((r, i) => h('button', { class: 'fo-rep', type: 'button', html: r.html, onclick: () => repondre(i) }));
+    const el = h('div', { class: 'fo-choix ' + (o.classe || '') }, bts);
+    function repondre(i) {
+      if (fait || api.fini() || bts[i].disabled) return;
+      const r = reponses[i];
+      bts[i].classList.add(r.bon ? 'fo-bon' : 'fo-mauvais');
+      if (!r.bon && !rates++) {
+        bts[i].disabled = true;
+        const t = r.indice || o.indice;
+        if (o.rate) o.rate(i);
+        return api.essai(typeof t === 'function' ? t(r) : t);
+      }
+      fait = true;
+      bts.forEach((b, k) => { b.disabled = true; if (reponses[k].bon) b.classList.add('fo-bon'); });
+      r.bon ? api.bon(o.pourquoi) : api.faux(o.pourquoi);
+      if (o.fin) o.fin(r.bon);
+      api.continuer();
+    }
+    return { el, repondre };
+  }
+
+  MJ.Explo = { jeu, essais, choix: (...a) => MJ.Foire.choix(...a) };
 })(window.MJ);

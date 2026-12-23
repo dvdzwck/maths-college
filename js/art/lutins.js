@@ -65,6 +65,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'lu-dire': () => `<svg viewBox="0 0 100 100">${fond('#fdeedb')}<rect x="8" y="56" width="48" height="14" rx="4" fill="#ff8c1a" stroke="${O}" stroke-width="2.5"/><rect x="8" y="73" width="48" height="14" rx="4" fill="#9966ff" stroke="${O}" stroke-width="2.5"/><path d="M14 12 H62 q8 0 8 8 V38 q0 8 -8 8 H60 L64 56 L48 46 H14 q-8 0 -8 -8 V20 q0 -8 8 -8 Z" fill="#fff" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/><text x="38" y="38" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="26" fill="#b3202c">11</text><image href="${ART.img.pistache}" x="58" y="46" width="38" height="48"/></svg>`,
     exo: num => `<svg viewBox="0 0 100 100">${fond('#fdeedb')}<rect x="14" y="36" width="72" height="50" rx="5" fill="${VERT}" stroke="${O}" stroke-width="4"/><path d="M42 36 h16 v50 h-16 z" fill="${OR}"/><path d="M50 36 q-24 -26 -28 -8 q0 10 28 8 q24 -26 28 -8 q0 10 -28 8" fill="${OR}" stroke="${O}" stroke-width="3"/><circle cx="50" cy="62" r="19" fill="#fff" stroke="${O}" stroke-width="3"/>${txt(50, 71, num, String(num).length > 2 ? 20 : 25, ROUGE)}</svg>`,
     dominos: () => `<svg viewBox="0 0 100 100">
       <g transform="rotate(-10 34 40)"><rect x="4" y="24" width="60" height="30" rx="6" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M34 26 v26" stroke="${O}" stroke-width="3"/>${txt(19, 44, '+2 ×3', 10, ROUGE)}${txt(49, 44, '3x+6', 11, VERT)}</g>

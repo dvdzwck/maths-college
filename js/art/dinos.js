@@ -55,6 +55,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'dn-potion': () => `<svg viewBox="0 0 100 100">${fond('#dff3c8')}<path d="M24 54 C32 54 38 68 38 76 A14 14 0 0 1 10 76 C10 68 16 54 24 54 Z" fill="#fff0c2" stroke="${O}" stroke-width="3"/><path d="M66 16 C82 16 92 42 92 60 A26 26 0 0 1 40 60 C40 42 50 16 66 16 Z" fill="#fff0c2" stroke="${O}" stroke-width="4"/><circle cx="58" cy="46" r="5" fill="#ff8787"/><circle cx="74" cy="60" r="6" fill="#ff8787"/><circle cx="58" cy="72" r="4" fill="#ff8787"/><text x="26" y="40" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="${O}">× 2</text></svg>`,
     /* Exercice de cours : un œuf fêlé avec le numéro de la partie */
     exo: num => `<svg viewBox="0 0 100 100"><path d="M50 6 C74 6 88 40 88 60 A38 34 0 0 1 12 60 C12 40 26 6 50 6 Z" fill="#fff7df" stroke="${O}" stroke-width="4"/>
       <circle cx="30" cy="42" r="7" fill="#7cc08a"/><circle cx="66" cy="28" r="6" fill="#7cc08a"/><circle cx="72" cy="78" r="6" fill="#7cc08a"/>

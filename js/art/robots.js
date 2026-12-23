@@ -101,6 +101,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'ro-panne': () => `<svg viewBox="0 0 100 100">${fond('#eef4ff')}<rect x="12" y="16" width="54" height="17" rx="5" fill="#4c97ff" stroke="${O}" stroke-width="3"/><rect x="12" y="38" width="54" height="17" rx="5" fill="#ff8787" stroke="${O}" stroke-width="3"/><rect x="12" y="60" width="54" height="17" rx="5" fill="#ffab19" stroke="${O}" stroke-width="3"/><path d="M32 41 l12 11 m0 -11 l-12 11" stroke="#fff" stroke-width="4" stroke-linecap="round"/><image href="${ART.img.gris}" x="56" y="46" width="40" height="46"/></svg>`,
     /* Exercice de cours : un bloc numéroté */
     exo: num => `<svg viewBox="0 0 100 100">${fond('#eef4ff')}
       <path d="M14 34 h14 l5 6 h14 l5 -6 h34 v34 h-34 l-5 6 h-14 l-5 -6 h-14 z" fill="${BLEU}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>

@@ -43,6 +43,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'jk-pliage': () => `<svg viewBox="0 0 100 100">${fond('#e3f4ea')}<path d="M50 48 C32 14 10 18 12 40 C14 54 34 58 50 54 Z M50 54 C30 56 20 68 28 80 C36 88 48 74 50 60 Z" fill="#ff8fab" stroke="${O}" stroke-width="3.5"/><path d="M50 48 C62 18 78 20 76 40 C74 54 60 58 50 54 Z M50 54 C64 56 70 68 66 78 C60 86 51 74 50 60 Z" fill="#ffc9de" stroke="${O}" stroke-width="3.5"/><path d="M50 10 V92" stroke="#7048e8" stroke-width="4" stroke-dasharray="8 5"/></svg>`,
     exo: num => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="#c0392b" stroke="${O}" stroke-width="4"/><circle cx="50" cy="50" r="31" fill="#fff8ef" stroke="${O}" stroke-width="3"/>${txt(50, 61, num, 31, '#c0392b')}</svg>`,
     dominos: () => `<svg viewBox="0 0 100 100">
       <g transform="rotate(-8 36 34)"><rect x="6" y="16" width="64" height="34" rx="6" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M38 18 v30" stroke="${O}" stroke-width="3"/>${txt(22, 38, '6', 20, '#1864ab')}<path d="M43 34 H65" stroke="${O}" stroke-width="3"/><path d="M51 31 l6 6 m0 -6 l-6 6" stroke="${ROUGE}" stroke-width="2.5"/></g>

@@ -76,6 +76,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'ci-zoom': () => `<svg viewBox="0 0 100 100">${fond('#e8dcff')}<rect x="16" y="14" width="68" height="72" fill="#fff" stroke="#e03131" stroke-width="4" stroke-dasharray="9 5"/><image href="${ART.img.dino}" x="22" y="24" width="56" height="60"/></svg>`,
     /* Exercice de cours : un clap avec le numéro de la partie */
     exo: num => `<svg viewBox="0 0 100 100">
       <path d="M10 34 L84 12 L88 26 L14 48 Z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>

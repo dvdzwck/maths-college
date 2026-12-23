@@ -61,6 +61,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'cf-lanterne': () => `<svg viewBox="0 0 100 100">${fond('#33406b')}<path d="M36 70 L92 22 L92 58 Z" fill="#ffd84d" opacity=".85"/><path d="M14 90 V52 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 V90 Z" fill="#b9c0cc" stroke="${O}" stroke-width="3.5" stroke-linejoin="round" transform="translate(-6 0)"/><circle cx="36" cy="66" r="7" fill="#ff922b" stroke="${O}" stroke-width="3"/></svg>`,
     /* Exercice de cours : un étendard avec le numéro de la partie */
     exo: num => `<svg viewBox="0 0 100 100"><path d="M14 12 h72" stroke="#7a4a1e" stroke-width="7" stroke-linecap="round"/><path d="M22 14 h56 v74 l-28 -18 l-28 18 z" fill="#a61e2e" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${txt(50, 56, num, 34, '#ffe08a')}</svg>`,
     dominos: () => `<svg viewBox="0 0 100 100">

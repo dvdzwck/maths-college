@@ -12,6 +12,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 6e | 8 · Fractions décimales et nombres décimaux | Les Olympiades des décimaux (stade d'athlétisme) | `stade` | `img/stade/` |
 | 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
 | 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
+| 5e | 4 · Traiter des données statistiques | Le Safari photo des données (savane, safari photo) | `savane` | `img/savane/` |
 | 5e | 8 · Calculer des longueurs et des aires | La Ferme des arpenteurs | `ferme` | `img/ferme/` |
 | 5e | 9 · Utiliser les angles | La Forteresse des angles (château fort, chevaliers) | `chateau` | `img/chateau/` |
 | 5e | 10 · Calculer avec des fractions | Le Grand Orchestre des fractions (salle de concert) | `orchestre` | `img/orchestre/` |
@@ -41,7 +42,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 
 ## Idées d'univers libres (liste non exhaustive)
 
-- La savane et le safari photo
 - Le volcan et l'île mystérieuse
 - La banquise et les pingouins (attention, proche de la station de ski)
 - La ruche et les abeilles

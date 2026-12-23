@@ -882,7 +882,30 @@
             ]
           }),
           ch(17, 'Connaître le parallélogramme'),
-          ch(18, "S'initier aux probabilités")
+          ch(18, "S'initier aux probabilités", {
+            theme: 'oeufs',
+            univers: 'Le Parc des œufs mystères',
+            accroche: 'Rouge, bleu ou vert : quel œuf va éclore ? Avec Coquille le bébé tricératops, mesure tes chances et apprivoise le hasard.',
+            cours: {
+              titre: 'Chapitre 18 · S’initier aux probabilités',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1l4Kd2PVFbICdTUreAUlNvmIhHAcP7TiO/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire du hasard', genre: 'Partie I', resume: 'Expérience aléatoire, issues, événement : trouve les issues favorables et les bons mots.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'L’échelle des probabilités', genre: 'Partie II', resume: 'De 0 à 1, de l’impossible au certain : fractions, nombres décimaux et pourcentages.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer une probabilité', genre: 'Partie III', resume: 'Nids, roues, dés et lettres : compte les issues favorables et pense à l’événement contraire.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie IV', resume: 'Pièce lancée 1 000 fois, dé de Jules : compare la fréquence observée et la probabilité.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les cinq nids', genre: 'Glisser-déposer', resume: 'Impossible, peu probable, une chance sur deux, très probable ou certain ? Range chaque fiche.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du volcan', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ton lance-baies la bulle qui porte la bonne réponse.' },
+              { id: 'couveuse', type: 'ov-incubateur', groupe: 'B', nom: 'La couveuse', genre: 'Partie I', resume: 'Réchauffe toutes les issues favorables et fais éclore les œufs, en 60 secondes.' },
+              { id: 'balade', type: 'ov-balade', groupe: 'B', nom: 'La balade de 0 à 1', genre: 'Partie II', resume: 'Le sentier va de l’impossible au certain : envoie Coquille sur la bonne graduation.' },
+              { id: 'coquilles', type: 'ov-coquilles', groupe: 'B', nom: 'Les coquilles cassées', genre: 'Glisser-associer', resume: '1/4, 0,25 ou 25 % ? Recolle les deux moitiés qui portent la même probabilité.' },
+              { id: 'roue', type: 'ov-roue', groupe: 'B', nom: 'La roue de la gardienne', genre: 'Partie III', resume: 'Peins les secteurs pour obtenir la probabilité commandée, puis lance la roue.' },
+              { id: 'os', type: 'ov-os', groupe: 'B', nom: 'L’os cassé', genre: 'Partie III', resume: 'Un os entier mesure 1 : trouve vite le morceau de l’événement contraire.' },
+              { id: 'nid', type: 'ov-pondeuse', groupe: 'B', nom: 'Le nid mystère', genre: 'Partie IV', resume: 'Observe 10, 100, 1 000 œufs : la fréquence te dira de quel nid ils viennent.' }
+            ]
+          })
         ]
       },
       { id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: false, chapitres: [] },

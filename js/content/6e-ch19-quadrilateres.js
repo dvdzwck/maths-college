@@ -39,15 +39,17 @@
            cotes: true        les côtés de même longueur portent le même codage,
            angles: true | n   les 4 angles droits (ou les n premiers),
            diag: true         les diagonales ; centre: 'O' ; codeDiag: true (demi-diagonales codées) ; perp: true (angle droit au centre),
+           P: [4 sommets]     sommets déjà placés (à la place de type, a, b et rot) ; autres: { H: [x, y] }, traits, droits, mesures, plus : compléments pour MJ.Med.fig,
            mes: { AB: '5 cm', OA: '4 cm' }   longueurs écrites le long des segments ; angle: { A: '60°' } ; axes: true (axes de symétrie), classe, aria }) */
   const CODES = { rectangle: [2, 1, 2, 1], carre: [1, 1, 1, 1], losange: [1, 1, 1, 1], cerfvolant: [1, 2, 2, 1], parallelogramme: [2, 1, 2, 1] };
-  const CODEDIAG = { rectangle: [3, 3], carre: [3, 3], losange: [2, 3] };
+  const CODEDIAG = { rectangle: [3, 3], carre: [3, 3], losange: [2, 3], parallelogramme: [2, 3] };
   const ARIA = { rectangle: 'Un quadrilatère à quatre angles droits', carre: 'Un quadrilatère', losange: 'Un quadrilatère' };
   function fig(o) {
-    const w = o.w || 340, h = o.h || 220, type = o.type, P = forme(type, o.a || 100, o.b || 62, o.rot || 0, [w / 2, h / 2]);
+    const w = o.w || 340, h = o.h || 220, type = o.type, P = o.P || forme(type, o.a || 100, o.b || 62, o.rot || 0, [w / 2, h / 2]);
     const N = o.noms ? [...o.noms] : ['_0', '_1', '_2', '_3'], C = inter(P[0], P[2], P[1], P[3]), pts = {};
     N.forEach((n, i) => { pts[n] = P[i]; });
     if (o.centre) pts[o.centre] = C;
+    Object.assign(pts, o.autres);
     const traits = N.map((n, i) => ({ t: 's', p: [n, N[(i + 1) % 4]], c: 'bleu', w: 3.6 })), marques = [], droits = [];
     if (o.diag) traits.push({ t: 's', p: [N[0], N[2]], c: 'rouge', w: 2.6 }, { t: 's', p: [N[1], N[3]], c: 'rouge', w: 2.6 });
     if (o.cotes && CODES[type]) CODES[type].forEach((n, i) => marques.push([P[i], P[(i + 1) % 4], n]));
@@ -63,7 +65,8 @@
       const p = pts[k[0]], q = pts[k[1]], m = milieu(p, q), u = vers(p, q), s = u[1] * (m[0] - C[0]) - u[0] * (m[1] - C[1]);
       return [p, q, t, Math.abs(s) < 1 ? 1 : Math.sign(s)];
     });
-    let plus = '';
+    traits.push(...(o.traits || [])); droits.push(...(o.droits || [])); mes.push(...(o.mesures || []));
+    let plus = o.plus || '';
     Object.entries(o.angle || {}).forEach(([n, t]) => {
       const i = N.indexOf(n), s = P[i], u = vers(s, P[(i + 1) % 4]), v = vers(s, P[(i + 3) % 4]), a = sur(s, u, 26), b = sur(s, v, 26), bi = vers([0, 0], [u[0] + v[0], u[1] + v[1]]), fs = o.fs || 20;
       const m = sur(s, bi, 26 + fs * (t.length > 1 ? 1.15 : .8));

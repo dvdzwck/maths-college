@@ -881,8 +881,55 @@
               { id: 'pont', type: 'jt-pont', groupe: 'B', nom: 'Le pont de pixels', genre: 'Partie IV', resume: 'Calcule la distance entre A et B et construis un pont de la bonne longueur. Trop court : plouf !' }
             ]
           }),
-          ch(17, 'Connaître le parallélogramme'),
-          ch(18, "S'initier aux probabilités")
+          ch(17, 'Connaître le parallélogramme', {
+            theme: 'station',
+            univers: 'La Station Parallélia',
+            accroche: 'Loin au-dessus de la Terre, une station déplie ses panneaux solaires en forme de parallélogrammes. Avec Orbi, répare, arrime et fais tourner la station !',
+            cours: {
+              titre: 'Chapitre 17 · Connaître le parallélogramme',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1sFxrBZo1EBcTWKnsQuhKbDw8Ows44RaI/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire', genre: 'Partie I', resume: 'Côtés opposés, diagonales, centre : parle du parallélogramme avec les bons mots.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les propriétés', genre: 'Partie II', resume: 'Diagonales, côtés, angles : trouve les mesures sans règle ni rapporteur.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Rectangle, losange, carré', genre: 'Partie III', resume: 'Un indice sur les diagonales ou les côtés, et tu trouves le nom le plus précis.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Construire', genre: 'Partie IV', resume: 'Compas, diagonales ou équerre : où placer le quatrième sommet ?' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'L’aire', genre: 'Partie V', resume: 'Base × hauteur : choisis les bonnes longueurs et calcule de tête.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les sas de la station', genre: 'Glisser-déposer', resume: 'Parallélogramme, rectangle, losange ou carré ? Glisse chaque module dans le bon sas.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles d’apesanteur', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle d’eau qui porte la bonne réponse.' },
+              { id: 'scan', type: 'sp-scan', groupe: 'B', nom: 'Le scanner d’épaves', genre: 'Partie I', resume: 'Quatre débris sur le quadrillage, un seul parallélogramme : repère-le en 60 secondes chrono.' },
+              { id: 'demitour', type: 'sp-demitour', groupe: 'B', nom: 'Le demi-tour en orbite', genre: 'Partie II', resume: 'La station tourne autour de son centre : où vont arriver ses côtés, ses angles, ses sommets ?' },
+              { id: 'plan', type: 'sp-plan', groupe: 'B', nom: 'Le plan effacé', genre: 'Glisser-associer', resume: 'Une tempête solaire a effacé des mesures : replace les étiquettes grâce aux propriétés.' },
+              { id: 'panneau', type: 'sp-panneau', groupe: 'B', nom: 'Les panneaux à déplier', genre: 'Parties II et III', resume: 'Règle l’angle et la longueur du panneau articulé pour obtenir la forme demandée.' },
+              { id: 'module', type: 'sp-module', groupe: 'B', nom: 'L’arrimage du quatrième module', genre: 'Partie IV', resume: 'Trois modules sont en place : où arrimer le quatrième pour former un parallélogramme ?' },
+              { id: 'voile', type: 'sp-voile', groupe: 'B', nom: 'La voile solaire', genre: 'Partie V', resume: 'Trouve la hauteur, calcule l’aire, et regarde la voile se changer en rectangle.' }
+            ]
+          }),
+          ch(18, "S'initier aux probabilités", {
+            theme: 'oeufs',
+            univers: 'Le Parc des œufs mystères',
+            accroche: 'Rouge, bleu ou vert : quel œuf va éclore ? Avec Coquille le bébé tricératops, mesure tes chances et apprivoise le hasard.',
+            cours: {
+              titre: 'Chapitre 18 · S’initier aux probabilités',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1l4Kd2PVFbICdTUreAUlNvmIhHAcP7TiO/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire du hasard', genre: 'Partie I', resume: 'Expérience aléatoire, issues, événement : trouve les issues favorables et les bons mots.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'L’échelle des probabilités', genre: 'Partie II', resume: 'De 0 à 1, de l’impossible au certain : fractions, nombres décimaux et pourcentages.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer une probabilité', genre: 'Partie III', resume: 'Nids, roues, dés et lettres : compte les issues favorables et pense à l’événement contraire.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie IV', resume: 'Pièce lancée 1 000 fois, dé de Jules : compare la fréquence observée et la probabilité.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les cinq nids', genre: 'Glisser-déposer', resume: 'Impossible, peu probable, une chance sur deux, très probable ou certain ? Range chaque fiche.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du volcan', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ton lance-baies la bulle qui porte la bonne réponse.' },
+              { id: 'couveuse', type: 'ov-incubateur', groupe: 'B', nom: 'La couveuse', genre: 'Partie I', resume: 'Réchauffe toutes les issues favorables et fais éclore les œufs, en 60 secondes.' },
+              { id: 'balade', type: 'ov-balade', groupe: 'B', nom: 'La balade de 0 à 1', genre: 'Partie II', resume: 'Le sentier va de l’impossible au certain : envoie Coquille sur la bonne graduation.' },
+              { id: 'coquilles', type: 'ov-coquilles', groupe: 'B', nom: 'Les coquilles cassées', genre: 'Glisser-associer', resume: '1/4, 0,25 ou 25 % ? Recolle les deux moitiés qui portent la même probabilité.' },
+              { id: 'roue', type: 'ov-roue', groupe: 'B', nom: 'La roue de la gardienne', genre: 'Partie III', resume: 'Peins les secteurs pour obtenir la probabilité commandée, puis lance la roue.' },
+              { id: 'os', type: 'ov-os', groupe: 'B', nom: 'L’os cassé', genre: 'Partie III', resume: 'Un os entier mesure 1 : trouve vite le morceau de l’événement contraire.' },
+              { id: 'nid', type: 'ov-pondeuse', groupe: 'B', nom: 'Le nid mystère', genre: 'Partie IV', resume: 'Observe 10, 100, 1 000 œufs : la fréquence te dira de quel nid ils viennent.' }
+            ]
+          })
         ]
       },
       { id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: false, chapitres: [] },

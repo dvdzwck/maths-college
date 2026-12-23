@@ -109,7 +109,30 @@
           }),
           ch(9, 'Les angles'),
           ch(10, 'Opérations avec les nombres décimaux'),
-          ch(11, 'La médiatrice d’un segment'),
+          ch(11, 'La médiatrice d’un segment', {
+            theme: 'pompiers',
+            univers: 'La Brigade de la médiatrice',
+            accroche: 'Un incendie à égale distance de deux casernes ? Enfile ton casque et pars en mission avec Tison, le dalmatien des pompiers !',
+            cours: {
+              titre: 'Chapitre 11 · La médiatrice d’un segment',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1w7xMkjnA6b-G7f1BomhItwh-YG6Zs-Ha/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Définition', genre: 'Partie I', resume: 'Angle droit et milieu : reconnais une médiatrice et complète la définition.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Équidistance', genre: 'Partie II', resume: 'Trouve des longueurs égales grâce aux points de la médiatrice.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire', genre: 'Partie III', resume: 'À l’équerre ou au compas : complète les étapes et choisis le bon écart.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Dans un triangle', genre: 'Partie IV', resume: 'Trois médiatrices, un seul point commun : le centre du cercle circonscrit.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois garages', genre: 'Glisser-déposer', resume: 'Médiatrice, simple angle droit ou simple milieu ? Range chaque fiche dans le bon garage.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'La lance à incendie', genre: 'Jeu de tir', resume: 'Une question s’affiche : arrose la boule de feu qui porte la bonne réponse.' },
+              { id: 'alerte', type: 'pom-alerte', groupe: 'B', nom: 'Alerte à la caserne !', genre: 'Partie II', resume: 'Caserne A, caserne B ou égale distance ? Regarde la médiatrice et réponds vite.' },
+              { id: 'incendie', type: 'pom-incendie', groupe: 'B', nom: 'L’incendie à égale distance', genre: 'Partie II', resume: 'Imagine la médiatrice sur le plan et touche le croisement où se trouve l’incendie.' },
+              { id: 'echelles', type: 'pom-echelles', groupe: 'B', nom: 'Les grandes échelles', genre: 'Parties I et II', resume: 'Calcule la longueur des échelles : égalités, moitiés, doubles et périmètres.' },
+              { id: 'lances', type: 'pom-lances', groupe: 'B', nom: 'Les deux lances', genre: 'Partie III', resume: 'Règle la portée des lances comme un compas pour construire la médiatrice.' },
+              { id: 'bouches', type: 'pom-bouches', groupe: 'B', nom: 'Les bouches d’incendie', genre: 'Partie II', resume: 'Lis les distances et trouve toutes les bouches qui sont sur la médiatrice.' },
+              { id: 'villages', type: 'pom-villages', groupe: 'B', nom: 'La caserne des trois villages', genre: 'Partie IV', resume: 'Trace deux médiatrices et place la caserne à égale distance des trois villages.' }
+            ]
+          }),
           ch(12, 'Arrondi et valeur approchée d’un nombre'),
           ch(13, 'Unités de longueur, de masse et de contenance'),
           ch(14, 'Symétrie axiale'),

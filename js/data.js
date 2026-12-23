@@ -255,7 +255,31 @@
           ch(12, 'Utiliser la divisibilité et les nombres premiers'),
           ch(13, 'Découvrir les nombres décimaux relatifs'),
           ch(14, "Représenter l'espace"),
-          ch(15, 'Calculer des volumes', { calculatrice: true }),
+          ch(15, 'Calculer des volumes', {
+            calculatrice: true,
+            theme: 'labo',
+            univers: 'Le Labo de Litron',
+            accroche: 'Verse, dose, fais pousser des cristaux… et surtout, ne fais rien déborder ! Litron la goutte d’eau t’attend au labo.',
+            cours: {
+              titre: 'Chapitre 15 · Calculer des volumes',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1Y6NgjbqzVqkXi9QZXf0L80xfRls04CRA/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Unités de volume', genre: 'Partie I', resume: 'm³, dm³, cm³, mm³, litres et millilitres : passe d’une unité à l’autre sans perdre un zéro.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Pavé droit et cube', genre: 'Partie II', resume: 'Compte les petits cubes, applique L × ℓ × h, retrouve une hauteur et remplis la piscine.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Prisme droit', genre: 'Partie III', resume: 'Aire de la base, puis volume : triangle, parallélogramme, part de gâteau et tente.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Cylindre', genre: 'Partie IV', resume: 'π × r × r × h : valeur exacte, valeur approchée, et le piège du diamètre.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du labo', genre: 'Glisser-associer', resume: 'Un pavé, un calcul, des cm³, des mL ou des litres : accroche les dominos qui ont le même volume.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les étagères du labo', genre: 'Glisser-déposer', resume: 'Moins de 1 litre, 1 litre pile ou plus de 1 litre ? Range chaque volume sur la bonne étagère.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du ballon', genre: 'Jeu de tir', resume: 'Ça bouillonne ! Vise avec le compte-gouttes la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'deborde', type: 'lv-deborde', groupe: 'B', nom: 'Ça déborde ?', genre: 'Jeu de rapidité', resume: 'Un liquide, un récipient : ça rentre ou ça déborde ? Calcule le volume et décide vite.' },
+              { id: 'reglette', type: 'lv-reglette', groupe: 'B', nom: 'La réglette à unités', genre: 'Partie I', resume: 'Fais glisser les chiffres dans le tableau de conversion, puis lis le nombre dans la nouvelle unité.' },
+              { id: 'cristal', type: 'lv-cristal', groupe: 'B', nom: 'Le cristal sur mesure', genre: 'Partie II', resume: 'Règle la longueur, la largeur et la hauteur pour faire pousser un cristal du volume commandé.' },
+              { id: 'presse', type: 'lv-presse', groupe: 'B', nom: 'La presse à prismes', genre: 'Partie III', resume: 'Calcule l’aire du trou et regarde le prisme sortir de la presse. Quel est son volume ?' },
+              { id: 'niveau', type: 'lv-niveau', groupe: 'B', nom: 'Jusqu’où monte le liquide ?', genre: 'Parties II et IV', resume: 'On verse 36π cm³ dans l’éprouvette : touche la graduation où le liquide va s’arrêter.' }
+            ]
+          }),
           ch(16, 'Additionner et soustraire les nombres relatifs'),
           ch(17, 'Connaître le parallélogramme'),
           ch(18, "S'initier aux probabilités")

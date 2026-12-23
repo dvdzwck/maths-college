@@ -245,12 +245,10 @@
   PAVES.forEach(p => { (parVolume[p.V] = parVolume[p.V] || []).push(p); });
   const VOLS = Object.keys(parVolume).map(Number);
   function ecrituresDom(V) {
-    const p = pick(parVolume[V]), h = pick([2, 5, 10].filter(k => V % k === 0));
+    const p = pick(parVolume[V]);
     const w = [
-      { html: `<span class="lv-dom-calc">${p.L} × ${p.l} × ${p.h}</span>` },
       { html: `<span class="lv-dom">${m(V, 'cm³')}</span>` },
-      { html: `<span class="lv-dom">${m(V, 'mL')}</span>` },
-      { html: `<span class="lv-dom-t">prisme<br>base ${V / h} cm²<br>hauteur ${h} cm</span>` }
+      { html: `<span class="lv-dom">${m(V, 'mL')}</span>` }
     ];
     if (V >= 100) w.push({ html: `<span class="lv-dom">${m(V / 1000, 'L')}</span>` });
     return [{ html: pave({ ...p, lab: { L: String(p.L), l: String(p.l), h: String(p.h) }, fs: 36, classe: 'lv-fig-dom' }), pic: true }, ...shuffle(w)];

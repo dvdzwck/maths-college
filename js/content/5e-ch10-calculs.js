@@ -141,8 +141,10 @@
   const f = F;
 
   /* ---------- Dominos : un calcul et son résultat ---------- */
-  const VALEURS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [5, 6], [1, 6], [3, 8], [5, 8], [3, 10], [7, 10], [9, 10], [7, 12], [5, 12], [11, 12], [5, 4], [7, 6], [3, 2], [4, 5], [3, 5], [2, 5], [4, 3]];
-  const calculDom = ([n, d]) => { const L = calculsPour(n, d), diff = L.filter(c => c.d !== c.e); return { html: `<span class="or-dom">${calcul(pick(diff.length ? diff : L))}</span>` }; };
+  /* Calculs de tête : un dénominateur est multiple de l'autre, 10 au plus, et chaque fraction est plus petite que 1 */
+  const facile = c => Math.max(c.d, c.e) <= 10 && ppcm(c.d, c.e) === Math.max(c.d, c.e) && c.n < c.d && c.m < c.e;
+  const VALEURS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [5, 6], [1, 6], [3, 8], [5, 8], [3, 10], [7, 10], [9, 10], [7, 8], [5, 4], [7, 6], [4, 5], [3, 5], [2, 5]];
+  const calculDom = ([n, d]) => { const L = calculsPour(n, d).filter(facile), diff = L.filter(c => c.d !== c.e); return { html: `<span class="or-dom">${calcul(pick(diff.length ? diff : L))}</span>` }; };
   const resultatDom = ([n, d]) => (Math.random() < .35 && d <= 10
     ? { html: clavier(d, [[n, '#e5484d']], { classe: 'or-clavier-dom' }), pic: true }
     : { html: Math.random() < .3 && d <= 6 ? f(2 * n, 2 * d) : f(n, d) });

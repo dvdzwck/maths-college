@@ -88,14 +88,14 @@
   /* ================= Dominos : des quotients égaux ================= */
   const VALS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [3, 10], [7, 10], [3, 2], [5, 2], [5, 4]];
   const S = t => `<span class="eg-dom">${t}</span>`;
-  /* Quotient de décimaux : 2,1/3 pour 7/10 ; le multiplicateur évite de retomber sur des entiers */
+  /* Quotient de décimaux : 1,5/2 pour 3/4 ; multiplicateur simple (moitié ou double-dixième) */
   function quotient([p, q]) {
-    const c = shuffle([.5, 1.5, 2.5, .2, .4, .6, 1.2]).find(x => (p * x) % 1 || (q * x) % 1) || .5;
+    const c = shuffle([.5, .2]).find(x => (p * x) % 1 || (q * x) % 1) || .5;
     return S(frac(fmt(p * c), fmt(q * c)));
   }
   function ecrituresDom(v) {
     const [p, q] = v, k = pick([2, 3, 4]), n = noms();
-    const w = [{ html: S(frac(p, q)) }, { html: S(frac(p * (k + 1), q * (k + 1))) }];
+    const w = [{ html: S(frac(p, q)) }];   // à gauche : la fraction simplifiée ou le décimal
     if (Number.isInteger(p / q * 100)) w.push({ html: S(fmt(p / q)) });
     const long = { html: `<span class="eg-dom-seg">${n.S}${n.M} = ${fmt(p * k)}<br>${n.S}${n.B} = ${fmt(q * k)}<br>${frac(n.S + n.M, n.S + n.B)}</span>` };
     return [pick([long, { html: quotient(v) }]), ...shuffle(w)];

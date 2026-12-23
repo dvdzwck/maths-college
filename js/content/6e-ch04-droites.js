@@ -115,7 +115,7 @@
     return shuffle([
       { t: 'nota', html: `<span class="dom-nota">${a} ${SYMB[rel]}<br>${b}</span>` },
       { t: 'nota2', html: `<span class="dom-nota">${b} ${SYMB[rel]}<br>${a}</span>` },
-      { t: 'phrase', html: `<span class="dom-txt">${a} est ${MOTS[rel]} à ${b}</span>` },
+      { t: 'phrase', html: `<span class="dom-txt">${a} est ${MOTS[rel].replace('perpendiculaire', 'perpendi&shy;culaire')} à ${b}</span>` },
       { t: 'fig', html: paire(rel, { w: 120, h: 120, noms: [a, b], classe: 'dom-geo' }), pic: true }
     ]);
   }

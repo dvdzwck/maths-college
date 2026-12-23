@@ -272,30 +272,27 @@
     consigne: 'Calcule l’aire de chaque parcelle et glisse-la dans le bon enclos. Gare aux côtés obliques !', choisir: 'Choisis maintenant un enclos.', rate: 'Pas cet enclos !', nomCible: 'Enclos'
   };
 
-  /* ---------- Dominos : une même aire, plusieurs écritures ---------- */
+  /* ---------- Dominos : une parcelle à droite, son aire en cm² à gauche (les conversions sont dans la foire aux terrains) ---------- */
   function ecrituresDom(A) {
     const F = shuffle(formesAire(A, { sansCote: true })).sort((x, y) => (x.fig.type === 'tri') - (y.fig.type === 'tri'));   // pas de triangle obtus en figure : trop petit
     const w = [
       { html: fig({ ...F[0].fig, u: 'cm', fs: 36, classe: 'fe-fig-dom' }), pic: true },
-      { html: `<span class="fe-dom-txt">${F[1 % F.length].calc}</span>` },
-      { html: `<span class="fe-dom">${fmt(A)} cm²</span>` },
-      { html: `<span class="fe-dom">${fmt(A * 100)} mm²</span>` },
-      { html: `<span class="fe-dom">${fmt(A / 100)} dm²</span>` }
+      { html: `<span class="fe-dom">${fmt(A)} cm²</span>` }
     ];
-    return [w[0], ...shuffle(w.slice(1)).slice(0, 2)];
+    return w;
   }
   C.dominos = function (nb = 8, intrus = 2) {
-    const vals = shuffle([6, 8, 10, 12, 14, 15, 16, 18, 20, 21, 24, 27, 28, 30, 32, 35, 36, 40, 42, 45, 48]).slice(0, nb + 2 + intrus);
+    const vals = shuffle([6, 8, 10, 12, 14, 15, 16, 18, 20, 21, 24, 28, 30, 35, 36, 40]).slice(0, nb + 2 + intrus);
     const chaine = vals.slice(0, nb + 2), autres = vals.slice(nb + 2);
     const W = chaine.map(ecrituresDom);
     const dominos = [];
-    for (let i = 0; i <= nb; i++) dominos.push({ g: i === 0 ? W[0][1] : W[i][1 + (i % 2)], d: W[i + 1][0], vg: chaine[i], vd: chaine[i + 1] });
+    for (let i = 0; i <= nb; i++) dominos.push({ g: W[i][1], d: W[i + 1][0], vg: chaine[i], vd: chaine[i + 1] });
     const pieges = autres.map(k => { const cible = pick(chaine.slice(2)); return { g: ecrituresDom(k)[1], d: ecrituresDom(cible)[0], vg: k, vd: cible, intrus: true }; });
     return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: nb };
   };
   C.dominosTextes = {
-    consigne: 'Accroche au bout le domino dont la moitié gauche donne la même aire que la parcelle qui l’attend : calcul, aire en cm², en mm² ou en dm².',
-    faux: 'Ces deux moitiés n’ont pas la même aire : refais le calcul (et attention aux unités : 1 cm² = 100 mm²).'
+    consigne: 'Accroche au bout le domino dont la moitié gauche donne l’aire de la parcelle qui l’attend.',
+    faux: 'Ces deux moitiés n’ont pas la même aire : refais le calcul (pour un triangle, pense à diviser par 2).'
   };
 
   /* ---------- Bulles (questions de tout le chapitre) ---------- */

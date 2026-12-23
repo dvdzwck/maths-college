@@ -286,6 +286,13 @@ main > h2 { margin-top: 26px; }
 .dom-wrap.first, .dom-wrap.pose { cursor: default; }
 .dom-wrap.pose { animation: pop .3s; }
 .dom-wrap.shake { animation: shake .35s; }
+.dom-wrap.aide .domino { border-color: #e8a200; box-shadow: 0 0 0 5px #ffd54a, 0 0 18px 6px rgba(255,200,40,.8); }
+@media (max-width: 700px) {   /* téléphone : le bout de la chaîne reste sous les yeux pendant qu'on parcourt la pioche */
+  .dom-board { overflow: clip; }   /* « hidden » empêcherait le bout de la chaîne de suivre le défilement */
+  .dom-board:not(.avec-repere) .dom-chain.en-cours { position: sticky; z-index: 6; background: #f7f1e3; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+  .dom-chain.en-cours .dom-wrap:not(:nth-last-child(2)) { display: none; }
+  .dom-hand .dom-wrap { scroll-margin-top: 230px; }
+}
 .domino { display: flex; background: #fffaf0; border: 4px solid var(--ink); border-radius: 14px; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
 .dom-half { width: clamp(78px, 11vw, 100px); height: clamp(78px, 11vw, 100px); display: grid; place-items: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: #1d6fa3; text-align: center; padding: 4px; }
 .dom-half + .dom-half { border-left: 3px solid var(--ink); }

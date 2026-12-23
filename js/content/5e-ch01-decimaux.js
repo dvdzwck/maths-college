@@ -121,17 +121,17 @@
   function ecrituresDom(m) {
     const d = denMin(m), t = (s, petit) => ({ html: `<span class="${petit ? 'vet-dom vet-petit' : 'vet-dom'}">${s}</span>` });
     const w = [t(ecr(m)), t(fd(m, d)), t(decomp(m), true), t(enRang(m), true)];
-    if (d < 1000) w.push(t(ecr(m, 3)));
+    if (d === 10) w.push(t(ecr(m, 2)));
     return shuffle(w);
   }
   C.dominos = function (nb = 8, intrus = 2) {
     const vus = new Set(), vals = [];
     while (vals.length < nb + 2 + intrus) {
-      let m = tirer(9);
-      if (vals.length && Math.random() < .45) {   // des nombres qui se ressemblent : 6,47 ; 64,7 ; 6,047…
+      let m = tirer(9, rand(1, 2));   // moins de 10, au plus deux décimales
+      if (vals.length && Math.random() < .45) {   // des nombres qui se ressemblent : 6,4 ; 6,04 ; 7,4…
         const base = pick(vals), z = Math.floor(base / 1000) * 1000;
         m = pick([base * 10, Math.round(base / 10), z + Math.round((base - z) / 10), base + 1000]);
-        if (m <= 0 || m > 99000 || m % 1000 === 0) continue;
+        if (m <= 0 || m >= 10000 || m % 10 || m % 1000 === 0) continue;
       }
       if (!vus.has(m)) { vus.add(m); vals.push(m); }
     }

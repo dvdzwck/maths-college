@@ -256,7 +256,30 @@
           ch(13, 'Découvrir les nombres décimaux relatifs'),
           ch(14, "Représenter l'espace"),
           ch(15, 'Calculer des volumes', { calculatrice: true }),
-          ch(16, 'Additionner et soustraire les nombres relatifs'),
+          ch(16, 'Additionner et soustraire les nombres relatifs', {
+            theme: 'jetons',
+            univers: 'L’Arcade Plus ou Moins',
+            accroche: 'Un jeton + et un jeton − s’annulent ! Avec Cubo l’ours, additionne, soustrais et fais exploser les scores, même en dessous de zéro.',
+            cours: {
+              titre: 'Chapitre 16 · Additionner et soustraire les nombres relatifs',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1H4HM6rbpqYXOukb3iPYKksqQkvYmJ5gP/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Additionner deux relatifs', genre: 'Partie I', resume: 'Même signe ou signes contraires ? Applique la bonne règle : comptes, températures et scores.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Soustraire un relatif', genre: 'Partie II', resume: 'Soustraire, c’est ajouter l’opposé : transforme, calcule et trouve des écarts de température.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les sommes algébriques', genre: 'Partie III', resume: 'Supprime les parenthèses, regroupe les positifs et les négatifs, puis calcule.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La distance entre deux points', genre: 'Partie IV', resume: 'Le plus grand moins le plus petit : droite graduée, frise historique, plongeur et goéland.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos plus ou moins', genre: 'Glisser-associer', resume: '+6, (−4) + (+10) ou (+2) − (−4) : accroche les dominos qui ont le même résultat.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bornes', genre: 'Glisser-déposer', resume: 'Négatif, nul ou positif ? Devine le signe du résultat et glisse le ticket dans la bonne borne.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles pixels', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise avec le joystick la bulle qui porte le bon résultat.' },
+              { id: 'choc', type: 'jt-choc', groupe: 'B', nom: 'Le choc des jetons', genre: 'Partie I', resume: 'Les jetons + et − s’annulent deux par deux : prévois ce qui restera, même derrière le rideau.' },
+              { id: 'inverseur', type: 'jt-inverseur', groupe: 'B', nom: 'L’inverseur', genre: 'Partie II', resume: 'Frappe vite l’addition égale à la soustraction affichée, puis son résultat, en 60 secondes.' },
+              { id: 'ascenseur', type: 'jt-ascenseur', groupe: 'B', nom: 'L’ascenseur de la tour', genre: 'Partie III', resume: 'Étage 2, +5, −9, +3 : à quel étage l’ascenseur va-t-il s’arrêter ? Gare aux sous-sols !' },
+              { id: 'carre', type: 'jt-carre', groupe: 'B', nom: 'Le carré magique', genre: 'Parties I et II', resume: 'Chaque ligne, colonne et diagonale a la même somme : retrouve les nombres effacés.' },
+              { id: 'pont', type: 'jt-pont', groupe: 'B', nom: 'Le pont de pixels', genre: 'Partie IV', resume: 'Calcule la distance entre A et B et construis un pont de la bonne longueur. Trop court : plouf !' }
+            ]
+          }),
           ch(17, 'Connaître le parallélogramme'),
           ch(18, "S'initier aux probabilités")
         ]

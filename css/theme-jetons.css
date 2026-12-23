@@ -1,0 +1,141 @@
+/* Univers « L’Arcade Plus ou Moins » (5e · chapitre 16 Additionner et soustraire les nombres relatifs) */
+body[data-theme="jetons"] {
+  --t-bg: #fff3e0;
+  --t-bg2: #dff5ee;
+  --t-accent: #a8431a;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd34d;
+  --t-card: #fffdf8;
+  --t-title: #0d2f36;
+}
+body[data-theme="jetons"] .game-card,
+body[data-theme="jetons"] .stage { border: 3px solid #0d2f36; }
+body[data-theme="jetons"] .btn { background: #a8431a; }
+body[data-theme="jetons"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="jetons"] .btn.ghost { background: #fffdf8; color: #0d2f36; box-shadow: 0 5px 0 #0d2f3633; }
+body[data-theme="jetons"] .chap-hero { background: #0d2f36; }
+body[data-theme="jetons"] .chap-hero .overlay { background: #0d2f36ea; border-radius: 0 0 24px 0; max-width: 38%; }
+body[data-theme="jetons"] .chap-hero .overlay h1 { color: #ffd34d; text-shadow: 0 3px 0 #041418; }
+body[data-theme="jetons"] .carnet-livre { background: #fffdf8; border-color: #0d2f36; }
+body[data-theme="jetons"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="jetons"] .carnet-tabs button:nth-child(1) { --tab: #1666b8; }
+body[data-theme="jetons"] .carnet-tabs button:nth-child(2) { --tab: #c8322b; }
+body[data-theme="jetons"] .carnet-tabs button:nth-child(3) { --tab: #a8431a; }
+body[data-theme="jetons"] .carnet-tabs button:nth-child(4) { --tab: #0f6b5c; }
+body[data-theme="jetons"] .course-pirate { width: auto; height: 120px; }
+body[data-theme="jetons"] .exo-board,
+body[data-theme="jetons"] .dom-board { background: linear-gradient(#fff3e0, #dff5ee); }
+@media (min-width: 701px) { body[data-theme="jetons"] .hero-mascot { width: 9%; right: 1.2%; bottom: 12%; } }
+@media (max-width: 700px) { body[data-theme="jetons"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Écritures et dessins communs */
+.jt-nb { white-space: nowrap; }
+.jt-num { font-family: var(--font-title); font-weight: 800; font-size: 17px; fill: #0d2f36; }
+.jt-gros { font-size: 24px; }
+.jt-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; max-width: 100%; line-height: 1.3; }
+.jt-tab th, .jt-tab td { border: 2px solid #0d2f36; padding: 3px 7px; font-size: clamp(.8rem, 2.8vw, 1.1rem); }
+.jt-tab th { background: #ffe0b0; font-size: clamp(.68rem, 2.5vw, .95rem); }
+.q-corps .jt-tab .q-trou { width: 3em; min-width: 0; margin: 0; padding: 0 2px; }
+.jt-rangees { display: block; height: auto; max-width: 100%; margin: 6px auto; }
+.carnet-livre .jt-rangees, .q-corps .jt-rangees { width: 340px; }
+.jt-fleches { display: block; width: 100%; max-width: 520px; height: auto; margin: 6px auto; }
+.jt-champ { display: inline-flex; align-items: center; gap: 4px; }
+.jt-champ .q-trou { font-size: 1.3rem; font-weight: 800; }
+.jt-signe { flex: none; width: 42px; height: 42px; border: 3px solid #0d2f36; border-radius: 10px; background: #ffd34d; color: #0d2f36; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; line-height: 1; padding: 0; cursor: pointer; touch-action: manipulation; }
+
+/* Animations de la scène */
+.jt-saute { animation: jt-saute 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes jt-saute { 40% { transform: translateY(-12px); } 80% { transform: none; } }
+.jt-flotte { animation: jt-flotte 4s ease-in-out infinite; } .jt-f2 { animation-delay: -2s; }
+@keyframes jt-flotte { 50% { transform: translateY(-14px); } }
+@media (prefers-reduced-motion: reduce) { .jt-saute, .jt-flotte { animation: none; } }
+
+/* Dominos */
+.jt-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.1; color: #a8431a; text-align: center; }
+.jt-dom.jt-petit { font-size: clamp(.92rem, 1.7vw, 1.1rem); line-height: 1.2; color: #0d2f36; }
+.jt-dom .jt-rangees { width: 100%; min-width: 70px; max-height: 80px; margin: 0; }
+
+/* Tri : les tickets vont dans les bornes */
+body[data-theme="jetons"] .tri-board { background: linear-gradient(#ffe0b0 0 62%, #17606b 62%); }
+body[data-theme="jetons"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="jetons"] .tri-chest .hint, body[data-theme="jetons"] .tri-chest .count { color: #0d2f36; background: #fffdf8e6; border-radius: 8px; padding: 0 6px; width: fit-content; margin: 3px auto 0; }
+body[data-theme="jetons"] .tri-coin { width: 150px; height: 62px; border-radius: 6px; background: #fffdf8; border: 3px dashed #a8431a; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 4px; }
+.jt-carte { font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; line-height: 1.05; color: #0d2f36; text-align: center; }
+.jt-borne { position: relative; width: 100%; max-width: 160px; margin: 0 auto; transition: transform .2s; }
+.jt-borne svg { display: block; width: 100%; height: auto; }
+.jt-panneau { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #fff; border: 3px solid #0d2f36; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 2.4vw, 1.2rem); color: #0d2f36; }
+body[data-theme="jetons"] .tri-chest.over .jt-borne { transform: translateY(-6px) scale(1.04); }
+@media (max-width: 520px) { body[data-theme="jetons"] .tri-coin { width: 132px; height: 54px; } .jt-carte { font-size: 1.05rem; } }
+
+/* Les bulles pixels */
+body[data-theme="jetons"] .bul-question { background: #0d2f36; border-color: #ff9a3c; color: #fff; line-height: 1.25; }
+body[data-theme="jetons"] .bul-question small { color: #8ff0d2; }
+body[data-theme="jetons"] .bul-bubble { background: linear-gradient(135deg, #fff 0 18%, #e9fff7 18%, #a8f0da); border: 3px solid #0d2f36; border-radius: 24px; color: #0d2f36; text-align: center; }
+body[data-theme="jetons"] .bul-ball { width: 16px; height: 16px; background: #ffd34d; border: 3px solid #0d2f36; border-radius: 4px; }
+.jt-bul { font-size: 1.4rem; font-weight: 800; line-height: 1.1; }
+
+/* ----- Mini-jeux : commun ----- */
+body[data-theme="jetons"] .jt-stage { background: linear-gradient(#0f4650, #17606b 70%, #3a8a86); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="jetons"] .hz-info { min-height: 3em; }
+.jt-calcul { margin: 0; max-width: 100%; background: #0d2f36; border: 4px solid #ff9a3c; border-radius: 14px; padding: 6px 20px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 4vw, 2rem); line-height: 1.3; color: #fff; text-align: center; }
+.jt-calcul strong { color: #ffd34d; }
+.jt-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
+.jt-pupitre { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; max-width: 100%; background: #fff8ea; border: 4px solid #0d2f36; border-radius: 18px; padding: 12px 18px; }
+.jt-etq { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; color: #0d2f36; }
+.jt-clair { color: #fff; }
+.jt-ecran { position: relative; width: 100%; max-width: 620px; min-height: 130px; display: grid; place-items: center; padding: 12px; background: #fff8ea; border: 6px solid #0d2f36; border-radius: 16px; }
+.jt-juste { color: #12693a; } .jt-rate { color: #b3261a; }
+
+/* Le choc des jetons */
+.jt-ecran .jt-rangees { width: 100%; max-height: 120px; }
+.jt-cache .jt-rangees { visibility: hidden; }
+.jt-rideau { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 9px; background: repeating-linear-gradient(90deg, #a8431a 0 26px, #c4572a 26px 52px); font-family: var(--font-title); font-weight: 800; font-size: 3.4rem; color: #fff; }
+.jt-bs, .jt-pas { width: 54px; height: 54px; border: 3px solid #0d2f36; border-radius: 50%; font-family: var(--font-title); font-weight: 800; font-size: 1.9rem; line-height: 1; padding: 0; cursor: pointer; touch-action: manipulation; color: #fff; }
+.jt-pas { width: 48px; height: 48px; font-size: 1.1rem; background: #ffd34d; color: #0d2f36; }
+.jt-moins { background: #c8322b; } .jt-plus { background: #1666b8; }
+.jt-bs[aria-pressed="false"] { opacity: .55; } .jt-bs[aria-pressed="true"] { box-shadow: 0 0 0 4px #ffd34d; }
+.jt-lu { min-width: 2.4em; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 2rem; color: #0d2f36; } .jt-lu.jt-juste { color: #12693a; } .jt-lu.jt-rate { color: #b3261a; }
+.jt-boum { animation: jt-boum .45s ease-in both; transform-box: fill-box; transform-origin: center; }
+@keyframes jt-boum { 45% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+
+/* L'inverseur */
+.jt-inv { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: clamp(8px, 2vw, 20px); background: #0d2f36; border-color: #ff9a3c; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.7rem, 7vw, 3.2rem); color: #fff; perspective: 700px; }
+.jt-face { display: grid; transform-style: preserve-3d; transition: transform .45s; }
+.jt-face > span { grid-area: 1 / 1; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.jt-face > span:last-child { transform: rotateY(180deg); color: #ffd34d; }
+.jt-tourne .jt-face { transform: rotateY(180deg); }
+.jt-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; width: 100%; }
+.jt-frappe { min-width: 170px; min-height: 76px; padding: 8px 18px; border: 4px solid #0d2f36; border-radius: 40px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 3.2vw, 1.5rem); color: #0d2f36; cursor: pointer; box-shadow: 0 8px 0 #0d2f36; touch-action: manipulation; }
+.jt-c0 { background: #ffd34d; } .jt-c1 { background: #8ff0d2; } .jt-c2 { background: #ffb98a; }
+.jt-frappe:active { transform: translateY(6px); box-shadow: 0 2px 0 #0d2f36; } .jt-frappe:disabled { cursor: default; opacity: .6; }
+.jt-frappe.jt-ok { background: #a5e6bb; opacity: 1; box-shadow: 0 0 0 5px #fff; } .jt-frappe.jt-ko { background: #ffb9bb; opacity: 1; animation: shake .35s; }
+.jt-joy { height: 100px; width: auto; }
+@media (max-width: 520px) { .jt-joy { display: none; } .jt-boutons { gap: 14px; } .jt-frappe { width: 100%; min-height: 60px; } }
+
+/* L'ascenseur de la tour */
+.jt-duo { display: flex; align-items: flex-start; justify-content: center; gap: clamp(10px, 4vw, 40px); width: 100%; }
+.jt-cote { flex: 0 1 380px; min-width: 0; display: grid; justify-items: center; gap: 12px; }
+.jt-vue { flex: 0 1 330px; min-width: 0; }
+.jt-tour { display: block; width: 100%; height: auto; border: 4px solid #0d2f36; border-radius: 12px; }
+.jt-etage { cursor: pointer; outline: none; touch-action: manipulation; }
+.jt-etage:hover > rect:first-child, .jt-etage:focus-visible > rect:first-child { fill: #ffe58a; }
+.jt-etage.jt-oui > rect:first-child { fill: #8fe0ab; } .jt-etage.jt-non > rect:first-child { fill: #ffb0b3; }
+.jt-journal { display: grid; gap: 6px; justify-items: center; }
+.jt-pas-j { border: 2px solid #fff; border-radius: 99px; padding: 1px 14px; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; color: #fff; white-space: nowrap; }
+@media (max-width: 640px) { .jt-duo { flex-direction: column; align-items: center; } .jt-cote { flex: none; } .jt-vue { flex: none; width: 100%; max-width: 330px; } .jt-journal { grid-auto-flow: row; } }
+
+/* Le carré magique */
+.jt-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 118px)); gap: 8px; padding: 12px; background: #0d2f36; border: 4px solid #ff9a3c; border-radius: 14px; max-width: 100%; }
+.jt-px { display: grid; place-items: center; min-height: 82px; background: #fff8ea; border-radius: 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 5vw, 2rem); color: #0d2f36; }
+.jt-vide { background: #ffd34d; } .jt-vide .jt-signe { width: 34px; height: 38px; background: #fff; }
+.jt-vide .q-trou { width: 2.5em; min-width: 0; padding: 2px; margin: 0; }
+.jt-aide { box-shadow: 0 0 0 5px #8ff0d2; }
+.jt-brille { animation: jt-brille .5s ease-out both; }
+@keyframes jt-brille { 50% { transform: scale(1.1) rotate(3deg); background: #8ff0d2; } }
+@media (max-width: 420px) { .jt-grille { gap: 5px; padding: 6px; } .jt-px { min-height: 74px; } .jt-vide .jt-champ { gap: 1px; } .jt-vide .jt-signe { width: 28px; font-size: 1.1rem; } .jt-vide .q-trou { width: 2.2em; font-size: 1.15rem; } }
+
+/* Le pont de pixels */
+.jt-pontvue { width: 100%; max-width: 760px; }
+.jt-pontvue svg { display: block; width: 100%; height: auto; border: 4px solid #0d2f36; border-radius: 14px; }
+@media (max-width: 520px) { .jt-pontvue .jt-gros { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { .jt-boum, .jt-brille, .jt-frappe.jt-ko { animation-duration: .01s; } .jt-face { transition: none; } }

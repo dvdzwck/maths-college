@@ -1,0 +1,100 @@
+/* Univers « L'Étang des grands bonds » (6e · chapitre 17 Repérage sur une demi-droite graduée) */
+body[data-theme="etang"] {
+  --t-bg: #e3f6ec;
+  --t-bg2: #d0eff3;
+  --t-accent: #b8336a;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd75e;
+  --t-card: #fff;
+  --t-title: #17402f;
+}
+body[data-theme="etang"] .game-card,
+body[data-theme="etang"] .stage { border: 3px solid #17402f; }
+body[data-theme="etang"] .btn { background: #b8336a; }
+body[data-theme="etang"] .btn.ghost { background: #fff; color: #17402f; box-shadow: 0 5px 0 #17402f33; }
+body[data-theme="etang"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="etang"] .chap-hero { background: #17402f; }
+body[data-theme="etang"] .chap-hero .overlay { background: #17402fe0; border-radius: 0 0 24px 0; max-width: 36%; }
+body[data-theme="etang"] .chap-hero .overlay h1 { color: #ffd75e; text-shadow: 0 3px 0 #0b2219; }
+body[data-theme="etang"] .carnet-livre { background: #fffef6; border-color: #17402f; }
+body[data-theme="etang"] .carnet-tabs button[aria-selected="true"] { background: #fffef6; }
+body[data-theme="etang"] .carnet-tabs button:nth-child(1) { --tab: #b8336a; }
+body[data-theme="etang"] .carnet-tabs button:nth-child(2) { --tab: #1f6f8b; }
+body[data-theme="etang"] .carnet-tabs button:nth-child(3) { --tab: #2a7a43; }
+body[data-theme="etang"] .carnet-tabs button:nth-child(4) { --tab: #8a5a12; }
+body[data-theme="etang"] .carnet-tabs button:nth-child(5) { --tab: #5d4a9c; }
+body[data-theme="etang"] .course-pirate { width: auto; height: 104px; }
+body[data-theme="etang"] .exo-board { background: linear-gradient(#d0eff3, #c3e8c4); }
+@media (min-width: 701px) { body[data-theme="etang"] .hero-mascot { display: none; } }
+@media (max-width: 700px) { body[data-theme="etang"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Demi-droites graduées du carnet et des exercices */
+.et-axe { display: block; width: 100%; max-width: 640px; height: auto; margin: 6px auto; }
+.q-corps .et-axe { max-width: 580px; }
+.et-note { color: #1f6f8b; font-weight: 700; }
+
+/* Tri : la valeur d'un intervalle */
+body[data-theme="etang"] .tri-board { background: linear-gradient(#d0eff3 0 45%, #b7e3a4 45%); }
+body[data-theme="etang"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="etang"] .tri-coin { width: 156px; height: 72px; border-radius: 12px; background: #fffbe9; border: 3px solid #17402f; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 3px; }
+.et-mini { display: block; width: 100%; height: 100%; }
+.et-bassin { width: 100%; max-width: 230px; margin: 0 auto; transition: transform .2s; } .et-bassin svg { display: block; width: 100%; height: auto; }
+body[data-theme="etang"] .tri-chest.over .et-bassin { transform: translateY(-6px) scale(1.04); }
+body[data-theme="etang"] .tri-chest .count, body[data-theme="etang"] .tri-chest .hint { color: #17402f; }
+
+/* Les bulles de l'étang */
+body[data-theme="etang"] .bul-question { background: #17402f; border-color: #17402f; color: #ffd75e; line-height: 1.25; }
+body[data-theme="etang"] .bul-question .et-axe { width: min(400px, 70vw); margin: 0 auto; background: #fffef6; border-radius: 10px; }
+body[data-theme="etang"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f3fdff 13%, #cdf0f5 72%, #7fcbdc); border: 3px solid #17402f; color: #17402f; text-align: center; line-height: 1.1; }
+.et-bul { font-size: 1.3rem; font-weight: 800; } .et-bul.et-petit { font-size: .95rem; }
+body[data-theme="etang"] .bul-ball { width: 16px; height: 16px; background: #b8336a; border: 3px solid #17402f; }
+
+/* Mini-jeux de l'étang : commun */
+body[data-theme="etang"] .et-stage { background: linear-gradient(#d0eff3, #c3e8c4); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="etang"] .hz-info { min-height: 3em; }
+body[data-theme="etang"] .fo-rep { border-color: #17402f; color: #17402f; box-shadow: 0 5px 0 #17402f33; }
+.et-zone { width: 100%; max-width: 780px; }
+.et-mare { display: block; width: 100%; height: auto; border: 4px solid #17402f; border-radius: 16px; box-sizing: border-box; }
+.et-viser { cursor: pointer; touch-action: manipulation; }
+.et-ligne, .et-file { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 22px); max-width: 100%; }
+.et-perso { width: clamp(64px, 14vw, 130px); height: auto; flex: none; }
+.et-panneau { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 8px 24px; background: #ffd75e; border: 4px solid #17402f; border-radius: 14px; box-shadow: 0 6px 0 #17402f33; color: #17402f; text-align: center; font-weight: 800; }
+.et-panneau strong { font-family: var(--font-title); font-size: clamp(1.1rem, 3.2vw, 1.45rem); line-height: 1.25; } .et-panneau .et-gros { font-size: clamp(1.7rem, 5vw, 2.4rem); white-space: nowrap; }
+.et-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.et-pas { width: 56px; height: 50px; border: 3px solid #17402f; border-radius: 12px; background: #ffd75e; color: #17402f; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; } .et-pas:disabled { opacity: .4; cursor: default; }
+.et-lu { margin: 0; padding: 6px 22px; border: 4px solid #17402f; border-radius: 12px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 4.2vw, 1.7rem); color: #17402f; text-align: center; }
+.et-juste { background: #bff0cf; } .et-rate { background: #ffe39a; }
+.et-reponse { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 4vw, 1.6rem); color: #17402f; text-align: center; }
+.et-saisie { width: 5em; padding: 4px 8px; border: 3px solid #17402f; border-radius: 10px; background: #fff; color: #17402f; font: inherit; text-align: center; } .et-saisie.ko { background: #ffe9ea; border-color: #c23a2b; }
+.et-bond { animation: et-bond .55s ease-out; }
+@keyframes et-bond { from { transform: translate(var(--dx), 0); } 50% { transform: translate(var(--mi), -62px); } }
+
+/* Les drapeaux de l'étang */
+.et-cadre { position: relative; width: 100%; max-width: 780px; padding-top: 92px; }
+.et-drapeau { position: absolute; bottom: 25%; width: clamp(48px, 12vw, 80px); height: calc(75% - 48px); margin: 0 0 0 calc(clamp(48px, 12vw, 80px) / -2); padding: 0; border: 0; background: linear-gradient(#17402f, #17402f) center bottom / 5px calc(100% - 20px) no-repeat; cursor: pointer; touch-action: manipulation; }
+.et-drapeau.et-haut { height: 75%; }
+.et-drapeau > span { position: absolute; inset: 0 0 auto; display: grid; place-items: center; height: 46px; border: 3px solid #17402f; border-radius: 8px; background: #ffd75e; color: #17402f; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 3.6vw, 1.4rem); line-height: 1; box-sizing: border-box; }
+.et-drapeau .frac, .et-carte .frac { font-size: .82em; line-height: 1.05; }
+.et-vide > span { background: #fffbe9; border-style: dashed; } .et-drapeau.drop-over > span { background: #fff3a8; transform: scale(1.08); }
+.et-drapeau.et-ok > span { background: #bff0cf; border-color: #1b8a4c; } .et-drapeau.et-ko > span { background: #ffc9cb; border-color: #c23a2b; animation: shake .35s; } .et-drapeau.et-corrige > span { background: #ffe39a; border-color: #8a5a12; }
+.et-cartes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.et-carte { min-width: 74px; min-height: 58px; padding: 4px 12px; border: 3px solid #17402f; border-radius: 12px; background: #f7b5cf; color: #17402f; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 4vw, 1.6rem); line-height: 1; cursor: grab; touch-action: none; box-shadow: 0 5px 0 #17402f33; }
+.et-carte:disabled { opacity: .3; cursor: default; } .et-choisi { outline: 4px solid #b8336a; }
+
+/* La loupe */
+.et-lentille { width: 100%; max-width: 780px; padding: 6px 10px 12px; border: 6px solid #b8336a; border-radius: 28px; background: #fffef6; box-sizing: border-box; animation: et-zoom .35s ease-out; } .et-lentille p { margin: 0 0 6px; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; color: #b8336a; }
+@keyframes et-zoom { from { transform: scale(.4); opacity: 0; } }
+
+/* Le partage de l'étang */
+.et-animal { grid-auto-flow: column; align-items: center; gap: 10px; padding: 6px 14px; } .et-animal img { height: 58px; width: auto; max-width: 58px; object-fit: contain; }
+.et-nb { min-width: 4.6em; text-align: center; font-family: var(--font-title); font-size: 1.5rem; color: #17402f; }
+
+@media (max-width: 700px) {
+  body[data-theme="etang"] .et-stage { padding: 14px 8px; }
+  body[data-theme="etang"] .tri-coin { width: 124px; height: 60px; }
+  .et-panneau { padding: 8px 12px; }
+  .et-reps { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); width: 100%; }
+  .et-animal { padding: 4px 8px; gap: 5px; } .et-animal img { height: 40px; max-width: 40px; }
+  .et-lentille { padding: 4px 0 6px; border-width: 4px; border-radius: 18px; } .et-lentille .et-mare { border-left: 0; border-right: 0; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .et-bond, .et-lentille, .et-ko > span { animation: none !important; } }

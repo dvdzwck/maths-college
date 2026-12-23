@@ -416,7 +416,29 @@
             ]
           }),
           ch(18, 'Proportionnalité et pourcentages'),
-          ch(19, 'Quadrilatères'),
+          ch(19, 'Quadrilatères', {
+            theme: 'cerfvolant',
+            univers: 'Le Festival des cerfs-volants',
+            accroche: 'Rectangles, losanges, carrés : sur la plage, chaque cerf-volant a sa forme ! Avec Zéphyr, croise les baguettes, tends la toile et prends ton envol.',
+            cours: {
+              titre: 'Chapitre 19 · Quadrilatères',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1z1bc_0EY_gLUzOjU8XuFZk6U5KbkrFOJ/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire', genre: 'Partie I', resume: 'Côtés opposés ou consécutifs, sommets, diagonales : parle des quadrilatères avec les bons mots.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Rectangle, losange, carré', genre: 'Partie II', resume: 'Lis les codages et utilise les propriétés des côtés, des angles et des diagonales.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire', genre: 'Partie III', resume: 'Équerre, compas, programme de construction : trouve les mesures et les points qui manquent.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les cabanes de plage', genre: 'Glisser-déposer', resume: 'Rectangle, losange, carré ou aucun des trois ? Glisse chaque fiche dans la bonne cabane.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons du festival', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ta machine à vent le ballon qui porte la bonne réponse.' },
+              { id: 'nom', type: 'kt-nom', groupe: 'B', nom: 'Le baptême des cerfs-volants', genre: 'Partie I', resume: 'ABCD, oui, mais ABDC ? Vérifie les noms des cerfs-volants en 60 secondes.' },
+              { id: 'ficelles', type: 'kt-ficelles', groupe: 'B', nom: 'Les ficelles emmêlées', genre: 'Partie I', resume: 'Touche le côté opposé, les côtés consécutifs, la diagonale : à toi de démêler les ficelles.' },
+              { id: 'etiquettes', type: 'kt-etiquettes', groupe: 'B', nom: 'L’atelier sans règle', genre: 'Glisser-associer', resume: 'La règle a disparu ! Glisse les bonnes mesures sur le plan grâce aux propriétés.' },
+              { id: 'armature', type: 'kt-armature', groupe: 'B', nom: 'Les baguettes croisées', genre: 'Partie II', resume: 'Longueur, croisement, angle : règle les deux diagonales pour obtenir la toile commandée.' },
+              { id: 'piquet', type: 'kt-piquet', groupe: 'B', nom: 'Le quatrième piquet', genre: 'Partie III', resume: 'Trois piquets sont plantés : où mettre le quatrième pour tendre un losange ou un carré ?' },
+              { id: 'notice', type: 'kt-notice', groupe: 'B', nom: 'La notice de montage', genre: 'Partie III', resume: 'Remets le programme de construction dans l’ordre et regarde la figure se tracer.' }
+            ]
+          }),
           ch(20, 'Pavé droit et volume')
         ]
       },

@@ -1,0 +1,172 @@
+/* Univers « Le Festival des cerfs-volants » (6e · chapitre 19 Quadrilatères). Classes kt-*.
+   Les notations et les figures (ob-n, ob-fig, ob-nom…) viennent de theme-observatoire.css, les quadrillages (jk-fig) de theme-jardin.css. */
+body[data-theme="cerfvolant"] {
+  --t-bg: #dff2ff;
+  --t-bg2: #fff3d6;
+  --t-accent: #c4314a;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc53d;
+  --t-card: #fffdf8;
+  --t-title: #17355c;
+}
+body[data-theme="cerfvolant"] .game-card,
+body[data-theme="cerfvolant"] .stage { border: 3px solid #17355c; }
+body[data-theme="cerfvolant"] .btn { background: #c4314a; }
+body[data-theme="cerfvolant"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="cerfvolant"] .btn.ghost { background: #fffdf8; color: #17355c; box-shadow: 0 5px 0 #17355c33; }
+body[data-theme="cerfvolant"] .chap-hero { background: #2f7fc0; }
+body[data-theme="cerfvolant"] .chap-hero .overlay h1, body[data-theme="cerfvolant"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #17355c, 0 0 10px #17355c; }
+body[data-theme="cerfvolant"] .carnet-livre { background: #fffdf8; border-color: #17355c; }
+body[data-theme="cerfvolant"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="cerfvolant"] .carnet-tabs button:nth-child(1) { --tab: #c4314a; }
+body[data-theme="cerfvolant"] .carnet-tabs button:nth-child(2) { --tab: #0b7a76; }
+body[data-theme="cerfvolant"] .carnet-tabs button:nth-child(3) { --tab: #6741d9; }
+body[data-theme="cerfvolant"] .etiquette { background: #ffe08a; }
+body[data-theme="cerfvolant"] .exo-board { background: linear-gradient(#cfeaff, #fff0cc); }
+
+/* Zéphyr vole déjà dans la scène. */
+@media (min-width: 701px) { body[data-theme="cerfvolant"] .hero-mascot { display: none; } }
+
+/* Animations */
+.kt-vole { animation: kt-vole 4.5s ease-in-out infinite; }
+.kt-b { animation-duration: 5.6s; animation-delay: -2s; }
+.kt-c { animation-duration: 5s; animation-delay: -3.4s; }
+@keyframes kt-vole { 50% { transform: translate(5px, -11px); } }
+.kt-envol { animation: kt-envol 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes kt-envol { from { transform: rotate(-3deg) translateY(4px); } to { transform: rotate(4deg) translateY(-6px); } }
+.kt-trace { stroke-dasharray: 100; animation: kt-trace 1s ease-out; }
+@keyframes kt-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .kt-vole, .kt-envol, .kt-trace { animation: none; } }
+
+/* Figures : les sommets d'un quadrilatère n'ont pas besoin de croix */
+.kt-fig .ob-pt path { display: none; }
+.q-corps .kt-fig { max-width: 380px; max-height: 270px; }
+.q-corps .kt-plan { max-width: 380px; }
+
+/* Carnet */
+.kt-cote { display: flex; align-items: center; gap: 18px; }
+.kt-c-fig { flex: 0 1 300px; min-width: 0; }
+.kt-cote > div:last-child { flex: 1 1 220px; min-width: 0; }
+.kt-c-fig .ob-fig, .kt-cas .ob-fig { border: 2px solid var(--line); border-radius: 12px; }
+.kt-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kt-cas { margin: 0; text-align: center; font-weight: 700; font-size: .95rem; }
+.kt-etapes { margin: 6px 0; padding-left: 22px; }
+.kt-etapes li { margin: 4px 0; line-height: 1.6; }
+.kt-famille { display: grid; justify-items: center; gap: 22px; margin: 10px 0; font-weight: 800; color: #17355c; }
+.kt-famille div { display: flex; gap: 26px; }
+.kt-famille span { position: relative; display: grid; justify-items: center; padding: 6px 16px; background: #fff; border: 3px solid #17355c; border-radius: 12px; line-height: 1.25; }
+.kt-famille small { font-weight: 600; }
+.kt-famille div span::before { content: '↑'; position: absolute; top: -27px; font-size: 1.1rem; }
+.kt-famille .kt-les2 { background: #ffe08a; }
+.kt-famille .kt-les2::before { content: '↖ ↗'; position: absolute; top: -27px; font-size: 1.1rem; }
+
+/* Mini-jeux : commun */
+.stage.kt-stage { background: linear-gradient(#4a9fdc, #bfe6fb 62%, #ffe2a1); justify-items: center; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="cerfvolant"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="cerfvolant"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.kt-stage .fo-rep { border-color: #17355c; color: #17355c; box-shadow: 0 5px 0 #17355c88; }
+.kt-stage .fo-rep:hover { background: #fff3cf; }
+body[data-theme="cerfvolant"] .kt-stage .btn { justify-self: center; }
+body[data-theme="cerfvolant"] .kt-stage .hz-suite { background: #ffc53d; color: #17355c; }
+.kt-question { max-width: 760px; padding: 8px 20px; background: #fffdf8; border: 3px solid #17355c; border-radius: 14px; color: #17355c; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.35; text-align: center; }
+.kt-zone { width: 100%; max-width: 680px; background: #fff; border: 3px solid #17355c; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.kt-zone svg { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.kt-moyen { max-width: 560px; }
+.kt-zone [data-p] { cursor: pointer; }
+.kt-zone [data-p]:focus { outline: none; }
+.kt-duo .fo-rep { min-width: 190px; font-size: 1.2rem; }
+
+/* Les ficelles emmêlées */
+.kt-fil:focus-visible .kt-brin { stroke-width: 12; }
+.kt-som:focus-visible .kt-rond { r: 16px; }
+.kt-fini [data-p] { cursor: default; }
+@media (hover: hover) {
+  .kt-zone:not(.kt-fini) .kt-fil:not(.kt-pris):hover .kt-brin { stroke: #ff8a3c; stroke-width: 10; }
+  .kt-zone:not(.kt-fini) .kt-som:not(.kt-pris):hover .kt-rond { fill: #ff8a3c; }
+}
+
+/* L'atelier sans règle */
+.kt-atelier { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; max-width: 860px; }
+.kt-lignes { display: grid; gap: 10px; }
+.kt-ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; background: #fffdf8; border: 3px solid #17355c; border-radius: 14px; color: #17355c; font-weight: 800; font-size: 1.15rem; }
+.kt-case { min-width: 104px; min-height: 48px; padding: 4px 10px; border: 3px dashed #17355c; border-radius: 12px; background: #eef7ff; color: #17355c; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; cursor: pointer; }
+.kt-plein { border-style: solid; background: #ffe08a; }
+.kt-case.drop-over { background: #ffc53d; }
+.kt-case.kt-oui { background: #b2f2bb; border-color: #2b8a3e; border-style: solid; }
+.kt-case.kt-non { background: #ffc9c9; border-color: #c92a2a; border-style: solid; }
+.kt-case.kt-corrige { background: #d3f9d8; border-color: #2b8a3e; }
+.kt-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.kt-off { opacity: .4; pointer-events: none; }
+
+/* Le quatrième piquet */
+.kt-sable { background: #ffedc4; max-width: 660px; }
+.kt-noeud .kt-rond { fill: #b9862f; fill-opacity: .45; }
+.kt-noeud:hover .kt-rond, .kt-noeud:focus-visible .kt-rond { fill: #c4314a; fill-opacity: 1; r: 9px; }
+
+/* Les baguettes croisées */
+.kt-reglages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 780px; }
+.kt-reglage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 4px 6px; padding: 6px 10px 10px; background: #fffdf8; border: 3px solid #17355c; border-radius: 14px; color: #17355c; font-weight: 800; }
+.kt-reglage > span { grid-column: 1 / -1; text-align: center; }
+.kt-reglage output { text-align: center; font-size: 1.05rem; line-height: 1.25; }
+.kt-pas { width: 44px; height: 44px; border: 3px solid #17355c; border-radius: 12px; background: #ffc53d; color: #17355c; font-weight: 800; font-size: 1.4rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.kt-pas:disabled { opacity: .35; cursor: default; }
+
+/* La notice de montage */
+.kt-large { max-width: 980px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.kt-cartes { display: grid; gap: 8px; }
+.kt-carte { display: flex; align-items: center; gap: 10px; padding: 8px 12px; text-align: left; background: #fffdf8; border: 3px solid #17355c; border-radius: 12px; color: #17355c; font-family: inherit; font-weight: 700; font-size: 1.02rem; line-height: 1.35; cursor: pointer; box-shadow: 0 4px 0 #17355c55; touch-action: manipulation; }
+.kt-carte:hover:enabled { background: #fff3cf; }
+.kt-num { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #17355c; color: #fff; }
+.kt-carte.kt-ok { background: #d3f9d8; cursor: default; box-shadow: none; }
+.kt-carte.kt-ok .kt-num { background: #2b8a3e; }
+.kt-carte.kt-non { background: #ffc9c9; border-color: #c92a2a; }
+.kt-bas { min-height: 64px; }
+.kt-trois-rep .fo-rep { font-size: clamp(1rem, 2.6vw, 1.25rem); min-width: 130px; }
+
+/* Tri : les fiches vont dans les cabanes de plage */
+body[data-theme="cerfvolant"] .tri-board { background: linear-gradient(#bfe6fb 0 55%, #ffe2a1 55%); }
+body[data-theme="cerfvolant"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="cerfvolant"] .tri-coin { width: 158px; height: 108px; border-radius: 14px; background: #fffdf8; border: 3px solid #17355c; box-shadow: 0 5px 0 #17355c55; padding: 2px 6px; display: grid; place-items: center; color: #17355c; }
+body[data-theme="cerfvolant"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="cerfvolant"] .tri-coin svg { pointer-events: none; }
+.kt-mini { max-height: 98px; }
+.kt-dit { font-weight: 800; font-size: .86rem; line-height: 1.2; text-align: center; }
+.kt-cabane { position: relative; width: 100%; max-width: 180px; margin: 0 auto; }
+.kt-cabane svg { display: block; width: 100%; height: auto; }
+.kt-cabane-nom { position: absolute; left: 50%; top: 51%; transform: translate(-50%, -50%); padding: 0 10px; background: #fffdf8; border: 3px solid #17355c; border-radius: 10px; color: #17355c; font-family: var(--font-title); font-weight: 800; font-size: clamp(.82rem, 2vw, 1.12rem); white-space: nowrap; }
+body[data-theme="cerfvolant"] .tri-chest.over { background: #ffffff99; }
+body[data-theme="cerfvolant"] .tri-chest .count, body[data-theme="cerfvolant"] .tri-chest .hint { color: #17355c; }
+
+/* Bulles : des ballons */
+body[data-theme="cerfvolant"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="cerfvolant"] .bul-question { background: #fffdf8; border-color: #17355c; color: #17355c; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.25; width: max-content; max-width: calc(100% - 16px); white-space: normal; }
+body[data-theme="cerfvolant"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #fff4d2 10%, #ffd97a 62%, #ffb02e); border: 3px solid #17355c; color: #17355c; }
+body[data-theme="cerfvolant"] .bul-ball { width: 18px; height: 18px; background: #fff; border: 3px solid #12a5a0; }
+.kt-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.kt-bul.kt-petit { font-size: .84rem; }
+.kt-bul-q { display: grid; justify-items: center; gap: 2px; }
+.bul-question .kt-fig-bul { width: auto; height: 136px; max-width: 74vw; margin: 0; }
+
+@media (max-width: 620px) {
+  .kt-cote { flex-direction: column; gap: 6px; }
+  .kt-c-fig { flex: none; width: min(300px, 100%); }
+  .kt-cote > div:last-child { flex: none; width: 100%; }
+  .kt-trois { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .kt-cas { width: 210px; }
+  .kt-famille div { gap: 12px; }
+  .kt-famille span { padding: 5px 8px; font-size: .92rem; }
+  .kt-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 10px; }
+  .kt-duo .fo-rep { min-width: 0; font-size: 1.05rem; padding: 6px; }
+  .kt-atelier { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .kt-reglages { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .kt-reglage { grid-template-columns: 4.9em 42px minmax(0, 1fr) 42px; gap: 4px; padding: 4px 8px; font-size: .95rem; }
+  .kt-reglage > span { grid-column: auto; text-align: left; font-size: .86rem; }
+  .kt-reglage output { font-size: .95rem; white-space: nowrap; }
+  .kt-pas { width: 42px; }
+  .kt-trois-rep { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 8px; }
+  .kt-trois-rep .fo-rep { min-width: 0; padding: 4px; }
+  body[data-theme="cerfvolant"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-theme="cerfvolant"] .tri-coin { width: 132px; height: 98px; }
+  .kt-cabane { max-width: 130px; }
+  .kt-dit { font-size: .8rem; }
+}

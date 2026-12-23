@@ -940,7 +940,31 @@
           ch(2, 'Arithmétique et nombres premiers'),
           ch(3, 'Racine carrée'),
           ch(4, 'Théorème de Pythagore'),
-          ch(5, 'Fractions'),
+          ch(5, 'Fractions', {
+            theme: 'pizzeria',
+            univers: 'La Pizzeria de Calzone',
+            accroche: 'Couper, partager, retourner, livrer : dans la pizzeria de Calzone le chat, les fractions se dégustent. Enfile ton tablier et passe en cuisine !',
+            cours: {
+              titre: 'Chapitre 5 · Fractions',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1CAOHku2jXPTJ2QRSN8_c2wWeodZg5SRr/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Nombres rationnels', genre: 'Partie I', resume: 'Le signe d’un quotient, les quotients égaux, et la comparaison de deux nombres, même négatifs.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Additionner, soustraire', genre: 'Partie II', resume: 'Même dénominateur d’abord ! Puis on ajoute ou on soustrait les numérateurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Multiplier', genre: 'Partie III', resume: 'La part de la part, la fraction d’une quantité, et l’art de simplifier avant de calculer.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Diviser', genre: 'Partie IV', resume: 'Inverse ou opposé ? Diviser, c’est multiplier par l’inverse.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Enchaîner les opérations', genre: 'Partie V', resume: 'Priorités, « reste du reste », bouteilles et robinets : résous des problèmes.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du menu', genre: 'Glisser-associer', resume: '−3/4, 3/(−4), −6/8 ou −0,75 : un même nombre a plusieurs écritures. Attention aux signes !' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Du congélateur au four', genre: 'Glisser-déposer', resume: 'Compare chaque nombre à −1, à 0 et à 1, puis range-le au bon endroit de la cuisine.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de sauce tomate', genre: 'Jeu de tir', resume: 'La sauce bout ! Lance une olive sur la bulle qui porte la bonne réponse.' },
+              { id: 'scooter', type: 'pz-scooter', groupe: 'B', nom: 'La livraison à scooter', genre: 'Partie II', resume: 'Avance ou recule sur l’avenue graduée : à quelle adresse arrive la pizza ?' },
+              { id: 'taglio', type: 'pz-taglio', groupe: 'B', nom: 'La pizza al taglio', genre: 'Partie III', resume: 'Les 2/3 des 4/5 d’une pizza ? Coupe, sers et trouve la fraction de la pizza entière.' },
+              { id: 'lancer', type: 'pz-lancer', groupe: 'B', nom: 'Le lancer de pizza', genre: 'Partie IV', resume: 'Hop ! La pizza se retourne et la fraction devient son inverse : change la division en multiplication.' },
+              { id: 'tickets', type: 'pz-tickets', groupe: 'B', nom: 'Les tickets jumeaux', genre: 'Partie IV', resume: 'Inverses, opposés, ou ni l’un ni l’autre ? Tamponne le plus de paires possible en 60 secondes.' },
+              { id: 'commande', type: 'pz-commande', groupe: 'B', nom: 'Le bon de commande', genre: 'Partie V', resume: 'Deux opérations, une seule à faire en premier : touche-la et déroule le calcul.' }
+            ]
+          }),
           ch(6, 'Proportionnalité et fonctions'),
           ch(7, 'Calcul littéral'),
           ch(8, 'Triangles égaux'),

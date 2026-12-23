@@ -1,0 +1,127 @@
+/* Univers « Le Cirque des compas » (6e · chapitre 7 Distance, cercle et triangles). Classes cq-*.
+   Les notations et les figures reprennent les classes ob-* de MJ.Ciel (css/theme-observatoire.css). */
+body[data-theme="cirque"] {
+  --t-bg: #ffe9c9;
+  --t-bg2: #fff7ea;
+  --t-accent: #c9253a;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc93c;
+  --t-card: #fffdf8;
+  --t-title: #2b1230;
+}
+body[data-theme="cirque"] .game-card,
+body[data-theme="cirque"] .stage { border: 3px solid #2b1230; }
+body[data-theme="cirque"] .btn { background: #c9253a; }
+body[data-theme="cirque"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="cirque"] .btn.ghost { background: #fffdf8; color: #2b1230; box-shadow: 0 5px 0 #2b123033; }
+body[data-theme="cirque"] .chap-hero { background: #5a1836; }
+body[data-theme="cirque"] .chap-hero .overlay h1, body[data-theme="cirque"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #2b1230, 0 0 10px #2b1230, 0 0 18px #2b1230; }
+body[data-theme="cirque"] .carnet-livre { background: #fffdf8; border-color: #2b1230; }
+body[data-theme="cirque"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="cirque"] .carnet-tabs button:nth-child(1) { --tab: #1c5fc4; }
+body[data-theme="cirque"] .carnet-tabs button:nth-child(2) { --tab: #c9253a; }
+body[data-theme="cirque"] .carnet-tabs button:nth-child(3) { --tab: #2b7a3e; }
+body[data-theme="cirque"] .etiquette { background: #ffe08a; }
+body[data-theme="cirque"] .exo-board { background: linear-gradient(#ffe9c9, #fff7ea); }
+
+/* Animations de la scène */
+.cq-lueur { animation: cq-lueur 4s ease-in-out infinite alternate; }
+@keyframes cq-lueur { to { opacity: .5; } }
+.cq-balance { transform-origin: 752px -46px; animation: cq-balance 4.4s ease-in-out infinite alternate; }
+@keyframes cq-balance { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.cq-feux circle, .cq-feu { animation: cq-feu .9s linear infinite; }
+@keyframes cq-feu { to { stroke-dashoffset: 32; } }
+@media (prefers-reduced-motion: reduce) { .cq-lueur, .cq-balance, .cq-feux circle, .cq-feu { animation: none; } }
+
+/* Mini-jeux : commun */
+.stage.cq-stage { background: repeating-linear-gradient(90deg, #ffe2b4 0 44px, #fff3dc 44px 88px); justify-items: center; }
+.cq-stage .fo-rep { border-color: #2b1230; color: #2b1230; box-shadow: 0 5px 0 #2b123033; }
+.cq-stage .fo-rep:hover { background: #fff3bf; }
+body[data-theme="cirque"] .cq-stage .hz-suite { justify-self: center; }
+.cq-question { max-width: 720px; padding: 8px 20px; background: #fffdf8; border: 3px solid #2b1230; border-radius: 14px; color: #2b1230; font-family: var(--font-title); font-weight: 700; font-size: clamp(1.08rem, 2.8vw, 1.4rem); line-height: 1.35; text-align: center; }
+.cq-question b { white-space: nowrap; font-weight: 800; color: #c9253a; }
+.cq-question b.cq-bleu { color: #1c5fc4; } .cq-question b.cq-rouge { color: #d6336c; }
+.cq-fig { display: block; width: 100%; height: auto; }
+.cq-affiche { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%; }
+.cq-aide { width: clamp(60px, 11vw, 104px); height: auto; flex: none; }
+.cq-note { margin: 0; padding: 2px 14px; background: #fffdf8; border-radius: 10px; font-weight: 700; }
+.cq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* La piste aux étoiles */
+.cq-piste { width: 100%; max-width: 540px; touch-action: manipulation; user-select: none; }
+.cq-cible[data-p] { cursor: pointer; }
+.cq-cible:focus { outline: none; }
+.cq-seg { stroke: transparent; stroke-width: 15; stroke-linecap: round; }
+.cq-pt { fill: transparent; stroke: transparent; stroke-width: 4; }
+.cq-cible[data-p]:hover .cq-seg, .cq-cible[data-p]:focus-visible .cq-seg { stroke: #2b123044; }
+.cq-cible[data-p]:hover .cq-pt, .cq-cible[data-p]:focus-visible .cq-pt { stroke: #2b1230; fill: #ffffff66; }
+.cq-cible.cq-ok .cq-seg { stroke: #2fb36baa; } .cq-cible.cq-ko .cq-seg { stroke: #ff3b3baa; }
+.cq-cible.cq-ok .cq-pt { stroke: #1b8a4c; fill: #2fb36b88; } .cq-cible.cq-ko .cq-pt { stroke: #c92a2a; fill: #ff6b6b88; }
+
+/* Le projecteur */
+.cq-nuit { width: 100%; max-width: 760px; background: radial-gradient(#57306e, #241038); border: 4px solid #2b1230; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.cq-fig-nuit > .ob-pt path { stroke: #ffc93c; stroke-width: 5; }
+.cq-fig-nuit > .ob-pt .ob-nom { fill: #ffc93c; stroke: #241038; }
+.cq-artiste rect { fill: #ffffff1f; stroke: #ffffff66; stroke-width: 2; }
+.cq-artiste[data-p] { cursor: pointer; }
+.cq-artiste:focus { outline: none; }
+.cq-artiste[data-p]:hover rect, .cq-artiste[data-p]:focus-visible rect { stroke: #fff; stroke-width: 4; }
+.cq-artiste.cq-pris rect { fill: #ffc93c77; stroke: #ffc93c; stroke-width: 4; }
+.cq-artiste.cq-ok rect { fill: #2fb36b88; stroke: #7ff29a; stroke-width: 4; }
+.cq-artiste.cq-ko rect { fill: #ff6b6b77; stroke: #ff6b6b; stroke-width: 4; }
+
+/* Le saut du tigre */
+.cq-tigre { width: clamp(76px, 13vw, 124px); height: auto; flex: none; position: relative; z-index: 3; transition: transform .6s cubic-bezier(.3, -.2, .5, 1); pointer-events: none; }
+.cq-stage .cq-cerceaux { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); justify-content: center; }
+.cq-cerceaux .fo-rep { position: relative; min-width: 0; padding: 4px; }
+.cq-cerceau { display: block; width: 100%; height: auto; }
+
+/* Le funambule */
+.cq-fil { width: 100%; max-width: 760px; background: linear-gradient(#cdeffd, #fff6e2); border: 3px solid #2b1230; border-radius: 16px; overflow: hidden; }
+.cq-marcheur { transition: transform 1.3s ease-in-out; }
+.cq-champ { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
+.cq-champ .cq-saisie { width: 5.2em; font-size: 1.4rem; }
+
+/* Les lapins du magicien */
+.cq-tapis { width: 100%; max-width: 560px; background: #fffaf0; border: 4px solid #5b3a9e; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.cq-chapeau circle { fill: #ffffffcc; stroke: #2b1230; stroke-width: 2.5; }
+.cq-chapeau[data-p] { cursor: pointer; }
+.cq-chapeau:focus { outline: none; }
+.cq-chapeau[data-p]:hover circle, .cq-chapeau[data-p]:focus-visible circle { fill: #ffe98f; stroke-width: 4; }
+.cq-chapeau.cq-ok circle { fill: #bff0cf; stroke: #1b8a4c; stroke-width: 4; }
+.cq-chapeau.cq-ko circle { fill: #ffc9c9; stroke: #c92a2a; stroke-width: 4; }
+
+/* Monter le chapiteau */
+.cq-chantier { width: 100%; max-width: 640px; min-height: 130px; display: grid; align-items: center; background: #fffdf8; border: 3px solid #2b1230; border-radius: 16px; overflow: hidden; }
+.cq-perches .fo-rep { min-width: 100px; }
+
+/* Tri : les triangles vont dans les chapiteaux */
+body[data-theme="cirque"] .tri-board { background: linear-gradient(#cdeffd 0 60%, #a8d594 60%); }
+body[data-theme="cirque"] .tri-coin { width: 152px; height: 98px; border-radius: 14px; background: #fffdf8; border: 3px solid #2b1230; box-shadow: 0 5px 0 #2b123033; padding: 4px 8px; display: grid; place-items: center; color: #2b1230; }
+body[data-theme="cirque"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="cirque"] .tri-coin svg { pointer-events: none; }
+.cq-tente { position: relative; width: 100%; max-width: 180px; margin: 0 auto; transition: transform .2s; }
+.cq-tente img { display: block; width: 100%; height: auto; }
+.cq-tente-nom { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); padding: 1px 10px; background: #ffc93c; border: 3px solid #2b1230; border-radius: 10px; color: #2b1230; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2.4vw, 1.2rem); white-space: nowrap; }
+body[data-theme="cirque"] .tri-chest.over .cq-tente { transform: translateY(-6px) scale(1.04); }
+body[data-theme="cirque"] .tri-chest .count, body[data-theme="cirque"] .tri-chest .hint { color: #2b1230; }
+
+/* Bulles : des ballons */
+body[data-theme="cirque"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="cirque"] .bul-question { background: #fffdf8; border-color: #2b1230; color: #2b1230; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.25; max-width: calc(100% - 16px); }
+body[data-theme="cirque"] .bul-bubble { border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 32% 26%, #fff 0 8%, #ffd0d5 10%, #ff98a4 75%); border: 3px solid #2b1230; color: #2b1230; }
+body[data-theme="cirque"] .bul-bubble:nth-child(odd) { background: radial-gradient(circle at 32% 26%, #fff 0 8%, #fff0b8 10%, #ffd04f 75%); }
+body[data-theme="cirque"] .bul-bubble:nth-child(3n) { background: radial-gradient(circle at 32% 26%, #fff 0 8%, #cbf5df 10%, #7fdca8 75%); }
+body[data-theme="cirque"] .bul-ball { width: 14px; height: 14px; background: #ff6b7a; border: 2px solid #2b1230; }
+.cq-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.cq-bul.cq-petit { font-size: .84rem; }
+.cq-fig-bul { width: auto; height: 104px; }
+
+@media (max-width: 620px) {
+  .stage.cq-stage { padding: 12px 8px 18px; }
+  body[data-theme="cirque"] .tri-coin { width: 104px; height: 78px; padding: 2px 5px; }
+  .cq-tente-nom { padding: 0 5px; border-width: 2px; }
+  .cq-stage .cq-cerceaux { grid-template-columns: repeat(2, minmax(0, 170px)); gap: 8px; }
+  .cq-stage .cq-perches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 8px; }
+  .cq-perches .fo-rep { min-width: 0; padding: 4px; }
+}

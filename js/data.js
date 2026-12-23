@@ -148,7 +148,31 @@
               { id: 'miel', type: 'ru-miel', groupe: 'B', nom: 'Le partage du miel', genre: 'Partie III', resume: 'Trace la hauteur ou la médiane issue de C, puis calcule l’aire du champ ou d’une part.' }
             ]
           }),
-          ch(3, 'Calculer avec les nombres décimaux'),
+          ch(3, 'Calculer avec les nombres décimaux', {
+            theme: 'aeroport',
+            univers: 'L’Aéroport des calculs',
+            accroche: 'Quelle opération atterrit en premier ? Guide les avions, prépare les plans de vol et fais le plein : embarquement immédiat !',
+            cours: {
+              titre: 'Chapitre 3 · Calculer avec les nombres décimaux',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/12Z6nllp_e_vVCAmVuMxkesvCN54aS7cs/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vocabulaire et priorités', genre: 'Partie I', resume: 'Somme, différence, produit ou quotient ? Calcule dans le bon ordre et place les parenthèses magiques.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Traduire par une expression', genre: 'Partie II', resume: 'Une phrase, un programme de calcul ou un problème : écris tout en une seule ligne.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La distributivité', genre: 'Partie III', resume: 'Développe 7 × 102, factorise 4,7 × 13 + 4,7 × 87 et calcule de tête comme un caissier.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Diviser par un décimal', genre: 'Partie IV', resume: 'Multiplie le dividende et le diviseur par 10 ou 100 : 6 ÷ 0,75 devient 600 ÷ 75.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Carrés et cubes', genre: 'Partie V', resume: '7², 5³, 0,3² : calcule, retrouve le nombre caché et respecte la priorité des puissances.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du tarmac', genre: 'Glisser-associer', resume: '7², 7 × 7, 49 : accroche les dominos dont les calculs donnent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les tapis à bagages', genre: 'Glisser-déposer', resume: 'Somme, différence, produit ou quotient ? Pose chaque bagage sur le bon tapis.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le meeting des montgolfières', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : souffle sur la montgolfière qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'tour', type: 'av-tour', groupe: 'B', nom: 'La tour de contrôle', genre: 'Partie I', resume: 'Chaque avion transporte une opération : fais atterrir en premier celle qui a la priorité.' },
+              { id: 'plan', type: 'av-plan', groupe: 'B', nom: 'Le plan de vol', genre: 'Partie II', resume: 'Compose l’expression avec les étiquettes, parenthèses comprises, et l’avion décolle.' },
+              { id: 'soute', type: 'av-soute', groupe: 'B', nom: 'La soute à bagages', genre: 'Partie III', resume: 'Coupe la soute en deux ou réunis deux compartiments pour calculer de tête.' },
+              { id: 'plein', type: 'av-plein', groupe: 'B', nom: 'Le plein de kérosène', genre: 'Partie IV', resume: 'Rends le diviseur entier sans changer le quotient, puis compte les jerricans.' },
+              { id: 'radar', type: 'av-radar', groupe: 'B', nom: 'Le radar des carrés', genre: 'Partie V', resume: 'La tour annonce 49 : touche vite l’avion qui porte 7², et pas 7 × 2 !' }
+            ]
+          }),
           ch(4, 'Traiter des données statistiques', { calculatrice: true }),
           ch(5, 'Utiliser une symétrie'),
           ch(6, 'Utiliser le calcul littéral', {

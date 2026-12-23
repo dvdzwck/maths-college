@@ -71,6 +71,8 @@ body[data-theme="pizzeria"] .tri-chest .count, body[data-theme="pizzeria"] .tri-
 
 /* Bulles */
 body[data-theme="pizzeria"] .bul-stage { height: min(76vh, 620px); }
+/* Téléphone : le bas du four, d’où partent les bulles, reste visible sans faire défiler la page */
+@media (max-width: 620px) { body[data-theme="pizzeria"] .bul-stage { height: clamp(380px, calc(100svh - 318px), 620px); } }
 body[data-theme="pizzeria"] .bul-question { background: #fffdf6; border-color: #4a1d12; color: #4a1d12; padding: 8px 18px; font-size: clamp(1.1rem, 2.8vw, 1.45rem); line-height: 1.3; width: max-content; max-width: calc(100% - 16px); white-space: normal; text-align: center; }
 body[data-theme="pizzeria"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #ffd9c9 10%, #ffb39c 65%, #f0654c); border: 3px solid #4a1d12; color: #4a1d12; }
 body[data-theme="pizzeria"] .bul-ball { width: 20px; height: 20px; background: #6d8b2a; border: 3px solid #4a1d12; }

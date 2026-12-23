@@ -38,7 +38,7 @@
   J.NOMS = { 2: 'un demi', 3: 'un tiers', 4: 'un quart', 5: 'un cinquième', 6: 'un sixième', 8: 'un huitième', 10: 'un dixième' };
   J.fr = d => `<span class="nl-fr" role="img" aria-label="${J.NOMS[d]}" data-dire="${J.NOMS[d]}"><b>1</b><b>${d}</b></span>`;
   /* Une fraction à écrire : la case {0} en haut, la case {1} en bas */
-  J.trouFr = () => '<span class="nl-fr nl-fr-trou" data-dire=""><b>{0}</b><b>{1}</b></span>';
+  J.trouFr = (dire = '') => '<span class="nl-fr nl-fr-trou" data-dire="' + dire + '"><b>{0}</b><b>{1}</b></span>';
   const svg = (w, H, s) => `<svg class="nl-fig" viewBox="-3 -3 ${w + 6} ${H + 6}" width="${w + 6}" height="${H + 6}" aria-hidden="true"><g stroke="${O}" stroke-width="3" stroke-linejoin="round">${s}</g></svg>`;
   /* bornes : découpes du tour, de 0 à 1 ; pleins : rangs coloriés */
   J.disque = (n, pleins = [0], bornes) => {

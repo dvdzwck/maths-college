@@ -382,7 +382,33 @@
               { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois mares', genre: 'Glisser-déposer', resume: 'Combien vaut un intervalle ? Glisse chaque graduation dans la mare 0,1, la mare 0,5 ou la mare 2.' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’étang', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ta sarbacane la bulle qui porte la bonne réponse.' },
               { id: 'mouches', type: 'et-mouches', groupe: 'B', nom: 'Gobe-mouches', genre: 'Partie II', resume: 'Lis vite l’abscisse de la mouche pour que Rainette la gobe. Tu as 60 secondes.' },
-              { id: 'drapeaux', type: 'et-noms', groupe: 'B', nom: 'Les drapeaux de l’étang', genre: 'Glisser-associer', resume: 'Le vent a emporté les nombres : glisse chacun sur son drapeau. Attention, il y en a un en trop.' },
+              { id: 'drapeaux', type: 'et-noms', groupe: 'B', nom: 'Les drapeaux de l’étang', genre: 'Glisser-associer', resume: 'Le vent a emporté les nombres : glisse chacun sur son drapeau. Attention, il y en a un en trop.' },fractionnaire', {
+            theme: 'potager',
+            univers: 'Le Potager des parts égales',
+            accroche: 'Trois quarts en tomates, un quart en choux : avec Paillou l’épouvantail, partage, plante, arrose et récolte des fractions !',
+            cours: {
+              titre: 'Chapitre 15 · Nombres en écriture fractionnaire',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1W2iVfIu1Amt1NwZc6WRL8B-dagoTTM6N/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Fractions et partage', genre: 'Partie I', resume: 'Lis une fraction sur un dessin, écris 7/4 = 1 + 3/4 et encadre-la entre deux entiers.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La fraction, un quotient', genre: 'Partie II', resume: '4 × … = 3 : trouve le nombre manquant, puis passe de la fraction au nombre à virgule.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La demi-droite graduée', genre: 'Partie III', resume: 'Que vaut une petite graduation ? Lis l’abscisse des points et retrouve la bonne lettre.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Les fractions égales', genre: 'Partie IV', resume: 'Multiplie ou divise en haut et en bas par le même nombre : complète et simplifie.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Comparer des fractions', genre: 'Partie V', resume: '<, > ou = ? Même dénominateur, comparaison à 1, puis range trois fractions.' },
+              { id: 'partie6', type: 'exo', partie: 'p6', groupe: 'A', nom: 'Calculer avec des fractions', genre: 'Partie VI', resume: 'Additionne, soustrais, multiplie par un entier : des calculs rapides, à faire de tête.' },
+              { id: 'partie7', type: 'exo', partie: 'p7', groupe: 'A', nom: 'Fraction d’une quantité', genre: 'Partie VII', resume: 'Les deux tiers de 12 œufs, trois quarts d’heure, le réservoir d’eau de pluie…' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du jardinier', genre: 'Glisser-associer', resume: '1/2 ; 2/4 ; 0,5 ou un dessin : accroche les dominos qui montrent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois cagettes', genre: 'Glisser-déposer', resume: 'Range chaque tomate dans sa cagette : entre 0 et 1, entre 1 et 2 ou entre 2 et 3.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’arrosoir', genre: 'Jeu de tir', resume: 'Une question s’affiche : arrose la bulle qui porte la bonne réponse avant qu’elle s’envole !' },
+              { id: 'lapins', type: 'pg-lapins', groupe: 'B', nom: 'Les lapins gourmands', genre: 'Partie II', resume: '3 carottes pour 4 lapins : coupe-les en morceaux égaux et donne la même part à chacun.' },
+              { id: 'escargot', type: 'pg-escargot', groupe: 'B', nom: 'L’escargot sur le cordeau', genre: 'Partie III', resume: 'Place l’escargot sur la bonne graduation : 7/4, 1 + 3/4, 1,5… ou lis où il s’est arrêté.' },
+              { id: 'parcelles', type: 'pg-parcelles', groupe: 'B', nom: 'Les parcelles à planter', genre: 'Parties IV et VII', resume: 'Plante les 2/3 d’une parcelle de 12 cases en tomates. Combien de cases ? À toi de jouer !' },
+              { id: 'course', type: 'pg-course', groupe: 'B', nom: 'La course des escargots', genre: 'Jeu de rapidité', resume: 'Turbo a fait 3/4 du tour, Lola 5/8 : lequel est devant ? Compare vite les fractions.' },
+              { id: 'arrosoir', type: 'pg-arrosoir', groupe: 'B', nom: 'Le tonneau d’eau de pluie', genre: 'Partie VI', resume: '1/2 + 1/4… Choisis les arrosoirs pour amener l’eau exactement au repère rouge.' }
+            ]
+          }),
               { id: 'sauts', type: 'et-sauts', groupe: 'B', nom: 'De nénuphar en nénuphar', genre: 'Partie III', resume: 'Fais sauter Rainette sur le nénuphar qui a la bonne abscisse : entier, décimal ou fraction.' },
               { id: 'partage', type: 'et-partage', groupe: 'B', nom: 'Le partage de l’étang', genre: 'Partie III', resume: 'En combien de parts partager l’unité pour que chaque animal tombe sur un nénuphar ?' },
               { id: 'loupe', type: 'et-loupe', groupe: 'B', nom: 'La loupe de la libellule', genre: 'Partie IV', resume: 'Choisis l’intervalle à agrandir, puis place le nombre dans la loupe.' },

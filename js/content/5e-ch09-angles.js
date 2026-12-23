@@ -23,6 +23,7 @@
      const F = dessin() ; F.ligne(p, a, l1, l2, { nom, c, w }) : droite passant par p, de direction a ;
      F.rayon(p, a, l, { nom, c }) ; F.secteur(p, a1, a2, { txt, c, r, droit, n }) : angle marqué de a1 à a2 ;
      F.point(p, nom, a) : nom d'un point, écrit dans la direction a ; F.brut(svg, x0, y0, x1, y1) : décor (y vers le bas) ;
+     F.texte(p, t, c) : texte centré en p ;
      F.svg({ fs, classe, aria }) ; F.pos(p) : position en % dans la figure (après F.svg). */
   const nomSvg = t => String(t).replace(/_(\d)/, '<tspan dy="4" font-size=".7em" font-style="normal">$1</tspan>');
   function dessin(fs = 17) {
@@ -69,6 +70,7 @@
         if (nom) texte(p[0] + c * dist, p[1] + s * dist, nom, INK, 'cf-nom');
         return F;
       },
+      texte(p, t, c = INK, cls = 'cf-mes') { texte(p[0], p[1], t, c, cls); return F; },
       brut(svg, x0, y0, x1, y1) { fond.push(svg); if (x0 != null) { xs.push(x0, x1); ys.push(-y0, -y1); } return F; },
       svg(o = {}) {
         const pad = 5, x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;

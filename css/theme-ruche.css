@@ -1,0 +1,126 @@
+/* Univers « La Ruche des triangles » (5e · chapitre 2 Utiliser les triangles).
+   Les figures reprennent les classes cf-* du chapitre 9 (css/theme-chateau.css). */
+body[data-theme="ruche"] {
+  --t-bg: #fff6d6;
+  --t-bg2: #e3f4d3;
+  --t-accent: #a1470b;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc93c;
+  --t-card: #fffdf5;
+  --t-title: #3b2412;
+}
+body[data-theme="ruche"] .game-card,
+body[data-theme="ruche"] .stage { border: 3px solid #3b2412; }
+body[data-theme="ruche"] .btn { background: #a1470b; }
+body[data-theme="ruche"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="ruche"] .btn.ghost { background: #fffdf5; color: #3b2412; box-shadow: 0 5px 0 #3b241233; }
+body[data-theme="ruche"] .chap-hero { background: #aee1f9; }
+body[data-theme="ruche"] .chap-hero .overlay h1, body[data-theme="ruche"] .chap-hero .overlay p { color: #3b2412; text-shadow: 0 0 6px #fff, 0 2px 0 #ffffffcc; }
+body[data-theme="ruche"] .carnet-livre { background: #fffbee; border-color: #3b2412; }
+body[data-theme="ruche"] .carnet-tabs button[aria-selected="true"] { background: #fffbee; }
+body[data-theme="ruche"] .carnet-tabs button:nth-child(1) { --tab: #a1470b; }
+body[data-theme="ruche"] .carnet-tabs button:nth-child(2) { --tab: #2b8a3e; }
+body[data-theme="ruche"] .carnet-tabs button:nth-child(3) { --tab: #1864ab; }
+body[data-theme="ruche"] .etiquette { background: #ffd65c; }
+body[data-theme="ruche"] .exo-board { background: linear-gradient(#fff6d6, #e3f4d3); }
+
+/* Animations de la scène */
+.ru-nuages { animation: ru-nuages 24s ease-in-out infinite alternate; }
+@keyframes ru-nuages { to { transform: translateX(50px); } }
+.ru-vol { animation: ru-vol 1.6s linear infinite; }
+@keyframes ru-vol { to { stroke-dashoffset: -46; } }
+.ru-bourdon { animation: ru-plane 3.4s ease-in-out infinite; }
+.ru-plane { animation: ru-plane 2.6s ease-in-out infinite; }
+@keyframes ru-plane { 50% { transform: translate(8px, -14px); } }
+@media (prefers-reduced-motion: reduce) { .ru-nuages, .ru-vol, .ru-bourdon, .ru-plane { animation: none; } }
+
+/* Figures */
+.ru-fig, .ru-bag { display: block; width: 100%; height: auto; margin: 6px auto; }
+.ru-fig { max-width: 330px; }
+.ru-bag { max-width: 300px; }
+.q-corps .ru-fig { max-height: 270px; }
+.q-corps .ru-bag { max-height: 130px; }
+.cf-cote > .ru-fig { flex: 0 1 280px; margin: 0; }
+.cf-deux .ru-fig { max-width: 270px; max-height: 210px; }
+.ru-fig.cf-fig-dom { max-width: 100%; max-height: 100%; margin: 0; }
+.cf-fig-bul.ru-fig, .cf-fig-bul.ru-bag { width: auto; height: 132px; max-width: 58vw; margin: 0; }
+
+/* Dominos */
+body[data-theme="ruche"] .dom-board { background: linear-gradient(#fff6d6, #e3f4d3 70%); }
+body[data-theme="ruche"] .dom-half { color: #3b2412; }
+.ru-dom { color: #a1470b; font-size: 1.15em; }
+.ru-dom-txt { font-size: clamp(.62rem, 1.25vw, .78rem); line-height: 1.15; color: #1864ab; }
+
+/* Tri : les baguettes vont dans les pots de miel */
+body[data-theme="ruche"] .tri-board { background: linear-gradient(#fff6d6 0 60%, #a5d66f 60%); }
+body[data-theme="ruche"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="ruche"] .tri-coin { width: 178px; height: 80px; border-radius: 14px; background: #fffdf5; border: 3px solid #3b2412; box-shadow: 0 5px 0 #3b241244; padding: 4px 6px; display: grid; place-items: center; }
+body[data-theme="ruche"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+.ru-bag-tri { margin: 0; max-height: 66px; }
+.ru-pot { position: relative; width: 100%; max-width: 220px; margin: 0 auto; transition: transform .2s; }
+.ru-pot svg { width: 100%; height: auto; display: block; }
+.ru-pot-nom { position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%); background: #fffdf5; border: 3px solid #3b2412; border-radius: 8px; padding: 0 8px; color: #3b2412; font-family: var(--font-title); font-weight: 800; font-size: clamp(.66rem, 2vw, 1.1rem); white-space: nowrap; }
+body[data-theme="ruche"] .tri-chest.over .ru-pot { transform: translateY(-6px) scale(1.04); }
+body[data-theme="ruche"] .tri-chest .count, body[data-theme="ruche"] .tri-chest .hint { color: #3b2412; }
+
+/* Bulles de miel */
+body[data-theme="ruche"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="ruche"] .bul-question { background: #fffdf5; border-color: #3b2412; color: #3b2412; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.2; max-width: calc(100% - 16px); }
+body[data-theme="ruche"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 9%, #fff0c0 10%, #ffcf4a 68%, #f59f00); border: 3px solid #3b2412; color: #3b2412; }
+.ru-bul { font-size: 1.02rem; line-height: 1.05; text-align: center; font-weight: 800; }
+body[data-theme="ruche"] .bul-ball { width: 14px; height: 14px; background: #ffc93c; border: 3px solid #3b2412; }
+
+/* Mini-jeux de la ruche : commun */
+body[data-theme="ruche"] .ru-stage { background: linear-gradient(#fff6d6, #e3f4d3); }
+body[data-theme="ruche"] .fo-rep { border-color: #3b2412; color: #3b2412; box-shadow: 0 5px 0 #3b241233; }
+body[data-theme="ruche"] .fo-rep:hover { background: #fff0b8; }
+.ru-ordre { justify-self: center; max-width: 100%; padding: 8px 20px; text-align: center; background: #3b2412; color: #fff6d6; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.02rem, 2.6vw, 1.35rem); line-height: 1.3; }
+.ru-ordre strong { color: #ffd65c; }
+.ru-duo { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ru-perso { width: clamp(80px, 15vw, 150px); height: auto; }
+.ru-plan { background: #fffdf5; border: 3px solid #3b2412; border-radius: 16px; padding: 6px; overflow: hidden; }
+.ru-plan svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.ru-fixe { flex: 0 1 400px; }
+.ru-fixe .ru-fig { height: 280px; max-width: 100%; }
+.ru-centre { display: flex; justify-content: center; }
+.ru-quatre .fo-rep { min-width: 140px; }
+.ru-noeud { fill: #a1470b; fill-opacity: 0; cursor: pointer; }
+.ru-noeud:hover { fill-opacity: .45; }
+@media (max-width: 620px) {
+  .ru-duo > .ru-perso { display: none; }
+  .ru-fixe .ru-fig { height: 215px; }
+  .ru-quatre { display: grid; grid-template-columns: 1fr 1fr; }
+  .ru-quatre .fo-rep { min-width: 0; font-size: 1.15rem; min-height: 54px; }
+}
+
+/* Les fils de cire */
+.ru-plan-large { width: 100%; max-width: 640px; justify-self: center; }
+.ru-reglages { display: grid; gap: 8px; justify-items: center; }
+.ru-reglage { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; }
+.ru-reglage input { width: min(300px, 44vw); height: 34px; }
+.ru-reglage output { min-width: 4em; font-size: 1.25rem; }
+.ru-pas { width: 40px; height: 40px; border: 3px solid #3b2412; border-radius: 50%; background: #ffd65c; font: inherit; line-height: 1; color: #3b2412; cursor: pointer; }
+@media (max-width: 620px) { .ru-reglage > span { flex: 1 0 100%; text-align: center; } }
+.ru-verdict .fo-rep { font-size: clamp(1rem, 2.4vw, 1.25rem); min-height: 54px; }
+
+/* Les coins de cire */
+.ru-socle { flex: 0 1 430px; }
+.ru-socle.drop-over { background: #fff0b8; }
+.ru-banque { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ru-coin { width: 128px; display: grid; justify-items: center; padding: 6px; background: #fff; border: 3px solid #3b2412; border-radius: 14px; box-shadow: 0 5px 0 #3b241233; cursor: grab; touch-action: none; user-select: none; }
+.ru-coin svg { width: 100px; height: auto; pointer-events: none; }
+.ru-coin b { font-family: var(--font-title); font-size: 1.3rem; line-height: 1; color: #a1470b; }
+.ru-coin:hover { background: #fff0b8; }
+.ru-fige { cursor: default; pointer-events: none; }
+@media (max-width: 620px) { .ru-banque { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 8px; } .ru-coin svg { width: 74px; } }
+
+/* La fontaine des trois fleurs */
+.ru-plan-pre { width: 100%; max-width: 660px; justify-self: center; }
+.ru-lettre { stroke: #ffffffd9; stroke-width: 5px; paint-order: stroke; fill: #3b2412; }
+
+/* Le partage du miel */
+.ru-plan-champ { flex: 0 1 640px; }
+.ru-champ .ru-noeud circle { fill-opacity: .9; fill: #fff; stroke: #a1470b; stroke-width: 3; }
+.ru-champ .ru-noeud:hover { fill-opacity: 1; }
+.ru-champ .ru-noeud:hover circle { fill: #ffc93c; }
+.ru-bas { min-height: 74px; }

@@ -45,6 +45,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 16 · Additionner et soustraire les nombres relatifs | L’Arcade Plus ou Moins (salle d’arcade au coucher du soleil, jetons + et −, animaux en carrés) | `jetons` | `img/jetons/` |
 | 5e | 17 · Connaître le parallélogramme | La Station Parallélia (station spatiale, panneaux solaires, Orbi l’astronaute) | `station` | `img/station/` |
 | 5e | 18 · S'initier aux probabilités | Le Parc des œufs mystères (parc de dinosaures, couveuse, Coquille le bébé tricératops) | `oeufs` | `img/oeufs/` |
+| 4e | 3 · Racine carrée | La Forêt des racines magiques (forêt enchantée, arbre aux longues racines, Radix le gnome) | `foret` | `img/foret/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |

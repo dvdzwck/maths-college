@@ -1,0 +1,161 @@
+/* Univers « La Forêt des racines magiques » (4e · chapitre 3 Racine carrée). Classes préfixées « rm- ». */
+body[data-theme="foret"] {
+  --t-bg: #eaf6e8;
+  --t-bg2: #e6dcff;
+  --t-accent: #6a3fb5;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd25e;
+  --t-card: #fffdf5;
+  --t-title: #1d2f2a;
+}
+body[data-theme="foret"] .game-card,
+body[data-theme="foret"] .stage { border: 3px solid #1d2f2a; }
+body[data-theme="foret"] .btn { background: #6a3fb5; }
+body[data-theme="foret"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="foret"] .btn.ghost { background: #fffdf5; color: #1d2f2a; box-shadow: 0 5px 0 #1d2f2a33; }
+body[data-theme="foret"] .chap-hero { background: #3b2f78; }
+body[data-theme="foret"] .chap-hero .overlay { background: #1d2f2ad9; border-radius: 0 0 24px 0; }
+body[data-theme="foret"] .chap-hero .overlay h1 { color: #ffd25e; text-shadow: 0 3px 0 #0f1a17; }
+body[data-theme="foret"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #0f1a17; }
+body[data-theme="foret"] .carnet-livre { background: #fffdf5; border-color: #1d2f2a; }
+body[data-theme="foret"] .carnet-tabs button[aria-selected="true"] { background: #fffdf5; }
+body[data-theme="foret"] .carnet-tabs button:nth-child(1) { --tab: #b8443a; }
+body[data-theme="foret"] .carnet-tabs button:nth-child(2) { --tab: #6a3fb5; }
+body[data-theme="foret"] .carnet-tabs button:nth-child(3) { --tab: #22724a; }
+body[data-theme="foret"] .etiquette { background: #ffd25e; }
+body[data-theme="foret"] .exo-board { background: linear-gradient(#e0d6fb, #cfeec6); }
+
+/* Le signe racine carrée, avec sa barre */
+.rm-r { display: inline-flex; align-items: baseline; white-space: nowrap; line-height: 1.1; margin: 0 .06em; vertical-align: baseline; }
+.rm-r > svg { align-self: stretch; flex: none; width: .56em; height: auto; overflow: visible; margin-right: -1px; }
+.rm-r > svg path { fill: none; stroke: currentColor; stroke-width: .085em; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rm-r > span { border-top: .085em solid currentColor; padding: .02em .1em 0 .08em; margin-top: -.04em; }
+.rm-r sup { line-height: 1; font-size: .62em; vertical-align: .45em; }
+
+/* Animations */
+.rm-lueur { animation: rm-lueur 2.4s ease-in-out infinite; }
+@keyframes rm-lueur { 50% { opacity: .25; } }
+.rm-vole { animation: rm-vole 7s ease-in-out infinite; }
+@keyframes rm-vole { 50% { transform: translate(30px, 12px); } }
+.rm-seve { animation: rm-lueur 3s ease-in-out infinite; }
+.rm-champi { animation: rm-champi .3s ease-out backwards; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes rm-champi { from { transform: scale(0); } }
+.rm-racine { stroke-dasharray: 1; animation: rm-racine .8s ease-in-out; }
+@keyframes rm-racine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Figures */
+.rm-fig { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+.rm-axe { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.rm-duo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 24px; }
+.rm-duo > svg { flex: 0 1 210px; width: 210px; margin: 0; }
+.rm-duo > div:last-child { flex: 1 1 270px; min-width: 0; }
+.rm-table { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.rm-table span { display: grid; justify-items: center; padding: 4px 2px; border: 2px solid #1d2f2a; border-radius: 10px; background: #fff; line-height: 1.25; }
+.rm-table b { color: #6a3fb5; font-size: 1.15em; }
+.rm-ecran { display: grid; width: min(270px, 100%); padding: 6px 14px; margin: 0 0 10px; border: 4px solid #1d2f2a; border-radius: 12px; background: #dcefd2; color: #1d2f2a; line-height: 1.5; }
+.rm-ecran b { justify-self: end; font-size: 1.15em; letter-spacing: .04em; }
+
+/* Tri : les feuilles vont dans les souches */
+body[data-theme="foret"] .tri-board { background: linear-gradient(#cbbdf2 0 52%, #8fd08c 52%); }
+body[data-theme="foret"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+body[data-theme="foret"] .tri-coin { width: 124px; min-height: 62px; height: auto; border-radius: 4px 26px 4px 26px; background: #e4f7d8; border: 3px solid #1d2f2a; box-shadow: 0 5px 0 #1d2f2a44; padding: 6px 10px; display: grid; place-items: center; }
+body[data-theme="foret"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+.rm-piece { font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; color: #1d2f2a; white-space: nowrap; }
+.rm-souche { display: grid; justify-items: center; transition: transform .2s; }
+.rm-souche svg { width: 100%; max-width: 190px; height: auto; }
+.rm-souche span { margin-top: -30px; background: #fffdf5; border: 3px solid #1d2f2a; border-radius: 10px; padding: 0 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.82rem, 2vw, 1.15rem); color: #1d2f2a; position: relative; }
+body[data-theme="foret"] .tri-chest { min-width: 0; padding-left: 2px; padding-right: 2px; }
+body[data-theme="foret"] .tri-chest.over .rm-souche { transform: translateY(-6px) scale(1.04); }
+body[data-theme="foret"] .tri-chest .count, body[data-theme="foret"] .tri-chest .hint { color: #1d2f2a; }
+
+/* Dominos */
+body[data-theme="foret"] .dom-board { background: linear-gradient(#e0d6fb, #cfeec6); }
+body[data-theme="foret"] .dom-half { color: #4d2c8c; }
+.rm-dom { white-space: nowrap; }
+
+/* Bulles */
+body[data-theme="foret"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="foret"] .bul-question { background: #fffdf5; border-color: #1d2f2a; color: #1d2f2a; padding: 6px 20px; font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.35; width: max-content; max-width: calc(100% - 16px); white-space: normal; text-align: center; }
+body[data-theme="foret"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #fffbe0 10%, #ffeb9a 65%, #ffd25e); border: 3px solid #1d2f2a; color: #1d2f2a; text-align: center; line-height: 1.1; box-shadow: 0 0 18px #ffe9a0; }
+body[data-theme="foret"] .bul-ball { width: 20px; height: 20px; background: #a56a3a; border: 3px solid #1d2f2a; }
+.rm-bul { font-size: 1.5rem; font-weight: 800; padding: 0 4px; }
+.rm-bul.rm-petit { font-size: 1.12rem; }
+
+/* Mini-jeux : commun */
+.stage.rm-stage { background: linear-gradient(#d6caf7, #eaf6e8 55%, #bfe6b4); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 16px 14px 20px; min-height: 460px; }
+body[data-theme="foret"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="foret"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.rm-stage .fo-rep { border-color: #1d2f2a; color: #1d2f2a; box-shadow: 0 5px 0 #1d2f2a44; }
+.rm-stage .fo-rep:hover { background: #fff3cf; }
+.rm-ligne { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 100%; }
+.rm-perso { width: clamp(62px, 11vw, 104px); height: auto; flex: none; }
+.rm-question { min-width: 0; max-width: 700px; padding: 8px 20px; background: #fffdf5; border: 3px solid #1d2f2a; border-radius: 14px; color: #1d2f2a; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.08rem, 2.8vw, 1.45rem); line-height: 1.4; text-align: center; box-shadow: 0 5px 0 #1d2f2a33; }
+.rm-question b { color: #6a3fb5; }
+.rm-question small { display: block; font-size: .8em; }
+.rm-sortie { margin: 0; min-height: 1.5em; font-weight: 700; font-size: 1.1rem; text-align: center; color: #1d2f2a; }
+
+/* La racine qui pousse */
+.rm-coupe { width: 100%; max-width: 820px; border: 3px solid #1d2f2a; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.rm-coupe svg { display: block; width: 100%; height: auto; }
+.rm-terrier { cursor: pointer; }
+.rm-terrier:focus { outline: none; }
+.rm-terrier:focus-visible .rm-trou { stroke: #ffd25e; stroke-width: 7; }
+@media (hover: hover) { .rm-coupe:not(.rm-fini) .rm-terrier:hover .rm-trou { fill: #6b4a30; } }
+.rm-fini .rm-terrier { cursor: default; }
+.rm-oui .rm-trou { fill: #2f8f57; }
+.rm-non .rm-trou { fill: #b8443a; }
+
+/* Le tapis de champignons */
+.rm-atelier { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 34px; width: 100%; }
+.rm-atelier > .rm-cadre { flex: 0 1 290px; width: 290px; }
+.rm-cadre .rm-fig { max-width: none; }
+.rm-reglage { display: grid; justify-items: center; gap: 12px; font-weight: 800; color: #1d2f2a; }
+.rm-pas { display: flex; align-items: center; gap: 12px; }
+.rm-pas button { width: 56px; height: 56px; border: 3px solid #1d2f2a; border-radius: 14px; background: #ffd25e; color: #1d2f2a; font-family: var(--font-title); font-weight: 800; font-size: 1.8rem; line-height: 1; box-shadow: 0 5px 0 #1d2f2a44; cursor: pointer; touch-action: manipulation; }
+.rm-pas button:disabled { opacity: .45; cursor: default; }
+.rm-pas b { min-width: 4.2em; text-align: center; font-family: var(--font-title); font-size: 1.7rem; }
+.rm-restes { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 250px; min-height: 26px; }
+.rm-restes img { width: 20px; height: 22px; }
+
+/* Les lanternes des lucioles */
+.stage.rm-nuit { background: linear-gradient(#3b2f78, #7a62c4 60%, #4c9a66); }
+.rm-nuit .rm-sortie { color: #fff; }
+.rm-guirlande { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 860px; }
+.rm-lampe { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 2px 0 4px; border: 0; background: none; color: #fff; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.2vw, 1.25rem); line-height: 1.2; cursor: pointer; touch-action: manipulation; }
+.rm-lampe svg { width: 100%; max-width: 74px; height: auto; }
+.rm-lampe:disabled { cursor: default; }
+.rm-lampe .rm-verre { fill: #6f64a8; }
+@media (hover: hover) { .rm-lampe:hover:enabled .rm-verre { fill: #a79be0; } }
+.rm-lampe.rm-bas .rm-verre { fill: #9fe3ff; }
+.rm-lampe.rm-haut .rm-verre { fill: #ffb27a; }
+.rm-lampe small { min-height: 1.3em; padding: 0 4px; border-radius: 8px; font-size: .84em; white-space: nowrap; }
+.rm-lampe.rm-bas small { background: #9fe3ff; color: #1d2f2a; }
+.rm-lampe.rm-haut small { background: #ffb27a; color: #1d2f2a; }
+.rm-legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 0; color: #fff; font-weight: 700; }
+.rm-legende i { display: inline-block; width: 16px; height: 16px; margin-right: 6px; border-radius: 5px; vertical-align: -2px; }
+
+/* La clairière */
+.rm-scene-fig { width: min(250px, 62vw); }
+.rm-scene-fig .rm-fig { max-width: none; }
+
+/* Les énigmes du hibou */
+.rm-hibou { width: clamp(150px, 34vw, 270px); height: auto; animation: rm-plane 3s ease-in-out infinite; }
+@keyframes rm-plane { 50% { transform: translateY(8px); } }
+.rm-parchemin { min-width: min(420px, 92%); padding: 22px 26px; background: #fff3cf; border: 3px solid #1d2f2a; border-radius: 8px; color: #1d2f2a; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.3rem, 4.4vw, 2.1rem); line-height: 1.35; text-align: center; box-shadow: 0 6px 0 #1d2f2a33; }
+.rm-vf { gap: 18px; }
+.rm-vf .fo-rep { min-width: 140px; }
+
+@media (max-width: 620px) {
+  body[data-theme="foret"] .tri-coin { width: 100px; min-height: 56px; }
+  .rm-piece { font-size: 1.2rem; }
+  .rm-souche span { margin-top: -18px; padding: 0 4px; line-height: 1.2; text-align: center; }
+  .rm-table { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rm-ligne { gap: 8px; } .rm-question { padding: 6px 10px; }
+  .rm-atelier > .rm-cadre { flex-basis: 230px; width: 230px; }
+  .rm-guirlande { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 8px; }
+  .rm-lampe svg { max-width: 48px; }
+  .rm-lampe:nth-child(9) { grid-column: 1; }
+  .rm-choix4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; } .rm-choix4 .fo-rep { min-width: 0; padding: 4px; }
+  .rm-vf .fo-rep { flex: 1 1 0; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rm-lueur, .rm-vole, .rm-seve, .rm-champi, .rm-racine, .rm-hibou { animation: none; } }

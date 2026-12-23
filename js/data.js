@@ -938,7 +938,29 @@
         chapitres: [
           ch(1, 'Nombres relatifs'),
           ch(2, 'Arithmétique et nombres premiers'),
-          ch(3, 'Racine carrée'),
+          ch(3, 'Racine carrée', {
+            theme: 'foret',
+            univers: 'La Forêt des racines magiques',
+            accroche: 'Sous la mousse, chaque racine cache un nombre. Avec Radix le gnome, plante des carrés parfaits et fais pousser les racines au bon endroit !',
+            cours: {
+              titre: 'Chapitre 3 · Racine carrée',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1eVXcNhYgIsXo8n10uK1TXO41xxi3g8ny/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Carrés parfaits', genre: 'Partie I', resume: '7², 0,3², (−9)² : calcule des carrés et reconnais les carrés parfaits.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La racine carrée', genre: 'Partie II', resume: 'Calcule, encadre entre deux entiers, choisis entre valeur exacte et valeur approchée.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Racine carrée et géométrie', genre: 'Partie III', resume: 'De l’aire au côté ou au rayon : clairières, clôtures et agrandissements.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois souches', genre: 'Glisser-déposer', resume: 'Un nombre entier, pas un entier, ou une racine qui n’existe pas ? Range chaque feuille.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de mousse', genre: 'Glisser-associer', resume: '√25, 5 ou 10 ÷ 2 : accroche les écritures d’un même nombre.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles des lucioles', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ton lance-glands la bulle qui porte la bonne réponse.' },
+              { id: 'tapis', type: 'rm-tapis', groupe: 'B', nom: 'Le tapis de champignons', genre: 'Partie I', resume: '27 champignons : quel est le plus grand carré à planter, et combien en reste-t-il ?' },
+              { id: 'pousse', type: 'rm-pousse', groupe: 'B', nom: 'La racine qui pousse', genre: 'Partie II', resume: '√30 pousse sous la terre : dans quel terrier, entre quels entiers, va-t-elle arriver ?' },
+              { id: 'lanternes', type: 'rm-lanternes', groupe: 'B', nom: 'Les lanternes des lucioles', genre: 'Partie II', resume: 'Trop petit ou trop grand ? Allume 4 lanternes au plus pour coincer √2 entre deux dixièmes.' },
+              { id: 'hibou', type: 'rm-hibou', groupe: 'B', nom: 'Les énigmes du hibou', genre: 'Vrai ou faux', resume: '√16 = 8 ? √9 + √16 = √25 ? Déjoue les pièges du hibou en 60 secondes.' },
+              { id: 'clairiere', type: 'rm-clairiere', groupe: 'B', nom: 'La clairière des gnomes', genre: 'Partie III', resume: 'Côté, barrière, agrandissement : trouve la bonne longueur à partir de l’aire.' }
+            ]
+          }),
           ch(4, 'Théorème de Pythagore'),
           ch(5, 'Fractions'),
           ch(6, 'Proportionnalité et fonctions'),

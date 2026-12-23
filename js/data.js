@@ -12,7 +12,30 @@
         /* Progression de 6e : séquences du « Cahier de leçon 6e rentrée 2024 » (Drive « Mes cours de collège / 6eme ») */
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
         chapitres: [
-          ch(1, 'Les nombres entiers'),
+          ch(1, 'Les nombres entiers', {
+            theme: 'musee',
+            univers: 'Le Musée des grands nombres',
+            accroche: 'Tablettes gravées, abaque romain, vases brisés : creuse avec Talpa, la taupe archéologue, et remets chaque chiffre à sa place !',
+            cours: {
+              titre: 'Chapitre 1 · Les nombres entiers',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1_Fc6KgxjRV3uoJIwWklse-2u-n00RK5d/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Chiffres et nombres', genre: 'Partie I', resume: 'Rangs et classes, chiffre des centaines ou nombre de centaines : la place de chaque chiffre compte !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Lire et écrire', genre: 'Partie II', resume: 'Millions, milliards, nombres en lettres ou en chiffres : gare aux zéros et au s de quatre-vingts.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Décomposer', genre: 'Partie III', resume: '3 507, c’est 3 milliers 5 centaines 7 unités, mais aussi 35 centaines 7 unités.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Comparer et ranger', genre: 'Partie IV', resume: 'Place < ou >, range les nombres et trouve le nombre mystère.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les vitrines du musée', genre: 'Glisser-déposer', resume: 'Moins d’un million, des millions ou des milliards ? Glisse chaque étiquette dans la bonne vitrine.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles des thermes', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la fontaine la bulle qui porte la bonne réponse.' },
+              { id: 'tablette', type: 'mu-tablette', groupe: 'B', nom: 'La tablette gravée', genre: 'Partie I', resume: 'Le chiffre des centaines ? Touche-le. Le nombre de centaines ? Casse la tablette au bon endroit !' },
+              { id: 'audio', type: 'mu-audio', groupe: 'B', nom: 'L’audioguide', genre: 'Partie II', resume: '« Deux millions trois-cent-mille-quinze » : écris le nombre, classe par classe, sans oublier les zéros.' },
+              { id: 'abaque', type: 'mu-abaque', groupe: 'B', nom: 'L’abaque romain', genre: 'Partie III', resume: '4 milliers 12 centaines ? Échange 10 jetons contre 1, puis écris le nombre.' },
+              { id: 'vase', type: 'mu-vase', groupe: 'B', nom: 'Le vase brisé', genre: 'Partie III', resume: 'Choisis les bons morceaux, comme 6 × 10 000 et 4 × 10, pour recoller le vase 60 040.' },
+              { id: 'tunnel', type: 'mu-tunnel', groupe: 'B', nom: 'Le tunnel de Talpa', genre: 'Partie IV', resume: 'Le plus grand ou le plus petit ? Choisis vite la bonne galerie et creuse le plus profond possible en 60 secondes.' },
+              { id: 'fouilles', type: 'mu-fouilles', groupe: 'B', nom: 'Les couches de fouilles', genre: 'Partie IV', resume: 'Plus c’est ancien, plus c’est profond : range les objets dans la terre selon leur âge.' }
+            ]
+          }),
           ch(2, 'Points et droites', {
             theme: 'observatoire',
             univers: 'L’Observatoire des étoiles',
@@ -37,7 +60,30 @@
               { id: 'rayons', type: 'ob-rayons', groupe: 'B', nom: 'Le carrefour des rayons', genre: 'Partie IV', resume: 'Où se coupent ces deux droites ? Prolonge-les dans ta tête et touche la bonne étoile.' }
             ]
           }),
-          ch(3, 'Notion de multiple et de diviseur'),
+          ch(3, 'Notion de multiple et de diviseur', {
+            theme: 'dragons',
+            univers: 'Le Royaume des dragons partageurs',
+            accroche: 'Il était une fois des dragons qui partageaient tout… à condition que ça tombe juste ! Avec Braise, compte, range et partage.',
+            cours: {
+              titre: 'Chapitre 3 · Notion de multiple et de diviseur',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/19eclSegUyXHCokJv_4jg8CZnDMInyLHa/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La division euclidienne', genre: 'Partie I', resume: 'Dividende, diviseur, quotient, reste : des partages, des minibus et des minutes à convertir.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Multiples et diviseurs', genre: 'Partie II', resume: 'Multiple ou diviseur ? Cherche dans les tables et trouve tous les diviseurs, par paires.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Critères de divisibilité', genre: 'Partie III', resume: 'Par 2, par 5, par 10 : un coup d’œil au chiffre des unités suffit !' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Diviseurs et multiples communs', genre: 'Partie IV', resume: 'Des bouquets identiques, deux bus au terminus, un nombre mystère : trouve ce qu’ils ont en commun.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les nids de dragons', genre: 'Glisser-déposer', resume: 'Range chaque œuf dans son nid : divisible par 2, par 5, par 10… ou par aucun des trois ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du marais', genre: 'Jeu de tir', resume: 'Le dragon crache le feu sur la bulle qui porte la bonne réponse. Vite, avant qu’elle s’envole !' },
+              { id: 'bal', type: 'dg-bal', groupe: 'B', nom: 'Les carrosses du bal', genre: 'Partie I', resume: 'Combien de citrouilles pour emmener tout le monde ? Combien partent pleines ? Lis bien la question !' },
+              { id: 'sentier', type: 'dg-sentier', groupe: 'B', nom: 'Le sentier des multiples', genre: 'Jeu de rapidité', resume: 'Fais traverser la rivière à la grenouille : seules les pierres qui portent un multiple sont solides.' },
+              { id: 'haricots', type: 'dg-haricots', groupe: 'B', nom: 'Le haricot magique', genre: 'Partie II', resume: 'Plante les haricots en rangées complètes : chaque paire de diviseurs fait pousser deux feuilles.' },
+              { id: 'forge', type: 'dg-forge', groupe: 'B', nom: 'La forge des nombres', genre: 'Partie III', resume: 'Range trois chiffres sur la lame pour forger un nombre divisible par 2, par 5 ou par 10.' },
+              { id: 'tours', type: 'dg-tours', groupe: 'B', nom: 'Les deux dragons', genre: 'Partie IV', resume: 'Une flamme toutes les 4 minutes, l’autre toutes les 6 : quand cracheront-ils ensemble ?' },
+              { id: 'paniers', type: 'dg-paniers', groupe: 'B', nom: 'Les paniers du Chaperon rouge', genre: 'Partie IV', resume: 'Répartis galettes et petits pots de beurre dans le plus possible de paniers identiques.' }
+            ]
+          }),
           ch(4, 'Droites parallèles et perpendiculaires', {
             theme: 'rails',
             univers: 'Le Grand Express des droites',
@@ -60,7 +106,29 @@
               { id: 'panneaux', type: 'panneaux', groupe: 'B', nom: 'Les panneaux du chantier', genre: 'Notations', resume: 'Segment [AB], demi-droite [AB) ou droite (AB) ? Plante le bon panneau à côté de chaque voie posée.' }
             ]
           }),
-          ch(5, 'Heures et durées'),
+          ch(5, 'Heures et durées', {
+            theme: 'temps',
+            univers: 'La Machine à voyager dans le temps',
+            accroche: 'Règle les cadrans, charge les piles et saute d’une heure à l’autre : avec Tempo, le lapin voyageur, deviens maître du temps !',
+            cours: {
+              titre: 'Chapitre 5 · Heures et durées',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1NZbgb2Y_JDem02jX6g7d6ufBijwCcPsx/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Horaires, durées et unités', genre: 'Partie I', resume: 'Lis une horloge, distingue horaire et durée, et retrouve les unités : une heure, c’est 60 minutes !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Convertir des durées', genre: 'Partie II', resume: 'Des minutes aux heures et retour, sans tomber dans le piège : 1,5 h, ce n’est pas 1 h 50 min.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer horaires et durées', genre: 'Partie III', resume: 'Le gâteau, le car, le programme télé : trouve l’horaire de fin, la durée ou l’horaire de début.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les valises du voyageur', genre: 'Glisser-déposer', resume: 'Horaire ou durée ? Glisse chaque billet de voyage dans la bonne valise.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles temporelles', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise dans le tunnel du temps la bulle qui porte la bonne réponse.' },
+              { id: 'portails', type: 'hd-portails', groupe: 'B', nom: 'Les portails de l’heure', genre: 'Jeu de rapidité', resume: 'Lis le cadran, matin ou soir, et saute dans le portail qui affiche la même heure.' },
+              { id: 'horloge', type: 'hd-horloge', groupe: 'B', nom: 'La grande horloge', genre: 'Partie I', resume: '19:45, trois heures moins le quart… Fais tourner les aiguilles pour régler la machine.' },
+              { id: 'piles', type: 'hd-piles', groupe: 'B', nom: 'Les piles de 60 minutes', genre: 'Partie II', resume: '137 min, c’est combien de piles de 60, et combien de minutes restent ?' },
+              { id: 'reservoir', type: 'hd-cadran', groupe: 'B', nom: 'Le réservoir à minutes', genre: 'Partie II', resume: 'Remplis le disque pour 0,75 h : la virgule est une part d’heure.' },
+              { id: 'sauts', type: 'hd-sauts', groupe: 'B', nom: 'Les sauts dans le temps', genre: 'Partie III', resume: 'Fais sauter Tempo d’heure ronde en heure ronde pour trouver la durée du voyage.' },
+              { id: 'tableau', type: 'hd-tableau', groupe: 'B', nom: 'Le tableau des départs', genre: 'Partie III', resume: 'Départ, durée, arrivée : glisse les bonnes étiquettes dans les cases en panne.' }
+            ]
+          }),
           ch(6, 'Notion de proportionnalité', {
             theme: 'patisserie',
             univers: 'La Pâtisserie des proportions',

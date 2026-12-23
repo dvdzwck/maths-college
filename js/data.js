@@ -37,7 +37,29 @@
               { id: 'panneaux', type: 'panneaux', groupe: 'B', nom: 'Les panneaux du chantier', genre: 'Notations', resume: 'Segment [AB], demi-droite [AB) ou droite (AB) ? Plante le bon panneau à côté de chaque voie posée.' }
             ]
           }),
-          ch(5, 'Heures et durées'),
+          ch(5, 'Heures et durées', {
+            theme: 'temps',
+            univers: 'La Machine à voyager dans le temps',
+            accroche: 'Règle les cadrans, charge les piles et saute d’une heure à l’autre : avec Tempo, le lapin voyageur, deviens maître du temps !',
+            cours: {
+              titre: 'Chapitre 5 · Heures et durées',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1NZbgb2Y_JDem02jX6g7d6ufBijwCcPsx/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Horaires, durées et unités', genre: 'Partie I', resume: 'Lis une horloge, distingue horaire et durée, et retrouve les unités : une heure, c’est 60 minutes !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Convertir des durées', genre: 'Partie II', resume: 'Des minutes aux heures et retour, sans tomber dans le piège : 1,5 h, ce n’est pas 1 h 50 min.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer horaires et durées', genre: 'Partie III', resume: 'Le gâteau, le car, le programme télé : trouve l’horaire de fin, la durée ou l’horaire de début.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les valises du voyageur', genre: 'Glisser-déposer', resume: 'Horaire ou durée ? Glisse chaque billet de voyage dans la bonne valise.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles temporelles', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise dans le tunnel du temps la bulle qui porte la bonne réponse.' },
+              { id: 'portails', type: 'hd-portails', groupe: 'B', nom: 'Les portails de l’heure', genre: 'Jeu de rapidité', resume: 'Lis le cadran, matin ou soir, et saute dans le portail qui affiche la même heure.' },
+              { id: 'horloge', type: 'hd-horloge', groupe: 'B', nom: 'La grande horloge', genre: 'Partie I', resume: '19:45, trois heures moins le quart… Fais tourner les aiguilles pour régler la machine.' },
+              { id: 'piles', type: 'hd-piles', groupe: 'B', nom: 'Les piles de 60 minutes', genre: 'Partie II', resume: '137 min, c’est combien de piles de 60, et combien de minutes restent ?' },
+              { id: 'reservoir', type: 'hd-cadran', groupe: 'B', nom: 'Le réservoir à minutes', genre: 'Partie II', resume: 'Remplis le disque pour 0,75 h : la virgule est une part d’heure.' },
+              { id: 'sauts', type: 'hd-sauts', groupe: 'B', nom: 'Les sauts dans le temps', genre: 'Partie III', resume: 'Fais sauter Tempo d’heure ronde en heure ronde pour trouver la durée du voyage.' },
+              { id: 'tableau', type: 'hd-tableau', groupe: 'B', nom: 'Le tableau des départs', genre: 'Partie III', resume: 'Départ, durée, arrivée : glisse les bonnes étiquettes dans les cases en panne.' }
+            ]
+          }),
           ch(6, 'Notion de proportionnalité', {
             theme: 'patisserie',
             univers: 'La Pâtisserie des proportions',

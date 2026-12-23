@@ -1,0 +1,182 @@
+/* Univers « La Machine à voyager dans le temps » (6e · chapitre 5 Heures et durées) */
+body[data-theme="temps"] {
+  --t-bg: #efe9ff;
+  --t-bg2: #dff6f3;
+  --t-accent: #4b3aa8;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc54a;
+  --t-card: #fff;
+  --t-title: #1f1a4d;
+}
+body[data-theme="temps"] .game-card,
+body[data-theme="temps"] .stage { border: 3px solid #1f1a4d; }
+body[data-theme="temps"] .btn { background: #4b3aa8; }
+body[data-theme="temps"] .btn.ghost { background: #fff; color: #1f1a4d; box-shadow: 0 5px 0 #1f1a4d33; }
+body[data-theme="temps"] .chap-hero { background: #1f1a4d; }
+body[data-theme="temps"] .chap-hero .overlay { background: #1f1a4de0; border-radius: 0 0 24px 0; max-width: 36%; }
+body[data-theme="temps"] .chap-hero .overlay h1 { color: #ffc54a; text-shadow: 0 3px 0 #0d0a2b; }
+body[data-theme="temps"] .carnet-livre { background: #fffefa; border-color: #1f1a4d; }
+body[data-theme="temps"] .carnet-tabs button[aria-selected="true"] { background: #fffefa; }
+body[data-theme="temps"] .carnet-tabs button:nth-child(1) { --tab: #4b3aa8; }
+body[data-theme="temps"] .carnet-tabs button:nth-child(2) { --tab: #0b6e66; }
+body[data-theme="temps"] .carnet-tabs button:nth-child(3) { --tab: #c2255c; }
+body[data-theme="temps"] .course-pirate { width: auto; height: 130px; }
+body[data-theme="temps"] .exo-board { background: linear-gradient(#efe9ff, #dff6f3); }
+@media (min-width: 701px) { body[data-theme="temps"] .hero-mascot { width: 13%; right: 1%; } }
+@media (max-width: 700px) { body[data-theme="temps"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Figures et écritures communes */
+.hd-chiffre { font-family: var(--font-title); font-weight: 800; font-size: 19px; fill: #1f1a4d; text-anchor: middle; }
+.hd-petite { stroke: #1f1a4d; stroke-width: 9; stroke-linecap: round; }
+.hd-grande { stroke: #c2255c; stroke-width: 5.5; stroke-linecap: round; }
+.hd-cadran { display: block; width: 210px; max-width: 100%; height: auto; margin: 0 auto; }
+.hd-num { font-family: var(--font-title); font-weight: 800; font-size: 18px; fill: #1f1a4d; text-anchor: middle; }
+.hd-rose { fill: #c2255c; }
+.hd-saut { fill: none; stroke: #c2255c; stroke-width: 3.5; stroke-dasharray: 8 5; }
+.hd-frise { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; background: #fff; border-radius: 12px; }
+.hd-ecran { display: inline-block; padding: 2px 12px; border-radius: 8px; background: #1f1a4d; color: #ffc54a; font-family: var(--font-title); font-weight: 800; letter-spacing: 1px; line-height: 1.4; white-space: nowrap; }
+.hd-grand { font-size: 2.4rem; }
+.hd-ligne { display: flex; align-items: center; justify-content: center; gap: 14px 30px; flex-wrap: wrap; }
+.hd-ligne .hd-cadran { margin: 0; width: 180px; }
+.hd-duo { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 16px; align-items: center; }
+.hd-duo figure { margin: 0; text-align: center; font-weight: 700; }
+.hd-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; max-width: 100%; line-height: 1.5; }
+.hd-tab th, .hd-tab td { border: 2px solid #1f1a4d; padding: 4px 10px; }
+.hd-tab th { background: #e8defc; }
+.hd-serre { font-size: clamp(.82rem, 2.4vw, 1.2rem); }
+.hd-pose { margin: 6px auto; border-collapse: collapse; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; }
+.hd-pose td { padding: 1px 12px; text-align: right; }
+.hd-pose tr:last-child td { border-top: 3px solid #1f1a4d; }
+
+/* Animations de la scène */
+.hd-flotte { animation: hd-flotte 5s ease-in-out infinite; } .hd-f2 { animation-delay: -1.7s; } .hd-f3 { animation-delay: -3.2s; }
+@keyframes hd-flotte { 50% { transform: translate(5px, -12px); } }
+.hd-brille { animation: hd-brille 3s ease-in-out infinite; }
+@keyframes hd-brille { 50% { opacity: .2; } }
+.hd-marche { animation: hd-marche 7s ease-in-out infinite; }
+@keyframes hd-marche { 50% { transform: translateX(-14px); } }
+@media (prefers-reduced-motion: reduce) { .hd-flotte, .hd-brille, .hd-marche, .hd-ko { animation: none !important; } }
+
+/* Tri : les billets vont dans les valises */
+body[data-theme="temps"] .tri-board { background: linear-gradient(#efe9ff, #dff6f3); }
+body[data-theme="temps"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body[data-theme="temps"] .tri-chest .hint, body[data-theme="temps"] .tri-chest .count { color: #1f1a4d; }
+body[data-theme="temps"] .tri-coin { width: 178px; height: 74px; border-radius: 10px; background: #fffdf4; border: 3px solid #1f1a4d; border-left: 12px solid #ffc54a; box-shadow: 0 4px 0 #0002; display: grid; place-items: center; padding: 4px 8px; }
+.hd-billet { font-family: var(--font-title); font-weight: 700; font-size: 1.05rem; line-height: 1.15; color: #1f1a4d; text-align: center; }
+.hd-valise { position: relative; width: 100%; max-width: 230px; margin: 0 auto; transition: transform .2s; }
+.hd-valise img { display: block; width: auto; max-width: 100%; height: 170px; margin: 0 auto; object-fit: contain; }
+.hd-etiq { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); background: #fffdf4; border: 3px solid #1f1a4d; border-radius: 8px; padding: 2px 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 3vw, 1.4rem); color: #1f1a4d; }
+body[data-theme="temps"] .tri-chest.over .hd-valise { transform: translateY(-6px) scale(1.04); }
+
+/* Les bulles temporelles */
+body[data-theme="temps"] .bul-question { background: #1f1a4d; border-color: #ffc54a; color: #ffc54a; line-height: 1.25; }
+body[data-theme="temps"] .bul-question .hd-cadran { width: 128px; }
+body[data-theme="temps"] .bul-question small { display: block; }
+body[data-theme="temps"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f3fffd 13%, #c9f3ee 72%, #7fd9d0); border: 3px solid #1f1a4d; color: #1f1a4d; text-align: center; }
+.hd-bul { font-size: 1.08rem; font-weight: 800; line-height: 1.1; }
+body[data-theme="temps"] .bul-ball { width: 16px; height: 16px; background: #ffc54a; border: 3px solid #1f1a4d; }
+
+/* Mini-jeux : commun */
+body[data-theme="temps"] .hd-stage { background: linear-gradient(#efe9ff, #dff6f3); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; }
+body[data-theme="temps"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="temps"] .hz-info { flex: 1 1 0; min-width: 0; } }
+body[data-theme="temps"] .fo-panneau-q { background: #1f1a4d; border-color: #c98a1e; max-width: 100%; margin: 0; }
+body[data-theme="temps"] .fo-panneau-q small { color: #d8ccff; }
+body[data-theme="temps"] .fo-panneau-q strong { color: #ffc54a; font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1.2; }
+body[data-theme="temps"] .fo-panneau-q .hd-ecran { padding: 0; }
+body[data-theme="temps"] .fo-rep { border-color: #1f1a4d; color: #1f1a4d; box-shadow: 0 5px 0 #1f1a4d33; }
+body[data-theme="temps"] .fo-rep:hover { background: #fff3d1; }
+.hd-perso { height: 170px; width: auto; max-width: 150px; object-fit: contain; }
+.hd-petit { height: 92px; }
+.hd-tete { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 100%; }
+.hd-pas-zone { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.hd-pas { min-width: 96px; min-height: 48px; padding: 4px 12px; border: 3px solid #1f1a4d; border-radius: 12px; background: #ffc54a; color: #1f1a4d; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; cursor: pointer; touch-action: manipulation; }
+.hd-pas:hover { filter: brightness(1.06); }
+.hd-ok { background: #bff0cf !important; border-color: #1b8a4c !important; color: #14321f !important; }
+.hd-ko { background: #ffc9cb !important; border-color: #c23a2b !important; color: #5e1410 !important; animation: shake .35s; }
+
+/* Les portails de l'heure */
+.hd-ciel { position: relative; display: grid; justify-items: center; gap: 4px; width: min(100%, 560px); padding: 12px; border: 4px solid #1f1a4d; border-radius: 18px; background: #bfe6ff; }
+.hd-ciel strong { font-family: var(--font-title); font-size: 1.5rem; color: #1f1a4d; }
+.hd-aprem { background: #ffe1a6; } .hd-soir { background: #3a2f86; } .hd-soir strong { color: #fff; }
+.hd-lire .hd-cadran { width: 216px; }
+.hd-deco { position: absolute; left: 14px; bottom: 10px; height: 92px; }
+.hd-portails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: min(100%, 680px); }
+.hd-portail { display: grid; place-items: center; min-height: 132px; padding: 22px 4px 8px; border: 4px solid #1f1a4d; border-radius: 80px 80px 12px 12px; background: radial-gradient(circle at 50% 45%, #fffbe0, #b9a2f0 45%, #5140a8); cursor: pointer; touch-action: manipulation; }
+.hd-portail:hover { filter: brightness(1.08); }
+.hd-portail .hd-ecran { font-size: clamp(1.25rem, 3.4vw, 1.7rem); padding: 2px 8px; }
+
+/* La grande horloge */
+.hd-atelier { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 40px); width: 100%; }
+.hd-regler { flex: 0 1 320px; min-width: 0; aspect-ratio: 1; cursor: grab; touch-action: none; border-radius: 50%; }
+.hd-regler:active { cursor: grabbing; }
+.hd-regler .hd-cadran { width: 100%; pointer-events: none; }
+.hd-juste { box-shadow: 0 0 0 8px #7fd99b; }
+.hd-cote { display: grid; justify-items: center; gap: 16px; flex: 0 1 220px; }
+
+/* Les piles de 60 minutes */
+.hd-machine { display: grid; justify-items: center; gap: 10px; width: min(100%, 640px); padding: 14px 10px 8px; border: 4px solid #1f1a4d; border-radius: 18px; background: #fff; }
+.hd-piles { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 10px; min-height: 104px; }
+.hd-pile { position: relative; display: grid; place-content: center; justify-items: center; width: 62px; height: 92px; margin-top: 10px; border: 4px solid #1f1a4d; border-radius: 12px; background: linear-gradient(90deg, #ffd984, #ffc54a 50%, #dc9b20); color: #1f1a4d; line-height: 1; animation: pop .25s; }
+.hd-pile::before { content: ''; position: absolute; top: -13px; left: 17px; width: 20px; height: 10px; background: #1f1a4d; border-radius: 3px 3px 0 0; }
+.hd-pile b { font-family: var(--font-title); font-size: 1.6rem; }
+.hd-reste { height: 62px; background: linear-gradient(90deg, #8fe3da, #4cc9bd); }
+.hd-reste::before { display: none; }
+.hd-plus { align-self: center; font-family: var(--font-title); font-weight: 800; font-size: 2rem; }
+.hd-vide { align-self: center; font-weight: 700; color: var(--ink-soft); }
+.hd-calcul { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; color: #1f1a4d; } .hd-calcul:empty { display: none; }
+.hd-reponse { display: flex; align-items: center; gap: 6px; font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; }
+
+/* Le réservoir à minutes */
+.hd-disques { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.hd-disque { flex: 0 1 280px; min-width: 0; touch-action: none; }
+.hd-actif { cursor: grab; } .hd-actif:active { cursor: grabbing; }
+.hd-plein { flex: 0 1 130px; min-width: 0; }
+.hd-reservoir { display: block; width: 100%; height: auto; pointer-events: none; }
+body[data-theme="temps"] .hd-pas-zone output.hd-ecran { min-width: 5.4em; text-align: center; font-size: 1.4rem; }
+
+/* Les sauts dans le temps */
+.hd-piste { width: 100%; max-width: 760px; }
+.hd-piste .hd-frise { max-width: none; border: 4px solid #1f1a4d; border-radius: 16px; }
+.hd-question { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 3.4vw, 1.6rem); text-align: center; color: #1f1a4d; }
+
+/* Le tableau des départs */
+.hd-gare { display: flex; align-items: end; justify-content: center; gap: 16px; width: 100%; }
+.hd-panneau { flex: 0 1 640px; min-width: 0; padding: 10px 12px 14px; border: 6px solid #c98a1e; border-radius: 16px; background: #1f1a4d; color: #ffc54a; }
+.hd-panneau p { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 6px; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; color: #fff; }
+.hd-panneau p img { height: 28px; }
+.hd-depart { width: 100%; border-collapse: collapse; font-family: var(--font-title); font-weight: 800; font-size: clamp(.92rem, 3.1vw, 1.35rem); text-align: center; }
+.hd-depart th { font-size: .78em; color: #8fe3da; }
+.hd-depart td { padding: 6px 4px; border-top: 2px solid #4b3aa8; height: 58px; }
+.hd-depart .hd-vers { color: #fff; font-size: .85em; line-height: 1.1; }
+.hd-case { width: 100%; max-width: 150px; min-height: 44px; padding: 2px 4px; border: 3px dashed #8fe3da; border-radius: 10px; background: #342b78; color: #8fe3da; font: inherit; cursor: pointer; }
+.hd-case.drop-over, .hd-active { background: #5140a8; border-style: solid; }
+.hd-mise { border-style: solid; background: #fffdf4; color: #1f1a4d; }
+.hd-prise { opacity: .35; }
+
+@media (max-width: 700px) {
+  body[data-theme="temps"] .hd-stage { padding: 12px 8px 16px; gap: 12px; }
+  .hd-atelier { flex-direction: column; }
+  .hd-atelier .hd-perso, .hd-gare .hd-perso { display: none; }
+  .hd-regler { flex: none; width: min(78vw, 300px); }
+  .hd-cote { flex: none; width: 100%; }
+  .hd-cote .hd-pas-zone { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .hd-cote .hd-pas { min-width: 0; padding: 4px 2px; font-size: .95rem; }
+  .hd-portails { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hd-portail { min-height: 88px; padding-top: 12px; border-radius: 50px 50px 12px 12px; }
+  .hd-lire .hd-cadran { width: 180px; } .hd-deco { height: 60px; left: 8px; }
+  .hd-petit { height: 66px; }
+  .hd-stage > .hd-pas-zone { gap: 6px; }
+  .hd-stage > .hd-pas-zone { flex-wrap: nowrap; } .hd-stage > .hd-pas-zone .hd-pas { min-width: 0; padding: 4px 9px; font-size: 1rem; }
+  body[data-theme="temps"] .hd-pas-zone output.hd-ecran { min-width: 4.8em; font-size: 1.25rem; padding: 2px 6px; }
+  .hd-pile { width: 50px; height: 76px; } .hd-pile::before { left: 11px; } .hd-reste { height: 56px; }
+  .hd-duo { grid-template-columns: minmax(0, 1fr); }
+  .hd-tab { font-size: .85rem; } .hd-tab th, .hd-tab td { padding: 3px 5px; }
+  .hd-serre { width: 100%; font-size: .78rem; } .hd-serre th, .hd-serre td { padding: 3px 2px; } .hd-serre .q-trou { width: 100%; min-width: 0; max-width: 72px; padding: 2px; font-size: .95rem; }
+  .hd-frise .hd-num { font-size: 20px; }
+  .hd-panneau { padding: 8px 4px 10px; border-width: 4px; }
+  .hd-depart td { padding: 4px 2px; }
+  body[data-theme="temps"] .tri-coin { width: 146px; height: 72px; }
+  .hd-billet { font-size: .92rem; }
+  .hd-valise img { height: 116px; }
+}

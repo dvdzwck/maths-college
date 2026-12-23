@@ -1,0 +1,152 @@
+/* Univers « Le Musée des grands nombres » (6e · chapitre 1 Les nombres entiers) */
+body[data-theme="musee"] {
+  --t-bg: #fdf1d8;
+  --t-bg2: #e4f1ef;
+  --t-accent: #a83f22;
+  --t-accent-ink: #fff;
+  --t-accent2: #f2b632;
+  --t-card: #fff;
+  --t-title: #3a2216;
+}
+body[data-theme="musee"] .game-card,
+body[data-theme="musee"] .stage { border: 3px solid #3a2216; }
+body[data-theme="musee"] .btn { background: #a83f22; }
+body[data-theme="musee"] .btn.ghost { background: #fff; color: #3a2216; box-shadow: 0 5px 0 #3a221633; }
+body[data-theme="musee"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="musee"] .chap-hero { background: #3a2216; }
+body[data-theme="musee"] .chap-hero .overlay { background: #3a2216e0; border-radius: 0 0 24px 0; max-width: 38%; }
+body[data-theme="musee"] .chap-hero .overlay h1 { color: #ffd76a; text-shadow: 0 3px 0 #1c0f08; }
+body[data-theme="musee"] .carnet-livre { background: #fffaf0; border-color: #3a2216; }
+body[data-theme="musee"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="musee"] .carnet-tabs button:nth-child(1) { --tab: #a83f22; }
+body[data-theme="musee"] .carnet-tabs button:nth-child(2) { --tab: #1f6b78; }
+body[data-theme="musee"] .carnet-tabs button:nth-child(3) { --tab: #7d4726; }
+body[data-theme="musee"] .carnet-tabs button:nth-child(4) { --tab: #5b6b1f; }
+body[data-theme="musee"] .course-pirate { width: auto; height: 120px; }
+body[data-theme="musee"] .exo-board { background: linear-gradient(#e4f1ef, #fdf1d8); }
+@media (min-width: 701px) { body[data-theme="musee"] .hero-mascot { width: 15%; right: 1.5%; } }
+@media (max-width: 700px) { body[data-theme="musee"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Écritures communes */
+.mu-nb { white-space: nowrap; }
+.mu-note { color: #1f6b78; font-style: normal; font-weight: 700; }
+.mu-legende { text-align: center; font-weight: 700; }
+.mu-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; max-width: 100%; }
+.mu-tab th, .mu-tab td { border: 2px solid #3a2216; padding: 3px 8px; line-height: 1.4; }
+.mu-tab th { font-size: .82rem; background: #f7e2b5; }
+.mu-tab td { font-family: var(--font-title); font-size: 1.2rem; white-space: nowrap; }
+.mu-num th.mu-c1 { background: #cfe9ea; } .mu-num td.mu-c1 { background: #f0f9f9; }
+.mu-num th, .mu-num td { padding: 3px 0; min-width: clamp(20px, 6vw, 40px); }
+.q-corps .mu-tab th { font-size: clamp(.68rem, 2.5vw, 1rem); } .q-corps .mu-tab td { font-size: clamp(.8rem, 3vw, 1.2rem); }
+
+/* Tri : les étiquettes vont dans les vitrines */
+body[data-theme="musee"] .tri-board { background: linear-gradient(#fdf1d8 0 60%, #dcb98a 60%); }
+body[data-theme="musee"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="musee"] .tri-coin { width: 150px; height: 60px; border-radius: 10px; background: #f2b632; border: 3px solid #3a2216; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 4px; }
+.mu-carte { font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: #3a2216; line-height: 1.1; text-align: center; }
+.mu-carte.mu-petit { font-size: .98rem; }
+.mu-vitrine { position: relative; width: 100%; max-width: 220px; margin: 0 auto; transition: transform .2s; }
+.mu-vitrine svg { width: 100%; height: auto; display: block; }
+.mu-etiq { position: absolute; left: 50%; top: 81%; transform: translate(-50%, -50%); width: 86%; background: #fff; border: 2px solid #3a2216; border-radius: 6px; padding: 2px 3px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.72rem, 2vw, 1.02rem); line-height: 1.1; color: #3a2216; }
+body[data-theme="musee"] .tri-chest.over .mu-vitrine { transform: translateY(-6px) scale(1.04); }
+body[data-theme="musee"] .tri-chest .count, body[data-theme="musee"] .tri-chest .hint { color: #3a2216; }
+
+/* Les bulles des thermes */
+body[data-theme="musee"] .bul-question { background: #3a2216; border-color: #3a2216; color: #ffd76a; line-height: 1.25; }
+body[data-theme="musee"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f2fdff 13%, #cdf0f3 72%, #7cc4cd); border: 3px solid #3a2216; color: #3a2216; text-align: center; }
+.mu-bul { font-size: 1.15rem; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.mu-bul.mu-mini { font-size: .84rem; }
+.mu-bul.mu-mini { letter-spacing: -.02em; }
+body[data-theme="musee"] .bul-ball { width: 16px; height: 16px; background: #3aa3b5; border: 3px solid #3a2216; }
+
+/* Mini-jeux du musée : commun */
+body[data-theme="musee"] .mu-stage { background: linear-gradient(#e4f1ef, #fdf1d8); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="musee"] .hz-info { min-height: 3em; }
+.mu-ligne { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 22px); max-width: 100%; }
+.mu-perso { width: clamp(72px, 13vw, 116px); height: auto; flex: none; }
+.mu-cartel { margin: 0; display: grid; justify-items: center; gap: 4px; background: #fffaf0; border: 4px solid #3a2216; outline: 4px solid #f2b632; outline-offset: -8px; border-radius: 10px; padding: 14px 22px; text-align: center; color: #3a2216; font-weight: 800; font-size: clamp(1.02rem, 2.6vw, 1.3rem); line-height: 1.3; min-width: 0; }
+.mu-cartel strong { font-family: var(--font-title); font-size: 1.12em; } .mu-cartel .mu-gros { font-size: 1.9rem; }
+.mu-cartel small { font-size: .85em; } .mu-cartel u { color: #a83f22; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.mu-q { margin: 0; } .mu-q:empty { display: none; }
+.mu-ok { background: #bff0cf !important; border-color: #1b8a4c !important; }
+.mu-ko { background: #ffc9cb !important; border-color: #c23a2b !important; animation: shake .35s; }
+
+/* La tablette gravée */
+.mu-pierre { display: flex; justify-content: center; align-items: stretch; max-width: 100%; background: #c9bb9e; border: 4px solid #3a2216; border-radius: 26px 14px 30px 12px; padding: 22px clamp(4px, 3vw, 28px); box-shadow: inset 0 -10px 0 #a89876, 0 8px 0 #3a221633; }
+.mu-chiffre { width: clamp(30px, 9vw, 74px); padding: 6px 0; border: 3px solid transparent; border-radius: 12px; background: none; font-family: var(--font-title); font-weight: 800; font-size: clamp(2rem, 8vw, 4rem); line-height: 1.1; color: #3a2216; text-shadow: 0 2px 0 #efe5cf; text-align: center; cursor: pointer; touch-action: manipulation; }
+.mu-chiffre:hover, .mu-chiffre:focus-visible { background: #efe5cf; }
+.mu-fente { width: clamp(22px, 4.4vw, 34px); padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; display: grid; place-items: center; touch-action: manipulation; }
+.mu-fente.mu-large { width: clamp(26px, 6vw, 46px); }
+.mu-fente i { width: 0; height: 74%; border-left: 5px dotted #8b7a58; }
+.mu-fente:hover i, .mu-fente:focus-visible i { border-left: 7px solid #a83f22; }
+.mu-pierre.mu-fini { gap: 4px; } .mu-fini .mu-chiffre { cursor: default; } .mu-fini .mu-chiffre:hover { background: none; } .mu-esp { margin-left: 14px; }
+.mu-eclat { display: grid; justify-items: center; padding: 8px 20px; border: 4px solid #3a2216; border-radius: 12px; color: #3a2216; }
+.mu-eclat b { font-family: var(--font-title); font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.1; white-space: nowrap; } .mu-eclat small { font-weight: 800; }
+.mu-or { background: #f2b632; animation: mu-gauche .4s; } .mu-reste { background: #e4dac4; margin-left: 18px; transform: rotate(5deg) translateY(8px); animation: mu-droite .5s; }
+@keyframes mu-gauche { from { transform: translateX(18px); } } @keyframes mu-droite { from { transform: none; } }
+
+/* L'audioguide */
+.mu-socle { flex: none; width: clamp(80px, 15vw, 130px); height: clamp(90px, 16vw, 140px); display: grid; place-items: center; background: #d9f4f6; border: 4px solid #3a2216; border-bottom-width: 16px; border-radius: 8px 8px 0 0; padding: 6px; }
+.mu-socle img { max-width: 100%; max-height: 100%; object-fit: contain; width: 100%; height: 100%; min-height: 0; }
+.mu-classes { display: flex; justify-content: center; gap: clamp(4px, 1.5vw, 12px); max-width: 100%; }
+.mu-classe { display: grid; justify-items: center; gap: 4px; padding: 8px clamp(4px, 1.4vw, 12px) 10px; border: 3px solid #3a2216; border-radius: 12px; background: #f7e2b5; font-weight: 800; color: #3a2216; min-width: 0; }
+.mu-classe.mu-c1 { background: #cfe9ea; } .mu-classe small { font-size: clamp(.78rem, 2.4vw, 1rem); }
+.mu-case { width: clamp(64px, 17vw, 110px); padding: 4px 0; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: .06em; border: 3px solid #3a2216; border-radius: 10px; background: #fff; color: #3a2216; }
+.mu-case.ko, .mu-saisie.ko { background: #ffe9ea; border-color: #c23a2b; } .mu-case.ok { background: #e3f8e9; border-color: #1b8a4c; } .mu-case.corrige { background: #fff8da; border-color: #c79a00; }
+
+/* L'abaque romain */
+.mu-abaque { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 640px; background: #8a5530; border: 5px solid #3a2216; border-radius: 14px; overflow: hidden; }
+.mu-col { display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; gap: 6px; padding: 8px 4px 10px; color: #fff6e2; min-width: 0; }
+.mu-col + .mu-col { border-left: 4px solid #5d3218; }
+.mu-col small { font-weight: 800; font-size: clamp(.72rem, 2.4vw, 1rem); } .mu-col b { font-family: var(--font-title); font-size: 1.6rem; line-height: 1; }
+.mu-jetons { display: grid; grid-template-columns: repeat(3, clamp(18px, 5.4vw, 30px)); gap: 3px; align-content: end; justify-content: center; height: calc(5 * (clamp(18px, 5.4vw, 30px) + 3px) + 6px); width: 100%; direction: ltr; }
+.mu-jetons i { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a8, #f2b632 60%, #c98b14); border: 2px solid #3a2216; }
+.mu-jetons .mu-neuf { animation: mu-pose .45s; background: radial-gradient(circle at 35% 30%, #fff, #ffd76a 60%, #e0a020); }
+@keyframes mu-pose { from { transform: translateX(60px) scale(1.4); } }
+.mu-troc { min-height: 44px; width: 96%; padding: 2px; border: 3px solid #3a2216; border-radius: 10px; background: #f2b632; color: #3a2216; font-family: var(--font-title); font-weight: 800; font-size: clamp(.72rem, 2.2vw, .98rem); line-height: 1.05; cursor: pointer; touch-action: manipulation; }
+.mu-troc:disabled { opacity: .3; cursor: default; } .mu-vide { visibility: hidden; }
+.mu-reponse { font-weight: 800; flex-wrap: wrap; } .mu-saisie { font-size: 1.5rem; font-weight: 800; }
+
+/* Le vase brisé */
+.mu-atelier { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px clamp(14px, 5vw, 50px); width: 100%; }
+.mu-vase { width: clamp(180px, 34vw, 240px); border-radius: 18px; } .mu-vase svg { display: block; width: 100%; height: auto; overflow: visible; } .mu-vase.drop-over { background: #fff3c4; }
+.mu-vtxt { font-family: var(--font-title); font-weight: 800; font-size: 19px; fill: #3a2216; stroke: #fff6e2; stroke-width: 5px; paint-order: stroke; }
+.mu-morceaux { display: grid; grid-template-columns: repeat(2, minmax(0, 170px)); gap: 12px; flex: 0 1 352px; }
+.mu-morceau { min-height: 58px; padding: 6px 10px; border: 3px solid #3a2216; background: #e59a66; color: #3a2216; border-radius: 6px 22px 9px 18px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 3vw, 1.3rem); white-space: nowrap; cursor: grab; touch-action: none; box-shadow: 0 5px 0 #3a221633; }
+.mu-morceau:nth-child(even) { border-radius: 20px 7px 24px 8px; } .mu-morceau.mu-pris { background: #f2b632; outline: 3px dashed #3a2216; outline-offset: 2px; } .mu-morceau:disabled { cursor: default; opacity: .75; }
+
+/* Le tunnel de Talpa */
+body[data-theme="musee"] .mu-terre { background-color: #a8683a; background-image: radial-gradient(circle at 20px 24px, #7d4726 0 6px, transparent 7px), radial-gradient(circle at 74px 66px, #c98b52 0 8px, transparent 9px), radial-gradient(circle at 48px 100px, #5d3218 0 4px, transparent 5px); background-size: 110px 120px; background-position: 0 var(--fond, 0); transition: background-position .6s; }
+.mu-tunnel { display: grid; gap: 18px; justify-items: center; width: 100%; }
+.mu-talpa { width: clamp(72px, 14vw, 120px); height: auto; } .mu-descend .mu-talpa { animation: mu-creuse .6s; }
+@keyframes mu-creuse { 30% { transform: translateY(-10px) rotate(-6deg); } 60% { transform: translateY(16px) rotate(6deg); } }
+.mu-prof { margin: 0; display: grid; justify-items: center; background: #3a2216; color: #fff6e2; border-radius: 12px; padding: 8px 12px; font-weight: 700; } .mu-prof b { font-family: var(--font-title); font-size: 1.4rem; color: #ffd76a; white-space: nowrap; }
+.mu-max { outline-color: #2f8f5b; } .mu-min { outline-color: #2f77c9; }
+.mu-galeries { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: clamp(8px, 3vw, 26px); justify-content: center; width: 100%; } .mu-g3 { grid-template-columns: repeat(3, minmax(0, 220px)); }
+.mu-galerie { display: grid; justify-items: center; align-content: end; gap: 8px; min-height: clamp(170px, 30vw, 230px); padding: 22px 6px 14px; border: 5px solid #2a160c; border-radius: 120px 120px 14px 14px; background: linear-gradient(#2a160c, #5d3218); cursor: pointer; touch-action: manipulation; }
+.mu-galerie img { height: clamp(50px, 11vw, 84px); max-width: 70%; object-fit: contain; filter: brightness(0) opacity(.45); } .mu-fait .mu-galerie.mu-ok img { filter: none; }
+.mu-galerie span { background: #fffaf0; border: 3px solid #3a2216; border-radius: 8px; padding: 3px 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 3.6vw, 1.6rem); color: #3a2216; white-space: nowrap; }
+.mu-g3 .mu-galerie span { font-size: clamp(.8rem, 3vw, 1.4rem); padding: 3px 5px; }
+.mu-galerie:hover { border-color: #f2b632; } .mu-galerie.mu-ok { background: linear-gradient(#2f8f5b, #bff0cf) !important; }
+
+/* Les couches de fouilles */
+.mu-chantier { display: flex; align-items: flex-start; justify-content: center; gap: 16px; width: 100%; max-width: 760px; }
+.mu-reserve { flex: 1 1 220px; display: grid; gap: 8px; min-width: 0; } .mu-reserve[hidden] { display: none; }
+.mu-sol { flex: 1 1 380px; max-width: 520px; border: 4px solid #3a2216; border-radius: 6px 6px 18px 18px; overflow: hidden; border-top: 10px solid #6f9a3a; min-width: 0; }
+.mu-couche { min-height: 70px; padding: 5px 8px; display: grid; align-items: center; justify-items: center; cursor: pointer; }
+.mu-couche + .mu-couche { border-top: 3px dashed #3a221688; } .mu-couche.drop-over { box-shadow: inset 0 0 0 5px #f2b632; }
+.mu-strate0 { background: #e6b981; } .mu-strate1 { background: #cf9860; } .mu-strate2 { background: #b57846; } .mu-strate3 { background: #965a32; } .mu-strate4 { background: #754022; }
+.mu-ici { font-weight: 800; color: #3a2216; } .mu-strate3 .mu-ici, .mu-strate4 .mu-ici { color: #fff6e2; }
+.mu-objet { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 250px; min-height: 56px; padding: 3px 10px; background: #fffaf0; border: 3px solid #3a2216; border-radius: 12px; cursor: grab; touch-action: none; user-select: none; box-sizing: border-box; }
+.mu-objet img { width: 46px; height: 46px; object-fit: contain; flex: none; pointer-events: none; } .mu-objet b { font-family: var(--font-title); font-size: clamp(1rem, 3.2vw, 1.3rem); color: #3a2216; white-space: nowrap; }
+.mu-choisi { background: #ffe08a; outline: 4px solid #a83f22; } .mu-corrige { background: #f7e08a !important; }
+
+@media (max-width: 700px) {
+  body[data-theme="musee"] .mu-stage { padding: 14px 8px; }
+  body[data-theme="musee"] .tri-board { background: linear-gradient(#fdf1d8, #dcb98a); }
+  body[data-theme="musee"] .tri-coin { width: 132px; height: 54px; } .mu-carte { font-size: 1rem; } .mu-carte.mu-petit { font-size: .86rem; }
+  .mu-cartel { padding: 12px 14px; } .mu-tunnel .mu-cartel { padding: 12px 10px; }
+  .mu-chantier { gap: 8px; } .mu-reserve { flex: 1 1 0; } .mu-sol { flex: 1.15 1 0; }
+  .mu-objet { gap: 4px; padding: 2px 4px; min-height: 52px; } .mu-objet img { width: 32px; height: 38px; } .mu-couche { padding: 5px 4px; min-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .mu-or, .mu-reste, .mu-neuf, .mu-ko, .mu-descend .mu-talpa { animation: none !important; } .mu-terre { transition: none !important; } }

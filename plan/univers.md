@@ -7,7 +7,11 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 
 | Niveau | Chapitre | Univers | Thème (`theme`) | Images |
 |---|---|---|---|---|
+| 6e | 1 · Les nombres entiers | Le Musée des grands nombres (musée, archéologue, fouilles) | `musee` | `img/musee/` |
+| 6e | 2 · Points et droites | L'Observatoire des étoiles (observatoire astronomique, hibou astronome) | `observatoire` | `img/observatoire/` |
+| 6e | 3 · Notion de multiple et de diviseur | Le Royaume des dragons partageurs (contes de fées, dragons, haricot magique) | `dragons` | `img/dragons/` |
 | 6e | 4 · Droites parallèles et perpendiculaires | Le Grand Express des droites (chemin de fer) | `rails` | `img/rails/` |
+| 6e | 5 · Heures et durées | La Machine à voyager dans le temps (tunnel temporel, horloges, lapin voyageur) | `temps` | `img/temps/` |
 | 6e | 6 · Notion de proportionnalité | La Pâtisserie des proportions | `patisserie` | `img/patisserie/` |
 | 6e | 8 · Fractions décimales et nombres décimaux | Les Olympiades des décimaux (stade d'athlétisme) | `stade` | `img/stade/` |
 | 5e | 1 · Utiliser les nombres décimaux | La Clinique des virgules (clinique vétérinaire) | `clinique` | `img/clinique/` |
@@ -52,7 +56,6 @@ Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer
 ## Idées d'univers libres (liste non exhaustive)
 
 - Le volcan et l'île mystérieuse
-- Le musée et l'archéologue
 - Les contes et les dragons (attention, proche de la magie)
 
 ## Règles techniques pour un nouvel univers

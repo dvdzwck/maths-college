@@ -221,7 +221,30 @@
               { id: 'partage', type: 'sk-partage', groupe: 'B', nom: 'Le partage du spot', genre: 'Partie IV', resume: 'Un plot tous les 10° : touche celui par où passe la bissectrice.' }
             ]
           }),
-          ch(10, 'Opérations avec les nombres décimaux'),
+          ch(10, 'Opérations avec les nombres décimaux', {
+            theme: 'jouets',
+            univers: 'Le Magasin des mille jouets',
+            accroche: 'Bouton l’ours cherche un vendeur : rends la monnaie, partage les tirelires, fais glisser les cubes et retrouve la virgule perdue !',
+            cours: {
+              titre: 'Chapitre 10 · Opérations avec les nombres décimaux',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1dsaDNmPdFp-EdsPuk7YO0arc8S8pT-_3/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Additionner et soustraire', genre: 'Partie I', resume: 'Aligne les virgules, complète à l’unité, rends la monnaie et contrôle avec un ordre de grandeur.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Par 10, 100, 1 000…', genre: 'Partie II', resume: 'Multiplier, diviser, et le piège des 0,1 et 0,01 : dans quel sens glissent les chiffres ?' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Multiplier deux décimaux', genre: 'Partie III', resume: 'Place la virgule du produit et devine s’il est plus grand ou plus petit.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La division', genre: 'Partie IV', resume: 'Quotient et reste, puis la division qui continue après la virgule.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les coffres à jouets', genre: 'Glisser-déposer', resume: '12 × 0,8 : plus petit ou plus grand que 12 ? Range les cartons sans calculer.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de savon', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise la bonne bulle avec le canon à bouchon.' },
+              { id: 'monnaie', type: 'jo-monnaie', groupe: 'B', nom: 'Rendre la monnaie', genre: 'Partie I', resume: 'Prends les bonnes pièces dans le tiroir-caisse pour rendre la monnaie à chaque client.' },
+              { id: 'bon', type: 'jo-bon', groupe: 'B', nom: 'Le bon d’achat', genre: 'Partie I', resume: 'Choisis les jouets dont les prix font exactement la valeur du bon.' },
+              { id: 'assez', type: 'jo-assez', groupe: 'B', nom: 'Assez d’argent ?', genre: 'Jeu de rapidité', resume: 'Avec un ordre de grandeur, dis vite à chaque client si son argent suffit.' },
+              { id: 'cubes', type: 'jo-cubes', groupe: 'B', nom: 'Les cubes glisseurs', genre: 'Partie II', resume: 'Fais glisser les chiffres sur l’étagère pour multiplier ou diviser par 10, 100, 1 000.' },
+              { id: 'virgule', type: 'jo-virgule', groupe: 'B', nom: 'La virgule baladeuse', genre: 'Partie III', resume: '23 × 14 = 322, mais où va la virgule dans 2,3 × 1,4 ?' },
+              { id: 'partage', type: 'jo-partage', groupe: 'B', nom: 'Le partage des tirelires', genre: 'Partie IV', resume: 'Partage les pièces de 1 €, échange ce qui reste contre des pièces de 10 c, et recommence.' }
+            ]
+          }),
           ch(11, 'La médiatrice d’un segment', {
             theme: 'pompiers',
             univers: 'La Brigade de la médiatrice',

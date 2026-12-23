@@ -12,7 +12,30 @@
         /* Progression de 6e : séquences du « Cahier de leçon 6e rentrée 2024 » (Drive « Mes cours de collège / 6eme ») */
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
         chapitres: [
-          ch(1, 'Les nombres entiers'),
+          ch(1, 'Les nombres entiers', {
+            theme: 'musee',
+            univers: 'Le Musée des grands nombres',
+            accroche: 'Tablettes gravées, abaque romain, vases brisés : creuse avec Talpa, la taupe archéologue, et remets chaque chiffre à sa place !',
+            cours: {
+              titre: 'Chapitre 1 · Les nombres entiers',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1_Fc6KgxjRV3uoJIwWklse-2u-n00RK5d/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Chiffres et nombres', genre: 'Partie I', resume: 'Rangs et classes, chiffre des centaines ou nombre de centaines : la place de chaque chiffre compte !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Lire et écrire', genre: 'Partie II', resume: 'Millions, milliards, nombres en lettres ou en chiffres : gare aux zéros et au s de quatre-vingts.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Décomposer', genre: 'Partie III', resume: '3 507, c’est 3 milliers 5 centaines 7 unités, mais aussi 35 centaines 7 unités.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Comparer et ranger', genre: 'Partie IV', resume: 'Place < ou >, range les nombres et trouve le nombre mystère.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les vitrines du musée', genre: 'Glisser-déposer', resume: 'Moins d’un million, des millions ou des milliards ? Glisse chaque étiquette dans la bonne vitrine.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles des thermes', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la fontaine la bulle qui porte la bonne réponse.' },
+              { id: 'tablette', type: 'mu-tablette', groupe: 'B', nom: 'La tablette gravée', genre: 'Partie I', resume: 'Le chiffre des centaines ? Touche-le. Le nombre de centaines ? Casse la tablette au bon endroit !' },
+              { id: 'audio', type: 'mu-audio', groupe: 'B', nom: 'L’audioguide', genre: 'Partie II', resume: '« Deux millions trois-cent-mille-quinze » : écris le nombre, classe par classe, sans oublier les zéros.' },
+              { id: 'abaque', type: 'mu-abaque', groupe: 'B', nom: 'L’abaque romain', genre: 'Partie III', resume: '4 milliers 12 centaines ? Échange 10 jetons contre 1, puis écris le nombre.' },
+              { id: 'vase', type: 'mu-vase', groupe: 'B', nom: 'Le vase brisé', genre: 'Partie III', resume: 'Choisis les bons morceaux, comme 6 × 10 000 et 4 × 10, pour recoller le vase 60 040.' },
+              { id: 'tunnel', type: 'mu-tunnel', groupe: 'B', nom: 'Le tunnel de Talpa', genre: 'Partie IV', resume: 'Le plus grand ou le plus petit ? Choisis vite la bonne galerie et creuse le plus profond possible en 60 secondes.' },
+              { id: 'fouilles', type: 'mu-fouilles', groupe: 'B', nom: 'Les couches de fouilles', genre: 'Partie IV', resume: 'Plus c’est ancien, plus c’est profond : range les objets dans la terre selon leur âge.' }
+            ]
+          }),
           ch(2, 'Points et droites'),
           ch(3, 'Notion de multiple et de diviseur'),
           ch(4, 'Droites parallèles et perpendiculaires', {

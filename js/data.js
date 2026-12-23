@@ -101,7 +101,30 @@
       {
         id: '5e', nom: '5e', couleur: 'linear-gradient(135deg,#ff8a3d,#e5484d)', ouvert: true,
         chapitres: [
-          ch(1, 'Utiliser les nombres décimaux'),
+          ch(1, 'Utiliser les nombres décimaux', {
+            theme: 'clinique',
+            univers: 'La Clinique des virgules',
+            accroche: 'Une virgule mal placée, et le remède ne marche plus ! Pèse, mesure et repère avec Biscuit, le chiot de la clinique.',
+            cours: {
+              titre: 'Chapitre 1 · Utiliser les nombres décimaux',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1USDcd7aY2rwA4VztWAc7gXmu2H3FFKGP/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Écrire un nombre décimal', genre: 'Partie I', resume: 'Chiffre ou nombre de dixièmes, fractions décimales, décompositions, chèques : chaque chiffre à son rang.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Comparer et ranger', genre: 'Partie II', resume: 'Place <, > ou =, range, encadre, intercale… et ne crois pas que 1,789 est plus grand que 1,8 !' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La droite graduée', genre: 'Partie III', resume: 'Combien vaut une graduation ? Lis l’abscisse d’un point, même entre deux graduations.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Se repérer dans le plan', genre: 'Partie IV', resume: 'Abscisse puis ordonnée : lis des coordonnées, retrouve l’os caché et le sommet manquant du carré.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du véto', genre: 'Glisser-associer', resume: '2,35, 235/100 ou 235 centièmes : accroche les dominos qui désignent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les paniers', genre: 'Glisser-déposer', resume: 'Plus léger, égal ou plus lourd que la masse de référence ? Glisse chaque médaille dans le bon panier.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le bain moussant', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la douche la bulle de savon qui porte la bonne réponse.' },
+              { id: 'dose', type: 'vet-dose', groupe: 'B', nom: 'La dose exacte', genre: 'Partie I', resume: '« 235 centièmes » de sirop : remplis la seringue avec des unités, des dixièmes, des centièmes et des millièmes.' },
+              { id: 'file', type: 'vet-file', groupe: 'B', nom: 'La file d’attente', genre: 'Partie II', resume: 'Un nouveau patient arrive : intercale-le au bon endroit dans la file rangée selon la masse.' },
+              { id: 'thermo', type: 'vet-thermo', groupe: 'B', nom: 'Le thermomètre', genre: 'Partie III', resume: 'Lis la température ou règle le mercure. Attention, la graduation change à chaque patient !' },
+              { id: 'radio', type: 'vet-radio', groupe: 'B', nom: 'La radio de Biscuit', genre: 'Partie IV', resume: 'Clé, chaussette, grelot… Biscuit a tout avalé ! Repère les objets grâce à leurs coordonnées.' },
+              { id: 'puces', type: 'vet-puces', groupe: 'B', nom: 'La chasse aux puces', genre: 'Partie IV', resume: '(2 ; 5) ou (5 ; 2) ? Attrape vite la puce qui a les bonnes coordonnées, en 60 secondes.' }
+            ]
+          }),
           ch(2, 'Utiliser les triangles'),
           ch(3, 'Calculer avec les nombres décimaux'),
           ch(4, 'Traiter des données statistiques', { calculatrice: true }),

@@ -24,6 +24,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 16 · Additionner et soustraire les nombres relatifs | L’Arcade Plus ou Moins (salle d’arcade au coucher du soleil, jetons + et −, animaux en carrés) | `jetons` | `img/jetons/` |
 | 5e | 12 · Utiliser la divisibilité et les nombres premiers | L’Enquête des nombres suspects (détective, vieille ville dans le brouillard) | `detective` | `img/detective/` |
 | 5e | 13 · Découvrir les nombres décimaux relatifs | La Banquise des relatifs (banquise, manchots) | `banquise` | `img/banquise/` |
+| 5e | 14 · Représenter l'espace | Le Chantier des solides (chantier de construction, chien charpentier) | `batisseurs` | `img/batisseurs/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |

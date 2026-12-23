@@ -932,7 +932,30 @@
           })
         ]
       },
-      { id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: false, chapitres: [] },
+      {
+        /* Progression de 4e : dossiers « Chapitre N - … » du Drive « Mes cours de collège / 4e » */
+        id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: true,
+        chapitres: [
+          ch(1, 'Nombres relatifs'),
+          ch(2, 'Arithmétique et nombres premiers'),
+          ch(3, 'Racine carrée'),
+          ch(4, 'Théorème de Pythagore'),
+          ch(5, 'Fractions'),
+          ch(6, 'Proportionnalité et fonctions'),
+          ch(7, 'Calcul littéral'),
+          ch(8, 'Triangles égaux'),
+          ch(9, 'Statistiques'),
+          ch(10, 'Équations du premier degré'),
+          ch(11, 'Translations et parallélogrammes'),
+          ch(12, 'Puissances'),
+          ch(13, 'Théorème de Thalès'),
+          ch(14, 'Probabilités'),
+          ch(15, 'Cosinus d’un angle aigu'),
+          ch(16, 'Vitesses, débits et grandeurs composées'),
+          ch(17, 'Pyramides, cônes et volumes'),
+          ch(18, 'Algorithmique et programmation')
+        ]
+      },
       {
         /* Progression de 3e : dossiers « Chapitre N - … » du Drive « Mes cours de collège » */
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,

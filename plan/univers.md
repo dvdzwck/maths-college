@@ -13,19 +13,19 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 1 · Utiliser les nombres décimaux | La Clinique des virgules (clinique vétérinaire) | `clinique` | `img/clinique/` |
 | 5e | 2 · Utiliser les triangles | La Ruche des triangles (ruche, abeilles) | `ruche` | `img/ruche/` |
 | 5e | 3 · Calculer avec les nombres décimaux | L’Aéroport des calculs (aéroport, avions) | `aeroport` | `img/aeroport/` |
+| 5e | 4 · Traiter des données statistiques | Le Safari photo des données (savane, safari photo) | `savane` | `img/savane/` |
 | 5e | 5 · Utiliser une symétrie | Le Jardin des reflets (jardin japonais, carpes koï) | `jardin` | `img/jardin/` |
 | 5e | 6 · Utiliser le calcul littéral | L’Académie des formules magiques (magie, potions) | `magie` | `img/magie/` |
 | 5e | 7 · Fractions | L'île aux fractions (pirates) | `pirates` | `img/pirates/` |
-| 5e | 4 · Traiter des données statistiques | Le Safari photo des données (savane, safari photo) | `savane` | `img/savane/` |
 | 5e | 8 · Calculer des longueurs et des aires | La Ferme des arpenteurs | `ferme` | `img/ferme/` |
 | 5e | 9 · Utiliser les angles | La Forteresse des angles (château fort, chevaliers) | `chateau` | `img/chateau/` |
 | 5e | 10 · Calculer avec des fractions | Le Grand Orchestre des fractions (salle de concert) | `orchestre` | `img/orchestre/` |
 | 5e | 11 · Étudier des situations de proportionnalité | Le Grand Prix des proportions (course automobile) | `grandprix` | `img/grandprix/` |
-| 5e | 16 · Additionner et soustraire les nombres relatifs | L’Arcade Plus ou Moins (salle d’arcade au coucher du soleil, jetons + et −, animaux en carrés) | `jetons` | `img/jetons/` |
 | 5e | 12 · Utiliser la divisibilité et les nombres premiers | L’Enquête des nombres suspects (détective, vieille ville dans le brouillard) | `detective` | `img/detective/` |
 | 5e | 13 · Découvrir les nombres décimaux relatifs | La Banquise des relatifs (banquise, manchots) | `banquise` | `img/banquise/` |
 | 5e | 14 · Représenter l'espace | Le Chantier des solides (chantier de construction, chien charpentier) | `batisseurs` | `img/batisseurs/` |
 | 5e | 15 · Calculer des volumes | Le Labo de Litron (laboratoire de chimie, verrerie, goutte d'eau) | `labo` | `img/labo/` |
+| 5e | 16 · Additionner et soustraire les nombres relatifs | L’Arcade Plus ou Moins (salle d’arcade au coucher du soleil, jetons + et −, animaux en carrés) | `jetons` | `img/jetons/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |

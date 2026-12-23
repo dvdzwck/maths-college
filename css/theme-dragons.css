@@ -1,0 +1,178 @@
+/* Univers « Le Royaume des dragons partageurs » (6e · chapitre 3 Notion de multiple et de diviseur). Classes préfixées « dg- ». */
+body[data-theme="dragons"] {
+  --t-bg: #fff3dc;
+  --t-bg2: #dff0d2;
+  --t-accent: #b93a24;
+  --t-accent-ink: #fff;
+  --t-accent2: #f6c453;
+  --t-card: #fffdf6;
+  --t-title: #3a2440;
+}
+body[data-theme="dragons"] .game-card,
+body[data-theme="dragons"] .stage { border: 3px solid #3a2440; }
+body[data-theme="dragons"] .btn { background: #b93a24; }
+body[data-theme="dragons"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="dragons"] .btn.ghost { background: #fffdf6; color: #3a2440; box-shadow: 0 5px 0 #3a244033; }
+body[data-theme="dragons"] .chap-hero { background: #2f7d5b; }
+body[data-theme="dragons"] .chap-hero .overlay { background: #3a2440e0; border-radius: 0 0 24px 0; }
+body[data-theme="dragons"] .chap-hero .overlay h1 { color: #f6c453; text-shadow: 0 3px 0 #1c1020; }
+body[data-theme="dragons"] .carnet-livre { background: #fffaf0; border-color: #3a2440; }
+body[data-theme="dragons"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="dragons"] .carnet-tabs button:nth-child(1) { --tab: #b93a24; }
+body[data-theme="dragons"] .carnet-tabs button:nth-child(2) { --tab: #2a7052; }
+body[data-theme="dragons"] .carnet-tabs button:nth-child(3) { --tab: #8a5a00; }
+body[data-theme="dragons"] .carnet-tabs button:nth-child(4) { --tab: #7440a8; }
+body[data-theme="dragons"] .course-pirate { width: auto; height: 130px; }
+body[data-theme="dragons"] .etiquette { background: #f6c453; }
+body[data-theme="dragons"] .exo-board { background: linear-gradient(#fff3dc, #dff0d2); }
+@media (min-width: 701px) { body[data-theme="dragons"] .hero-mascot { width: 17%; max-width: none; right: 1.5%; bottom: 3%; } }
+@media (max-width: 700px) { body[data-theme="dragons"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations de la scène */
+.dg-respire { animation: dg-respire 3.4s ease-in-out infinite; }
+.dg-r2 { animation-delay: -1.6s; }
+@keyframes dg-respire { 50% { transform: translateY(-6px); } }
+.dg-nuage { animation: dg-nuage 16s ease-in-out infinite alternate; }
+@keyframes dg-nuage { to { transform: translateX(34px); } }
+
+/* Carnet et exercices */
+.dg-q { color: #23694b; font-weight: 700; }
+.dg-com { background: #f6c453; border-radius: 6px; padding: 0 5px; }
+.dg-boites { display: block; width: 100%; max-width: 340px; margin: 6px auto; }
+.dg-cote { display: flex; gap: 22px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.dg-cote > div { flex: 1 1 260px; }
+.dg-pose { border-collapse: collapse; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; line-height: 1.25; }
+.dg-pose td { padding: 0 10px; text-align: right; }
+.dg-pose td:first-child { border-right: 3px solid #3a2440; }
+.dg-pose td:last-child { text-align: left; color: #b93a24; }
+.dg-pose tr:first-child td:last-child { border-bottom: 3px solid #3a2440; }
+.dg-pose u { text-underline-offset: 4px; }
+.dg-pose i { visibility: hidden; }
+.dg-pose b { color: #23694b; }
+.dg-crit { border-collapse: collapse; width: 100%; background: #fff; }
+.dg-crit th, .dg-crit td { border: 2px solid #3a2440; padding: 4px 10px; text-align: left; }
+.dg-crit th { background: #f8e3b0; line-height: 1.2; }
+.dg-crit td:first-child { text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 1.3rem; color: #b93a24; }
+.dg-cache { display: inline-block; min-width: 1.05em; margin: 0 2px; background: #7440a8; color: #fff; border-radius: 6px; text-align: center; line-height: 1.25; }
+
+/* Tri : les œufs vont dans les nids */
+body[data-theme="dragons"] .tri-board { background: linear-gradient(#dff0d2 0 55%, #a6d38a 55%); }
+body[data-theme="dragons"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="dragons"] .tri-coin { width: 92px; height: 108px; border-radius: 50% 50% 48% 48% / 62% 62% 40% 40%; background: radial-gradient(circle at 24% 72%, #f39332 0 7px, transparent 8px), radial-gradient(circle at 76% 78%, #c8412b 0 6px, transparent 7px), radial-gradient(circle at 62% 16%, #f39332 0 6px, transparent 7px), #fff3d6; border: 3px solid #3a2440; box-shadow: 0 5px 0 #3a244033; display: grid; place-items: center; }
+body[data-theme="dragons"] .tri-coin:hover { transform: rotate(-4deg) scale(1.05); }
+.dg-oeuf-num { font-family: var(--font-title); font-weight: 800; font-size: 1.45rem; color: #3a2440; white-space: nowrap; }
+.dg-nid { position: relative; width: 100%; max-width: 210px; margin: 0 auto; transition: transform .2s; }
+.dg-nid svg { width: 100%; height: auto; display: block; }
+.dg-nid-nom { position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%); width: 88%; background: #fffdf6; border: 3px solid #3a2440; border-radius: 10px; padding: 2px 4px; line-height: 1.1; font-family: var(--font-title); font-weight: 800; font-size: clamp(.82rem, 1.8vw, 1.08rem); color: #b93a24; }
+body[data-theme="dragons"] .tri-chest.over .dg-nid { transform: translateY(-6px) scale(1.04); }
+body[data-theme="dragons"] .tri-chest .count, body[data-theme="dragons"] .tri-chest .hint { color: #3a2440; }
+@media (max-width: 600px) {
+  body[data-theme="dragons"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body[data-theme="dragons"] .tri-coin { width: 74px; height: 86px; }
+  .dg-oeuf-num { font-size: 1.2rem; }
+  .dg-nid { max-width: 150px; }
+}
+
+/* Bulles du marais */
+body[data-theme="dragons"] .bul-question { background: #fffdf6; border-color: #3a2440; color: #3a2440; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); max-width: calc(100% - 16px); }
+body[data-theme="dragons"] .bul-question small { font-size: .78em; color: #23694b; }
+body[data-theme="dragons"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #f1fcf6 11%, #cdeedd 70%, #9fd5bd); border: 3px solid #3a2440; color: #3a2440; }
+.dg-bul { font-size: 1.15rem; line-height: 1.05; font-weight: 800; text-align: center; }
+body[data-theme="dragons"] .bul-ball { width: 20px; height: 20px; background: #ffe27a; border: 4px solid #ff7a2f; box-shadow: 0 0 14px 6px #ff7a2faa; }
+
+/* Mini-jeux : commun */
+body[data-theme="dragons"] .dg-stage { background: linear-gradient(#fff3dc, #dff0d2); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; }
+body[data-theme="dragons"] .hz-info { min-height: 3em; }
+.dg-ordre { max-width: 100%; padding: 8px 20px; text-align: center; background: #3a2440; color: #fff3dc; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.4rem); line-height: 1.3; }
+.dg-ordre strong { color: #f6c453; }
+.dg-ligne { display: flex; align-items: center; justify-content: center; gap: 14px 22px; flex-wrap: wrap; }
+.dg-perso { height: clamp(84px, 14vw, 120px); width: auto; }
+.dg-large { width: clamp(120px, 22vw, 190px); height: auto; }
+.dg-aide { margin: 0; font-weight: 700; text-align: center; }
+.dg-reglage { display: grid; justify-items: center; }
+.dg-unite { font-weight: 800; }
+.dg-cpt { display: flex; align-items: center; gap: 8px; }
+.dg-cpt-btn { width: 54px; height: 54px; padding: 0; border: 3px solid #3a2440; border-radius: 50%; background: #f6c453; color: #3a2440; font-family: var(--font-title); font-weight: 800; font-size: 1.8rem; line-height: 1; cursor: pointer; touch-action: manipulation; box-shadow: 0 4px 0 #3a244033; }
+.dg-cpt-btn:disabled { opacity: .4; cursor: default; }
+.dg-cpt-val { min-width: 1.9em; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 2.4rem; line-height: 1.2; background: #fff; border: 3px solid #3a2440; border-radius: 14px; }
+.dg-monte { animation: pop .35s backwards; }
+.dg-dehors { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; min-height: 32px; font-weight: 800; }
+.dg-dehors svg { height: auto; max-width: 100%; }
+.dg-dehors > svg[viewBox="0 0 24 26"] { width: 28px; }
+
+/* Les carrosses du bal */
+.dg-carrosses { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; width: 100%; min-height: 104px; }
+.dg-carrosse { width: clamp(92px, 17vw, 132px); }
+.dg-carrosse svg { display: block; width: 100%; height: auto; }
+
+/* Le sentier des multiples */
+.dg-riviere { display: grid; grid-template-columns: clamp(38px, 10vw, 100px) minmax(0, 560px) clamp(38px, 10vw, 100px); justify-content: center; width: 100%; max-width: 760px; border: 4px solid #3a2440; border-radius: 18px; overflow: hidden; }
+.dg-rive { position: relative; background: #7fb96a; border-right: 4px solid #3a2440; display: grid; place-items: center; }
+.dg-rive.dg-droite { border-right: 0; border-left: 4px solid #3a2440; align-content: center; gap: 8px; }
+.dg-rive span { font-size: clamp(1.6rem, 6vw, 3rem); line-height: 1; }
+.dg-rive .dg-grenouille { width: 88%; height: auto; }
+.dg-pierres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.6vw, 14px); padding: clamp(8px, 2vw, 16px); background: repeating-linear-gradient(170deg, #6bb9dc 0 22px, #7fc6e4 22px 44px); }
+.dg-pierre { position: relative; aspect-ratio: 1.15; min-width: 0; padding: 0; border: 3px solid #3a2440; border-radius: 48% 52% 46% 54% / 56% 50% 50% 44%; background: #d9d2dc; color: #3a2440; box-shadow: inset 0 -6px 0 #b3a9ba; cursor: pointer; touch-action: manipulation; }
+.dg-pierre:hover { background: #ece7ee; }
+.dg-pierre b { font-family: var(--font-title); font-size: clamp(1.15rem, 4.4vw, 1.9rem); line-height: 1; }
+.dg-pierre.dg-solide { background: #f6c453; box-shadow: inset 0 -6px 0 #d79b22; }
+.dg-pierre.dg-coule { opacity: .35; transform: scale(.8); transition: .3s; }
+.dg-pierre .dg-grenouille { position: absolute; left: 50%; bottom: 52%; width: 74%; transform: translateX(-50%); pointer-events: none; animation: pop .2s; }
+
+/* Le haricot magique */
+.dg-jardin { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 420px); gap: 10px 30px; align-items: center; justify-content: center; width: 100%; }
+.dg-haricot { display: block; width: 100%; height: auto; max-height: 390px; }
+.dg-feuille { animation: pop .3s backwards; transform-box: fill-box; transform-origin: center; }
+.dg-commandes { display: grid; gap: 12px; justify-items: center; }
+.dg-touches { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.dg-touche { width: 58px; height: 58px; padding: 0; border: 3px solid #3a2440; border-radius: 14px; background: #fff; color: #3a2440; font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; box-shadow: 0 4px 0 #3a244033; cursor: pointer; touch-action: manipulation; }
+.dg-touche[aria-pressed="true"] { background: #f6c453; }
+.dg-touche.dg-ko, .dg-minute.dg-ko { background: #ffb9ae; border-color: #b93a24; }
+.dg-touche.dg-ok { background: #a5e6a0; border-color: #23694b; }
+.dg-potagers { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 10px 22px; }
+.dg-potagers figure { margin: 0; text-align: center; font-family: var(--font-title); font-weight: 800; }
+.dg-potager { max-width: 100%; height: auto; }
+@media (max-width: 600px) { .dg-jardin { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 8px; } .dg-touche { width: 50px; height: 50px; font-size: 1.45rem; } .dg-aide { font-size: .9rem; } }
+
+/* La forge des nombres */
+.dg-braises { display: flex; gap: 12px; }
+.dg-braise { width: clamp(62px, 15vw, 82px); height: clamp(74px, 18vw, 98px); display: grid; place-items: center; border: 4px solid #3a2440; border-radius: 14px; background: linear-gradient(#ffd36b, #ff8a3d); color: #3a2440; font-family: var(--font-title); font-weight: 800; font-size: clamp(2.2rem, 7vw, 3rem); line-height: 1; cursor: grab; touch-action: none; user-select: none; box-shadow: 0 5px 0 #3a244033; }
+.dg-braise.dg-vide { background: #0001; border: 3px dashed #3a244066; box-shadow: none; cursor: default; }
+.dg-lame { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+.dg-garde { width: clamp(34px, 9vw, 70px); height: 26px; background: #8a5a3a; border: 4px solid #3a2440; border-radius: 12px 0 0 12px; border-right-width: 14px; box-sizing: border-box; }
+.dg-case { width: clamp(66px, 17vw, 104px); height: clamp(78px, 19vw, 108px); padding: 0; border: 4px solid #3a2440; border-left-width: 2px; border-right-width: 2px; border-radius: 0; background: #e3e8ee; color: #3a2440; font-family: var(--font-title); font-weight: 800; font-size: clamp(2.3rem, 8vw, 3.4rem); line-height: 1; cursor: pointer; }
+.dg-case.dg-plein { background: #ffd98a; }
+.dg-case.drop-over { background: #fff3c4; }
+.dg-forgee .dg-case { background: linear-gradient(#fff, #cfd8e2 50%, #eef2f6); cursor: default; color: #b93a24; }
+.dg-pointe { width: clamp(30px, 9vw, 70px); height: clamp(78px, 19vw, 108px); background: #3a2440; clip-path: polygon(0 0, 100% 50%, 0 100%); position: relative; }
+.dg-pointe::after { content: ""; position: absolute; inset: 5px 9px 5px 0; background: #e3e8ee; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* Les deux dragons */
+.dg-duo { display: flex; justify-content: center; align-items: flex-end; gap: clamp(20px, 9vw, 110px); }
+.dg-dragon { position: relative; display: grid; justify-items: center; }
+.dg-dragon img { height: clamp(84px, 15vw, 124px); width: auto; }
+.dg-dragon.dg-r img { height: clamp(64px, 12vw, 104px); }
+.dg-dragon p { margin: 4px 0 0; font-weight: 700; background: #fff; border: 2px solid #3a2440; border-radius: 10px; padding: 2px 10px; text-align: center; }
+.dg-v { --fl: #a56be0; }
+.dg-r { --fl: #ff6a2c; }
+.dg-souffle { position: absolute; top: 14%; width: 34px; opacity: 0; }
+.dg-v .dg-souffle { right: -22px; transform: rotate(90deg); }
+.dg-r .dg-souffle { left: -30px; transform: rotate(-90deg); }
+.dg-feu .dg-souffle { opacity: 1; animation: fade .4s; }
+.dg-minutes { display: grid; grid-template-columns: repeat(10, minmax(0, 62px)); gap: 6px; justify-content: center; width: 100%; }
+.dg-minute { min-height: 54px; padding: 0; display: grid; grid-template-rows: 1fr 18px; justify-items: center; align-items: center; border: 2px solid #3a2440; border-radius: 10px; background: #fff; color: #3a2440; cursor: pointer; touch-action: manipulation; }
+.dg-minute:hover { background: #fff0c4; }
+.dg-minute:disabled { cursor: default; }
+.dg-minute b { font-family: var(--font-title); font-size: 1.25rem; line-height: 1; }
+.dg-minute span { display: flex; height: 18px; }
+.dg-fl svg { width: 15px; height: 18px; display: block; }
+.dg-minute.dg-ensemble { background: #fff0c4; }
+.dg-minute.dg-but { background: #f6c453; box-shadow: 0 0 0 3px #b93a24; }
+@media (max-width: 600px) { .dg-minutes { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; } .dg-minute { min-height: 48px; } }
+
+/* Les paniers du Chaperon rouge */
+.dg-tas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; background: #fffdf6; border: 3px solid #3a2440; border-radius: 14px; padding: 8px 14px; max-width: 100%; box-sizing: border-box; }
+.dg-tas svg { max-width: 100%; height: auto; align-self: center; }
+.dg-paniers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; width: 100%; min-height: 96px; }
+.dg-panier { width: clamp(80px, 15vw, 112px); }
+.dg-panier svg { display: block; width: 100%; height: auto; }

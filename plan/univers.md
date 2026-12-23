@@ -19,6 +19,11 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 6e | 10 · Opérations avec les nombres décimaux | Le Magasin des mille jouets (magasin de jouets, ourson Bouton) | `jouets` | `img/jouets/` |
 | 6e | 11 · La médiatrice d'un segment | La Brigade de la médiatrice (pompiers, casernes, dalmatien) | `pompiers` | `img/pompiers/` |
 | 6e | 12 · Arrondi et valeur approchée d'un nombre | Le Sentier des arrondis (sentier de randonnée, refuges, marmotte) | `sentier` | `img/sentier/` |
+| 6e | 13 · Unités de longueur, de masse et de contenance | Le Zoo des mesures (zoo, panda roux Filou, visite médicale des animaux) | `zoo` | `img/zoo/` |
+| 6e | 17 · Repérage sur une demi-droite graduée | L’Étang des grands bonds (étang, grenouilles, nénuphars) | `etang` | `img/etang/` |
+| 6e | 14 · Symétrie axiale | Le Carnaval des miroirs (carnaval, masques, confettis, paon) | `carnaval` | `img/carnaval/` |
+| 6e | 15 · Nombres en écriture fractionnaire | Le Potager des parts égales (potager, épouvantail, escargots de course) | `potager` | `img/potager/` |
+| 6e | 16 · Aires et périmètres | Le Village des cabanes perchées (cabanes dans les arbres, écureuil Noisette, planchers et barrières) | `cabanes` | `img/cabanes/` |
 | 5e | 1 · Utiliser les nombres décimaux | La Clinique des virgules (clinique vétérinaire) | `clinique` | `img/clinique/` |
 | 5e | 2 · Utiliser les triangles | La Ruche des triangles (ruche, abeilles) | `ruche` | `img/ruche/` |
 | 5e | 3 · Calculer avec les nombres décimaux | L’Aéroport des calculs (aéroport, avions) | `aeroport` | `img/aeroport/` |

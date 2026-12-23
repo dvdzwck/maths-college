@@ -1,0 +1,164 @@
+/* Univers « Le Village des cabanes perchées » (6e · chapitre 16 Aires et périmètres). Classes préfixées « cb- ». */
+body[data-theme="cabanes"] {
+  --t-bg: #e6f5ea;
+  --t-bg2: #fff0c9;
+  --t-accent: #a4501f;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd84a;
+  --t-card: #fffdf5;
+  --t-title: #3b2a1a;
+}
+body[data-theme="cabanes"] .game-card,
+body[data-theme="cabanes"] .stage { border: 3px solid #3b2a1a; }
+body[data-theme="cabanes"] .btn { background: #a4501f; }
+body[data-theme="cabanes"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="cabanes"] .btn.ghost { background: #fffdf5; color: #3b2a1a; box-shadow: 0 5px 0 #3b2a1a33; }
+body[data-theme="cabanes"] .chap-hero { background: #2c6b57; }
+body[data-theme="cabanes"] .chap-hero .overlay { background: #1f4a3de0; border-radius: 0 0 24px 0; }
+body[data-theme="cabanes"] .chap-hero .overlay h1 { color: #ffd84a; text-shadow: 0 3px 0 #0f2a22; }
+body[data-theme="cabanes"] .carnet-livre { background: #fffaf0; border-color: #3b2a1a; }
+body[data-theme="cabanes"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="cabanes"] .carnet-tabs button:nth-child(1) { --tab: #a4501f; }
+body[data-theme="cabanes"] .carnet-tabs button:nth-child(2) { --tab: #2c6b57; }
+body[data-theme="cabanes"] .carnet-tabs button:nth-child(3) { --tab: #1d5fbf; }
+body[data-theme="cabanes"] .etiquette { background: #ffd84a; }
+body[data-theme="cabanes"] .exo-board { background: linear-gradient(#d3efe6, #fff0c9); }
+@media (min-width: 701px) { body[data-theme="cabanes"] .hero-mascot { width: 14%; max-width: none; right: 1.5%; bottom: 3%; } }
+@media (max-width: 700px) { body[data-theme="cabanes"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations de la scène */
+.cb-respire { animation: cb-respire 3.4s ease-in-out infinite; }
+@keyframes cb-respire { 50% { transform: translateY(-4px); } }
+.cb-saute { animation: cb-saute 2.2s ease-in-out infinite; }
+@keyframes cb-saute { 0%, 60%, 100% { transform: none; } 80% { transform: translateY(-14px); } }
+.cb-balance { animation: cb-balance 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes cb-balance { 50% { transform: rotate(3deg); } }
+.cb-nuage { animation: cb-nuage 18s ease-in-out infinite alternate; }
+@keyframes cb-nuage { to { transform: translateX(36px); } }
+.cb-lampe { animation: cb-lampe 2.4s ease-in-out infinite; }
+@keyframes cb-lampe { 50% { opacity: .55; } }
+
+/* Figures, carnet et exercices */
+.cb-fig { display: block; width: 100%; height: auto; margin: 6px auto; }
+.q-corps .cb-fig.cb-enligne { display: inline-block; width: auto; height: 80px; margin: 0 14px; vertical-align: middle; }
+.cb-lab { font-family: var(--font-title); font-weight: 800; }
+.cb-it { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
+.cb-q { color: #2c6b57; font-weight: 700; }
+.cb-centre { text-align: center; font-weight: 700; }
+.cb-cote { display: flex; gap: 10px 20px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.cb-cote > div { flex: 1 1 200px; min-width: 0; }
+.cb-titre-per, .cb-titre-aire { font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; margin: 0; }
+.cb-titre-per { color: #b02525; } .cb-titre-aire { color: #2c6b57; }
+.cb-tab { border-collapse: collapse; width: 100%; background: #fff; text-align: center; font-size: clamp(.8rem, 2.4vw, 1rem); }
+.cb-tab th, .cb-tab td { border: 2px solid #3b2a1a; padding: 3px 5px; }
+.cb-tab th { background: #ffe9ad; text-align: left; }
+.cb-conv { border-collapse: collapse; margin: 6px auto; background: #fff; text-align: center; font-family: var(--font-title); font-weight: 800; line-height: 1.3; }
+.cb-conv th { border: 3px solid #3b2a1a; background: #ffe9ad; padding: 2px 6px; }
+.cb-conv th.cb-cible { background: #bff0cf; }
+.cb-conv td { width: 32px; height: 36px; border-bottom: 3px solid #3b2a1a; border-left: 1px dashed #b9a98f; font-size: 1.25rem; }
+.cb-conv td:first-child { border-left: 3px solid #3b2a1a; }
+.cb-conv td.cb-fincol { border-right: 3px solid #3b2a1a; }
+.cb-conv td b { color: #c22f2f; }
+
+/* Tri : les pancartes vont sur les cabanes */
+body[data-theme="cabanes"] .tri-board { background: linear-gradient(#d3efe6 0 60%, #a9d98a 60%); }
+body[data-theme="cabanes"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; }
+body[data-theme="cabanes"] .tri-coin { width: 156px; height: 84px; padding: 6px 8px; border-radius: 10px; background: #f0c98a; border: 3px solid #3b2a1a; box-shadow: inset 0 -6px 0 #d79a55, 0 4px 0 #3b2a1a33; display: grid; place-items: center; }
+body[data-theme="cabanes"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+.cb-carte-tri { font-family: var(--font-title); font-weight: 800; font-size: 1.05rem; line-height: 1.12; text-align: center; color: #3b2a1a; }
+.cb-cabane { position: relative; width: 100%; max-width: 250px; margin: 0 auto; transition: transform .2s; }
+.cb-cabane svg { width: 100%; height: auto; display: block; }
+.cb-cabane-nom { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); background: #fffdf5; border: 3px solid #3b2a1a; border-radius: 10px; padding: 2px 10px; line-height: 1.2; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 3.6vw, 1.3rem); color: #3b2a1a; }
+body[data-theme="cabanes"] .tri-chest.over .cb-cabane { transform: translateY(-6px) scale(1.04); }
+body[data-theme="cabanes"] .tri-chest .count, body[data-theme="cabanes"] .tri-chest .hint { color: #3b2a1a; }
+@media (max-width: 600px) {
+  body[data-theme="cabanes"] .tri-coin { width: 132px; height: 78px; }
+  .cb-carte-tri { font-size: .95rem; }
+}
+
+/* Bulles de la canopée */
+body[data-theme="cabanes"] .bul-question { background: #fffdf5; border-color: #3b2a1a; color: #3b2a1a; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); max-width: calc(100% - 16px); }
+body[data-theme="cabanes"] .bul-question small { font-size: .8em; color: #2c6b57; }
+body[data-theme="cabanes"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #fdfcf0 11%, #e0f3d8 70%, #a9d9a0); border: 3px solid #3b2a1a; color: #3b2a1a; }
+.cb-bul { font-size: 1.05rem; line-height: 1.05; font-weight: 800; text-align: center; }
+body[data-theme="cabanes"] .bul-ball { width: 20px; height: 20px; background: #a86f3c; border: 3px solid #3b2a1a; }
+
+/* Mini-jeux : commun */
+body[data-theme="cabanes"] .cb-stage { background: linear-gradient(#d3efe6, #fff0c9); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; }
+body[data-theme="cabanes"] .cb-soir { background: linear-gradient(#1f4a56, #2c6b57); }
+body[data-theme="cabanes"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="cabanes"] .hz-info { flex: 1 1 0; min-width: 0; } }
+body[data-theme="cabanes"] .fo-rep { border-color: #3b2a1a; color: #3b2a1a; box-shadow: 0 5px 0 #3b2a1a33; font-size: clamp(1.05rem, 2.6vw, 1.35rem); }
+body[data-theme="cabanes"] .fo-rep:hover { background: #fff3c4; }
+body[data-theme="cabanes"] .fo-mauvais { background: #ffc4c0; border-color: #c22f2f; }
+.cb-ordre { max-width: 100%; padding: 8px 20px; text-align: center; background: #3b2a1a; color: #fff6df; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.4rem); line-height: 1.3; }
+.cb-ordre strong { color: #ffd84a; }
+.cb-ordre small { font-size: .82em; color: #d9f0df; }
+.cb-ordre small strong { color: #ffd84a; }
+.cb-ligne { display: flex; align-items: center; justify-content: center; gap: 10px 26px; flex-wrap: wrap; width: 100%; }
+.cb-perso { height: clamp(70px, 14vw, 150px); width: auto; }
+.cb-dessin { flex: 0 1 430px; min-width: 0; background: #fffdf5; border: 3px solid #3b2a1a; border-radius: 16px; padding: 4px 8px; }
+.cb-saisie { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 20px; background: #fffdf5; border: 3px solid #3b2a1a; border-radius: 16px; padding: 8px 18px; max-width: 100%; }
+.cb-corps { font-weight: 800; font-size: clamp(1.1rem, 2.7vw, 1.35rem); line-height: 2; text-align: center; }
+.cb-corps .q-trou { width: 5em; min-width: 0; }
+.cb-bas { width: 100%; display: grid; justify-items: center; }
+
+/* La guirlande */
+.cb-ampoule { fill: #cfc8b8; stroke: #3b2a1a; stroke-width: 2; transition: fill .2s; }
+.cb-allume .cb-ampoule { fill: #ffd21f; }
+.cb-allume-pale .cb-ampoule { fill: #ffe9a0; }
+.cb-allume { background: #fff8d8; box-shadow: 0 0 34px 8px #ffd84a99; transition: box-shadow 1s .6s; }
+
+/* Le rondin */
+.cb-piste { width: 100%; max-width: 860px; border: 3px solid #3b2a1a; border-radius: 16px; overflow: hidden; background: #e4f6ee; cursor: pointer; touch-action: pan-y; }
+.cb-piste svg { display: block; width: 100%; height: auto; }
+.cb-anime.cb-roule, .cb-anime.cb-tourne { transition: transform 1.7s linear; }
+.cb-anime.cb-trace { transition: stroke-dashoffset 1.7s linear; }
+.cb-reglage { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.cb-pas { width: 52px; height: 52px; border: 3px solid #3b2a1a; border-radius: 50%; background: #ffd84a; color: #3b2a1a; font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.cb-lu { min-width: 5.6em; text-align: center; background: #fff; border: 3px solid #3b2a1a; border-radius: 12px; padding: 4px 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; }
+
+/* La scie */
+.cb-trait { cursor: pointer; }
+.cb-trait:hover .cb-trait-l { stroke-width: 7; }
+.cb-piece { animation: cb-piece .4s backwards; }
+@keyframes cb-piece { from { fill-opacity: 0; } }
+
+/* Le monte-charge */
+.cb-deux { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 420px); gap: 14px 26px; align-items: center; justify-content: center; width: 100%; }
+.cb-arbre svg { display: block; width: 100%; height: auto; }
+.cb-cabine { transition: transform 1.2s ease-in-out; }
+.cb-panneau { display: grid; gap: 12px; justify-items: center; grid-template-columns: minmax(0, 1fr); }
+.cb-ops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 340px; }
+body[data-theme="cabanes"] .cb-op { min-width: 0; min-height: 52px; }
+body[data-theme="cabanes"] .cb-op[aria-pressed="true"] { background: #ffe27a; border-color: #a4501f; }
+
+/* La terrasse */
+.cb-chantier { grid-template-columns: minmax(0, 460px) minmax(0, 260px); }
+.cb-plan { width: 100%; cursor: pointer; touch-action: none; border-radius: 12px; }
+.cb-plan svg { display: block; width: 100%; height: auto; }
+.cb-dims { background: #fff; border: 3px solid #3b2a1a; border-radius: 12px; padding: 4px 16px; font-size: 1.25rem; text-align: center; }
+.cb-outil { height: 74px; width: auto; }
+.cb-verdict { font-weight: 700; text-align: center; }
+
+/* Le duel */
+.cb-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 14px; justify-content: center; width: 100%; }
+.cb-carte { min-width: 0; padding: 6px 10px; border: 4px solid #3b2a1a; border-radius: 16px; background: #fffdf5; color: #3b2a1a; font: inherit; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; cursor: pointer; touch-action: manipulation; }
+.cb-carte:hover:not(:disabled) { background: #fff3c4; }
+.cb-carte svg { display: block; width: 100%; height: auto; }
+.cb-carte.fo-mauvais { background: #ffc4c0; border-color: #c22f2f; }
+.cb-o-per { background: #8f1f1f; } .cb-o-aire { background: #1f4a3d; }
+
+@media (max-width: 700px) {
+  .cb-deux, .cb-chantier { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .cb-arbre { max-width: 230px; }
+  .cb-ligne .cb-perso, .cb-outil { display: none; }
+  .cb-dessin { flex-basis: 100%; }
+  .cb-saisie { padding: 6px 10px; }
+  .cb-corps .q-trou { width: 4.2em; }
+  .cb-carte { padding: 4px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-respire, .cb-saute, .cb-balance, .cb-nuage, .cb-lampe, .cb-piece { animation: none; }
+  .cb-ampoule, .cb-allume, .cb-anime.cb-roule, .cb-anime.cb-tourne, .cb-anime.cb-trace, .cb-cabine { transition: none; }
+}

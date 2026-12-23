@@ -1,0 +1,133 @@
+/* Univers « Le Carnaval des miroirs » (6e · chapitre 14 Symétrie axiale). Classes ca-*.
+   Les figures (jk-fig, jk-forme, jk-mot…) viennent de theme-jardin.css, les noms de points (cf-nom, cf-mes) de theme-chateau.css. */
+body[data-theme="carnaval"] {
+  --t-bg: #ffeaf1;
+  --t-bg2: #f3e8fb;
+  --t-accent: #b0185a;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc933;
+  --t-card: #fffdf8;
+  --t-title: #3b1d4f;
+}
+body[data-theme="carnaval"] .game-card,
+body[data-theme="carnaval"] .stage { border: 3px solid #3b1d4f; }
+body[data-theme="carnaval"] .btn { background: #b0185a; }
+body[data-theme="carnaval"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="carnaval"] .btn.ghost { background: #fffdf8; color: #3b1d4f; box-shadow: 0 5px 0 #3b1d4f33; }
+body[data-theme="carnaval"] .chap-hero { background: #5b2a80; }
+body[data-theme="carnaval"] .chap-hero .overlay h1, body[data-theme="carnaval"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #3b1d4f, 0 0 10px #3b1d4f; }
+body[data-theme="carnaval"] .carnet-livre { background: #fffdf8; border-color: #3b1d4f; }
+body[data-theme="carnaval"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="carnaval"] .carnet-tabs button:nth-child(1) { --tab: #b0185a; }
+body[data-theme="carnaval"] .carnet-tabs button:nth-child(2) { --tab: #6741d9; }
+body[data-theme="carnaval"] .carnet-tabs button:nth-child(3) { --tab: #0b7a70; }
+body[data-theme="carnaval"] .carnet-tabs button:nth-child(4) { --tab: #b5540a; }
+body[data-theme="carnaval"] .etiquette { background: #ffe08a; }
+body[data-theme="carnaval"] .exo-board { background: linear-gradient(#ffe3ef, #ede2f7); }
+
+/* Animations */
+.ca-flotte { animation: ca-flotte 4s ease-in-out infinite; }
+@keyframes ca-flotte { 50% { transform: translateY(-12px); } }
+.ca-danse { animation: ca-danse 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes ca-danse { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .ca-flotte, .ca-danse { animation: none; } }
+
+/* Carnet */
+.ca-cote { display: flex; align-items: center; gap: 18px; }
+.ca-c-fig { flex: 0 1 300px; min-width: 0; }
+.ca-cote > div:last-child { flex: 1 1 220px; }
+.ca-c-fig .jk-fig { margin: 0; }
+.ca-lac { display: block; width: 100%; height: auto; border: 2px solid var(--line); border-radius: 12px; }
+.ca-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ca-formes { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.ca-formes .ca-cas { flex: 0 1 170px; }
+.ca-cas { margin: 0; text-align: center; font-weight: 700; font-size: .95rem; }
+
+/* Exercices */
+.q-corps .ca-forme-q { max-width: 170px; }
+
+/* Mini-jeux : commun */
+.stage.ca-stage { background: linear-gradient(#4a2370, #b0408a); justify-items: center; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="carnaval"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="carnaval"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.ca-stage .fo-rep { border-color: #3b1d4f; color: #3b1d4f; box-shadow: 0 5px 0 #3b1d4f88; }
+.ca-stage .fo-rep:hover { background: #fff3cf; }
+body[data-theme="carnaval"] .ca-stage .btn { justify-self: center; background: #ffc933; color: #3b1d4f; }
+.ca-question { max-width: 760px; padding: 8px 20px; background: #fffdf8; border: 3px solid #3b1d4f; border-radius: 14px; color: #3b1d4f; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.35; text-align: center; }
+.ca-zone { width: 100%; max-width: 640px; background: #fffdf8; border: 3px solid #3b1d4f; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.ca-zone svg { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.ca-moyen { max-width: 560px; }
+.ca-moyen svg { max-height: 300px; }
+.ca-zone [data-p] { cursor: pointer; }
+.ca-zone [data-p]:focus { outline: none; }
+.ca-vrai { animation: ca-vrai .5s ease-in-out 3 alternate; }
+@keyframes ca-vrai { from { opacity: .3; } to { opacity: 1; } }
+.ca-duo .fo-rep { min-width: 190px; font-size: 1.2rem; }
+
+/* Les masques à compléter */
+.ca-masque { max-width: 520px; }
+.ca-haute { max-width: 330px; }
+.ca-carreau { stroke: #3b1d4f; stroke-width: 1.6; }
+.ca-libre { stroke: #cbb6d8; }
+.ca-libre:hover, .ca-libre:focus-visible { stroke: #3b1d4f; stroke-width: 4; }
+.ca-faute { stroke: #c92a2a; stroke-width: 5; stroke-dasharray: 6 4; }
+.ca-corrige { stroke: #2b8a3e; stroke-width: 5; stroke-dasharray: none; }
+.ca-outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.ca-pot { width: 50px; height: 50px; border: 4px solid #3b1d4f; border-radius: 50%; background: var(--pot, #fffdf8); font-size: 1.35rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.ca-pot[aria-pressed="true"] { outline: 4px solid #fff; transform: scale(1.12); }
+.ca-compte { min-width: 4.6em; padding: 4px 12px; background: #fffdf8; border-radius: 12px; color: #3b1d4f; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; text-align: center; }
+
+/* La danse en miroir, l'axe à retrouver */
+.ca-noeud circle:first-child { fill: #b0185a; fill-opacity: .18; }
+.ca-noeud:hover circle:first-child, .ca-noeud:focus-visible circle:first-child { fill-opacity: 1; }
+.ca-corde:hover line, .ca-corde:focus-visible line { stroke: #ffc93388; }
+.ca-num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--pot); color: #fff; }
+
+/* Les papiers découpés */
+.ca-feuille { max-width: 230px; background: #ede2f7; }
+.ca-papier { display: block; width: 100%; height: auto; }
+.ca-stage .ca-papiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 860px; }
+.ca-stage .ca-papiers .fo-rep { min-width: 0; padding: 8px; background: #ede2f7; }
+.ca-stage .ca-papiers .fo-bon { background: #b2f2bb; }
+.ca-stage .ca-papiers .fo-mauvais { background: #ffc9c9; }
+
+/* Tri : les dessins vont dans les loges */
+body[data-theme="carnaval"] .tri-board { background: linear-gradient(#ffd9e8 0 60%, #8a64a6 60%); }
+body[data-theme="carnaval"] .tri-coin { width: 118px; height: 96px; border-radius: 16px; background: #fffdf8; border: 3px solid #3b1d4f; box-shadow: 0 5px 0 #3b1d4f55; padding: 4px; display: grid; place-items: center; }
+body[data-theme="carnaval"] .tri-coin:hover { transform: rotate(-2deg) scale(1.05); }
+body[data-theme="carnaval"] .tri-coin svg { margin: 0; pointer-events: none; }
+body[data-theme="carnaval"] .tri-coin .jk-forme { width: 80px; }
+body[data-theme="carnaval"] .tri-coin .jk-mot { width: 100%; height: 66px; }
+.ca-loge { position: relative; width: 100%; max-width: 210px; margin: 0 auto; }
+.ca-loge svg { display: block; width: 100%; height: auto; }
+.ca-loge-nom { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); padding: 1px 10px; background: #fffdf8; border: 3px solid #3b1d4f; border-radius: 10px; color: #3b1d4f; font-family: var(--font-title); font-weight: 800; font-size: clamp(.78rem, 2.2vw, 1.12rem); white-space: nowrap; }
+body[data-theme="carnaval"] .tri-chest.over { background: #ffffff55; }
+body[data-theme="carnaval"] .tri-chest .count, body[data-theme="carnaval"] .tri-chest .hint { color: #fff; text-shadow: 0 1px 3px #3b1d4f; }
+
+/* Bulles : des ballons */
+body[data-theme="carnaval"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="carnaval"] .bul-question { background: #fffdf8; border-color: #3b1d4f; color: #3b1d4f; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.2; max-width: calc(100% - 16px); white-space: normal; }
+body[data-theme="carnaval"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #ffe3ef 10%, #ffc2d9 60%, #f783ac); border: 3px solid #3b1d4f; color: #3b1d4f; }
+body[data-theme="carnaval"] .bul-ball { width: 16px; height: 16px; background: #ffc933; border: 3px solid #3b1d4f; }
+.ca-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.ca-bul.ca-petit { font-size: .92rem; }
+.ca-bul-q { display: grid; justify-items: center; gap: 2px; }
+.bul-question .ca-fig-bul { width: auto; height: 138px; max-width: 74vw; margin: 0; }
+
+@media (max-width: 620px) {
+  .ca-cote { flex-direction: column; gap: 6px; }
+  .ca-c-fig { flex: none; width: min(300px, 100%); }
+  .ca-cote > div:last-child { flex: none; width: 100%; }
+  .ca-deux { grid-template-columns: minmax(0, 1fr); }
+  .ca-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 10px; }
+  .ca-duo .fo-rep { min-width: 0; font-size: 1.05rem; padding: 6px; }
+  .ca-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 10px; }
+  .ca-pot { width: 44px; height: 44px; }
+  .ca-outils { gap: 8px; }
+  .ca-feuille { max-width: 170px; }
+  .ca-loge-nom { padding: 1px 6px; font-size: .7rem; border-width: 2px; }
+  .ca-stage .ca-papiers { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 330px; }
+  body[data-theme="carnaval"] .tri-coin { width: 78px; height: 72px; }
+  body[data-theme="carnaval"] .tri-coin .jk-forme { width: 58px; }
+  body[data-theme="carnaval"] .tri-coin .jk-mot { height: 50px; }
+}

@@ -46,6 +46,7 @@
         function speed() { return 24 + Math.min(answered, 15) * 1.6; }
 
         function newQuestion() {
+          if (over) return;   // bonne bulle touchée juste avant la fin : pas de nouvelle question
           bubbles.forEach(b => b.el.remove()); bubbles = [];
           const Q = content.bubbleQuestion();
           question.innerHTML = Q.q;

@@ -292,11 +292,129 @@
               { id: 'gouter', type: 'rn-gouter', groupe: 'B', nom: 'Le partage du ravitaillement', genre: 'Partie III', resume: '10 kg de fromage pour 3 marmottes : déroule la division. S’arrête-t-elle ? Sinon, arrondis !' }
             ]
           }),
-          ch(13, 'Unités de longueur, de masse et de contenance'),
-          ch(14, 'Symétrie axiale'),
-          ch(15, 'Nombres en écriture fractionnaire'),
-          ch(16, 'Aires et périmètres'),
-          ch(17, 'Repérage sur une demi-droite graduée'),
+          ch(13, 'Unités de longueur, de masse et de contenance', {
+            theme: 'zoo',
+            univers: 'Le Zoo des mesures',
+            accroche: 'Grande visite médicale au zoo ! Aide Filou le panda roux à mesurer la girafe, peser le bébé panda et remplir le bain du petit hippo.',
+            cours: {
+              titre: 'Chapitre 13 · Unités de longueur, de masse et de contenance',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1dfLVJ5yvhjyM68wQ1WIPKPb3a6f1HmqC/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les longueurs', genre: 'Partie I', resume: 'Convertis, compare et ajoute des longueurs, du kilomètre au millimètre.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les masses', genre: 'Partie II', resume: 'Du milligramme à la tonne : convertis et résous les problèmes des soigneurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les contenances', genre: 'Partie III', resume: 'Litres, centilitres, millilitres : la carafe va-t-elle déborder ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Choisir une unité', genre: 'Partie IV', resume: 'Possible ou absurde ? Utilise tes repères pour estimer une mesure.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les brouettes du soigneur', genre: 'Glisser-déposer', resume: '950 g, 12 hg, 0,002 t : moins ou plus que 1 kg ? Range les sacs de nourriture.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du phoque', genre: 'Jeu de tir', resume: 'Une conversion s’affiche : vise la bonne bulle avec le jet d’eau.' },
+              { id: 'unite', type: 'zo-unite', groupe: 'B', nom: 'Quelle unité ?', genre: 'Jeu de rapidité', resume: 'Un éléphant de 5 kg ? Absurde ! Rends vite la bonne unité à chaque pancarte.' },
+              { id: 'python', type: 'zo-python', groupe: 'B', nom: 'Le python à conversions', genre: 'Parties I à III', resume: 'Pose les chiffres sur le dos du python, place la virgule et lis la conversion.' },
+              { id: 'toise', type: 'zo-toise', groupe: 'B', nom: 'La grande toise', genre: 'Partie I', resume: 'La girafe mesure 460 cm : règle la barre de la toise, graduée en mètres.' },
+              { id: 'balance', type: 'zo-balance', groupe: 'B', nom: 'La balance du zoo', genre: 'Partie II', resume: 'Le bébé panda pèse 1,35 kg : pose les bons poids pour équilibrer la balance.' },
+              { id: 'bain', type: 'zo-bain', groupe: 'B', nom: 'Le bain du petit hippo', genre: 'Partie III', resume: '30 cL, 0,7 L, 250 mL… Choisis les récipients qui remplissent pile la bassine.' },
+              { id: 'photo', type: 'zo-photo', groupe: 'B', nom: 'La photo de groupe', genre: 'Ranger', resume: '1,9 m, 185 cm, 18 dm : place les animaux dans l’ordre croissant.' }
+            ]
+          }),
+          ch(14, 'Symétrie axiale', {
+            theme: 'carnaval',
+            univers: 'Le Carnaval des miroirs',
+            accroche: 'Ce soir, toute la rue défile en double ! Enfile ton masque et suis Plumette le paon : de l’autre côté de l’axe, chaque costume a son reflet.',
+            cours: {
+              titre: 'Chapitre 14 · Symétrie axiale',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1H-W_UdKE7rYDnR3q9CpDGle85NrIhdBM/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Figures symétriques', genre: 'Partie I', resume: 'Vrai reflet ou simple glissement ? Reconnais deux figures symétriques et l’axe d’une figure.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Symétrique d’un point', genre: 'Partie II', resume: 'Médiatrice, même distance, de l’autre côté : trouve et construis le point A′.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Propriétés', genre: 'Partie III', resume: 'Longueurs, angles, périmètres et aires : ce que la symétrie conserve.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Figures usuelles', genre: 'Partie IV', resume: 'Carré, rectangle, losange, triangles, cercle : compte leurs axes de symétrie.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois loges', genre: 'Glisser-déposer', resume: 'Aucun axe, un seul ou plusieurs ? Glisse chaque dessin dans la bonne loge.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons de la parade', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise le ballon qui porte la bonne réponse avec ton canon à confettis.' },
+              { id: 'reflet', type: 'ca-reflet', groupe: 'B', nom: 'Vrai reflet ou imposteur ?', genre: 'Partie I', resume: 'Image retournée, glissée ou décalée ? Démasque les imposteurs en 60 secondes.' },
+              { id: 'masque', type: 'ca-masque', groupe: 'B', nom: 'Les masques à compléter', genre: 'Parties I et II', resume: 'Peins les carreaux qui manquent pour que le masque soit symétrique.' },
+              { id: 'pas', type: 'ca-pas', groupe: 'B', nom: 'La danse en miroir', genre: 'Partie II', resume: 'Touche le croisement où danse le partenaire masqué, symétrique de A.' },
+              { id: 'corde', type: 'ca-corde', groupe: 'B', nom: 'Où est l’axe ?', genre: 'Parties I et II', resume: 'Quatre cordes, un seul axe : retrouve celui qui échange les deux bannières.' },
+              { id: 'costumes', type: 'ca-costumes', groupe: 'B', nom: 'Les costumes jumeaux', genre: 'Partie III', resume: 'Donne les mesures du costume symétrique sans rien mesurer.' },
+              { id: 'papier', type: 'ca-papier', groupe: 'B', nom: 'Les papiers découpés', genre: 'Partie I', resume: 'La feuille est pliée puis découpée : devine ce qu’on voit en la dépliant.' }
+            ]
+          }),
+          ch(15, 'Nombres en écriture fractionnaire', {
+            theme: 'potager',
+            univers: 'Le Potager des parts égales',
+            accroche: 'Trois quarts en tomates, un quart en choux : avec Paillou l’épouvantail, partage, plante, arrose et récolte des fractions !',
+            cours: {
+              titre: 'Chapitre 15 · Nombres en écriture fractionnaire',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1W2iVfIu1Amt1NwZc6WRL8B-dagoTTM6N/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Fractions et partage', genre: 'Partie I', resume: 'Lis une fraction sur un dessin, écris 7/4 = 1 + 3/4 et encadre-la entre deux entiers.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La fraction, un quotient', genre: 'Partie II', resume: '4 × … = 3 : trouve le nombre manquant, puis passe de la fraction au nombre à virgule.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'La demi-droite graduée', genre: 'Partie III', resume: 'Que vaut une petite graduation ? Lis l’abscisse des points et retrouve la bonne lettre.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Les fractions égales', genre: 'Partie IV', resume: 'Multiplie ou divise en haut et en bas par le même nombre : complète et simplifie.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Comparer des fractions', genre: 'Partie V', resume: '<, > ou = ? Même dénominateur, comparaison à 1, puis range trois fractions.' },
+              { id: 'partie6', type: 'exo', partie: 'p6', groupe: 'A', nom: 'Calculer avec des fractions', genre: 'Partie VI', resume: 'Additionne, soustrais, multiplie par un entier : des calculs rapides, à faire de tête.' },
+              { id: 'partie7', type: 'exo', partie: 'p7', groupe: 'A', nom: 'Fraction d’une quantité', genre: 'Partie VII', resume: 'Les deux tiers de 12 œufs, trois quarts d’heure, le réservoir d’eau de pluie…' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du jardinier', genre: 'Glisser-associer', resume: '1/2 ; 2/4 ; 0,5 ou un dessin : accroche les dominos qui montrent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois cagettes', genre: 'Glisser-déposer', resume: 'Range chaque tomate dans sa cagette : entre 0 et 1, entre 1 et 2 ou entre 2 et 3.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’arrosoir', genre: 'Jeu de tir', resume: 'Une question s’affiche : arrose la bulle qui porte la bonne réponse avant qu’elle s’envole !' },
+              { id: 'lapins', type: 'pg-lapins', groupe: 'B', nom: 'Les lapins gourmands', genre: 'Partie II', resume: '3 carottes pour 4 lapins : coupe-les en morceaux égaux et donne la même part à chacun.' },
+              { id: 'escargot', type: 'pg-escargot', groupe: 'B', nom: 'L’escargot sur le cordeau', genre: 'Partie III', resume: 'Place l’escargot sur la bonne graduation : 7/4, 1 + 3/4, 1,5… ou lis où il s’est arrêté.' },
+              { id: 'parcelles', type: 'pg-parcelles', groupe: 'B', nom: 'Les parcelles à planter', genre: 'Parties IV et VII', resume: 'Plante les 2/3 d’une parcelle de 12 cases en tomates. Combien de cases ? À toi de jouer !' },
+              { id: 'course', type: 'pg-course', groupe: 'B', nom: 'La course des escargots', genre: 'Jeu de rapidité', resume: 'Turbo a fait 3/4 du tour, Lola 5/8 : lequel est devant ? Compare vite les fractions.' },
+              { id: 'arrosoir', type: 'pg-arrosoir', groupe: 'B', nom: 'Le tonneau d’eau de pluie', genre: 'Partie VI', resume: '1/2 + 1/4… Choisis les arrosoirs pour amener l’eau exactement au repère rouge.' }
+            ]
+          }),
+          ch(16, 'Aires et périmètres', {
+            theme: 'cabanes',
+            univers: 'Le Village des cabanes perchées',
+            accroche: 'Un plancher à poser, une barrière à installer : avec Noisette l’écureuil, aide à construire le village dans les arbres !',
+            cours: {
+              titre: 'Chapitre 16 · Aires et périmètres',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/11YO2gZ8KOjLmBtRQ9ThAar_KeOxjUbO2/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Périmètres', genre: 'Partie I', resume: 'Polygones, carrés, rectangles, cercles : fais le tour de chaque figure sans oublier un côté.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Aires', genre: 'Partie II', resume: 'Compte les carreaux, utilise les formules, convertis les unités et découpe les figures.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Aire ou périmètre ?', genre: 'Partie III', resume: 'Clôturer ou carreler ? m ou m² ? Choisis la bonne grandeur, puis calcule-la.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Plancher ou barrière ?', genre: 'Glisser-déposer', resume: 'Semer du gazon, clôturer un champ, 24 m²… Range chaque pancarte : aire ou périmètre ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la canopée', genre: 'Jeu de tir', resume: 'Lance un gland sur la bulle qui porte la bonne réponse, avant qu’elle s’envole au-dessus des arbres.' },
+              { id: 'guirlande', type: 'cb-guirlande', groupe: 'B', nom: 'La guirlande de lumières', genre: 'Partie I', resume: 'Quelle longueur de guirlande pour faire le tour de la terrasse ? Trouve-la, et tout s’allume !' },
+              { id: 'rondin', type: 'cb-rondin', groupe: 'B', nom: 'Le rondin qui roule', genre: 'Partie I', resume: 'Le rondin fait un tour complet : plante le drapeau là où il s’arrêtera. Pense au nombre π !' },
+              { id: 'scie', type: 'cb-scie', groupe: 'B', nom: 'La scie du charpentier', genre: 'Partie II', resume: 'Scie le plancher en deux rectangles, là où tu veux, puis calcule son aire. Attention à la trappe !' },
+              { id: 'lift', type: 'cb-lift', groupe: 'B', nom: 'Le monte-charge des unités', genre: 'Partie II', resume: 'De m² à dm², de cm² à mm² : multiplie ou divise par 100 à chaque branche.' },
+              { id: 'terrasse', type: 'cb-terrasse', groupe: 'B', nom: 'La terrasse sur commande', genre: 'Partie III', resume: 'Aire 12 m² et périmètre 14 m ? Tire le coin de la terrasse pour lui donner la bonne taille.' },
+              { id: 'duel', type: 'cb-duel', groupe: 'B', nom: 'Plancher contre barrière', genre: 'Jeu de rapidité', resume: 'Quelle cabane a le plus grand plancher ? Et la plus longue barrière ? Pas toujours la même !' }
+            ]
+          }),
+          ch(17, 'Repérage sur une demi-droite graduée', {
+            theme: 'etang',
+            univers: 'L’Étang des grands bonds',
+            accroche: 'Un nénuphar pour chaque nombre, un nombre pour chaque nénuphar ! Aide Rainette la grenouille à lire les graduations, à sauter au bon endroit et à mesurer ses bonds.',
+            cours: {
+              titre: 'Chapitre 17 · Repérage sur une demi-droite graduée',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1LdYDmasdPcM0TTFATfQ2TaMUTMf6rnyI/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire', genre: 'Partie I', resume: 'Origine, unité, abscisse : complète les phrases et repère les points.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Lire une abscisse', genre: 'Partie II', resume: 'Trouve la valeur d’un intervalle, puis lis l’abscisse des points.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Placer un point', genre: 'Partie III', resume: 'Entiers, décimaux, fractions : en combien partager l’unité, combien d’intervalles compter ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Zoomer pour intercaler', genre: 'Partie IV', resume: 'Entre deux nombres, il y en a toujours d’autres : sors la loupe !' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Distance entre deux points', genre: 'Partie V', resume: 'La plus grande abscisse moins la plus petite : calcule des distances et des milieux.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois mares', genre: 'Glisser-déposer', resume: 'Combien vaut un intervalle ? Glisse chaque graduation dans la mare 0,1, la mare 0,5 ou la mare 2.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’étang', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ta sarbacane la bulle qui porte la bonne réponse.' },
+              { id: 'mouches', type: 'et-mouches', groupe: 'B', nom: 'Gobe-mouches', genre: 'Partie II', resume: 'Lis vite l’abscisse de la mouche pour que Rainette la gobe. Tu as 60 secondes.' },
+              { id: 'drapeaux', type: 'et-noms', groupe: 'B', nom: 'Les drapeaux de l’étang', genre: 'Glisser-associer', resume: 'Le vent a emporté les nombres : glisse chacun sur son drapeau. Attention, il y en a un en trop.' },
+              { id: 'sauts', type: 'et-sauts', groupe: 'B', nom: 'De nénuphar en nénuphar', genre: 'Partie III', resume: 'Fais sauter Rainette sur le nénuphar qui a la bonne abscisse : entier, décimal ou fraction.' },
+              { id: 'partage', type: 'et-partage', groupe: 'B', nom: 'Le partage de l’étang', genre: 'Partie III', resume: 'En combien de parts partager l’unité pour que chaque animal tombe sur un nénuphar ?' },
+              { id: 'loupe', type: 'et-loupe', groupe: 'B', nom: 'La loupe de la libellule', genre: 'Partie IV', resume: 'Choisis l’intervalle à agrandir, puis place le nombre dans la loupe.' },
+              { id: 'bonds', type: 'et-bonds', groupe: 'B', nom: 'Les grands bonds', genre: 'Partie V', resume: 'Calcule la longueur d’un bond, son départ, son arrivée ou son milieu.' }
+            ]
+          }),
           ch(18, 'Proportionnalité et pourcentages'),
           ch(19, 'Quadrilatères'),
           ch(20, 'Pavé droit et volume')

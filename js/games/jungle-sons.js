@@ -3,14 +3,14 @@
      MJ.Sons.taire()         arrête la voix
      MJ.Sons.parle()         vrai pendant que la voix parle ou se charge
    Les sons des jeux (bien, raté, clic…) remplacent ceux du site quand la page est dans un univers du primaire.
-   L'ambiance de l'univers (oiseaux et ruisseau, feu de bois et boîte à musique, ou vent et flûte) démarre au premier toucher et baisse pendant que la voix parle.
+   L'ambiance de l'univers (oiseaux et ruisseau, feu de bois et boîte à musique, vent et flûte, ou oiseaux et guitare) démarre au premier toucher et baisse pendant que la voix parle.
    Les sons des jeux et l'ambiance sont rangés dans des fichiers .js pour marcher aussi quand on ouvre index.html
    sans serveur. La voix, trop lourde pour cela, est alors remplacée par celle de l'appareil. */
 (function (MJ) {
   const { h } = MJ.U, CLE = 'mj.ambiance', FORT = .34, BAS = .09;
   const Contexte = window.AudioContext || window.webkitAudioContext;
   const S = { index: {}, effets: {}, boucles: {} };
-  const UNIVERS = { jungle: 'les bruits de la jungle', noel: 'l’ambiance de Noël', chevaliers: 'l’ambiance du château' }; // sons/ambiance-<univers>.js
+  const UNIVERS = { jungle: 'les bruits de la jungle', noel: 'l’ambiance de Noël', chevaliers: 'l’ambiance du château', abeilles: 'l’ambiance de la ruche' }; // sons/ambiance-<univers>.js
   MJ.Sons = S;
   S.peutParler = !!Contexte;
   let ctx = null, sortie = null;
@@ -52,13 +52,15 @@
   /* ---------- Voix ---------- */
   /* Découpe un texte en phrases ; chaque phrase a son enregistrement. outils/voix.py utilise les mêmes phrases. */
   S.phrases = texte => texte.replace(/’/g, "'").replace(/\s+/g, ' ').split(/(?<=[.?!])\s+/).map(p => p.trim()).filter(p => /[\p{L}\d]/u.test(p));
+  /* La même phrase, avec ou sans point final : une consigne lue sur la page se termine toujours par un point. */
+  const connue = p => [p, p.replace(/\.$/, ''), `${p}.`].find(x => S.index[x]) || p;
   let parole = 0, enCours = [], occupe = false;
   S.parle = () => occupe || !!(window.speechSynthesis && speechSynthesis.speaking);
   S.taire = () => { parole++; occupe = false; enCours.forEach(s => { try { s.stop(); } catch { /* déjà fini */ } }); enCours = []; if (window.speechSynthesis) speechSynthesis.cancel(); volume(FORT); };
   S.parler = async texte => {
     S.taire();
     if (!S.peutParler) return;
-    const moi = parole, c = audio(), l = S.phrases(texte), manque = l.filter(p => !S.index[p]);
+    const moi = parole, c = audio(), l = S.phrases(texte).map(connue), manque = l.filter(p => !S.index[p]);
     if (manque.length) { console.warn('Phrase non enregistrée :', manque); return secours(texte); }
     occupe = true;
     try {

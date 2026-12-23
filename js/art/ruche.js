@@ -41,6 +41,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'ru-carte': () => `<svg viewBox="0 0 100 100">${fond('#fff3c4')}<rect x="12" y="20" width="76" height="60" rx="8" fill="#fff" stroke="${O}" stroke-width="4"/><image href="${ART.img.abeille}" x="14" y="30" width="34" height="38"/><path d="M52 70 H82 L67 32 Z" fill="#ffc93c" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M55 49 l8 4 M79 49 l-8 4" stroke="#c92a2a" stroke-width="3"/></svg>`,
     exo: num => `<svg viewBox="0 0 100 100">${hexa(50, 50, 44, '#ffc93c')}${hexa(50, 50, 31, '#fff3c4', 3)}${txt(50, 62, num, 34, '#a1470b')}</svg>`,
     dominos: () => `<svg viewBox="0 0 100 100">
       <g transform="rotate(-10 34 40)"><rect x="6" y="22" width="62" height="32" rx="6" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M37 24 v28" stroke="${O}" stroke-width="3"/>${txt(22, 43, '70°', 14, '#a1470b')}<path d="M42 48 H64 L52 28 Z" fill="#ffc93c" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/></g>

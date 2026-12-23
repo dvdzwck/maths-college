@@ -73,6 +73,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'th-poutre': () => `<svg viewBox="0 0 100 100">${fond('#cfeaf5')}<path d="M50 14 L92 84 H8 Z" fill="#f4c96b" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M29 50 H71" stroke="#8a4b0f" stroke-width="8" stroke-linecap="round"/><path d="M50 58 v14 m-6 -6 l6 7 l6 -7" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
     /* Exercice de cours : une tablette de pierre avec le numéro de la partie */
     exo: num => `<svg viewBox="0 0 100 100">
       <path d="M18 12 h64 q8 0 8 8 v66 h-80 v-66 q0 -8 8 -8 z" fill="#e8d5a8" stroke="${O}" stroke-width="4"/>

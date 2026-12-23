@@ -78,6 +78,7 @@
 
   /* Icônes des jeux */
   ART.icon = {
+    'tr-remonte': () => `<svg viewBox="0 0 100 100">${fond('#d9f0ff')}<path d="M12 84 H88 V28 Z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M88 84 h-10 v-10 h10" fill="none" stroke="${O}" stroke-width="2.5"/><path d="M12 84 L88 28" stroke="#d6336c" stroke-width="6" stroke-linecap="round"/><image href="${ART.img.skieur}" x="26" y="22" width="34" height="38"/></svg>`,
     /* Exercice de cours : un panneau de piste avec le numéro de la partie */
     exo: num => `<svg viewBox="0 0 100 100">
       <path d="M50 56 v38" stroke="${O}" stroke-width="5"/>

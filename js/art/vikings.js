@@ -51,6 +51,7 @@
   const triIco = (x, y, b, h, c = '#fff') => `<path d="M${x} ${y} v${-h} L${x + b} ${y} Z" fill="${c}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M${x} ${y - 9} h9 v9" fill="none" stroke="${O}" stroke-width="2.4"/>`;
   /* Icônes des jeux */
   ART.icon = {
+    'vk-croquis': () => `<svg viewBox="0 0 100 100">${fond('#f7ecd4')}<rect x="14" y="14" width="72" height="72" rx="4" fill="#fffdf4" stroke="${O}" stroke-width="3.5"/><path d="M28 72 V28 L74 72 Z" fill="#fbe3b0" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M28 62 h10 v10" fill="none" stroke="${O}" stroke-width="2.5"/><text x="58" y="46" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="26" fill="#b3202c">?</text></svg>`,
     exo: num => `<svg viewBox="0 0 100 100">${rond(50, 50, 45, '#17587a', '#8fcbe6')}<circle cx="50" cy="50" r="26" fill="#f2b63c" stroke="${O}" stroke-width="3.5"/>${txt(50, 60, num, String(num).length > 2 ? 24 : 29)}</svg>`,
     dominos: () => `<svg viewBox="0 0 100 100"><g transform="rotate(-9 50 32)"><rect x="6" y="12" width="88" height="37" rx="6" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M50 14 v33" stroke="${O}" stroke-width="3"/>${triIco(17, 42, 24, 20, '#fbe3b0')}${txt(72, 38, '10', 20, '#b3202c')}</g>
       <g transform="rotate(8 50 72)"><rect x="6" y="54" width="88" height="37" rx="6" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M50 56 v33" stroke="${O}" stroke-width="3"/>${txt(28, 78, '2x = 20', 11.5, '#17587a')}${txt(72, 80, '10', 20, '#b3202c')}</g></svg>`,

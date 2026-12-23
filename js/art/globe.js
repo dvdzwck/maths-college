@@ -74,6 +74,7 @@
   const fond = c => `<rect x="4" y="4" width="92" height="92" rx="16" fill="${c}" stroke="${O}" stroke-width="4"/>`;
   /* Icônes des jeux */
   ART.icon = {
+    'gl-avion': () => `<svg viewBox="0 0 100 100">${fond('#4fa6d6')}<circle cx="50" cy="50" r="37" fill="#1f6f4a" stroke="${O}" stroke-width="4"/><circle cx="50" cy="50" r="22" fill="none" stroke="#8ce99a" stroke-width="2"/><path d="M13 50 H87 M50 13 V87" stroke="#8ce99a" stroke-width="2"/><path d="M50 50 L76 24 A37 37 0 0 1 86 42 Z" fill="#8ce99a" opacity=".6"/><circle cx="34" cy="36" r="5" fill="#ffcf4a"/><circle cx="62" cy="68" r="5" fill="#ffcf4a"/><image href="${ART.img.biplan}" x="42" y="24" width="40" height="30"/></svg>`,
     /* Exercice de cours : une boussole portant le numéro de la partie */
     exo: num => `<svg viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="44" fill="#c98a2b" stroke="${O}" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="#fff4d8" stroke="${O}" stroke-width="3"/>

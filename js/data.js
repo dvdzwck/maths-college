@@ -84,7 +84,30 @@
               { id: 'perche', type: 'perche', groupe: 'B', nom: 'Le saut à la perche', genre: 'Partie IV', resume: 'Tape un nombre entre les deux hauteurs pour franchir la barre, ou trouve l’encadrement demandé.' }
             ]
           }),
-          ch(9, 'Les angles'),
+          ch(9, 'Les angles', {
+            theme: 'skate',
+            univers: 'Le Skatepark des angles',
+            accroche: 'Mesure les rampes, construis des tremplins au degré près et partage le spot avec Ollie, la grenouille en skate !',
+            cours: {
+              titre: 'Chapitre 9 · Les angles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1GpwbDCMwAXUYyRV0KOtcFC-GywY3VlsY/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La notion d’angle', genre: 'Partie I', resume: 'Sommet, côtés, trois lettres et un chapeau : nomme les angles et compare leur ouverture.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Mesurer un angle', genre: 'Partie II', resume: 'Lis le rapporteur sur la bonne échelle, puis dis si l’angle est aigu, droit, obtus ou plat.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire un angle', genre: 'Partie III', resume: 'Les étapes de la construction et le bon repère au bord du rapporteur.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La bissectrice', genre: 'Partie IV', resume: 'Deux angles de même mesure : calcule la moitié ou le double, et lis le codage.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les quatre modules', genre: 'Glisser-déposer', resume: 'Une mesure, une figure ou une horloge : aigu, droit, obtus ou plat ? Colle chaque autocollant sur le bon module.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bombes de peinture', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle de peinture qui porte la bonne réponse.' },
+              { id: 'nom', type: 'sk-nom', groupe: 'B', nom: 'Le tag des angles', genre: 'Partie I', resume: 'Peins vite l’angle demandé sur la figure : la lettre du milieu te donne son sommet.' },
+              { id: 'compare', type: 'sk-compare', groupe: 'B', nom: 'Le duel des rampes', genre: 'Partie I', resume: 'Quel angle est le plus grand ? Ne te laisse pas piéger par les longues planches !' },
+              { id: 'rapporteur', type: 'sk-rapporteur', groupe: 'B', nom: 'Le rapporteur géant', genre: 'Partie II', resume: 'Deux échelles, un seul bon 0 : lis la mesure de chaque angle.' },
+              { id: 'horloge', type: 'sk-horloge', groupe: 'B', nom: 'L’horloge du skatepark', genre: 'Partie II', resume: '30° par heure : trouve l’angle des aiguilles, ou place la petite aiguille toi-même.' },
+              { id: 'rampe', type: 'sk-rampe', groupe: 'B', nom: 'La rampe de Noé', genre: 'Partie III', resume: 'Fais tourner la planche pour construire l’angle demandé. Si la rampe est juste, on la descend !' },
+              { id: 'partage', type: 'sk-partage', groupe: 'B', nom: 'Le partage du spot', genre: 'Partie IV', resume: 'Un plot tous les 10° : touche celui par où passe la bissectrice.' }
+            ]
+          }),
           ch(10, 'Opérations avec les nombres décimaux'),
           ch(11, 'La médiatrice d’un segment'),
           ch(12, 'Arrondi et valeur approchée d’un nombre'),

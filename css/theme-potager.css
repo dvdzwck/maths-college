@@ -1,0 +1,167 @@
+/* Univers « Le Potager des parts égales » (6e · chapitre 15 Nombres en écriture fractionnaire). Classes préfixées « pg- ». */
+body[data-theme="potager"] {
+  --t-bg: #f3fae6;
+  --t-bg2: #d8efc0;
+  --t-accent: #2f7a35;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd84d;
+  --t-card: #fffdf6;
+  --t-title: #33261a;
+}
+body[data-theme="potager"] .game-card,
+body[data-theme="potager"] .stage { border: 3px solid #33261a; }
+body[data-theme="potager"] .btn { background: #2f7a35; }
+body[data-theme="potager"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="potager"] .btn.ghost { background: #fffdf6; color: #33261a; box-shadow: 0 5px 0 #33261a33; }
+body[data-theme="potager"] .chap-hero { background: #7dbb5a; }
+body[data-theme="potager"] .chap-hero .overlay { background: #33261ae0; border-radius: 0 0 24px 0; }
+body[data-theme="potager"] .chap-hero .overlay h1 { color: #ffd84d; text-shadow: 0 3px 0 #1a120b; }
+body[data-theme="potager"] .carnet-livre { background: #fffdf2; border-color: #33261a; }
+body[data-theme="potager"] .carnet-tabs button { padding-left: 11px; padding-right: 11px; }
+body[data-theme="potager"] .carnet-tabs button[aria-selected="true"] { background: #fffdf2; }
+body[data-theme="potager"] .carnet-tabs button:nth-child(1) { --tab: #b8321f; }
+body[data-theme="potager"] .carnet-tabs button:nth-child(2) { --tab: #b04e00; }
+body[data-theme="potager"] .carnet-tabs button:nth-child(3) { --tab: #7d5a00; }
+body[data-theme="potager"] .carnet-tabs button:nth-child(4) { --tab: #2f7a35; }
+body[data-theme="potager"] .carnet-tabs button:nth-child(5) { --tab: #1c6f8c; }
+body[data-theme="potager"] .carnet-tabs button:nth-child(6) { --tab: #6c47a8; }
+body[data-theme="potager"] .carnet-tabs button:nth-child(7) { --tab: #a1306d; }
+body[data-theme="potager"] .course-pirate { width: auto; height: 150px; }
+body[data-theme="potager"] .etiquette { background: #ffd84d; }
+body[data-theme="potager"] .exo-board { background: linear-gradient(#f3fae6, #d8efc0); }
+@media (min-width: 701px) { body[data-theme="potager"] .hero-mascot { width: 15%; max-width: none; right: 1.5%; bottom: 2%; } }
+@media (max-width: 700px) {
+  body[data-theme="potager"] .chap-hero .overlay { max-width: 100%; border-radius: 0; }
+  body[data-theme="potager"] .carnet-tabs { gap: 3px; padding: 0 8px 0 16px; }
+  body[data-theme="potager"] .carnet-tabs button { padding: 8px 10px 6px; }
+}
+
+/* Animations de la scène */
+.pg-nuage { animation: pg-nuage 16s ease-in-out infinite alternate; }
+@keyframes pg-nuage { to { transform: translateX(36px); } }
+.pg-saute { animation: pg-saute 2.6s ease-in-out infinite; }
+@keyframes pg-saute { 0%, 60%, 100% { transform: none; } 80% { transform: translateY(-16px); } }
+.pg-glisse { animation: pg-glisse 14s linear infinite alternate; }
+@keyframes pg-glisse { to { transform: translateX(80px); } }
+@media (prefers-reduced-motion: reduce) { .pg-nuage, .pg-saute, .pg-glisse { animation: none; } }
+
+/* Carnet et exercices */
+.pg-q { color: #23682a; font-weight: 700; }
+.pg-var { font-family: "STIX Two Text", serif; font-style: italic; font-weight: 700; }
+.pg-fig { margin: 8px auto; }
+.pg-svg-txt { font-family: "Baloo 2", sans-serif; font-weight: 800; fill: #33261a; }
+.pg-planche { display: block; width: 100%; max-width: 300px; height: auto; margin: 6px auto; }
+.pg-planche.pg-large, .pg-fig .pg-planche { max-width: 100%; }
+.q-corps .pg-planche.pg-large { max-width: 460px; }
+.pg-cordeau { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.pg-tartes { display: inline-flex; gap: 10px; justify-content: center; vertical-align: middle; }
+.pg-tartes .disque { width: 110px; height: 110px; }
+.pg-trio { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+.pg-pile { display: grid; gap: 2px; max-width: 320px; margin: 0 auto; }
+.pg-coeur { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+.pg-coeur > span { padding: 6px 12px; background: #fff; border: 2px solid #33261a; border-radius: 12px; }
+.pg-aere li { margin: 8px 0; }
+
+/* Dominos */
+body[data-theme="potager"] .dom-board { background: linear-gradient(#f3fae6, #d8efc0); }
+body[data-theme="potager"] .dom-half { color: #33261a; }
+.dom-half .pg-planche { width: 90%; }
+.dom-half .pg-tartes { gap: 2px; width: 94%; flex-wrap: wrap; }
+.dom-half .pg-tartes .disque { width: 46%; height: auto; }
+.pg-dom-nb { white-space: nowrap; }
+
+/* Tri : les tomates vont dans les cagettes */
+body[data-theme="potager"] .tri-board { background: linear-gradient(#d8efc0 0 55%, #a9d683 55%); }
+body[data-theme="potager"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="potager"] .tri-coin { width: 96px; height: 102px; border: 0; border-radius: 50%; background: url(../img/potager/tomate.png) center / contain no-repeat; box-shadow: none; display: grid; place-items: center; }
+body[data-theme="potager"] .tri-coin:hover { transform: rotate(-5deg) scale(1.05); }
+.pg-sac { margin-top: 14px; font-family: var(--font-title); font-weight: 800; font-size: 1.45rem; color: #fff; text-shadow: 0 0 5px #7a0d00, 0 1px 3px #7a0d00; }
+.pg-cagette { position: relative; width: 100%; max-width: 230px; margin: 0 auto; transition: transform .2s; }
+.pg-cagette svg { width: 100%; height: auto; display: block; }
+.pg-cagette-nom { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); width: max-content; max-width: 92%; background: #fffdf6; border: 3px solid #33261a; border-radius: 10px; padding: 2px 10px; line-height: 1.15; font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 2.4vw, 1.2rem); color: #b8321f; }
+body[data-theme="potager"] .tri-chest.over .pg-cagette { transform: translateY(-6px) scale(1.04); }
+body[data-theme="potager"] .tri-chest .count, body[data-theme="potager"] .tri-chest .hint { color: #33261a; }
+@media (max-width: 600px) { body[data-theme="potager"] .tri-chests { gap: 6px; } body[data-theme="potager"] .tri-coin { width: 74px; height: 79px; } .pg-sac { font-size: 1.15rem; margin-top: 10px; } .pg-cagette-nom { position: static; display: block; width: auto; max-width: none; transform: none; margin-top: 4px; padding: 2px 4px; text-align: center; } body[data-theme="potager"] .tri-chest { padding-left: 2px; padding-right: 2px; } }
+
+/* Bulles */
+body[data-theme="potager"] .bul-question { background: #fffdf6; border-color: #33261a; color: #33261a; line-height: 1.2; font-size: clamp(1.1rem, 2.8vw, 1.6rem); max-width: calc(100% - 16px); }
+.bul-question .pg-planche { width: 170px; }
+body[data-theme="potager"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #f2fbff 11%, #d2effb 70%, #9fd6ee); border: 3px solid #33261a; color: #33261a; }
+.pg-bul { font-size: 1.4rem; line-height: 1; font-weight: 800; }
+body[data-theme="potager"] .bul-ball { width: 18px; height: 18px; background: #58b7e6; border: 3px solid #fff; box-shadow: 0 0 0 2px #33261a; }
+
+/* Mini-jeux : commun */
+body[data-theme="potager"] .pg-stage { background: linear-gradient(#f3fae6, #d8efc0); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; }
+body[data-theme="potager"] .hz-info { min-height: 3.6em; line-height: 1.7; }
+.pg-ordre { max-width: 100%; padding: 8px 20px; text-align: center; background: #33261a; color: #f3fae6; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.4rem); line-height: 1.5; }
+.pg-ordre strong { color: #ffd84d; }
+.pg-ordre .frac { font-size: 1.1em; }
+.pg-aide { margin: 0; font-weight: 700; text-align: center; }
+.pg-fige { pointer-events: none; }
+.pg-stage .dg-cpt-btn { background: #ffd84d; border-color: #33261a; }
+.pg-stage .dg-cpt-val { border-color: #33261a; }
+
+/* Les lapins gourmands */
+.pg-lapins { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+.pg-lapin { position: relative; }
+.pg-lapin img { display: block; height: clamp(64px, 11vw, 96px); width: auto; }
+.pg-lapin b { position: absolute; right: -6px; bottom: 0; width: 30px; height: 30px; display: grid; place-items: center; border: 3px solid #33261a; border-radius: 50%; font-family: var(--font-title); font-size: 1.05rem; line-height: 1; }
+.pg-content img { animation: pg-hop .5s 2; }
+@keyframes pg-hop { 50% { transform: translateY(-14px); } }
+.pg-carottes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; width: 100%; max-width: 760px; }
+.pg-carottes svg { width: min(262px, 46%); height: auto; }
+.pg-reglages { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; }
+.pg-reglage { display: grid; justify-items: center; gap: 4px; font-weight: 800; text-align: center; }
+.pg-part { text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; }
+.pg-part .frac { font-size: 1.25em; color: #b8321f; }
+@media (max-width: 600px) { .pg-part { font-size: 1.05rem; } .pg-part .frac { font-size: 1.1em; } .pg-reglages { flex-wrap: nowrap; gap: 8px; } .pg-reglage { font-size: .92rem; align-content: space-between; } .pg-stage .dg-cpt { gap: 4px; } .pg-stage .dg-cpt-btn { width: 44px; height: 44px; } .pg-stage .dg-cpt-val { font-size: 1.8rem; min-width: 1.7em; } }
+
+/* L'escargot sur le cordeau */
+.pg-piste { position: relative; width: 100%; max-width: 860px; padding-top: clamp(26px, 5vw, 48px); }
+.pg-piste .pg-cordeau { max-width: 100%; overflow: visible; }
+.pg-bete { position: absolute; z-index: 1; top: 0; width: clamp(58px, 11vw, 100px); height: auto; transform: translateX(-50%); transition: left .7s ease-in-out; pointer-events: none; }
+.pg-grad { cursor: pointer; outline: none; }
+.pg-grad circle { fill: #ffd84d; stroke: #33261a; stroke-width: 3; }
+.pg-grad:hover circle, .pg-grad:focus-visible circle { fill: #ff9a3c; }
+.pg-grad.pg-rate circle { fill: #ff8a7a; }
+.pg-grad.pg-juste circle { fill: #46c35f; stroke-width: 4; }
+.pg-rep .fo-rep { min-width: 92px; }
+
+/* Les parcelles à planter */
+.pg-grille { display: grid; gap: 0; width: 100%; border: 5px solid #33261a; border-radius: 8px; overflow: hidden; touch-action: none; user-select: none; }
+.pg-case { aspect-ratio: 1; min-width: 0; padding: 0; border: 2px solid #33261a; border-radius: 0; background: #b98455; display: grid; place-items: center; cursor: pointer; }
+.pg-case:hover { background: #c99868; }
+.pg-case.pg-plein { background: #8a5a34; }
+.pg-case img { width: 78%; height: 78%; object-fit: contain; pointer-events: none; animation: pop .2s; }
+.pg-case:focus-visible { outline: 4px solid #ffd84d; outline-offset: -6px; }
+.pg-brosses { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.pg-brosse { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 3px solid #33261a; border-radius: 14px; background: #fff; color: #33261a; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+.pg-brosse img { width: 34px; height: 34px; object-fit: contain; }
+.pg-brosse[aria-pressed="true"] { background: #ffd84d; box-shadow: 0 0 0 3px #2f7a35; }
+
+/* La course des escargots */
+.pg-couloirs { display: grid; gap: 14px; width: 100%; max-width: 860px; }
+.pg-couloir { display: grid; grid-template-columns: clamp(76px, 18vw, 120px) minmax(0, 1fr); align-items: stretch; width: 100%; min-height: 108px; padding: 0; border: 4px solid #33261a; border-radius: 16px; overflow: hidden; background: #fffdf6; color: #33261a; cursor: pointer; font: inherit; }
+.pg-couloir:hover:not(:disabled) { box-shadow: 0 0 0 4px #ffd84d; }
+.pg-couloir:disabled { cursor: default; color: #33261a; }
+.pg-dossard { display: grid; place-items: center; align-content: center; gap: 4px; border-right: 4px solid #33261a; font-size: 1.7rem; }
+.pg-dossard small { font-family: var(--font-title); font-weight: 800; font-size: 1rem; }
+.pg-voie { position: relative; display: block; margin-right: clamp(60px, 13vw, 110px); }
+.pg-couloir { background: linear-gradient(90deg, #fffdf6 clamp(76px, 18vw, 120px), #c98f5c 0); }
+.pg-voie i { position: absolute; top: 0; bottom: 0; border-left: 4px dashed #fff; }
+.pg-voie i::before { content: "🏁"; font-style: normal; position: absolute; top: 0; left: 3px; font-size: 1.1rem; }
+.pg-coureur { position: absolute; left: 0; bottom: 8px; width: clamp(54px, 12vw, 100px); height: auto; transition: left .8s ease-out; }
+.pg-couloir.pg-devant { box-shadow: 0 0 0 5px #46c35f; }
+
+/* Le tonneau d'eau de pluie */
+.pg-atelier { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 400px); gap: 12px 34px; align-items: center; justify-content: center; width: 100%; }
+.pg-tonneau { display: block; width: 100%; height: auto; max-height: 340px; }
+.pg-eau { transform-box: fill-box; transform: translateY(calc((1 - var(--eau, 0)) * 240px)); transition: transform .8s ease-in-out; }
+.pg-cote { display: grid; justify-items: center; gap: 14px; }
+.pg-arrosoirs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 330px; }
+.pg-arrosoir { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 84px; padding: 6px 8px; border: 3px solid #33261a; border-radius: 16px; background: #fff; color: #33261a; font: inherit; font-size: 1.6rem; cursor: pointer; }
+.pg-arrosoir img { width: clamp(46px, 13vw, 70px); height: auto; }
+.pg-arrosoir[aria-pressed="true"] { background: #cdeffd; box-shadow: 0 0 0 4px #2f8fbf; }
+.pg-arrosoir:disabled { cursor: default; }
+.pg-calcul { min-height: 2.6em; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; text-align: center; }
+@media (max-width: 600px) { .pg-atelier { grid-template-columns: minmax(0, 1fr); } .pg-tonneau { max-height: 230px; } }

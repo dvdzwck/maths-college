@@ -1,0 +1,118 @@
+/* Univers « Le Marché aux mille épices » (6e · chapitre 18 Proportionnalité et pourcentages) */
+body[data-theme="epices"] {
+  --t-bg: #fff1d2;
+  --t-bg2: #ffe2a0;
+  --t-accent: #b8432f;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffcf5c;
+  --t-card: #fff;
+  --t-title: #3a1730;
+}
+body[data-theme="epices"] .game-card,
+body[data-theme="epices"] .stage { border: 3px solid #3a1730; }
+body[data-theme="epices"] .btn { background: #b8432f; }
+body[data-theme="epices"] .btn.ghost { background: #fff; color: #3a1730; box-shadow: 0 5px 0 #3a173033; }
+body[data-theme="epices"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="epices"] .chap-hero { background: #3a1730; }
+body[data-theme="epices"] .chap-hero .overlay { background: #3a1730e0; border-radius: 0 0 24px 0; max-width: 36%; }
+body[data-theme="epices"] .chap-hero .overlay h1 { color: #ffcf5c; text-shadow: 0 3px 0 #1d0a18; }
+body[data-theme="epices"] .carnet-livre { background: #fffaf0; border-color: #3a1730; }
+body[data-theme="epices"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="epices"] .carnet-tabs button:nth-child(1) { --tab: #b8432f; }
+body[data-theme="epices"] .carnet-tabs button:nth-child(2) { --tab: #1f7a78; }
+body[data-theme="epices"] .carnet-tabs button:nth-child(3) { --tab: #8a4f9e; }
+body[data-theme="epices"] .course-pirate { width: auto; height: 104px; }
+body[data-theme="epices"] .exo-board { background: linear-gradient(#ffe2a0, #f9cf96); }
+@media (min-width: 701px) { body[data-theme="epices"] .hero-mascot { width: 11%; right: 1%; } }
+@media (max-width: 700px) { body[data-theme="epices"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Écritures communes */
+.ep-svgt { font-family: 'Baloo 2', var(--font-title); font-weight: 800; fill: #3a1730; }
+.ep-clair { fill: #fff; stroke: #3a1730; stroke-width: 4px; paint-order: stroke; }
+.ep-note { color: #1a6765; font-weight: 700; }
+.ep-tab { border-collapse: collapse; margin: 8px auto; background: #fff; color: #3a1730; font-weight: 700; text-align: center; max-width: 100%; }
+.ep-tab th, .ep-tab td { border: 2px solid #3a1730; padding: 5px clamp(4px, 1.5vw, 13px); font-size: clamp(.8rem, 2.8vw, 1.05rem); line-height: 1.35; }
+.ep-tab th { background: #ffe9ad; text-align: left; } .ep-tab tr + tr th { background: #cfe6d2; }
+.ep-tab-coef { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.ep-coefs { display: grid; gap: 2px; color: #b8432f; font-family: var(--font-title); font-weight: 800; white-space: nowrap; } .ep-remonte { color: #1f7a78; }
+.q-corps .ep-tab { margin: 4px auto 10px; } .q-corps .ep-tab .q-trou { width: 3.6em; min-width: 0; margin: 0; padding: 0 2px; font-size: 1em; }
+.ep-regle { display: block; width: 100%; max-width: 600px; height: auto; margin: 6px auto; }
+.ep-tapis { display: block; width: 100%; height: auto; }
+.ep-fig { width: min(210px, 56vw); margin: 0 auto 10px; }
+.ep-vignettes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .ep-vignettes figure { margin: 0; text-align: center; font-weight: 700; } .ep-vignettes svg { max-width: 130px; margin: 0 auto 6px; }
+
+/* Tri : les jarres des trois marchands */
+body[data-theme="epices"] .tri-board { background: linear-gradient(#ffe2a0 0 50%, #e9b46a 50%); }
+body[data-theme="epices"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="epices"] .tri-coin { width: 128px; height: 74px; border-radius: 10px; background: #fffaf0; border: 3px solid #3a1730; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 4px; }
+.ep-ticket { display: grid; justify-items: center; color: #3a1730; font-weight: 700; font-size: 1rem; line-height: 1.15; } .ep-ticket b { font-family: var(--font-title); font-size: 1.4rem; }
+.ep-tab.ep-mini { margin: 0; } .ep-tab.ep-mini td { min-width: 40px; padding: 1px 6px; font-size: 1.05rem; } .ep-tab.ep-mini tr:first-child td { background: #ffe9ad; }
+.ep-jarre { width: 100%; max-width: 160px; margin: 0 auto; transition: transform .2s; } .ep-jarre svg { display: block; width: 100%; height: auto; }
+body[data-theme="epices"] .tri-chest.over .ep-jarre { transform: translateY(-6px) scale(1.04); }
+body[data-theme="epices"] .tri-chest .count, body[data-theme="epices"] .tri-chest .hint { color: #3a1730; }
+
+/* Dominos */
+body[data-theme="epices"] .dom-board { background: linear-gradient(#ffe2a0, #f6cf92); }
+.ep-dom-pc { white-space: nowrap; } .ep-dom-mot { font-size: .82em; line-height: 1.1; text-align: center; }
+.dom-half .ep-tapis { width: 84%; margin: auto; }
+
+/* Les bulles du thé à la menthe */
+body[data-theme="epices"] .bul-question { background: #3a1730; border-color: #3a1730; color: #ffcf5c; line-height: 1.25; }
+body[data-theme="epices"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #fbfff4 13%, #e3f5cf 72%, #a5cf84); border: 3px solid #3a1730; color: #3a1730; text-align: center; line-height: 1.1; }
+.ep-bul { font-size: 1.3rem; font-weight: 800; } .ep-bul.ep-petit { font-size: 1rem; }
+body[data-theme="epices"] .bul-ball { width: 16px; height: 16px; background: #7fae52; border: 3px solid #3a1730; }
+
+/* Mini-jeux du marché : commun */
+body[data-theme="epices"] .ep-stage { background: linear-gradient(#fff1d2, #f9d9a0); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="epices"] .hz-info { min-height: 3em; }
+body[data-theme="epices"] .fo-rep { border-color: #3a1730; color: #3a1730; box-shadow: 0 5px 0 #3a173033; }
+.ep-ligne { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 22px); max-width: 100%; }
+.ep-perso { width: clamp(52px, 10vw, 88px); max-height: 104px; object-fit: contain; flex: none; }
+.ep-panneau { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 10px 24px; background: #ffcf5c; border: 4px solid #3a1730; border-radius: 12px; box-shadow: 0 6px 0 #3a173033; color: #3a1730; text-align: center; font-weight: 800; }
+.ep-panneau small { font-size: clamp(.95rem, 2.8vw, 1.1rem); } .ep-panneau strong { font-family: var(--font-title); font-size: clamp(1.15rem, 3.6vw, 1.65rem); line-height: 1.2; }
+.ep-zone { width: 100%; max-width: 760px; } .ep-zone > svg { display: block; width: 100%; height: auto; box-sizing: border-box; }
+.ep-allee { border: 4px solid #3a1730; border-radius: 16px; }
+.ep-viser { cursor: pointer; touch-action: manipulation; }
+.ep-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.ep-champ { display: inline-flex; align-items: center; gap: 8px; color: #3a1730; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 4vw, 1.55rem); white-space: nowrap; }
+.ep-saisie { width: 4.4em; min-width: 0; padding: 4px 8px; border: 3px solid #3a1730; border-radius: 10px; background: #fff; color: #3a1730; font: inherit; text-align: center; box-sizing: border-box; }
+.ep-saisie.ko { background: #ffe9ea; border-color: #c23a2b; animation: shake .35s; } .ep-saisie.ok { background: #e3f8e9; border-color: #1b8a4c; } .ep-saisie.corrige { background: #fff8da; border-color: #c79a00; }
+.ep-lu { margin: 0; padding: 6px 22px; border: 4px solid #3a1730; border-radius: 12px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 4.2vw, 1.75rem); color: #3a1730; text-align: center; }
+.ep-juste { background: #bff0cf; } .ep-rate { background: #ffe39a; }
+.ep-pas { width: 56px; height: 50px; border: 3px solid #3a1730; border-radius: 12px; background: #ffcf5c; color: #3a1730; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.ep-duo { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 40px); width: 100%; }
+
+/* Le moulin à coefficient */
+.ep-machine { flex: none; width: clamp(150px, 26vw, 220px); } .ep-machine svg { display: block; width: 100%; height: auto; }
+.ep-duo .ep-zone { width: auto; min-width: 0; } .ep-duo .ep-tab th, .ep-duo .ep-tab td { font-size: clamp(.9rem, 3vw, 1.25rem); padding: 8px clamp(6px, 1.6vw, 16px); }
+.ep-tourne { animation: ep-tourne 1.2s ease-in-out; transform-origin: 194px 148px; }
+@keyframes ep-tourne { 25% { transform: scaleY(-1); } 50% { transform: none; } 75% { transform: scaleY(-1); } }
+
+/* Le tisseur de tapis */
+.ep-metier { width: min(330px, 78vw); } .ep-metier.ep-viser rect[data-n] { cursor: pointer; }
+.ep-compte { min-width: 6.4em; text-align: center; color: #3a1730; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; }
+
+/* Le mélange secret */
+.ep-pot-zone { flex: none; width: clamp(130px, 25vw, 210px); } .ep-bocal { display: block; width: 100%; height: auto; }
+.ep-total { margin: 4px 0 0; text-align: center; color: #3a1730; font-weight: 800; } .ep-total.ep-plein { color: #14703c; }
+.ep-recette { display: grid; gap: 10px; min-width: 0; }
+.ep-epice { display: flex; align-items: center; gap: clamp(6px, 2vw, 14px); padding: 8px clamp(8px, 2vw, 16px); background: #fffaf0; border: 3px solid #3a1730; border-radius: 14px; }
+.ep-epice img { width: clamp(44px, 9vw, 76px); height: auto; } .ep-part { display: grid; flex: 1; min-width: 74px; color: #3a1730; line-height: 1.1; } .ep-part b { font-family: var(--font-title); font-size: 1.4rem; } .ep-part small { font-size: .95rem; font-weight: 700; }
+
+/* Le ruban des prix */
+.ep-ruban { max-width: 700px; margin: 0 auto; }
+
+@media (max-width: 700px) {
+  body[data-theme="epices"] .ep-stage { padding: 14px 8px; }
+  body[data-theme="epices"] .tri-coin { width: 100px; height: 66px; } .ep-ticket { font-size: .88rem; } .ep-ticket b { font-size: 1.2rem; }
+  .ep-tab.ep-mini td { min-width: 34px; font-size: .95rem; }
+  .ep-panneau { padding: 8px 12px; }
+  .ep-duo:has(.ep-machine) { flex-direction: column; } .ep-machine { width: 138px; }
+  .ep-duo .ep-champ { font-size: 1.1rem; } .ep-duo .ep-saisie { width: 3.4em; padding: 4px; }
+  .ep-epice img { display: none; } .ep-duo:has(.ep-pot) { gap: 8px; } .ep-pot-zone { width: 98px; flex: none; } .ep-pot-zone .ep-bocal { width: 100%; }
+  .ep-epice { gap: 5px; padding: 8px 6px; } .ep-epice .ep-champ { gap: 4px; } .ep-part { min-width: 66px; } .ep-part small { font-size: .85rem; } .ep-total { font-size: .9rem; }
+  .ep-vignettes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ep-ruban text { font-size: 24px; }
+  .fo-choix.ep-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 130px)); }
+}
+@media (prefers-reduced-motion: reduce) { .ep-tourne, .ep-saisie.ko { animation: none !important; } }

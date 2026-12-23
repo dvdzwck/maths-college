@@ -419,7 +419,29 @@
               { id: 'bonds', type: 'et-bonds', groupe: 'B', nom: 'Les grands bonds', genre: 'Partie V', resume: 'Calcule la longueur d’un bond, son départ, son arrivée ou son milieu.' }
             ]
           }),
-          ch(18, 'Proportionnalité et pourcentages'),
+          ch(18, 'Proportionnalité et pourcentages', {
+            theme: 'epices',
+            univers: 'Le Marché aux mille épices',
+            accroche: 'Curry, paprika, cannelle… Règle le moulin, suis le plan du marché et compose des mélanges au pourcentage près avec Cumin le chameau !',
+            cours: {
+              titre: 'Chapitre 18 · Proportionnalité et pourcentages',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1PDxM96XxTDMNjCkXpFjbwDzc1PPfmsR0/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le coefficient de proportionnalité', genre: 'Partie I', resume: 'Trouve le nombre par lequel on multiplie toujours, puis complète des tableaux dans les deux sens.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Plans et cartes : l’échelle', genre: 'Partie II', resume: '1 cm sur le plan, 5 m en réalité : passe du plan à la réalité, et de la réalité au plan.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les pourcentages', genre: 'Partie III', resume: 'La moitié, le quart, le dixième : comprends, calcule et applique un pourcentage, même pendant les soldes.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des épices', genre: 'Glisser-associer', resume: '25 %, 1/4, le quart ou un tapis de 100 carreaux : accroche les dominos qui disent la même chose.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois marchands', genre: 'Glisser-déposer', resume: 'Chaque marchand a son coefficient. Glisse chaque ticket dans la jarre du bon marchand.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du thé à la menthe', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la théière la bulle qui porte la bonne réponse.' },
+              { id: 'moulin', type: 'ep-moulin', groupe: 'B', nom: 'Le moulin à coefficient', genre: 'Partie I', resume: 'Règle le moulin sur le bon coefficient, puis trouve le nombre qui manque.' },
+              { id: 'plan', type: 'ep-plan', groupe: 'B', nom: 'Le plan du marché', genre: 'Partie II', resume: 'Pose les étals à la bonne distance sur le plan, et calcule les vraies distances.' },
+              { id: 'tapis', type: 'ep-tapis', groupe: 'B', nom: 'Le tisseur de tapis', genre: 'Partie III', resume: 'Colore 30 % d’un tapis de 20 carreaux, ou lis le pourcentage déjà tissé.' },
+              { id: 'melange', type: 'ep-melange', groupe: 'B', nom: 'Le mélange secret', genre: 'Partie III', resume: '50 % de cumin, 25 % de paprika… Calcule les masses et remplis le bocal jusqu’au trait.' },
+              { id: 'rabais', type: 'ep-rabais', groupe: 'B', nom: 'Le ruban des prix', genre: 'Partie III', resume: 'C’est les soldes : calcule la réduction, coupe le ruban et trouve le prix à payer.' }
+            ]
+          }),
           ch(19, 'Quadrilatères', {
             theme: 'cerfvolant',
             univers: 'Le Festival des cerfs-volants',

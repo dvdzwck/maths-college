@@ -14,7 +14,30 @@
         chapitres: [
           ch(1, 'Les nombres entiers'),
           ch(2, 'Points et droites'),
-          ch(3, 'Notion de multiple et de diviseur'),
+          ch(3, 'Notion de multiple et de diviseur', {
+            theme: 'dragons',
+            univers: 'Le Royaume des dragons partageurs',
+            accroche: 'Il était une fois des dragons qui partageaient tout… à condition que ça tombe juste ! Avec Braise, compte, range et partage.',
+            cours: {
+              titre: 'Chapitre 3 · Notion de multiple et de diviseur',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/19eclSegUyXHCokJv_4jg8CZnDMInyLHa/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La division euclidienne', genre: 'Partie I', resume: 'Dividende, diviseur, quotient, reste : des partages, des minibus et des minutes à convertir.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Multiples et diviseurs', genre: 'Partie II', resume: 'Multiple ou diviseur ? Cherche dans les tables et trouve tous les diviseurs, par paires.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Critères de divisibilité', genre: 'Partie III', resume: 'Par 2, par 5, par 10 : un coup d’œil au chiffre des unités suffit !' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Diviseurs et multiples communs', genre: 'Partie IV', resume: 'Des bouquets identiques, deux bus au terminus, un nombre mystère : trouve ce qu’ils ont en commun.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les nids de dragons', genre: 'Glisser-déposer', resume: 'Range chaque œuf dans son nid : divisible par 2, par 5, par 10… ou par aucun des trois ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du marais', genre: 'Jeu de tir', resume: 'Le dragon crache le feu sur la bulle qui porte la bonne réponse. Vite, avant qu’elle s’envole !' },
+              { id: 'bal', type: 'dg-bal', groupe: 'B', nom: 'Les carrosses du bal', genre: 'Partie I', resume: 'Combien de citrouilles pour emmener tout le monde ? Combien partent pleines ? Lis bien la question !' },
+              { id: 'sentier', type: 'dg-sentier', groupe: 'B', nom: 'Le sentier des multiples', genre: 'Jeu de rapidité', resume: 'Fais traverser la rivière à la grenouille : seules les pierres qui portent un multiple sont solides.' },
+              { id: 'haricots', type: 'dg-haricots', groupe: 'B', nom: 'Le haricot magique', genre: 'Partie II', resume: 'Plante les haricots en rangées complètes : chaque paire de diviseurs fait pousser deux feuilles.' },
+              { id: 'forge', type: 'dg-forge', groupe: 'B', nom: 'La forge des nombres', genre: 'Partie III', resume: 'Range trois chiffres sur la lame pour forger un nombre divisible par 2, par 5 ou par 10.' },
+              { id: 'tours', type: 'dg-tours', groupe: 'B', nom: 'Les deux dragons', genre: 'Partie IV', resume: 'Une flamme toutes les 4 minutes, l’autre toutes les 6 : quand cracheront-ils ensemble ?' },
+              { id: 'paniers', type: 'dg-paniers', groupe: 'B', nom: 'Les paniers du Chaperon rouge', genre: 'Partie IV', resume: 'Répartis galettes et petits pots de beurre dans le plus possible de paniers identiques.' }
+            ]
+          }),
           ch(4, 'Droites parallèles et perpendiculaires', {
             theme: 'rails',
             univers: 'Le Grand Express des droites',

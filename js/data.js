@@ -252,7 +252,29 @@
               { id: 'telemetrie', type: 'gp-telemetrie', groupe: 'B', nom: 'La télémétrie', genre: 'Partie V', resume: 'Place le bon point sur l’écran : s’il est aligné avec l’origine, la droite se trace.' }
             ]
           }),
-          ch(12, 'Utiliser la divisibilité et les nombres premiers'),
+          ch(12, 'Utiliser la divisibilité et les nombres premiers', {
+            theme: 'detective',
+            univers: 'L’Enquête des nombres suspects',
+            accroche: 'Des bijoux ont disparu ! Avec l’inspecteur Minuit, suis les nombres à la trace et démasque les premiers.',
+            cours: {
+              titre: 'Chapitre 12 · Utiliser la divisibilité et les nombres premiers',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1J4NBvueRm9cq39Ws5jfVRgHs9xgE3Gcx/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Multiples et diviseurs', genre: 'Partie I', resume: 'Quotient, reste, multiple ou diviseur, liste des diviseurs : remets de l’ordre dans les preuves.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Critères de divisibilité', genre: 'Partie II', resume: 'Par 2, 3, 5, 9 ou 10 ? Réponds sans poser de division, et retrouve les chiffres effacés.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Nombres premiers', genre: 'Partie III', resume: 'Reconnais les nombres premiers et décompose les autres en produit de facteurs premiers.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du détective', genre: 'Glisser-associer', resume: '47, 6 × 7 + 5, 2 × 2 × 3 : accroche les dominos qui cachent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les boîtes à preuves', genre: 'Glisser-déposer', resume: 'Divisible par 9, par 3 seulement, ou ni l’un ni l’autre ? Additionne les chiffres et range chaque preuve.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du brouillard', genre: 'Jeu de tir', resume: 'Éclaire avec ta lampe la bulle qui porte la bonne réponse avant qu’elle disparaisse dans la nuit.' },
+              { id: 'filature', type: 'dt-filature', groupe: 'B', nom: 'La filature', genre: 'Jeu de rapidité', resume: 'Multiple de 7, diviseur de 36, nombre premier… Par quelle porte le voleur est-il passé ? Vite, il s’enfuit !' },
+              { id: 'coffrets', type: 'dt-coffrets', groupe: 'B', nom: 'Les perles retrouvées', genre: 'Partie I', resume: 'Range les perles par écrins pleins. Combien d’écrins ? Combien de perles restent ? C’est une division euclidienne.' },
+              { id: 'portrait', type: 'dt-portrait', groupe: 'B', nom: 'Le portrait-robot', genre: 'Parties I à III', resume: 'Huit suspects, trois témoins : barre ceux que chaque indice innocente et démasque le coupable.' },
+              { id: 'plaques', type: 'dt-plaques', groupe: 'B', nom: 'Les plaques effacées', genre: 'Partie II', resume: 'Un chiffre est caché sous la boue : trouve toutes les possibilités grâce aux critères de divisibilité.' },
+              { id: 'tableau', type: 'dt-tableau', groupe: 'B', nom: 'Le tableau d’enquête', genre: 'Partie III', resume: 'Tends les fils rouges d’un nombre à ses diviseurs, jusqu’à ne plus avoir que des nombres premiers.' }
+            ]
+          }),
           ch(13, 'Découvrir les nombres décimaux relatifs'),
           ch(14, "Représenter l'espace"),
           ch(15, 'Calculer des volumes', { calculatrice: true }),

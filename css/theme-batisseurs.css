@@ -1,0 +1,138 @@
+/* Univers « Le Chantier des solides » (5e · chapitre 14 Représenter l'espace). Classes préfixées « bt- ». */
+body[data-theme="batisseurs"] {
+  --t-bg: #fbefd9;
+  --t-bg2: #e2f0fa;
+  --t-accent: #1f5fae;
+  --t-accent-ink: #fff;
+  --t-accent2: #ff9a4d;
+  --t-card: #fffaf0;
+  --t-title: #33261d;
+}
+body[data-theme="batisseurs"] .game-card,
+body[data-theme="batisseurs"] .stage { border: 3px solid #33261d; }
+body[data-theme="batisseurs"] .btn { background: #1f5fae; }
+body[data-theme="batisseurs"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="batisseurs"] .btn.ghost { background: #fffaf0; color: #33261d; box-shadow: 0 5px 0 #33261d33; }
+body[data-theme="batisseurs"] .chap-hero { background: #7fc4ea; }
+body[data-theme="batisseurs"] .chap-hero .overlay h1, body[data-theme="batisseurs"] .chap-hero .overlay p { color: #33261d; text-shadow: 0 0 6px #fff, 0 2px 0 #ffffffcc; }
+body[data-theme="batisseurs"] .carnet-livre { background: #fffaf0; border-color: #33261d; }
+body[data-theme="batisseurs"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="batisseurs"] .carnet-tabs button:nth-child(1) { --tab: #c4320a; }
+body[data-theme="batisseurs"] .carnet-tabs button:nth-child(2) { --tab: #1f5fae; }
+body[data-theme="batisseurs"] .carnet-tabs button:nth-child(3) { --tab: #2f7d3b; }
+body[data-theme="batisseurs"] .course-pirate { width: auto; height: 130px; transform: rotate(14deg); }
+body[data-theme="batisseurs"] .etiquette { background: #ffc38f; }
+body[data-theme="batisseurs"] .exo-board { background: linear-gradient(#fbefd9, #e2f0fa); }
+
+/* Animations de la scène */
+.bt-nuage { animation: bt-nuage 17s ease-in-out infinite alternate; }
+.bt-n2 { animation-delay: -8s; }
+@keyframes bt-nuage { to { transform: translateX(46px); } }
+.bt-roule { animation: bt-roule 7s ease-in-out infinite; }
+@keyframes bt-roule { 50% { transform: translateX(-34px); } }
+@media (prefers-reduced-motion: reduce) { .bt-nuage, .bt-roule { animation: none; } }
+
+/* Figures */
+.bt-fig { display: block; width: var(--w); max-width: 100%; height: auto; margin: 0 auto; }
+.bt-pt { font-family: var(--font-title); font-weight: 800; }
+.bt-figs { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: center; margin: 8px 0; }
+.bt-figs figure, .bt-atelier figure { margin: 0; min-width: 0; text-align: center; font-weight: 700; font-size: .95rem; line-height: 1.25; }
+.bt-figs figure { max-width: 270px; }
+.bt-figs figcaption, .bt-atelier figcaption { margin-top: 4px; }
+.bt-q { color: #1f5fae; font-weight: 700; }
+
+/* Dominos */
+body[data-theme="batisseurs"] .dom-board { background: linear-gradient(#fbefd9, #e2f0fa 70%); }
+body[data-theme="batisseurs"] .dom-half { color: #33261d; width: clamp(92px, 12vw, 116px); height: clamp(88px, 11vw, 104px); }
+body[data-theme="batisseurs"] .dom-half .bt-fig { max-height: 100%; }
+.bt-dom-txt { display: block; font-size: clamp(.82rem, 1.6vw, 1rem); line-height: 1.12; }
+
+/* Tri : les solides vont sur les palettes */
+body[data-theme="batisseurs"] .tri-board { background: linear-gradient(#e2f0fa 0 58%, #dcb37c 58%); }
+body[data-theme="batisseurs"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="batisseurs"] .tri-coin { width: 126px; height: 112px; border-radius: 10px; background: #fffaf0; border: 3px solid #33261d; box-shadow: 0 5px 0 #33261d33; padding: 5px; display: grid; place-items: center; }
+body[data-theme="batisseurs"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="batisseurs"] .tri-coin .bt-fig { max-height: 96px; }
+.bt-objet { display: grid; justify-items: center; text-align: center; font-weight: 800; font-size: .92rem; line-height: 1.15; color: #33261d; }
+.bt-objet b { font-size: 2.3rem; line-height: 1.25; }
+.bt-palette { position: relative; width: 100%; max-width: 200px; margin: 0 auto; transition: transform .2s; }
+.bt-palette svg { display: block; width: 100%; height: auto; }
+.bt-palette-nom { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); background: #fffaf0; border: 3px solid #33261d; border-radius: 6px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.72rem, 1.8vw, 1.08rem); line-height: 1.35; color: #c4320a; white-space: nowrap; }
+body[data-theme="batisseurs"] .tri-chest.over .bt-palette { transform: translateY(-6px) scale(1.04); }
+body[data-theme="batisseurs"] .tri-chest .count, body[data-theme="batisseurs"] .tri-chest .hint { color: #33261d; }
+
+/* Bulles de peinture */
+body[data-theme="batisseurs"] .bul-question { background: #fffaf0; border-color: #33261d; color: #33261d; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); max-width: calc(100% - 16px); }
+body[data-theme="batisseurs"] .bul-question small { font-size: .8em; color: #1f5fae; }
+body[data-theme="batisseurs"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #fff3e4 11%, #ffd2a6 70%, #ffb06c); border: 3px solid #33261d; color: #33261d; }
+.bt-bul { font-size: 1rem; line-height: 1.05; font-weight: 800; text-align: center; }
+body[data-theme="batisseurs"] .bul-ball { width: 16px; height: 16px; background: #4f9ede; border: 3px solid #33261d; }
+
+/* Mini-jeux : commun */
+.bt-stage { background: linear-gradient(#fbefd9, #e2f0fa); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px; }
+body[data-theme="batisseurs"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="batisseurs"] .hz-info { flex: 1 1 0; min-width: 0; } }
+body[data-theme="batisseurs"] .fo-rep { border-color: #33261d; color: #33261d; box-shadow: 0 5px 0 #33261d33; font-size: clamp(1.05rem, 2.6vw, 1.35rem); }
+body[data-theme="batisseurs"] .fo-rep:hover { background: #ffe9d2; }
+.bt-ordre { max-width: 100%; padding: 8px 20px; text-align: center; background: #33261d; color: #fff5e6; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.35rem); line-height: 1.3; }
+.bt-ordre strong { color: #ffb776; }
+.bt-ligne { display: flex; align-items: center; justify-content: center; gap: 18px; max-width: 100%; }
+.bt-petit { height: 104px; width: auto; flex: none; }
+.bt-aide { margin: 0; font-weight: 700; text-align: center; }
+.bt-form { display: flex; align-items: center; justify-content: center; gap: 12px 24px; flex-wrap: wrap; }
+.bt-form label { font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; white-space: nowrap; }
+.bt-form label b { color: #c4320a; }
+.bt-form input { width: 4.2em; min-height: 48px; font: inherit; font-size: 1.35rem; text-align: center; border: 3px solid #33261d; border-radius: 10px; background: #fff; color: #33261d; }
+.bt-form input.ok { background: #c9f0d2; border-color: #1b8a4c; }
+.bt-form input.ko { background: #ffd0c8; border-color: #c4320a; }
+
+/* La plieuse */
+.bt-machine { width: 300px; max-width: 100%; height: 290px; display: grid; place-items: center; background: #fffaf0; border: 4px solid #33261d; border-radius: 16px; }
+.bt-machine .bt-fig { max-height: 274px; }
+
+/* Le dé géant */
+.bt-plan { width: 330px; max-width: 100%; height: 310px; display: grid; place-items: center; background: #1f5fae radial-gradient(#ffffff55 1.4px, transparent 2px) 0 0 / 20px 20px; border: 4px solid #33261d; border-radius: 16px; }
+.bt-plan .bt-fig { max-height: 294px; }
+.bt-case { cursor: pointer; }
+.bt-case:hover path, .bt-case.drop-over path { fill: #ffe08a; }
+.bt-case:focus-visible { outline: 4px solid #ff9a4d; }
+.bt-jetons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; min-height: 62px; }
+.bt-jeton { display: grid; place-items: center; width: 58px; height: 58px; background: #cfe6f8; border: 3px solid #33261d; border-radius: 12px; box-shadow: 0 4px 0 #33261d33; font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; color: #1f5fae; cursor: grab; touch-action: none; user-select: none; }
+.bt-jeton.bt-pris { background: #ffe08a; outline: 4px solid #ff9a4d; }
+
+/* La table à dessin */
+.bt-table { min-width: 0; background: #1f5fae; border: 4px solid #33261d; border-radius: 12px; overflow: hidden; }
+.bt-table svg { display: block; width: var(--w); max-width: 100%; height: auto; touch-action: none; cursor: crosshair; user-select: none; }
+.bt-table path { fill: none; stroke-linecap: round; }
+.bt-grille { stroke: #ffffff33; stroke-width: 1; }
+.bt-donne { stroke: #fff; stroke-width: 5; }
+.bt-trace { stroke: #ffd257; stroke-width: 5; }
+.bt-cache { stroke-dasharray: 7 9; }
+.bt-trace.bt-rouge { stroke: #ff8873; }
+.bt-corrige { stroke: #8ef0a4; stroke-width: 5; }
+.bt-point { fill: #ffffffb0; }
+.bt-point.bt-depart { fill: #ff9a4d; stroke: #fff; stroke-width: 2; }
+.bt-fantome { stroke: #ff9a4d; stroke-width: 3; }
+.bt-outils { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.bt-crayon { display: grid; justify-items: center; gap: 2px; min-width: 112px; min-height: 52px; padding: 6px 12px; background: #fffaf0; border: 3px solid #33261d; border-radius: 12px; font-family: var(--font-title); font-weight: 800; font-size: 1.05rem; color: #33261d; cursor: pointer; touch-action: manipulation; }
+.bt-crayon svg { width: 54px; height: 10px; }
+.bt-crayon[aria-pressed="true"] { background: #ffd257; box-shadow: 0 0 0 3px #ff9a4d; }
+
+/* Les blocs empilés */
+.bt-pile { min-width: 0; min-height: 200px; display: grid; place-items: center; background: #fffaf0; border: 4px solid #33261d; border-radius: 16px; padding: 12px 18px; }
+
+/* La découpe des tôles */
+.bt-atelier { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: stretch; width: 100%; }
+.bt-atelier figure { display: grid; align-content: space-between; justify-items: center; background: #fffaf0; border: 3px solid #33261d; border-radius: 14px; padding: 12px 16px 6px; max-width: 100%; box-sizing: border-box; }
+
+@media (max-width: 700px) {
+  .bt-petit { display: none; }
+  body[data-theme="batisseurs"] .stage.tri-board { overflow: clip; }
+  body[data-theme="batisseurs"] .tri-pile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  body[data-theme="batisseurs"] .tri-coin:not(.dragging) { width: 100%; height: 100px; }
+  body[data-theme="batisseurs"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); position: sticky; bottom: 0; z-index: 5; gap: 4px; background: #dcb37c; border-top: 3px solid #33261d; padding: 6px 0; }
+  body[data-theme="batisseurs"] .tri-chest .hint { display: none; }
+  .bt-palette { max-width: 150px; }
+  .bt-objet { font-size: .8rem; } .bt-objet b { font-size: 1.9rem; }
+  .bt-machine { height: 250px; } .bt-machine .bt-fig { max-height: 234px; }
+}

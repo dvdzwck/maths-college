@@ -254,7 +254,29 @@
           }),
           ch(12, 'Utiliser la divisibilité et les nombres premiers'),
           ch(13, 'Découvrir les nombres décimaux relatifs'),
-          ch(14, "Représenter l'espace"),
+          ch(14, "Représenter l'espace", {
+            theme: 'batisseurs',
+            univers: 'Le Chantier des solides',
+            accroche: 'Avec Rabot, le chien charpentier, reconnais les solides, dessine leurs plans en perspective et découpe leurs patrons.',
+            cours: {
+              titre: "Chapitre 14 · Représenter l'espace",
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1i-O-4Xq8QLGPrP1q3S_QOiqloIBbeHa2/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les solides usuels', genre: 'Partie I', resume: 'Pavé droit, cube, prisme droit ou cylindre ? Nomme-les et compte leurs faces, arêtes et sommets.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La perspective cavalière', genre: 'Partie II', resume: 'Vraie grandeur, fuyantes, pointillés : retrouve les règles du dessin et les arêtes cachées.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Patrons', genre: 'Partie III', resume: 'Reconnais les vrais patrons, retrouve les faces opposées et calcule les dimensions.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du chantier', genre: 'Glisser-associer', resume: 'Un dessin, un nom, un nombre de faces, un patron : accroche les dominos du même solide.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les palettes à solides', genre: 'Glisser-déposer', resume: 'Pavé droit, autre prisme, cylindre ou autre solide ? Range la livraison sur les bonnes palettes.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de peinture', genre: 'Jeu de tir', resume: 'Vise la bulle qui porte la bonne réponse avant qu’elle s’envole au-dessus du chantier.' },
+              { id: 'plieuse', type: 'bt-plieuse', groupe: 'B', nom: 'La plieuse de carton', genre: 'Jeu de rapidité', resume: 'Patron du cube ou pas ? Réponds vite, puis regarde la machine plier le carton.' },
+              { id: 'de', type: 'bt-de', groupe: 'B', nom: 'Le dé géant', genre: 'Partie III', resume: 'Place les nombres sur le patron du dé : les faces opposées doivent faire 7.' },
+              { id: 'dessin', type: 'bt-dessin', groupe: 'B', nom: 'La table à dessin', genre: 'Partie II', resume: 'Termine le dessin en perspective cavalière, avec les arêtes cachées en pointillés.' },
+              { id: 'blocs', type: 'bt-parpaings', groupe: 'B', nom: 'Les blocs empilés', genre: 'Parties I et II', resume: 'Compte tous les blocs de la livraison, même ceux qu’on ne voit pas.' },
+              { id: 'toles', type: 'bt-toles', groupe: 'B', nom: 'La découpe des tôles', genre: 'Partie III', resume: 'Trouve les longueurs qui manquent sur le patron d’un pavé, d’un prisme ou d’un cylindre.' }
+            ]
+          }),
           ch(15, 'Calculer des volumes', { calculatrice: true }),
           ch(16, 'Additionner et soustraire les nombres relatifs'),
           ch(17, 'Connaître le parallélogramme'),

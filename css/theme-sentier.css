@@ -1,0 +1,131 @@
+/* Univers « Le Sentier des arrondis » (6e · chapitre 12 Arrondi et valeur approchée d'un nombre) */
+body[data-theme="sentier"] {
+  --t-bg: #eaf6e2;
+  --t-bg2: #d9f0fa;
+  --t-accent: #b5391f;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffcf4a;
+  --t-card: #fff;
+  --t-title: #26352b;
+}
+body[data-theme="sentier"] .game-card,
+body[data-theme="sentier"] .stage { border: 3px solid #26352b; }
+body[data-theme="sentier"] .btn { background: #b5391f; }
+body[data-theme="sentier"] .btn.ghost { background: #fff; color: #26352b; box-shadow: 0 5px 0 #26352b33; }
+body[data-theme="sentier"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="sentier"] .chap-hero { background: #26352b; }
+body[data-theme="sentier"] .chap-hero .overlay { background: #26352be0; border-radius: 0 0 24px 0; max-width: 36%; }
+body[data-theme="sentier"] .chap-hero .overlay h1 { color: #ffcf4a; text-shadow: 0 3px 0 #121b15; }
+body[data-theme="sentier"] .carnet-livre { background: #fffdf4; border-color: #26352b; }
+body[data-theme="sentier"] .carnet-tabs button[aria-selected="true"] { background: #fffdf4; }
+body[data-theme="sentier"] .carnet-tabs button:nth-child(1) { --tab: #b5391f; }
+body[data-theme="sentier"] .carnet-tabs button:nth-child(2) { --tab: #24689a; }
+body[data-theme="sentier"] .carnet-tabs button:nth-child(3) { --tab: #2f7a4a; }
+body[data-theme="sentier"] .course-pirate { width: auto; height: 104px; }
+body[data-theme="sentier"] .exo-board { background: linear-gradient(#d9f0fa, #d3ecbf); }
+@media (min-width: 701px) { body[data-theme="sentier"] .hero-mascot { width: 13%; right: 1%; } }
+@media (max-width: 700px) { body[data-theme="sentier"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Écritures communes */
+.rn-nb { white-space: nowrap; }
+.rn-note { color: #24689a; font-weight: 700; }
+.rn-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; max-width: 100%; }
+.rn-tab th, .rn-tab td { border: 2px solid #26352b; padding: 4px clamp(3px, 1.4vw, 12px); font-size: clamp(.74rem, 2.7vw, 1.05rem); }
+.rn-tab th { background: #e2f2d6; }
+.rn-div { border-collapse: collapse; margin: 8px auto; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; line-height: 1.3; }
+.rn-div td { padding: 0 14px; } .rn-div .rn-dr { border-left: 3px solid #26352b; } .rn-div .rn-haut { border-top: 3px solid #26352b; } .rn-div i { font-style: normal; color: #b5391f; }
+
+/* Tri : chaque randonneur rejoint son refuge */
+body[data-theme="sentier"] .tri-board { background: linear-gradient(#d9f0fa 0 45%, #a9da8a 45%); }
+body[data-theme="sentier"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="sentier"] .tri-coin { width: 104px; height: 62px; border-radius: 10px; background: #ffcf4a; border: 3px solid #26352b; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 4px; }
+.rn-carte { font-family: var(--font-title); font-weight: 800; font-size: 1.45rem; color: #26352b; }
+.rn-abri { width: 100%; max-width: 200px; margin: 0 auto; transition: transform .2s; } .rn-abri svg { display: block; width: 100%; height: auto; }
+body[data-theme="sentier"] .tri-chest.over .rn-abri { transform: translateY(-6px) scale(1.04); }
+body[data-theme="sentier"] .tri-chest .count, body[data-theme="sentier"] .tri-chest .hint { color: #26352b; }
+
+/* Les bulles du torrent */
+body[data-theme="sentier"] .bul-question { background: #26352b; border-color: #26352b; color: #ffcf4a; line-height: 1.25; }
+body[data-theme="sentier"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f4fdff 13%, #d3f0fb 72%, #86c8e6); border: 3px solid #26352b; color: #26352b; text-align: center; line-height: 1.1; }
+.rn-bul { font-size: 1.25rem; font-weight: 800; } .rn-bul.rn-mini { font-size: .95rem; }
+body[data-theme="sentier"] .bul-ball { width: 16px; height: 16px; background: #3a93c9; border: 3px solid #26352b; }
+
+/* Mini-jeux du sentier : commun */
+body[data-theme="sentier"] .rn-stage { background: linear-gradient(#d9f0fa, #d3ecbf); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="sentier"] .hz-info { min-height: 3em; }
+body[data-theme="sentier"] .fo-rep { border-color: #26352b; color: #26352b; box-shadow: 0 5px 0 #26352b33; }
+.rn-ligne { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 22px); max-width: 100%; }
+.rn-perso { width: clamp(58px, 11vw, 100px); max-height: 116px; object-fit: contain; flex: none; }
+.rn-panneau { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 10px 24px; background: #ffcf4a; border: 4px solid #26352b; border-radius: 12px; box-shadow: 0 6px 0 #26352b33; color: #26352b; text-align: center; font-weight: 800; }
+.rn-panneau strong { font-family: var(--font-title); font-size: clamp(1.15rem, 3.4vw, 1.6rem); line-height: 1.2; } .rn-panneau .rn-gros { font-size: clamp(1.7rem, 5vw, 2.4rem); white-space: nowrap; }
+.rn-zone { width: 100%; max-width: 760px; display: grid; justify-items: center; } .rn-zone:empty { display: none; }
+.rn-zone > svg { display: block; width: 100%; height: auto; border: 4px solid #26352b; border-radius: 16px; box-sizing: border-box; }
+.rn-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.rn-lu { margin: 0; padding: 6px 22px; border: 4px solid #26352b; border-radius: 12px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 4.4vw, 1.9rem); color: #26352b; text-align: center; }
+.rn-juste { background: #bff0cf; } .rn-rate { background: #ffe39a; }
+.rn-vers { display: grid; justify-items: center; line-height: 1.15; min-width: 118px; } .rn-vers small { font-family: var(--font-body, inherit); font-size: .85rem; font-weight: 800; }
+.rn-ok { background: #bff0cf !important; border-color: #1b8a4c !important; }
+.rn-ko { background: #ffc9cb !important; border-color: #c23a2b !important; animation: shake .35s; }
+.rn-saisie { width: 6.2em; padding: 4px 8px; border: 3px solid #26352b; border-radius: 10px; background: #fff; color: #26352b; font: inherit; text-align: center; }
+.rn-saisie.ko { background: #ffe9ea; border-color: #c23a2b; } .rn-saisie.ok { background: #e3f8e9; border-color: #1b8a4c; } .rn-saisie.corrige { background: #fff8da; border-color: #c79a00; }
+.rn-reponse { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 4.4vw, 1.8rem); color: #26352b; white-space: nowrap; }
+
+/* Le refuge le plus proche */
+.rn-viser { cursor: pointer; touch-action: manipulation; }
+.rn-pas { width: 56px; height: 50px; border: 3px solid #26352b; border-radius: 12px; background: #ffcf4a; color: #26352b; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.rn-marche[style] { animation: rn-marche 1.3s ease-in-out forwards; }
+@keyframes rn-marche { to { transform: translateX(var(--dx)); } }
+
+/* Le panneau du carrefour */
+.rn-poteau { position: relative; display: grid; justify-items: center; gap: 12px; width: 100%; max-width: 640px; padding-bottom: 74px; }
+.rn-poteau::before { content: ''; position: absolute; left: 50%; top: 20px; bottom: 0; width: 24px; margin-left: -12px; background: #8a5a2c; border: 4px solid #26352b; box-sizing: border-box; }
+.rn-poteau > * { position: relative; } .rn-poteau .rn-perso { position: absolute; left: calc(50% + 24px); bottom: 0; width: auto; height: 68px; }
+.rn-fleches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.rn-fleche { display: grid; justify-items: center; padding: 8px 10px 10px; min-height: 84px; border: 0; background: #26352b; color: #26352b; cursor: pointer; touch-action: manipulation; position: relative; z-index: 0; }
+.rn-fleche::before { content: ''; position: absolute; inset: 4px; z-index: -1; background: #ffcf4a; }
+.rn-f0, .rn-f0::before { clip-path: polygon(0 50%, 14% 0, 100% 0, 100% 100%, 14% 100%); } .rn-f1, .rn-f1::before { clip-path: polygon(100% 50%, 86% 0, 0 0, 0 100%, 86% 100%); }
+.rn-f1::before { background: #f6ab70; } .rn-fleche.rn-vide::before { background: #fffbe9; } .rn-fleche.drop-over::before { background: #fff3a8; }
+.rn-fleche.rn-ok { background: #1b8a4c !important; } .rn-fleche.rn-ok::before { background: #bff0cf; } .rn-fleche.rn-ko { background: #c23a2b !important; } .rn-fleche.rn-ko::before { background: #ffc9cb; }
+.rn-fleche small { font-weight: 800; font-size: clamp(.85rem, 2.8vw, 1.05rem); } .rn-fleche b { font-family: var(--font-title); font-size: clamp(1.4rem, 5vw, 2.1rem); line-height: 1.1; }
+.rn-planches { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.rn-planche { min-width: 104px; min-height: 58px; padding: 6px 14px; border: 3px solid #26352b; border-radius: 6px 10px 5px 12px; background: repeating-linear-gradient(#d99a58 0 16px, #c98642 16px 19px); color: #26352b; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 4vw, 1.6rem); cursor: grab; touch-action: none; box-shadow: 0 5px 0 #26352b33; }
+.rn-planche:disabled { cursor: default; } .rn-planches .rn-planche:disabled { opacity: .3; }
+
+/* Le caillou qui décide */
+.rn-cailloux { display: flex; align-items: flex-end; justify-content: center; max-width: 100%; padding: 18px clamp(4px, 3vw, 30px); background: #ecd29b; border: 4px solid #26352b; border-radius: 26px; box-sizing: border-box; }
+.rn-caillou { width: clamp(42px, 13vw, 84px); height: clamp(56px, 16vw, 100px); margin: 0 clamp(1px, .6vw, 5px); padding: 0; border: 4px solid #26352b; border-radius: 48% 52% 46% 54% / 56% 52% 48% 44%; background: radial-gradient(circle at 35% 28%, #f1f4f4, #b9c2c4 75%); color: #26352b; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.7rem, 7vw, 3rem); line-height: 1; cursor: pointer; touch-action: manipulation; }
+.rn-caillou:hover, .rn-caillou:focus-visible { background: #fff; } .rn-pris .rn-caillou { cursor: default; }
+.rn-virgule { font-family: var(--font-title); font-weight: 800; font-size: clamp(2rem, 8vw, 3.6rem); line-height: .8; padding: 0 2px 4px; } .rn-esp { width: clamp(6px, 2vw, 16px); }
+.rn-garde { background: radial-gradient(circle at 35% 28%, #fff, #cfe8bd 75%) !important; } .rn-decide { background: radial-gradient(circle at 35% 28%, #fff3c4, #ffcf4a 75%) !important; transform: translateY(-8px); box-shadow: 0 10px 0 #26352b44; } .rn-efface { opacity: .35; }
+
+/* Le pont suspendu */
+.rn-traversee { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.rn-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 210px)); gap: clamp(8px, 3vw, 24px); justify-content: center; width: 100%; } .rn-c3 { grid-template-columns: repeat(3, minmax(0, 190px)); }
+.rn-grande { width: 100%; min-width: 0; min-height: 74px; padding: 6px 4px; font-size: clamp(1.4rem, 5.4vw, 2.1rem); cursor: pointer; touch-action: manipulation; }
+.rn-planche.rn-ok, .rn-planche.rn-ko { background: #bff0cf; }
+.rn-saute { animation: rn-saute .4s ease-out; } .rn-tombe { animation: rn-tombe .9s ease-in forwards; transform-box: fill-box; transform-origin: 0 50%; }
+@keyframes rn-saute { from { transform: translate(-70px, 0); } 50% { transform: translate(-32px, -26px); } } @keyframes rn-tombe { to { transform: translateY(90px) rotate(50deg); opacity: 0; } }
+
+/* La table d'orientation */
+.rn-jum { width: clamp(64px, 12vw, 110px); }
+.rn-sommet { display: grid; justify-items: center; width: min(320px, 78vw); padding: 10px 14px; background: #fff; border: 4px solid #26352b; border-radius: 16px; color: #26352b; font-weight: 800; box-sizing: border-box; } .rn-sommet svg { width: 78%; height: auto; } .rn-sommet b { font-family: var(--font-title); font-size: 1.8rem; line-height: 1.1; }
+.rn-cartes.fo-choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 860px; }
+.rn-cartes .fo-rep { display: grid; justify-items: center; align-content: end; min-width: 0; padding: 8px 6px 10px; font-size: clamp(1.15rem, 4.2vw, 1.5rem); line-height: 1.15; } .rn-cartes .fo-rep svg { width: 100%; height: auto; max-height: 130px; } .rn-cartes .fo-rep small { font-size: clamp(.86rem, 3vw, 1rem); }
+
+/* Le partage du ravitaillement */
+.rn-division { width: 100%; max-width: 560px; padding: 12px 16px; background: #fffdf4; border: 4px solid #26352b; border-radius: 14px; color: #26352b; text-align: center; box-sizing: border-box; }
+.rn-quotient { margin: 0 0 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 6vw, 2.4rem); line-height: 1.2; white-space: nowrap; }
+.rn-restes { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; font-weight: 800; }
+.rn-restes span { white-space: nowrap; } .rn-restes i { font-style: normal; font-family: var(--font-title); font-size: 1.2rem; min-width: 36px; height: 36px; line-height: 32px; border: 2px solid #26352b; border-radius: 50%; background: #cfe9f7; box-sizing: border-box; } .rn-restes .rn-zero { background: #8fe0ab; }
+
+@media (max-width: 700px) {
+  body[data-theme="sentier"] .rn-stage { padding: 14px 8px; }
+  body[data-theme="sentier"] .tri-coin { width: 86px; height: 54px; } .rn-carte { font-size: 1.2rem; }
+  .rn-panneau { padding: 8px 14px; }
+  .q-corps .rn-nb .q-trou { width: 4.2em; }
+  .rn-zone > svg.rn-sentier { min-height: 0; } .rn-cartes.fo-choix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rn-planches { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); }
+  .rn-restes { gap: 4px; }
+  .rn-restes i { min-width: 32px; height: 32px; line-height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .rn-marche[style], .rn-saute, .rn-tombe, .rn-ko { animation: none !important; } .rn-marche[style] { transform: translateX(var(--dx)); } }

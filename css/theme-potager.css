@@ -17,7 +17,7 @@ body[data-theme="potager"] .chap-hero { background: #7dbb5a; }
 body[data-theme="potager"] .chap-hero .overlay { background: #33261ae0; border-radius: 0 0 24px 0; }
 body[data-theme="potager"] .chap-hero .overlay h1 { color: #ffd84d; text-shadow: 0 3px 0 #1a120b; }
 body[data-theme="potager"] .carnet-livre { background: #fffdf2; border-color: #33261a; }
-body[data-theme="potager"] .carnet-tabs button { padding-left: 11px; padding-right: 11px; }
+body[data-theme="potager"] .carnet-tabs button { padding-left: 9px; padding-right: 9px; }
 body[data-theme="potager"] .carnet-tabs button[aria-selected="true"] { background: #fffdf2; }
 body[data-theme="potager"] .carnet-tabs button:nth-child(1) { --tab: #b8321f; }
 body[data-theme="potager"] .carnet-tabs button:nth-child(2) { --tab: #b04e00; }

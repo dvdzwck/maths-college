@@ -151,7 +151,29 @@
               { id: 'vitrine', type: 'vitrine', groupe: 'B', nom: 'L’étiquette ratée', genre: 'Partie III', resume: 'Une étiquette de la vitrine n’est pas proportionnelle aux autres : trouve-la !' }
             ]
           }),
-          ch(7, 'Distance, cercle et triangles'),
+          ch(7, 'Distance, cercle et triangles', {
+            theme: 'cirque',
+            univers: 'Le Cirque des compas',
+            accroche: 'Entre en piste avec Pépino le clown : trace des cercles de lumière, fais sauter le tigre dans le bon cerceau et monte des chapiteaux en triangle !',
+            cours: {
+              titre: 'Chapitre 7 · Distance, cercle et triangles',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » (lecture). */
+              url: 'https://drive.google.com/file/d/1KgPNu9jMn2xWbzzisrMYw9wJcBS8G9Ln/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Distance entre deux points', genre: 'Partie I', resume: 'Milieu d’un segment, chemin direct ou détour : calcule des distances.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Cercle et disque', genre: 'Partie II', resume: 'Rayon, diamètre, corde, cercle ou disque : le bon mot et le bon nombre.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire des triangles', genre: 'Partie III', resume: 'Isocèle, équilatéral, rectangle… et peut-on vraiment construire ce triangle ?' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois chapiteaux', genre: 'Glisser-déposer', resume: 'Isocèle, équilatéral ou rectangle ? Glisse chaque triangle vers son chapiteau.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons du clown', genre: 'Jeu de tir', resume: 'Une question s’affiche : fais éclater le ballon qui porte la bonne réponse.' },
+              { id: 'piste', type: 'cq-piste', groupe: 'B', nom: 'La piste aux étoiles', genre: 'Partie II', resume: 'Vite ! Touche un rayon, un diamètre, une corde… et évite les pièges.' },
+              { id: 'cerceaux', type: 'cq-cerceaux', groupe: 'B', nom: 'Le saut du tigre', genre: 'Partie II', resume: 'Rayon ou diamètre ? Choisis le cerceau à la bonne taille pour le tigre.' },
+              { id: 'projecteur', type: 'cq-projecteur', groupe: 'B', nom: 'Le projecteur', genre: 'Partie II', resume: 'Compare les distances au rayon : quels artistes seront dans la lumière ?' },
+              { id: 'lapins', type: 'cq-lapins', groupe: 'B', nom: 'Les lapins du magicien', genre: 'Partie II', resume: 'À 4 m de A et à 3 m de B : trouve les deux chapeaux où se cachent les lapins.' },
+              { id: 'funambule', type: 'cq-funambule', groupe: 'B', nom: 'Le funambule', genre: 'Partie I', resume: 'Milieu, morceaux du fil, détour : calcule la distance et le funambule avance.' },
+              { id: 'chapiteau', type: 'cq-chapiteau', groupe: 'B', nom: 'Monter le chapiteau', genre: 'Partie III', resume: 'Choisis la troisième perche pour que le triangle se ferme et tienne debout.' }
+            ]
+          }),
           ch(8, 'Fractions décimales et nombres décimaux', {
             theme: 'stade',
             univers: 'Les Olympiades des décimaux',
@@ -175,10 +197,101 @@
               { id: 'perche', type: 'perche', groupe: 'B', nom: 'Le saut à la perche', genre: 'Partie IV', resume: 'Tape un nombre entre les deux hauteurs pour franchir la barre, ou trouve l’encadrement demandé.' }
             ]
           }),
-          ch(9, 'Les angles'),
-          ch(10, 'Opérations avec les nombres décimaux'),
-          ch(11, 'La médiatrice d’un segment'),
-          ch(12, 'Arrondi et valeur approchée d’un nombre'),
+          ch(9, 'Les angles', {
+            theme: 'skate',
+            univers: 'Le Skatepark des angles',
+            accroche: 'Mesure les rampes, construis des tremplins au degré près et partage le spot avec Ollie, la grenouille en skate !',
+            cours: {
+              titre: 'Chapitre 9 · Les angles',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1GpwbDCMwAXUYyRV0KOtcFC-GywY3VlsY/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'La notion d’angle', genre: 'Partie I', resume: 'Sommet, côtés, trois lettres et un chapeau : nomme les angles et compare leur ouverture.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Mesurer un angle', genre: 'Partie II', resume: 'Lis le rapporteur sur la bonne échelle, puis dis si l’angle est aigu, droit, obtus ou plat.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire un angle', genre: 'Partie III', resume: 'Les étapes de la construction et le bon repère au bord du rapporteur.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La bissectrice', genre: 'Partie IV', resume: 'Deux angles de même mesure : calcule la moitié ou le double, et lis le codage.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les quatre modules', genre: 'Glisser-déposer', resume: 'Une mesure, une figure ou une horloge : aigu, droit, obtus ou plat ? Colle chaque autocollant sur le bon module.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bombes de peinture', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle de peinture qui porte la bonne réponse.' },
+              { id: 'nom', type: 'sk-nom', groupe: 'B', nom: 'Le tag des angles', genre: 'Partie I', resume: 'Peins vite l’angle demandé sur la figure : la lettre du milieu te donne son sommet.' },
+              { id: 'compare', type: 'sk-compare', groupe: 'B', nom: 'Le duel des rampes', genre: 'Partie I', resume: 'Quel angle est le plus grand ? Ne te laisse pas piéger par les longues planches !' },
+              { id: 'rapporteur', type: 'sk-rapporteur', groupe: 'B', nom: 'Le rapporteur géant', genre: 'Partie II', resume: 'Deux échelles, un seul bon 0 : lis la mesure de chaque angle.' },
+              { id: 'horloge', type: 'sk-horloge', groupe: 'B', nom: 'L’horloge du skatepark', genre: 'Partie II', resume: '30° par heure : trouve l’angle des aiguilles, ou place la petite aiguille toi-même.' },
+              { id: 'rampe', type: 'sk-rampe', groupe: 'B', nom: 'La rampe de Noé', genre: 'Partie III', resume: 'Fais tourner la planche pour construire l’angle demandé. Si la rampe est juste, on la descend !' },
+              { id: 'partage', type: 'sk-partage', groupe: 'B', nom: 'Le partage du spot', genre: 'Partie IV', resume: 'Un plot tous les 10° : touche celui par où passe la bissectrice.' }
+            ]
+          }),
+          ch(10, 'Opérations avec les nombres décimaux', {
+            theme: 'jouets',
+            univers: 'Le Magasin des mille jouets',
+            accroche: 'Bouton l’ours cherche un vendeur : rends la monnaie, partage les tirelires, fais glisser les cubes et retrouve la virgule perdue !',
+            cours: {
+              titre: 'Chapitre 10 · Opérations avec les nombres décimaux',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1dsaDNmPdFp-EdsPuk7YO0arc8S8pT-_3/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Additionner et soustraire', genre: 'Partie I', resume: 'Aligne les virgules, complète à l’unité, rends la monnaie et contrôle avec un ordre de grandeur.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Par 10, 100, 1 000…', genre: 'Partie II', resume: 'Multiplier, diviser, et le piège des 0,1 et 0,01 : dans quel sens glissent les chiffres ?' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Multiplier deux décimaux', genre: 'Partie III', resume: 'Place la virgule du produit et devine s’il est plus grand ou plus petit.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'La division', genre: 'Partie IV', resume: 'Quotient et reste, puis la division qui continue après la virgule.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les coffres à jouets', genre: 'Glisser-déposer', resume: '12 × 0,8 : plus petit ou plus grand que 12 ? Range les cartons sans calculer.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de savon', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise la bonne bulle avec le canon à bouchon.' },
+              { id: 'monnaie', type: 'jo-monnaie', groupe: 'B', nom: 'Rendre la monnaie', genre: 'Partie I', resume: 'Prends les bonnes pièces dans le tiroir-caisse pour rendre la monnaie à chaque client.' },
+              { id: 'bon', type: 'jo-bon', groupe: 'B', nom: 'Le bon d’achat', genre: 'Partie I', resume: 'Choisis les jouets dont les prix font exactement la valeur du bon.' },
+              { id: 'assez', type: 'jo-assez', groupe: 'B', nom: 'Assez d’argent ?', genre: 'Jeu de rapidité', resume: 'Avec un ordre de grandeur, dis vite à chaque client si son argent suffit.' },
+              { id: 'cubes', type: 'jo-cubes', groupe: 'B', nom: 'Les cubes glisseurs', genre: 'Partie II', resume: 'Fais glisser les chiffres sur l’étagère pour multiplier ou diviser par 10, 100, 1 000.' },
+              { id: 'virgule', type: 'jo-virgule', groupe: 'B', nom: 'La virgule baladeuse', genre: 'Partie III', resume: '23 × 14 = 322, mais où va la virgule dans 2,3 × 1,4 ?' },
+              { id: 'partage', type: 'jo-partage', groupe: 'B', nom: 'Le partage des tirelires', genre: 'Partie IV', resume: 'Partage les pièces de 1 €, échange ce qui reste contre des pièces de 10 c, et recommence.' }
+            ]
+          }),
+          ch(11, 'La médiatrice d’un segment', {
+            theme: 'pompiers',
+            univers: 'La Brigade de la médiatrice',
+            accroche: 'Un incendie à égale distance de deux casernes ? Enfile ton casque et pars en mission avec Tison, le dalmatien des pompiers !',
+            cours: {
+              titre: 'Chapitre 11 · La médiatrice d’un segment',
+              /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1w7xMkjnA6b-G7f1BomhItwh-YG6Zs-Ha/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Définition', genre: 'Partie I', resume: 'Angle droit et milieu : reconnais une médiatrice et complète la définition.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Équidistance', genre: 'Partie II', resume: 'Trouve des longueurs égales grâce aux points de la médiatrice.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire', genre: 'Partie III', resume: 'À l’équerre ou au compas : complète les étapes et choisis le bon écart.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Dans un triangle', genre: 'Partie IV', resume: 'Trois médiatrices, un seul point commun : le centre du cercle circonscrit.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois garages', genre: 'Glisser-déposer', resume: 'Médiatrice, simple angle droit ou simple milieu ? Range chaque fiche dans le bon garage.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'La lance à incendie', genre: 'Jeu de tir', resume: 'Une question s’affiche : arrose la boule de feu qui porte la bonne réponse.' },
+              { id: 'alerte', type: 'pom-alerte', groupe: 'B', nom: 'Alerte à la caserne !', genre: 'Partie II', resume: 'Caserne A, caserne B ou égale distance ? Regarde la médiatrice et réponds vite.' },
+              { id: 'incendie', type: 'pom-incendie', groupe: 'B', nom: 'L’incendie à égale distance', genre: 'Partie II', resume: 'Imagine la médiatrice sur le plan et touche le croisement où se trouve l’incendie.' },
+              { id: 'echelles', type: 'pom-echelles', groupe: 'B', nom: 'Les grandes échelles', genre: 'Parties I et II', resume: 'Calcule la longueur des échelles : égalités, moitiés, doubles et périmètres.' },
+              { id: 'lances', type: 'pom-lances', groupe: 'B', nom: 'Les deux lances', genre: 'Partie III', resume: 'Règle la portée des lances comme un compas pour construire la médiatrice.' },
+              { id: 'bouches', type: 'pom-bouches', groupe: 'B', nom: 'Les bouches d’incendie', genre: 'Partie II', resume: 'Lis les distances et trouve toutes les bouches qui sont sur la médiatrice.' },
+              { id: 'villages', type: 'pom-villages', groupe: 'B', nom: 'La caserne des trois villages', genre: 'Partie IV', resume: 'Trace deux médiatrices et place la caserne à égale distance des trois villages.' }
+            ]
+          }),
+          ch(12, 'Arrondi et valeur approchée d’un nombre', {
+            theme: 'sentier',
+            univers: 'Le Sentier des arrondis',
+            accroche: 'Entre deux refuges, lequel est le plus proche ? Chausse tes bottines et suis Siffle la marmotte : arrondir, c’est comme rejoindre le bon refuge avant la nuit !',
+            cours: {
+              titre: 'Chapitre 12 · Arrondi et valeur approchée d’un nombre',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1BV8Yy1PvAHxb4KKkbJxiRtvAjNi8tjHw/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Valeurs approchées', genre: 'Partie I', resume: 'Encadre un nombre, puis donne sa valeur approchée par défaut et par excès.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Arrondir', genre: 'Partie II', resume: 'À l’unité, au dixième, au centième ou à la centaine : le chiffre suivant décide !' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Quotients sans fin', genre: 'Partie III', resume: '10 ÷ 3 ne tombe pas juste : écris la fraction, puis la valeur arrondie avec ≈.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois refuges', genre: 'Glisser-déposer', resume: 'La nuit tombe ! Glisse chaque randonneur vers le refuge le plus proche : km 7, km 8 ou km 9.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du torrent', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ta gourde la bulle qui porte la bonne réponse.' },
+              { id: 'panneau', type: 'rn-panneau', groupe: 'B', nom: 'Le panneau du carrefour', genre: 'Partie I', resume: 'Le vent a arraché les planches : remets la valeur par défaut à gauche et la valeur par excès à droite.' },
+              { id: 'refuge', type: 'rn-refuge', groupe: 'B', nom: 'Le refuge le plus proche', genre: 'Partie II', resume: 'Place le randonneur sur le sentier gradué, puis envoie-le au refuge le plus proche.' },
+              { id: 'chiffre', type: 'rn-chiffre', groupe: 'B', nom: 'Le caillou qui décide', genre: 'Partie II', resume: 'Un seul chiffre décide de l’arrondi : touche le bon caillou, puis choisis par défaut ou par excès.' },
+              { id: 'pont', type: 'rn-pont', groupe: 'B', nom: 'Le pont suspendu', genre: 'Partie II', resume: 'Choisis vite la planche qui porte le bon arrondi : les autres cassent ! Tu as 60 secondes.' },
+              { id: 'sommets', type: 'rn-sommets', groupe: 'B', nom: 'La table d’orientation', genre: 'Partie II', resume: 'Le mont Blanc, environ 4 800 m : arrondis l’altitude des sommets, ou retrouve le sommet caché.' },
+              { id: 'gouter', type: 'rn-gouter', groupe: 'B', nom: 'Le partage du ravitaillement', genre: 'Partie III', resume: '10 kg de fromage pour 3 marmottes : déroule la division. S’arrête-t-elle ? Sinon, arrondis !' }
+            ]
+          }),
           ch(13, 'Unités de longueur, de masse et de contenance'),
           ch(14, 'Symétrie axiale'),
           ch(15, 'Nombres en écriture fractionnaire', {

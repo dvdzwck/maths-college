@@ -5,9 +5,9 @@
 (function (MJ) {
   const ch = (num, titre, extra = {}) => ({ num, titre, id: `ch${String(num).padStart(2, '0')}`, ...extra });
   const appli = (n, nom, resume) => ({ id: `partie${n}`, type: 'jg-appli', partie: `p${n}`, groupe: 'A', nom, genre: 'Partie ' + ['I', 'II', 'III'][n - 1], resume });
-  const jeu = (type, nom, genre, resume) => ({ id: type.replace(/^(jg|nl|cv)-/, ''), type, groupe: 'B', nom, genre, resume });
+  const jeu = (type, nom, genre, resume) => ({ id: type.replace(/^(jg|nl|cv|ru)-/, ''), type, groupe: 'B', nom, genre, resume });
   const univers = (theme, univers) => (accroche, titre, pdf, games) => ({ theme, univers, accroche, cours: { titre, url: `https://drive.google.com/file/d/${pdf}/view` }, games });
-  const jungle = univers('jungle', 'La jungle des explorateurs'), noel = univers('noel', 'Le marché de Noël et les lutins'), chevaliers = univers('chevaliers', 'Le château fort et les chevaliers');
+  const jungle = univers('jungle', 'La jungle des explorateurs'), noel = univers('noel', 'Le marché de Noël et les lutins'), chevaliers = univers('chevaliers', 'Le château fort et les chevaliers'), ruche = univers('abeilles', 'La ruche et les abeilles');
 
   const ce1 = {
     id: 'ce1', nom: 'CE1', ecole: 'primaire', couleur: 'linear-gradient(135deg,#2f9e57,#14603f)', ouvert: true,
@@ -134,8 +134,47 @@
         jeu('cv-banniere', 'La bannière de Zoé', 'Construire', 'Couds plusieurs fois le même morceau.'),
         jeu('cv-blasons', 'Les blasons jumeaux', 'Associer', 'Retrouve la même fraction.'),
         jeu('cv-entier', 'La galette entière', 'Compléter', 'Est-ce que la fraction vaut 1 ?')])),
-      ch(16, 'Les longueurs'), ch(17, 'Les prix à virgule'),
-      ch(18, 'Les tables de multiplication'), ch(19, 'Comparer et additionner des fractions'), ch(20, 'Les figures planes et le cercle'), ch(21, 'L’heure et les durées'), ch(22, 'Problèmes : comparer, puis enchaîner deux étapes'),
+      ch(16, 'Les longueurs', chevaliers('Une règle, une corde et un dragon distrait : mesure tout le château !', 'Chapitre 16 · Les longueurs', '1vcrfMhKIPSOkkksMWGiDbp7wNCbesvpD', [
+        appli(1, 'Mesurer', 'Pose le 0 de la règle au bon endroit.'),
+        appli(2, 'm, cm et km', '1 m, c’est 100 cm.'),
+        appli(3, 'Estimer', 'Quelle longueur est possible ?'),
+        jeu('cv-regle', 'La règle du bâtisseur', 'Mesurer', 'Fais glisser la règle, puis lis la longueur.'),
+        jeu('cv-corde', 'La corde du pont', 'Couper', 'Coupe la corde à la bonne longueur.'),
+        jeu('cv-unites', 'Les étiquettes de Filou', 'Estimer', 'Centimètres, mètres ou kilomètres ?'),
+        jeu('cv-parchemins', 'Les parchemins jumeaux', 'Associer', 'Trouve deux longueurs égales.')])),
+      ch(17, 'Les prix à virgule', chevaliers('Jour de marché au château : 2,05 € ou 2,50 € ? Ouvre l’œil !', 'Chapitre 17 · Les prix à virgule', '1SibAhGGF9oiTllDc2t5SDxz3W5_ZgT_q', [
+        appli(1, 'Lire, écrire', 'Les euros avant la virgule, les centimes après.'),
+        appli(2, 'Comparer', 'D’abord les euros, puis les centimes.'),
+        appli(3, 'La monnaie', 'Pars du prix et avance.'),
+        jeu('cv-virgule', 'Les étiquettes du marché', 'Écrire', 'Écris le prix avec une virgule.'),
+        jeu('cv-etal', 'L’étal bien rangé', 'Ranger', 'Du moins cher au plus cher.'),
+        jeu('cv-monnaie', 'La monnaie du marchand', 'Rendre', 'Rends les bonnes pièces au client.'),
+        jeu('cv-coffre', 'Le coffre de Filou', 'Énigme', 'Trois pièces, 3,20 € : lesquelles ?')])),
+      ch(18, 'Les tables de multiplication', ruche('Lili l’abeille compte ses alvéoles : apprends tes tables avec elle !', 'Chapitre 18 · Les tables de multiplication', '1imN_eV8LOK9KdO-mu-Ro5weubi0_1Ecm', [
+        appli(1, 'Tables de 3, 4, 6', 'Double du double et autres astuces.'),
+        appli(2, 'Tables de 7, 8, 9', 'Six résultats nouveaux à apprendre.'),
+        appli(3, 'Nombre caché, 25', 'Complète l’égalité, compte de 25 en 25.'),
+        jeu('ab-fleurs', 'Lili et les fleurs', 'Par cœur', 'Touche la fleur du bon résultat.'),
+        jeu('ab-rayon', 'Le rayon de miel', 'Compléter', 'Remplis la table de Pythagore.'),
+        jeu('ab-etageres', 'Les étagères de miel', 'Nombre caché', 'Combien d’étagères faut-il ?'),
+        jeu('ab-mystere', 'Le nombre mystère', 'Énigme', 'Il est dans deux tables à la fois !')])),
+      ch(19, 'Comparer et additionner des fractions', ruche('Tartines, pots de miel et gâteaux : qui a la plus grosse part ?', 'Chapitre 19 · Comparer et additionner des fractions', '1UtKx0sV_WiaNTE1QFhKPn5kacADgcpo4', [
+        appli(1, 'Même dénominateur', 'Les parts ont la même taille.'),
+        appli(2, 'Numérateur 1', 'Un tiers ou un sixième ?'),
+        appli(3, 'Calculer', 'Ajoute, retire, complète à 1.'),
+        jeu('ab-tartines', 'Les tartines de miel', 'Comparer', 'Zoé ou Malo : qui mange le plus ?'),
+        jeu('ab-pots', 'Les pots bien rangés', 'Ranger', 'De la plus petite fraction à la plus grande.'),
+        jeu('ab-miel', 'Le pot de Lili', 'Calculer', 'Remplis le pot, attention à l’ours !'),
+        jeu('ab-gateaux', 'Les gâteaux entiers', 'Associer', 'Trouve deux morceaux qui font 1.')])),
+      ch(20, 'Les figures planes et le cercle', ruche('Règle, équerre et compas : dessine le jardin des abeilles !', 'Chapitre 20 · Les figures planes et le cercle', '1rA9C3vS_DTONW4SqDNYXQLkfbMnE-_lJ', [
+        appli(1, 'Les figures', 'Carré, rectangle, triangle, triangle rectangle.'),
+        appli(2, 'Vérifier, tracer', 'Est-ce vraiment un rectangle ?'),
+        appli(3, 'Le cercle', 'Centre, cercle et disque.'),
+        jeu('ab-jardin', 'Le jardin des figures', 'Reconnaître', 'Touche toutes les figures demandées.'),
+        jeu('ab-parterres', 'Les parterres de fleurs', 'Tracer', 'Plante le dernier piquet.'),
+        jeu('ab-danse', 'La danse de Lili', 'Compas', 'Trace le cercle qui passe par le bon point.'),
+        jeu('ab-portrait', 'Qui suis-je ?', 'Énigme', 'Trouve la figure qui se cache.')])),
+      ch(21, 'L’heure et les durées'), ch(22, 'Problèmes : comparer, puis enchaîner deux étapes'),
       ch(23, 'Multiplier de tête'), ch(24, 'Problèmes : multiplier et partager'), ch(25, 'Les masses'), ch(26, 'Les solides'), ch(27, 'Rangs et suites'), ch(28, 'Tableaux et diagrammes en barres')
     ]
   };

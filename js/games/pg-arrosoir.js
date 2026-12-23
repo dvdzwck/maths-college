@@ -24,6 +24,7 @@
         const montrer = () => { calcul.innerHTML = ecrire([...choisis].map(i => frac(...cans[i])), ` = ${cible} ?`); };
         const etapes = L => { const orig = L.map(i => frac(...cans[i])), conv = L.map(i => frac(val(cans[i]), D)), r = de + sens * L.reduce((t, i) => t + val(cans[i]), 0);
           const memes = sens > 0 && L.every(i => cans[i][1] === D);
+          if (memes && L.length === 1) return orig[0];
           return `${ecrire(orig, '')} = ${memes ? '' : `${(sens < 0 ? [frac(D, D), ...conv] : conv).join(` ${signe} `)} = `}${frac(r, D)}${r === D ? ' = 1' : ''}`; };
         const boutons = h('div', { class: 'pg-arrosoirs' }, cans.map((c, i) => {
           const b = h('button', { type: 'button', class: 'pg-arrosoir', 'aria-pressed': 'false', 'aria-label': `Arrosoir de ${c[0]}/${c[1]} de tonneau`, onclick: () => { if (fait || api.fini()) return; if (!choisis.delete(i)) choisis.add(i); b.setAttribute('aria-pressed', String(choisis.has(i))); eau(de); montrer(); } }, h('img', { src: art.img.arrosoir, alt: '' }), h('span', { html: frac(...c) }));

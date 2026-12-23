@@ -156,9 +156,10 @@
         pos(api.n - 1);
         const scene = h('div', { class: 'jg-traversee' }, Array.from({ length: api.nb }, (_, i) => h('i', { style: `left:${9 + i * 80 / api.nb}%` })), singe, J.img('diamant', { class: 'jg-but' }));
         const opts = shuffle([{ html: String(N), ok: true }, ...leurres(N).map(x => ({ html: String(x), v: x }))]);
-        const [c, d, u] = dec(N);
+        const [c, d, u] = dec(N), conseil = ({ v = 0 }) => { const [x, y, z] = dec(v); return `${v}, c’est ${x ? `${enC(x)}, ` : ''}${enD(y)} et ${enU(z)}.`; };
+        J.prevoir(...opts.filter(o => !o.ok).map(conseil));
         api.stage.append(scene, h('div', { class: 'jg-question', html }), J.choix(opts, op => {
-          const r = api.essai(op.ok, { indice: `${op.html}, c’est ${enC(dec(op.v || 0)[0])}, ${enD(dec(op.v || 0)[1])} et ${enU(dec(op.v || 0)[2])}.`, explique: `${enC(c)}, ${enD(d)} et ${enU(u)} : ${N}.` });
+          const r = api.essai(op.ok, { indice: op.ok ? '' : conseil(op), explique: `${enC(c)}, ${enD(d)} et ${enU(u)} : ${N}.` });
           if (r === 'juste') { singe.classList.add('saut'); pos(api.n); }
           return r;
         }, 'pierres'));

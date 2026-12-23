@@ -4,13 +4,13 @@
 (function (MJ) {
   const { h, pick, rand, shuffle, frac, dec } = MJ.U;
   const { cordeau, mixte } = MJ.Pota;
-  const UNITES = { 2: 4, 3: 3, 4: 3, 5: 2, 6: 2, 10: 1 };
+  const UNITES = { 2: 4, 3: 3, 4: 2, 5: 2, 6: 2, 10: 1 };
   const TYPES = ['placer', 'lire', 'placer+', 'lire+', 'mixte', 'egale', 'virgule', 'lireMixte'];
 
   function question(type) {
     const tirer = grand => { const d = pick([3, 4, 5, 6]), U = UNITES[d]; let k; do k = grand ? rand(d + 1, U * d - 1) : rand(1, d - 1); while (k % d === 0); return { d, U, k }; };
-    if (type === 'egale') { const [n, m, d] = pick([[1, 2, 4], [3, 2, 4], [5, 2, 4], [1, 2, 6], [1, 3, 6], [2, 3, 6], [4, 3, 6], [3, 2, 6]]); return { d, U: UNITES[d], k: n * d / m, cible: frac(n, m), plus: `${frac(n, m)} = ${frac(n * d / m, d)}. ` }; }
-    if (type === 'virgule') { const [k, d] = pick([[5, 2], [3, 2], [7, 2], [1, 4], [3, 4], [6, 4], [10, 4], [7, 10], [3, 10]]); return { d, U: UNITES[d], k, cible: dec(k / d), plus: `${dec(k / d)} = ${frac(k, d)}. ` }; }
+    if (type === 'egale') { const [n, m, d] = pick([[1, 2, 4], [3, 2, 4], [5, 2, 4], [1, 2, 6], [1, 3, 6], [2, 3, 6], [4, 3, 6], [3, 2, 6]]); return { d, U: Math.max(UNITES[d], Math.ceil(n / m)), k: n * d / m, cible: frac(n, m), plus: `${frac(n, m)} = ${frac(n * d / m, d)}. ` }; }
+    if (type === 'virgule') { const [k, d] = pick([[5, 2], [3, 2], [7, 2], [1, 4], [3, 4], [6, 4], [10, 4], [7, 10], [3, 10]]); return { d, U: Math.max(UNITES[d], Math.ceil(k / d)), k, cible: dec(k / d), plus: `${dec(k / d)} = ${frac(k, d)}. ` }; }
     const q = tirer(type !== 'placer' && type !== 'lire');
     return { ...q, lire: type.startsWith('lire'), mx: type === 'lireMixte', cible: type === 'mixte' ? mixte(q.k, q.d) : frac(q.k, q.d), plus: type === 'mixte' ? `${mixte(q.k, q.d)} = ${frac(q.k, q.d)}. ` : '' };
   }

@@ -1,0 +1,145 @@
+/* Univers « Le Sous-marin des abysses » (4e · chapitre 1 Nombres relatifs) */
+body[data-theme="abysses"] {
+  --t-bg: #e2f5f9;
+  --t-bg2: #bfe0ec;
+  --t-accent: #0b5f86;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd23f;
+  --t-card: #fbfeff;
+  --t-title: #06283d;
+}
+body[data-theme="abysses"] .game-card,
+body[data-theme="abysses"] .stage { border: 3px solid #06283d; }
+body[data-theme="abysses"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="abysses"] .btn.ghost { background: #fbfeff; color: #06283d; box-shadow: 0 5px 0 #06283d33; }
+body[data-theme="abysses"] .chap-hero { background: #06283d; }
+body[data-theme="abysses"] .chap-hero .overlay { background: #06283de6; border-radius: 0 0 24px 0; max-width: 37%; }
+body[data-theme="abysses"] .chap-hero .overlay h1 { color: #ffd23f; text-shadow: 0 3px 0 #020f18; }
+body[data-theme="abysses"] .carnet-livre { background: #fbfeff; border-color: #06283d; }
+body[data-theme="abysses"] .carnet-tabs button[aria-selected="true"] { background: #fbfeff; }
+body[data-theme="abysses"] .carnet-tabs button:nth-child(1) { --tab: #0b5f86; }
+body[data-theme="abysses"] .carnet-tabs button:nth-child(2) { --tab: #b84a10; }
+body[data-theme="abysses"] .carnet-tabs button:nth-child(3) { --tab: #6b45a8; }
+body[data-theme="abysses"] .carnet-tabs button:nth-child(4) { --tab: #0d6b5e; }
+body[data-theme="abysses"] .course-pirate { width: auto; height: 104px; }
+body[data-theme="abysses"] .exo-board { background: linear-gradient(#d5f1f7, #8fc6da); }
+@media (min-width: 701px) { body[data-theme="abysses"] .hero-mascot { width: 13%; right: 12%; bottom: 6%; } }
+@media (max-width: 700px) { body[data-theme="abysses"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Écritures communes */
+.aby-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.25; margin: 0 .15em; }
+.aby-frac > span { padding: 0 .3em; white-space: nowrap; }
+.aby-trait { display: block; align-self: stretch; height: 3px; background: currentColor; border-radius: 2px; }
+.aby-tab { border-collapse: collapse; margin: 8px auto; background: #fff; text-align: center; font-weight: 700; }
+.aby-tab td { border: 2px solid #06283d; padding: 3px 6px; font-size: clamp(.68rem, 2.4vw, 1rem); }
+
+/* Animations de la scène */
+.aby-flotte { animation: aby-flotte 5s ease-in-out infinite; } .aby-f2 { animation-delay: -2s; } .aby-f3 { animation-delay: -3.4s; }
+@keyframes aby-flotte { 50% { transform: translateY(-10px); } }
+.aby-monte { animation: aby-monte 4s linear infinite; }
+@keyframes aby-monte { from { transform: translateY(14px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .aby-flotte, .aby-monte { animation: none; } }
+
+/* Tri : les perles vont dans les bathyscaphes */
+body[data-theme="abysses"] .tri-board { background: linear-gradient(#a9dfeb, #1583a8 55%, #0a3a56); }
+body[data-theme="abysses"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="abysses"] .tri-chest .hint, body[data-theme="abysses"] .tri-chest .count { color: #06283d; background: #fbfeffe6; border-radius: 8px; padding: 0 6px; width: fit-content; margin: 3px auto 0; }
+body[data-theme="abysses"] .tri-coin { width: 150px; height: 60px; border-radius: 30px; background: radial-gradient(circle at 30% 25%, #fff, #f3ecff 55%, #d3dcf2); border: 3px solid #06283d; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 4px; }
+.aby-carte { font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; line-height: 1.05; color: #06283d; text-align: center; }
+.aby-bathy { position: relative; width: 100%; max-width: 160px; margin: 0 auto; transition: transform .2s; }
+.aby-bathy svg { display: block; width: 100%; height: auto; }
+.aby-panneau { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); background: #fff; border: 3px solid #06283d; border-radius: 8px; padding: 0 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 3.4vw, 1.4rem); color: #06283d; white-space: nowrap; }
+body[data-theme="abysses"] .tri-chest.over .aby-bathy { transform: translateY(-6px) scale(1.04); }
+@media (max-width: 520px) { body[data-theme="abysses"] .tri-coin { width: 134px; height: 54px; } .aby-carte { font-size: 1rem; } }
+
+/* Les bulles du scaphandrier */
+body[data-theme="abysses"] .bul-question { background: #06283d; border-color: #ffd23f; color: #fff; line-height: 1.25; }
+body[data-theme="abysses"] .bul-question small { color: #8fe3ee; }
+body[data-theme="abysses"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 12%, #e8fbff 30%, #a5e4f0); border: 3px solid #06283d; color: #06283d; text-align: center; }
+body[data-theme="abysses"] .bul-ball { width: 18px; height: 18px; background: #ffd23f; border: 3px solid #06283d; border-radius: 50%; }
+.aby-bul { font-size: 1.4rem; font-weight: 800; line-height: 1.1; }
+
+/* ----- Mini-jeux : commun ----- */
+body[data-theme="abysses"] .aby-stage { background: linear-gradient(#1583a8, #0a3a56 70%, #06283d); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="abysses"] .hz-info { min-height: 3em; }
+.aby-calcul { margin: 0; max-width: 100%; background: #06283d; border: 4px solid #ffd23f; border-radius: 16px; padding: 6px 20px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 4.4vw, 2rem); line-height: 1.35; color: #fff; text-align: center; }
+.aby-calcul strong { color: #ffd23f; }
+.aby-texte { margin: 0; max-width: 640px; background: #fbfeff; border: 3px solid #06283d; border-radius: 14px; padding: 8px 16px; font-weight: 700; font-size: clamp(1rem, 2.8vw, 1.2rem); text-align: center; color: #06283d; }
+.aby-duo { display: flex; align-items: flex-start; justify-content: center; gap: clamp(10px, 4vw, 40px); width: 100%; }
+.aby-cote { flex: 0 1 340px; min-width: 0; display: grid; justify-items: center; gap: 12px; }
+.aby-num { font-family: var(--font-title); font-weight: 800; font-size: 17px; fill: #06283d; }
+
+/* Le sous-marin volant */
+.aby-vue { flex: 0 1 430px; min-width: 0; }
+.aby-mer { display: block; width: 100%; height: auto; border: 4px solid #06283d; border-radius: 14px; }
+.aby-niveau { cursor: pointer; outline: none; touch-action: manipulation; }
+.aby-niveau > rect { fill: transparent; }
+.aby-niveau:hover > rect, .aby-niveau:focus-visible > rect { fill: #ffd23f66; }
+.aby-niveau.aby-oui > rect { fill: #7fe0a4aa; } .aby-niveau.aby-non > rect { fill: #ff8f8faa; }
+.aby-montre { margin: 0; background: #fbfeff; border: 3px solid #06283d; border-radius: 99px; padding: 2px 18px; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: #06283d; }
+
+/* La lanterne de Lumo */
+.aby-facteurs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; }
+.aby-fact { border-radius: 10px; padding: 0 6px; transition: background .12s, color .12s; }
+.aby-fact.aby-clic { background: #ffd23f; color: #06283d; }
+.aby-lumo { position: relative; width: min(330px, 74vw); }
+.aby-lumo img { position: relative; display: block; width: 100%; height: auto; }
+.aby-lueur { position: absolute; left: -23%; top: -38%; width: 58%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff7c4 0, #ffd23fcc 28%, #ffd23f00 70%); opacity: .08; transition: opacity .12s; }
+.aby-allume .aby-lueur { opacity: 1; }
+.aby-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 100%; }
+.aby-frappe { min-width: 150px; min-height: 70px; padding: 6px 18px; border: 4px solid #06283d; border-radius: 36px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 3.2vw, 1.45rem); color: #06283d; cursor: pointer; box-shadow: 0 7px 0 #020f18; touch-action: manipulation; }
+.aby-c0 { background: #ffd23f; } .aby-c1 { background: #e2edf2; } .aby-c2 { background: #8fe3ee; }
+.aby-frappe:active { transform: translateY(5px); box-shadow: 0 2px 0 #020f18; } .aby-frappe:disabled { cursor: default; opacity: .55; }
+.aby-frappe.aby-bon { background: #a5e6bb; opacity: 1; box-shadow: 0 0 0 5px #fff; } .aby-frappe.aby-faux { background: #ffb9bb; opacity: 1; animation: shake .35s; }
+@media (max-width: 520px) { .aby-boutons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .aby-frappe { min-width: 0; padding: 4px; min-height: 64px; font-size: 1.05rem; } }
+
+/* La pyramide engloutie */
+.aby-pyr { display: grid; gap: 6px; width: 100%; max-width: 620px; }
+.aby-rang { display: flex; justify-content: center; gap: 6px; }
+.aby-brique { flex: 0 0 calc((100% - 18px) / 4); display: grid; place-items: center; min-height: 72px; background: linear-gradient(#f0e4c8, #d8c59b); border: 3px solid #06283d; border-radius: 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 5vw, 1.8rem); color: #06283d; }
+.aby-trois .aby-brique { flex-basis: calc((100% - 12px) / 3); }
+.aby-vide { background: #ffd23f; }
+.aby-vide .jt-champ { gap: 3px; } .aby-vide .jt-signe { width: 34px; height: 40px; background: #fff; border-color: #06283d; color: #06283d; }
+.aby-vide .q-trou { width: 2.9em; min-width: 0; padding: 2px; margin: 0; }
+.aby-ruine { height: 74px; width: auto; }
+@media (max-width: 520px) { .aby-brique { min-height: 82px; } .aby-vide .jt-champ { flex-direction: column-reverse; } .aby-vide .jt-signe { width: 44px; height: 30px; font-size: 1.1rem; } .aby-vide .q-trou { width: 2.6em; font-size: 1.15rem; } }
+
+/* Le coffre de l'épave */
+.aby-coffre { height: 170px; display: grid; place-items: end center; }
+.aby-coffre img { display: block; max-width: 280px; width: 70vw; max-height: 170px; object-fit: contain; }
+.aby-secoue img { animation: shake .35s; }
+.aby-ouvre img { animation: aby-ouvre .5s ease-out both; }
+@keyframes aby-ouvre { from { transform: scale(.8); } 60% { transform: scale(1.12); } to { transform: none; } }
+.aby-verrou { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; background: linear-gradient(#d9b45a, #a97f2c); border: 4px solid #06283d; border-radius: 18px; padding: 12px 18px; }
+.aby-roue { display: grid; justify-items: center; gap: 4px; }
+.aby-roue button { width: 62px; height: 42px; border: 3px solid #06283d; border-radius: 10px; background: #fbfeff; font-weight: 800; font-size: 1.1rem; line-height: 1; padding: 0; color: #06283d; cursor: pointer; touch-action: manipulation; }
+.aby-roue output { width: 62px; height: 62px; display: grid; place-items: center; background: #06283d; border-radius: 10px; font-family: var(--font-title); font-weight: 800; font-size: 2.2rem; color: #ffd23f; }
+
+/* La salle des machines */
+.aby-machine { width: 100%; max-width: 760px; background: #dcebf1; border: 5px solid #06283d; border-radius: 18px; padding: 14px 12px; display: grid; gap: 12px; justify-items: center; }
+.aby-expr { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.2rem, 5.2vw, 2.1rem); color: #06283d; text-align: center; line-height: 1.7; }
+.aby-op { min-width: 1.7em; height: 1.7em; margin: 0 .14em; padding: 0; border: 3px solid #06283d; border-radius: 50%; background: #ffd23f; color: #06283d; font: inherit; font-size: .95em; line-height: 1; cursor: pointer; touch-action: manipulation; vertical-align: middle; }
+.aby-op:hover, .aby-op:focus-visible { background: #fff; }
+.aby-op:disabled { cursor: default; background: #c5d6de; opacity: .8; }
+.aby-op.aby-actif { background: #e8702a; color: #fff; opacity: 1; } .aby-op.aby-brille { box-shadow: 0 0 0 5px #2fb36b; }
+.aby-op.aby-barre { width: 100%; min-width: 4em; height: 26px; border-radius: 8px; font-size: .7em; margin: 4px 0; }
+.aby-sous { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; min-height: 56px; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; color: #06283d; }
+.aby-sous p { margin: 0; font-size: 1.1rem; }
+.aby-lignes { margin: 0; display: grid; gap: 4px; justify-items: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 3.6vw, 1.3rem); color: #3f6275; }
+.aby-rouages { height: 74px; width: auto; }
+.aby-rouages g { transform-box: fill-box; transform-origin: center; }
+.aby-tourne .aby-r1 { animation: aby-tour 1s ease-in-out; } .aby-tourne .aby-r2 { animation: aby-tour 1s ease-in-out reverse; }
+@keyframes aby-tour { to { transform: rotate(180deg); } }
+
+/* Le journal de bord */
+.aby-page { width: 100%; max-width: 560px; background: repeating-linear-gradient(#fffaf0 0 62px, #cfe3ea 62px 64px); border: 4px solid #06283d; border-radius: 6px 16px 16px 6px; box-shadow: -8px 0 0 #b84a10; padding: 0; overflow: hidden; }
+.aby-ligne { display: flex; align-items: center; justify-content: center; gap: .4em; width: 100%; min-height: 64px; padding: 4px 12px; border: 0; background: none; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 4.6vw, 1.6rem); color: #06283d; }
+button.aby-ligne { cursor: pointer; touch-action: manipulation; }
+button.aby-ligne:hover:not(:disabled), button.aby-ligne:focus-visible { background: #ffd23f66; }
+.aby-ligne:disabled { color: #06283d; cursor: default; }
+.aby-ligne.aby-erreur { background: #ffc9c9; text-decoration: underline wavy #c22f2f 3px; text-underline-offset: 6px; }
+.aby-ligne.aby-non { opacity: .55; }
+.aby-correct { margin: 0; background: #d5f5df; border: 3px solid #1d7a45; border-radius: 12px; padding: 6px 16px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 4vw, 1.4rem); color: #0e4f2b; text-align: center; }
+
+@media (max-width: 640px) { .aby-duo { flex-direction: column; align-items: center; } .aby-cote, .aby-vue { flex: none; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .aby-ouvre img, .aby-secoue img, .aby-tourne .aby-r1, .aby-tourne .aby-r2, .aby-frappe.aby-faux { animation-duration: .01s; } }

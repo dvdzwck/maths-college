@@ -936,7 +936,30 @@
         /* Progression de 4e : dossiers « Chapitre N - … » du Drive « Mes cours de collège / 4e » */
         id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: true,
         chapitres: [
-          ch(1, 'Nombres relatifs'),
+          ch(1, 'Nombres relatifs', {
+            theme: 'abysses',
+            univers: 'Le Sous-marin des abysses',
+            accroche: 'Moins par moins donne plus ? Embarque avec Lumo la baudroie : multiplie, divise et enchaîne les calculs jusqu’au fond de l’océan.',
+            cours: {
+              titre: 'Chapitre 1 · Nombres relatifs',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1l128Qe9y-CHCKJg69CVD1tOWWtTbgdrM/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Additionner et soustraire', genre: 'Partie I', resume: 'Les rappels de 5e : jetons, dette effacée et sommes à regrouper.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Multiplier', genre: 'Partie II', resume: 'Applique la règle des signes, même avec trois, quatre ou trente facteurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Diviser', genre: 'Partie III', resume: 'Quotients, fractions et facteurs manquants : la règle des signes est la même.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Enchaîner les opérations', genre: 'Partie IV', resume: 'Parenthèses, × et ÷, puis + et − : respecte les priorités et méfie-toi des carrés.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bathyscaphes', genre: 'Glisser-déposer', resume: 'Même signe ou signes contraires ? Glisse chaque produit ou quotient vers son résultat.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du scaphandrier', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise avec le projecteur la bulle qui porte la bonne réponse.' },
+              { id: 'plongee', type: 'aby-plongee', groupe: 'B', nom: 'Le sous-marin volant', genre: 'Partie II', resume: 'Il descend de 15 m par minute : où était-il il y a 4 minutes ? Surprise au-dessus de l’eau !' },
+              { id: 'lanterne', type: 'aby-lanterne', groupe: 'B', nom: 'La lanterne de Lumo', genre: 'Partie II', resume: 'Chaque facteur négatif allume ou éteint la lanterne : trouve vite le signe du produit, en 60 secondes.' },
+              { id: 'pyramide', type: 'aby-pyramide', groupe: 'B', nom: 'La pyramide engloutie', genre: 'Parties II et III', resume: 'Chaque brique est le produit des deux du dessous : retrouve celles que l’océan a emportées.' },
+              { id: 'coffre', type: 'aby-coffre', groupe: 'B', nom: 'Le coffre de l’épave', genre: 'Partie III', resume: '(−8) × ? = 40 : règle le signe et le nombre manquant pour ouvrir le coffre.' },
+              { id: 'machines', type: 'aby-machines', groupe: 'B', nom: 'La salle des machines', genre: 'Partie IV', resume: 'Touche l’opération à faire en premier et réduis le calcul, étape par étape.' },
+              { id: 'journal', type: 'aby-journal', groupe: 'B', nom: 'Le journal de bord', genre: 'Partie IV', resume: 'Le capitaine Poulpe s’est trompé quelque part : trouve la première ligne fausse.' }
+            ]
+          }),
           ch(2, 'Arithmétique et nombres premiers'),
           ch(3, 'Racine carrée'),
           ch(4, 'Théorème de Pythagore'),

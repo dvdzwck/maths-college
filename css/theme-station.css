@@ -1,0 +1,149 @@
+/* Univers « La Station Parallélia » (5e · chapitre 17 Connaître le parallélogramme). Classes sp-*.
+   Les figures et les notations (ob-*) viennent de theme-observatoire.css, celles du carnet (kt-cote, kt-c-fig, kt-trois, kt-cas, kt-etapes, kt-fig, kt-mini)
+   de theme-cerfvolant.css, les angles (cf-ang) de theme-chateau.css, les quadrillages (jk-fig) de theme-jardin.css. */
+body[data-theme="station"] {
+  --t-bg: #e4e9ff;
+  --t-bg2: #fff1e0;
+  --t-accent: #c2410c;
+  --t-accent-ink: #fff;
+  --t-accent2: #4dabf7;
+  --t-card: #fdfdff;
+  --t-title: #1d2350;
+}
+body[data-theme="station"] .game-card,
+body[data-theme="station"] .stage { border: 3px solid #1d2350; }
+body[data-theme="station"] .btn { background: #c2410c; }
+body[data-theme="station"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="station"] .btn.ghost { background: #fdfdff; color: #1d2350; box-shadow: 0 5px 0 #1d235033; }
+body[data-theme="station"] .chap-hero { background: #2b2f78; }
+body[data-theme="station"] .chap-hero .overlay h1, body[data-theme="station"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1d2350, 0 0 10px #1d2350; }
+body[data-theme="station"] .carnet-livre { background: #fdfdff; border-color: #1d2350; }
+body[data-theme="station"] .carnet-tabs button[aria-selected="true"] { background: #fdfdff; }
+body[data-theme="station"] .carnet-tabs button:nth-child(1) { --tab: #c2410c; }
+body[data-theme="station"] .carnet-tabs button:nth-child(2) { --tab: #1971c2; }
+body[data-theme="station"] .carnet-tabs button:nth-child(3) { --tab: #6741d9; }
+body[data-theme="station"] .carnet-tabs button:nth-child(4) { --tab: #2b8a3e; }
+body[data-theme="station"] .carnet-tabs button:nth-child(5) { --tab: #a61e4d; }
+body[data-theme="station"] .etiquette { background: #ffe066; }
+body[data-theme="station"] .exo-board { background: linear-gradient(#cdd6ff, #ffe8cc); }
+
+/* Animations */
+.sp-flotte { animation: sp-flotte 6s ease-in-out infinite; }
+.sp-lent { animation-duration: 8s; animation-delay: -3s; }
+@keyframes sp-flotte { 50% { transform: translateY(-9px); } }
+.sp-tourne { transform: rotate(180deg); animation: sp-tourne 1.8s ease-in-out; }
+@keyframes sp-tourne { from { transform: rotate(0); } to { transform: rotate(180deg); } }
+.sp-glisse { transform: translateX(var(--dx)); animation: sp-glisse 1.4s ease-in-out; }
+@keyframes sp-glisse { from { transform: none; } to { transform: translateX(var(--dx)); } }
+.sp-rayons { animation: sp-rayons 1.2s ease-in-out infinite alternate; }
+@keyframes sp-rayons { from { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .sp-flotte, .sp-tourne, .sp-glisse, .sp-rayons { animation: none; } }
+
+/* Carnet et exercices */
+.sp-decoupe { max-width: 520px; }
+.sp-formule { font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; text-align: center; }
+.sp-trois { margin-bottom: 10px; }
+.sp-trois svg { width: 100%; height: auto; background: #fff; border-radius: 10px; }
+.sp-deux { display: flex; justify-content: center; gap: 12px; margin: 8px 0; }
+.sp-deux svg { flex: 1 1 0; min-width: 0; max-width: 260px; }
+.q-corps .sp-fig { max-width: 380px; max-height: 270px; }
+
+/* Mini-jeux : commun */
+.stage.sp-stage { background: linear-gradient(#262b6b, #5a62b3); justify-items: center; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="station"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="station"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.sp-stage .fo-rep { border-color: #1d2350; color: #1d2350; box-shadow: 0 5px 0 #1d235088; }
+.sp-stage .fo-rep:hover { background: #fff3bf; }
+body[data-theme="station"] .sp-stage .btn { justify-self: center; }
+body[data-theme="station"] .sp-stage .hz-suite { background: #ffd43b; color: #1d2350; }
+.sp-question { max-width: 760px; padding: 8px 20px; background: #fdfdff; border: 3px solid #1d2350; border-radius: 14px; color: #1d2350; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.4; text-align: center; }
+.sp-zone { width: 100%; max-width: 660px; background: #fff; border: 3px solid #1d2350; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.sp-zone svg { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.sp-zone [data-p] { cursor: pointer; }
+.sp-zone [data-p]:focus { outline: none; }
+.sp-touche:focus-visible .sp-trait { stroke-width: 13; }
+.sp-touche:focus-visible .sp-rond { r: 18px; }
+.sp-touche:focus-visible .sp-forme { fill: #ffd43b; }
+@media (hover: hover) {
+  .sp-touche[data-p]:not(.sp-pris):hover .sp-trait { stroke: #1c7ed6; stroke-width: 11; }
+  .sp-touche[data-p]:not(.sp-pris):hover .sp-rond, .sp-touche[data-p]:not(.sp-pris):hover .sp-forme { fill: #74c0fc; }
+}
+.sp-quatre .fo-rep { min-width: 130px; }
+
+/* Le scanner d'épaves */
+.sp-debris-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 640px; }
+.sp-debris { padding: 0; border: 4px solid #aab6e2; border-radius: 16px; background: #141b45; overflow: hidden; cursor: pointer; touch-action: manipulation; }
+.sp-debris svg { display: block; width: 100%; height: auto; }
+.sp-debris:hover:enabled, .sp-debris:focus-visible { border-color: #ffd43b; outline: none; }
+.sp-debris:disabled { cursor: default; }
+.sp-debris.sp-oui { border-color: #51cf66; }
+.sp-debris.sp-non { border-color: #ff6b6b; }
+.sp-debris.sp-pale { opacity: .45; }
+
+/* Les panneaux à déplier */
+.sp-reglages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 660px; }
+.sp-reglage { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 4px 8px; padding: 6px 10px 10px; background: #fdfdff; border: 3px solid #1d2350; border-radius: 14px; color: #1d2350; font-weight: 800; }
+.sp-reglage > span { grid-column: 1 / -1; text-align: center; }
+.sp-reglage output { text-align: center; font-size: 1.15rem; }
+.sp-pas { width: 48px; height: 48px; border: 3px solid #1d2350; border-radius: 12px; background: #ffd43b; color: #1d2350; font-weight: 800; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.sp-pas:disabled { opacity: .35; cursor: default; }
+
+/* Le plan effacé */
+.sp-atelier { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; max-width: 860px; }
+.sp-lignes { display: grid; gap: 10px; }
+.sp-ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; background: #fdfdff; border: 3px solid #1d2350; border-radius: 14px; color: #1d2350; font-weight: 800; font-size: 1.15rem; }
+.sp-case { min-width: 104px; min-height: 48px; padding: 4px 10px; border: 3px dashed #1d2350; border-radius: 12px; background: #eef2ff; color: #1d2350; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; cursor: pointer; }
+.sp-plein { border-style: solid; background: #ffe066; }
+.sp-case.drop-over { background: #ffd43b; }
+.sp-case.sp-oui { background: #b2f2bb; border: 3px solid #2b8a3e; }
+.sp-case.sp-non { background: #ffc9c9; border: 3px solid #c92a2a; }
+.sp-case.sp-corrige { background: #d3f9d8; border: 3px solid #2b8a3e; }
+.sp-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sp-off { opacity: .4; pointer-events: none; }
+
+/* L'arrimage */
+.sp-noeud .sp-point { fill: #7f8fc9; }
+.sp-noeud:hover .sp-point, .sp-noeud:focus-visible .sp-point { fill: #f76707; r: 10px; }
+
+/* Tri : les modules vont dans les sas */
+body[data-theme="station"] .tri-board { background: linear-gradient(#262b6b, #5a62b3); }
+body[data-theme="station"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="station"] .tri-coin { width: 162px; height: 112px; border-radius: 14px; background: #fdfdff; border: 3px solid #1d2350; box-shadow: 0 5px 0 #10153899; padding: 2px 6px; display: grid; place-items: center; color: #1d2350; }
+body[data-theme="station"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="station"] .tri-coin svg { pointer-events: none; }
+.sp-dit { font-weight: 800; font-size: .84rem; line-height: 1.2; text-align: center; }
+.sp-sas { position: relative; width: 100%; max-width: 180px; margin: 0 auto; }
+.sp-sas svg { display: block; width: 100%; height: auto; }
+.sp-sas-nom { position: absolute; left: 50%; top: 51%; transform: translate(-50%, -50%); padding: 0 8px; background: #fdfdff; border: 3px solid #1d2350; border-radius: 10px; color: #1d2350; font-family: var(--font-title); font-weight: 800; font-size: clamp(.82rem, 1.9vw, 1.05rem); white-space: nowrap; }
+body[data-theme="station"] .tri-chest.over { background: #ffffff33 !important; }
+body[data-theme="station"] .tri-chest .count, body[data-theme="station"] .tri-chest .hint { color: #fff; }
+
+/* Bulles d'eau en apesanteur */
+body[data-theme="station"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="station"] .bul-question { background: #fdfdff; border-color: #1d2350; color: #1d2350; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.25; width: max-content; max-width: calc(100% - 16px); white-space: normal; }
+body[data-theme="station"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #eaf6ff 10%, #b4dcff 62%, #74c0fc); border: 3px solid #1d2350; color: #1d2350; }
+body[data-theme="station"] .bul-ball { width: 18px; height: 18px; background: #e7f5ff; border: 3px solid #1c7ed6; }
+.sp-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.sp-bul.sp-petit { font-size: .84rem; }
+.sp-bul-q { display: grid; justify-items: center; gap: 2px; }
+.bul-question .sp-fig-bul { width: auto; height: 136px; max-width: 74vw; margin: 0; }
+
+@media (max-width: 620px) {
+  .sp-debris-grille { gap: 10px; }
+  .sp-trois.kt-trois { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .sp-trois .kt-cas { width: 100%; font-size: .85rem; }
+  .sp-deux { flex-direction: column; align-items: center; }
+  .sp-deux svg { flex: none; width: 210px; }
+  .sp-reglages { gap: 8px; }
+  .sp-reglage { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 4px; padding: 4px 4px 8px; font-size: .95rem; }
+  .sp-reglage output { font-size: .98rem; }
+  .sp-pas { width: 40px; }
+  .sp-atelier { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sp-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 10px; }
+  .sp-quatre .fo-rep { min-width: 0; min-height: 54px; }
+  body[data-theme="station"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-theme="station"] .tri-coin { width: 136px; height: 104px; }
+  .sp-sas { max-width: 130px; }
+  .sp-sas-nom { font-size: .84rem; }
+  .sp-dit { font-size: .76rem; }
+}

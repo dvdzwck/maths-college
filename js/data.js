@@ -881,7 +881,31 @@
               { id: 'pont', type: 'jt-pont', groupe: 'B', nom: 'Le pont de pixels', genre: 'Partie IV', resume: 'Calcule la distance entre A et B et construis un pont de la bonne longueur. Trop court : plouf !' }
             ]
           }),
-          ch(17, 'Connaître le parallélogramme'),
+          ch(17, 'Connaître le parallélogramme', {
+            theme: 'station',
+            univers: 'La Station Parallélia',
+            accroche: 'Loin au-dessus de la Terre, une station déplie ses panneaux solaires en forme de parallélogrammes. Avec Orbi, répare, arrime et fais tourner la station !',
+            cours: {
+              titre: 'Chapitre 17 · Connaître le parallélogramme',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1sFxrBZo1EBcTWKnsQuhKbDw8Ows44RaI/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire', genre: 'Partie I', resume: 'Côtés opposés, diagonales, centre : parle du parallélogramme avec les bons mots.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les propriétés', genre: 'Partie II', resume: 'Diagonales, côtés, angles : trouve les mesures sans règle ni rapporteur.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Rectangle, losange, carré', genre: 'Partie III', resume: 'Un indice sur les diagonales ou les côtés, et tu trouves le nom le plus précis.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Construire', genre: 'Partie IV', resume: 'Compas, diagonales ou équerre : où placer le quatrième sommet ?' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'L’aire', genre: 'Partie V', resume: 'Base × hauteur : choisis les bonnes longueurs et calcule de tête.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les sas de la station', genre: 'Glisser-déposer', resume: 'Parallélogramme, rectangle, losange ou carré ? Glisse chaque module dans le bon sas.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles d’apesanteur', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle d’eau qui porte la bonne réponse.' },
+              { id: 'scan', type: 'sp-scan', groupe: 'B', nom: 'Le scanner d’épaves', genre: 'Partie I', resume: 'Quatre débris sur le quadrillage, un seul parallélogramme : repère-le en 60 secondes chrono.' },
+              { id: 'demitour', type: 'sp-demitour', groupe: 'B', nom: 'Le demi-tour en orbite', genre: 'Partie II', resume: 'La station tourne autour de son centre : où vont arriver ses côtés, ses angles, ses sommets ?' },
+              { id: 'plan', type: 'sp-plan', groupe: 'B', nom: 'Le plan effacé', genre: 'Glisser-associer', resume: 'Une tempête solaire a effacé des mesures : replace les étiquettes grâce aux propriétés.' },
+              { id: 'panneau', type: 'sp-panneau', groupe: 'B', nom: 'Les panneaux à déplier', genre: 'Parties II et III', resume: 'Règle l’angle et la longueur du panneau articulé pour obtenir la forme demandée.' },
+              { id: 'module', type: 'sp-module', groupe: 'B', nom: 'L’arrimage du quatrième module', genre: 'Partie IV', resume: 'Trois modules sont en place : où arrimer le quatrième pour former un parallélogramme ?' },
+              { id: 'voile', type: 'sp-voile', groupe: 'B', nom: 'La voile solaire', genre: 'Partie V', resume: 'Trouve la hauteur, calcule l’aire, et regarde la voile se changer en rectangle.' }
+            ]
+          }),
           ch(18, "S'initier aux probabilités", {
             theme: 'oeufs',
             univers: 'Le Parc des œufs mystères',

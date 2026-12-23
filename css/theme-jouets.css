@@ -1,0 +1,180 @@
+/* Univers « Le Magasin des mille jouets » (6e · chapitre 10 Opérations avec les nombres décimaux). Classes préfixées « jo- ». */
+body[data-theme="jouets"] {
+  --t-bg: #fff4e6;
+  --t-bg2: #d3f0ec;
+  --t-accent: #c52a3b;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc845;
+  --t-card: #fffdf8;
+  --t-title: #2b2d52;
+}
+body[data-theme="jouets"] .game-card,
+body[data-theme="jouets"] .stage { border: 3px solid #2b2d52; }
+body[data-theme="jouets"] .btn { background: #c52a3b; }
+body[data-theme="jouets"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="jouets"] .btn.ghost { background: #fffdf8; color: #2b2d52; box-shadow: 0 5px 0 #2b2d5233; }
+body[data-theme="jouets"] .chap-hero { background: #1f8a8c; }
+body[data-theme="jouets"] .chap-hero .overlay { background: #2b2d52e0; border-radius: 0 0 24px 0; }
+body[data-theme="jouets"] .chap-hero .overlay h1 { color: #ffc845; text-shadow: 0 3px 0 #15162e; }
+body[data-theme="jouets"] .carnet-livre { background: #fffaf2; border-color: #2b2d52; }
+body[data-theme="jouets"] .carnet-tabs button[aria-selected="true"] { background: #fffaf2; }
+body[data-theme="jouets"] .carnet-tabs button:nth-child(1) { --tab: #c52a3b; }
+body[data-theme="jouets"] .carnet-tabs button:nth-child(2) { --tab: #17706f; }
+body[data-theme="jouets"] .carnet-tabs button:nth-child(3) { --tab: #6a45a8; }
+body[data-theme="jouets"] .carnet-tabs button:nth-child(4) { --tab: #9a5a00; }
+body[data-theme="jouets"] .course-pirate { width: auto; height: 120px; }
+body[data-theme="jouets"] .etiquette { background: #ffc845; }
+body[data-theme="jouets"] .exo-board { background: linear-gradient(#fff4e6, #d3f0ec); }
+@media (min-width: 701px) { body[data-theme="jouets"] .hero-mascot { width: 15%; max-width: none; right: 1.5%; bottom: 3%; } }
+@media (max-width: 700px) { body[data-theme="jouets"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations de la scène */
+.jo-train { animation: jo-roule 9s ease-in-out infinite alternate; }
+@keyframes jo-roule { from { transform: translateX(-14px); } to { transform: translateX(52px); } }
+.jo-berce { animation: jo-berce 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes jo-berce { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.jo-vole { animation: jo-vole 6s ease-in-out infinite alternate; }
+@keyframes jo-vole { to { transform: translate(-12px, 14px); } }
+
+/* Carnet et exercices */
+.jo-q { color: #17706f; font-weight: 700; }
+.jo-cote { display: flex; gap: 16px 44px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.jo-cote > div { flex: 1 1 250px; }
+.jo-pose { border-collapse: collapse; margin: 6px auto; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; line-height: 1.25; }
+.jo-cote .jo-pose { margin: 6px 0; }
+.jo-pose td { min-width: .82em; padding: 0; text-align: center; }
+.jo-pose .jo-virg { min-width: .4em; color: #c52a3b; }
+.jo-pose .jo-res td { border-top: 3px solid #2b2d52; }
+.jo-div { border-collapse: collapse; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; line-height: 1.25; }
+.jo-div td { padding: 0 10px; text-align: right; }
+.jo-div td:first-child { border-right: 3px solid #2b2d52; }
+.jo-div td:last-child { text-align: left; color: #c52a3b; }
+.jo-div tr:first-child td:last-child { border-bottom: 3px solid #2b2d52; color: inherit; }
+.jo-div u { text-underline-offset: 4px; }
+.jo-div i { visibility: hidden; }
+.jo-div b { color: #17706f; }
+.jo-tab-wrap { max-width: 100%; overflow-x: auto; }
+.jo-tab { border-collapse: collapse; margin: 4px auto; background: #fff; }
+.jo-tab th, .jo-tab td { border: 2px solid #2b2d52; padding: 3px 7px; text-align: center; }
+.jo-tab th { background: #ffe7a6; font-size: .82rem; }
+.jo-tab th.jo-d { background: #bfe6e2; }
+.jo-tab td { font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; }
+.jo-tab th:nth-child(5), .jo-tab td:nth-child(5) { border-left-width: 5px; }
+.jo-tab th:last-child, .jo-tab td.jo-eg { border: 0; background: none; text-align: left; white-space: nowrap; font-size: 1.05rem; }
+.jo-potager { display: block; width: 100%; max-width: 400px; margin: 4px auto; }
+
+/* Tri : les cartons vont dans les coffres */
+body[data-theme="jouets"] .tri-board { background: linear-gradient(#d3f0ec 0 58%, #e9b27a 58%); }
+body[data-theme="jouets"] .tri-coin { width: auto; min-width: 132px; height: 66px; padding: 0 14px; border-radius: 10px; background: linear-gradient(90deg, transparent 46%, #f3d9a8 46% 54%, transparent 54%), #fffaf0; border: 3px solid #2b2d52; box-shadow: 0 5px 0 #2b2d5233; display: grid; place-items: center; }
+body[data-theme="jouets"] .tri-coin:hover { transform: rotate(-2deg) scale(1.05); }
+.jo-calc { font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; color: #2b2d52; white-space: nowrap; }
+.jo-calc b { color: #1c5bb8; }
+.jo-coffre { position: relative; width: 100%; max-width: 230px; margin: 0 auto; transition: transform .2s; }
+.jo-coffre svg { width: 100%; height: auto; display: block; }
+.jo-coffre-nom { position: absolute; left: 50%; top: 73%; transform: translate(-50%, -50%); width: 82%; background: #fffdf8; border: 3px solid #2b2d52; border-radius: 10px; padding: 2px 4px; line-height: 1.1; font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 2.2vw, 1.2rem); color: #b3202f; }
+body[data-theme="jouets"] .tri-chest.over .jo-coffre { transform: translateY(-6px) scale(1.04); }
+body[data-theme="jouets"] .tri-chest .count, body[data-theme="jouets"] .tri-chest .hint { color: #2b2d52; }
+@media (max-width: 600px) {
+  body[data-theme="jouets"] .tri-coin { min-width: 104px; height: 52px; padding: 0 8px; }
+  .jo-calc { font-size: 1.1rem; }
+}
+
+/* Bulles de savon */
+body[data-theme="jouets"] .bul-question { background: #fffdf8; border-color: #2b2d52; color: #2b2d52; line-height: 1.15; font-size: clamp(1.1rem, 2.8vw, 1.6rem); max-width: calc(100% - 16px); }
+body[data-theme="jouets"] .bul-question small { font-size: .74em; color: #17706f; }
+body[data-theme="jouets"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 10%, #ffffffcc 11%, #e9f6ffcc 60%, #ffd3ecdd 82%, #a8dcf5); border: 3px solid #2b2d52; color: #2b2d52; }
+.jo-bul { font-size: 1.12rem; line-height: 1.05; font-weight: 800; text-align: center; }
+body[data-theme="jouets"] .bul-ball { width: 20px; height: 20px; background: #c98a45; border: 3px solid #2b2d52; border-radius: 6px; }
+
+/* Mini-jeux : commun */
+body[data-theme="jouets"] .jo-stage { background: linear-gradient(#fff4e6, #d3f0ec); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; }
+body[data-theme="jouets"] .hz-info { min-height: 3em; }
+.jo-ordre { max-width: 100%; padding: 8px 20px; text-align: center; background: #2b2d52; color: #fff4e6; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.4rem); line-height: 1.3; }
+.jo-ordre strong { color: #ffc845; white-space: nowrap; }
+.jo-ligne { display: flex; align-items: center; justify-content: center; gap: 14px 26px; flex-wrap: wrap; }
+.jo-aide { margin: 0; font-weight: 700; text-align: center; }
+.jo-egal, .jo-addition { margin: 0; min-height: 1.4em; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.8rem); line-height: 1.3; text-align: center; }
+.jo-egal strong { color: #b3202f; }
+.jo-prix { display: inline-block; padding: 1px 12px 1px 20px; background: #ffc845; clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); color: #2b2d52; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; line-height: 1.4; white-space: nowrap; }
+.jo-article { display: grid; justify-items: center; gap: 6px; }
+.jo-article img { width: clamp(84px, 20vw, 128px); height: clamp(74px, 17vw, 108px); object-fit: contain; }
+.jo-pale { opacity: .35; }
+
+/* Pièces et billets */
+.jo-coin { display: block; width: 100%; height: auto; }
+.jo-billet { display: block; width: 100%; height: auto; }
+.jo-monnaie { width: 58px; height: 58px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.jo-monnaie:has(.jo-billet) { width: 98px; }
+.jo-monnaie:hover:not(:disabled) { transform: translateY(-3px); }
+.jo-monnaie:disabled { cursor: default; }
+.jo-paye { width: 128px; }
+.jo-comptoir { width: 100%; max-width: 640px; box-sizing: border-box; padding: 6px 12px 10px; background: #fffdf8; border: 3px solid #2b2d52; border-radius: 16px; text-align: center; }
+.jo-somme { font-weight: 800; }
+.jo-plateau { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; min-height: 62px; }
+.jo-plateau .jo-monnaie { width: 48px; height: 48px; }
+.jo-plateau .jo-monnaie:has(.jo-billet) { width: 80px; }
+.jo-vide { opacity: .7; }
+.jo-tiroir { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 14px; background: #a88e6a; border: 4px solid #2b2d52; border-radius: 8px 8px 16px 16px; max-width: 100%; box-sizing: border-box; }
+
+/* Le bon d'achat */
+.jo-ticket { border-radius: 6px; outline: 3px dashed #ffc845; outline-offset: -8px; padding: 14px 24px; }
+.jo-rayon { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 12px; justify-content: center; width: 100%; }
+.jo-carte { min-width: 0; padding: 8px 4px; display: grid; justify-items: center; align-content: space-between; gap: 6px; border: 3px solid #2b2d52; border-radius: 14px; background: #fffdf8; box-shadow: 0 5px 0 #2b2d5233; cursor: pointer; touch-action: manipulation; }
+.jo-carte img { width: 80%; height: clamp(58px, 13vw, 92px); object-fit: contain; }
+.jo-carte[aria-pressed="true"] { background: #bfe6e2; transform: translateY(3px); box-shadow: 0 2px 0 #2b2d5233; outline: 4px solid #17706f; }
+.jo-carte:disabled { cursor: default; color: inherit; }
+.jo-carte.jo-ok { background: #bdeeb9; outline: 4px solid #23813f; }
+@media (max-width: 600px) { .jo-rayon { gap: 9px; } .jo-carte .jo-prix { font-size: 1.02rem; padding: 1px 7px 1px 14px; } }
+@media (min-width: 760px) { .jo-rayon { grid-template-columns: repeat(auto-fit, 128px); } }
+
+/* Assez d'argent ? */
+.jo-caddie { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 12px 30px; width: 100%; max-width: 560px; box-sizing: border-box; min-height: 160px; padding: 12px 20px; border-bottom: 12px solid #4a4c6c; border-radius: 0 0 8px 8px; animation: jo-arrive .35s ease-out; }
+@keyframes jo-arrive { from { transform: translateX(14px); opacity: 0; } }
+.jo-avis { min-width: 150px; min-height: 64px; padding: 8px 18px; border: 3px solid #2b2d52; border-radius: 16px; color: #2b2d52; font-family: var(--font-title); font-weight: 800; font-size: 1.3rem; box-shadow: 0 5px 0 #2b2d5233; cursor: pointer; touch-action: manipulation; }
+.jo-oui { background: #bdeeb9; }
+.jo-non { background: #ffc4be; }
+.jo-avis:disabled { opacity: .45; cursor: default; }
+.jo-avis.jo-choisi { opacity: 1; outline: 4px solid #2b2d52; }
+@media (max-width: 600px) { .jo-caddie { gap: 10px 12px; padding: 8px 4px; } .jo-article img { width: 84px; height: 70px; } .jo-article .jo-prix { font-size: 1.1rem; } .jo-avis { min-width: 124px; font-size: 1.05rem; padding: 6px 4px; } .jo-avis + .jo-avis { margin-left: -12px; } }
+
+/* Cubes glisseurs et virgule baladeuse */
+.jo-cube { display: grid; place-items: center; width: clamp(38px, 10.4vw, 66px); height: clamp(44px, 11.4vw, 66px); box-sizing: border-box; border: 3px solid #2b2d52; border-radius: 10px; background: #fff3d2; color: #2b2d52; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.5rem); line-height: 1; box-shadow: inset 0 -5px 0 #2b2d5222; animation: pop .22s; }
+.jo-cube.jo-zero { background: #ffffffaa; border-style: dashed; color: #5c5e80; box-shadow: none; }
+.jo-etagere { display: grid; grid-template-columns: repeat(7, minmax(0, 78px)); width: 100%; justify-content: center; }
+.jo-col { min-width: 0; display: grid; grid-template-rows: auto 1fr; background: #fff8e8; border: 2px solid #2b2d52; border-bottom: 14px solid #b8733c; border-right-width: 0; }
+.jo-col:last-child { border-right-width: 2px; }
+.jo-col.jo-dec { background: #e6f6f4; }
+.jo-nom { display: grid; place-items: center; min-height: 30px; font-weight: 800; font-size: .8rem; background: #ffe7a6; border-bottom: 2px solid #2b2d52; }
+.jo-dec .jo-nom { background: #bfe6e2; }
+.jo-rang { position: relative; display: grid; place-items: end center; height: clamp(60px, 15vw, 92px); padding-bottom: 2px; }
+.jo-unite { position: relative; }
+.jo-unite::after { content: ","; position: absolute; right: -13px; bottom: -2px; z-index: 2; width: 24px; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 4.2rem; line-height: 1; color: #d0142a; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff; opacity: .3; pointer-events: none; }
+.jo-avec-virgule .jo-unite::after { opacity: 1; }
+.jo-fleche { min-width: 130px; min-height: 56px; border: 3px solid #2b2d52; border-radius: 14px; background: #ffc845; color: #2b2d52; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; box-shadow: 0 4px 0 #2b2d5233; cursor: pointer; touch-action: manipulation; }
+.jo-fleche:disabled { opacity: .4; cursor: default; }
+.jo-nombre { display: flex; align-items: center; justify-content: center; padding: 14px 6px; max-width: 100%; box-sizing: border-box; background: #fffdf8; border: 3px solid #2b2d52; border-bottom: 14px solid #b8733c; border-radius: 12px 12px 4px 4px; }
+.jo-nombre .jo-cube { animation: none; }
+.jo-creux { position: relative; width: clamp(24px, 6.4vw, 40px); height: clamp(56px, 14vw, 76px); padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.jo-creux::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 12px; height: 12px; transform: translateX(-50%); border: 2px dashed #2b2d5288; border-radius: 50%; }
+.jo-creux:hover:not(:disabled):not(.jo-pose-ici)::after { background: #ffc845; }
+.jo-creux.jo-pose-ici::after { content: ","; width: auto; height: auto; bottom: 0; border: 0; background: none; font-family: var(--font-title); font-weight: 800; font-size: 3.6rem; line-height: 1; color: #c52a3b; }
+.jo-creux:disabled { cursor: default; }
+.jo-creux:disabled:not(.jo-pose-ici)::after { display: none; }
+@media (max-width: 600px) { .jo-nom { writing-mode: vertical-rl; transform: rotate(180deg); min-height: 78px; border-bottom: 0; border-top: 2px solid #2b2d52; font-size: .84rem; } }
+
+/* Le partage des tirelires */
+.jo-tas { width: 100%; max-width: 620px; box-sizing: border-box; padding: 10px; background: #fffdf8; border: 3px solid #2b2d52; border-radius: 16px; }
+.jo-tas[hidden] { display: none; }
+.jo-dispo { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.jo-dispo .jo-coin { width: clamp(28px, 7.6vw, 40px); animation: pop .25s; }
+.jo-attente { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; font-weight: 700; }
+.jo-attente .jo-coin { width: 26px; opacity: .75; }
+.jo-touches { display: grid; grid-template-columns: repeat(10, 52px); gap: 8px; justify-content: center; }
+.jo-touche { height: 52px; padding: 0; border: 3px solid #2b2d52; border-radius: 14px; background: #fff; color: #2b2d52; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; box-shadow: 0 4px 0 #2b2d5233; cursor: pointer; touch-action: manipulation; }
+.jo-touche:hover { background: #ffe7a6; }
+.jo-cochons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; width: 100%; }
+.jo-cochon { width: clamp(96px, 26vw, 128px); display: grid; justify-items: center; align-content: start; gap: 4px; }
+.jo-cochon img { width: 78%; height: auto; }
+.jo-dans { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.jo-dans .jo-coin { width: 22px; }
+@media (max-width: 700px) { .jo-touches { grid-template-columns: repeat(5, 52px); } }

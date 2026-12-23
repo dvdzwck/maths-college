@@ -183,7 +183,31 @@
           ch(14, 'Symétrie axiale'),
           ch(15, 'Nombres en écriture fractionnaire'),
           ch(16, 'Aires et périmètres'),
-          ch(17, 'Repérage sur une demi-droite graduée'),
+          ch(17, 'Repérage sur une demi-droite graduée', {
+            theme: 'etang',
+            univers: 'L’Étang des grands bonds',
+            accroche: 'Un nénuphar pour chaque nombre, un nombre pour chaque nénuphar ! Aide Rainette la grenouille à lire les graduations, à sauter au bon endroit et à mesurer ses bonds.',
+            cours: {
+              titre: 'Chapitre 17 · Repérage sur une demi-droite graduée',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1LdYDmasdPcM0TTFATfQ2TaMUTMf6rnyI/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire', genre: 'Partie I', resume: 'Origine, unité, abscisse : complète les phrases et repère les points.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Lire une abscisse', genre: 'Partie II', resume: 'Trouve la valeur d’un intervalle, puis lis l’abscisse des points.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Placer un point', genre: 'Partie III', resume: 'Entiers, décimaux, fractions : en combien partager l’unité, combien d’intervalles compter ?' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Zoomer pour intercaler', genre: 'Partie IV', resume: 'Entre deux nombres, il y en a toujours d’autres : sors la loupe !' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Distance entre deux points', genre: 'Partie V', resume: 'La plus grande abscisse moins la plus petite : calcule des distances et des milieux.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois mares', genre: 'Glisser-déposer', resume: 'Combien vaut un intervalle ? Glisse chaque graduation dans la mare 0,1, la mare 0,5 ou la mare 2.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’étang', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ta sarbacane la bulle qui porte la bonne réponse.' },
+              { id: 'mouches', type: 'et-mouches', groupe: 'B', nom: 'Gobe-mouches', genre: 'Partie II', resume: 'Lis vite l’abscisse de la mouche pour que Rainette la gobe. Tu as 60 secondes.' },
+              { id: 'drapeaux', type: 'et-noms', groupe: 'B', nom: 'Les drapeaux de l’étang', genre: 'Glisser-associer', resume: 'Le vent a emporté les nombres : glisse chacun sur son drapeau. Attention, il y en a un en trop.' },
+              { id: 'sauts', type: 'et-sauts', groupe: 'B', nom: 'De nénuphar en nénuphar', genre: 'Partie III', resume: 'Fais sauter Rainette sur le nénuphar qui a la bonne abscisse : entier, décimal ou fraction.' },
+              { id: 'partage', type: 'et-partage', groupe: 'B', nom: 'Le partage de l’étang', genre: 'Partie III', resume: 'En combien de parts partager l’unité pour que chaque animal tombe sur un nénuphar ?' },
+              { id: 'loupe', type: 'et-loupe', groupe: 'B', nom: 'La loupe de la libellule', genre: 'Partie IV', resume: 'Choisis l’intervalle à agrandir, puis place le nombre dans la loupe.' },
+              { id: 'bonds', type: 'et-bonds', groupe: 'B', nom: 'Les grands bonds', genre: 'Partie V', resume: 'Calcule la longueur d’un bond, son départ, son arrivée ou son milieu.' }
+            ]
+          }),
           ch(18, 'Proportionnalité et pourcentages'),
           ch(19, 'Quadrilatères'),
           ch(20, 'Pavé droit et volume')

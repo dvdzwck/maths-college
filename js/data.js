@@ -88,7 +88,11 @@
             theme: 'rails',
             univers: 'Le Grand Express des droites',
             accroche: 'Rails parallèles, traverses perpendiculaires, aiguillages sécants : en voiture pour réviser le chapitre !',
-            cours: { titre: 'Chapitre 4 · Droites parallèles et perpendiculaires' },
+            cours: {
+              titre: 'Chapitre 4 · Droites parallèles et perpendiculaires',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1qI461briAz80vZ9v-qV0b3rAio2wvQIW/view'
+            },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Positions relatives', genre: 'Partie I', resume: 'Sécantes, perpendiculaires ou parallèles ? Reconnais-les sur une figure et complète les définitions.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Tracer à l’équerre', genre: 'Partie II', resume: 'Trouve la bonne droite sur le quadrillage et complète les méthodes de tracé.' },
@@ -415,9 +419,74 @@
               { id: 'bonds', type: 'et-bonds', groupe: 'B', nom: 'Les grands bonds', genre: 'Partie V', resume: 'Calcule la longueur d’un bond, son départ, son arrivée ou son milieu.' }
             ]
           }),
-          ch(18, 'Proportionnalité et pourcentages'),
-          ch(19, 'Quadrilatères'),
-          ch(20, 'Pavé droit et volume')
+          ch(18, 'Proportionnalité et pourcentages', {
+            theme: 'epices',
+            univers: 'Le Marché aux mille épices',
+            accroche: 'Curry, paprika, cannelle… Règle le moulin, suis le plan du marché et compose des mélanges au pourcentage près avec Cumin le chameau !',
+            cours: {
+              titre: 'Chapitre 18 · Proportionnalité et pourcentages',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1PDxM96XxTDMNjCkXpFjbwDzc1PPfmsR0/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le coefficient de proportionnalité', genre: 'Partie I', resume: 'Trouve le nombre par lequel on multiplie toujours, puis complète des tableaux dans les deux sens.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Plans et cartes : l’échelle', genre: 'Partie II', resume: '1 cm sur le plan, 5 m en réalité : passe du plan à la réalité, et de la réalité au plan.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les pourcentages', genre: 'Partie III', resume: 'La moitié, le quart, le dixième : comprends, calcule et applique un pourcentage, même pendant les soldes.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des épices', genre: 'Glisser-associer', resume: '25 %, 1/4, le quart ou un tapis de 100 carreaux : accroche les dominos qui disent la même chose.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois marchands', genre: 'Glisser-déposer', resume: 'Chaque marchand a son coefficient. Glisse chaque ticket dans la jarre du bon marchand.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du thé à la menthe', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la théière la bulle qui porte la bonne réponse.' },
+              { id: 'moulin', type: 'ep-moulin', groupe: 'B', nom: 'Le moulin à coefficient', genre: 'Partie I', resume: 'Règle le moulin sur le bon coefficient, puis trouve le nombre qui manque.' },
+              { id: 'plan', type: 'ep-plan', groupe: 'B', nom: 'Le plan du marché', genre: 'Partie II', resume: 'Pose les étals à la bonne distance sur le plan, et calcule les vraies distances.' },
+              { id: 'tapis', type: 'ep-tapis', groupe: 'B', nom: 'Le tisseur de tapis', genre: 'Partie III', resume: 'Colore 30 % d’un tapis de 20 carreaux, ou lis le pourcentage déjà tissé.' },
+              { id: 'melange', type: 'ep-melange', groupe: 'B', nom: 'Le mélange secret', genre: 'Partie III', resume: '50 % de cumin, 25 % de paprika… Calcule les masses et remplis le bocal jusqu’au trait.' },
+              { id: 'rabais', type: 'ep-rabais', groupe: 'B', nom: 'Le ruban des prix', genre: 'Partie III', resume: 'C’est les soldes : calcule la réduction, coupe le ruban et trouve le prix à payer.' }
+            ]
+          }),
+          ch(19, 'Quadrilatères', {
+            theme: 'cerfvolant',
+            univers: 'Le Festival des cerfs-volants',
+            accroche: 'Rectangles, losanges, carrés : sur la plage, chaque cerf-volant a sa forme ! Avec Zéphyr, croise les baguettes, tends la toile et prends ton envol.',
+            cours: {
+              titre: 'Chapitre 19 · Quadrilatères',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1z1bc_0EY_gLUzOjU8XuFZk6U5KbkrFOJ/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire', genre: 'Partie I', resume: 'Côtés opposés ou consécutifs, sommets, diagonales : parle des quadrilatères avec les bons mots.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Rectangle, losange, carré', genre: 'Partie II', resume: 'Lis les codages et utilise les propriétés des côtés, des angles et des diagonales.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Construire', genre: 'Partie III', resume: 'Équerre, compas, programme de construction : trouve les mesures et les points qui manquent.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les cabanes de plage', genre: 'Glisser-déposer', resume: 'Rectangle, losange, carré ou aucun des trois ? Glisse chaque fiche dans la bonne cabane.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons du festival', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ta machine à vent le ballon qui porte la bonne réponse.' },
+              { id: 'nom', type: 'kt-nom', groupe: 'B', nom: 'Le baptême des cerfs-volants', genre: 'Partie I', resume: 'ABCD, oui, mais ABDC ? Vérifie les noms des cerfs-volants en 60 secondes.' },
+              { id: 'ficelles', type: 'kt-ficelles', groupe: 'B', nom: 'Les ficelles emmêlées', genre: 'Partie I', resume: 'Touche le côté opposé, les côtés consécutifs, la diagonale : à toi de démêler les ficelles.' },
+              { id: 'etiquettes', type: 'kt-etiquettes', groupe: 'B', nom: 'L’atelier sans règle', genre: 'Glisser-associer', resume: 'La règle a disparu ! Glisse les bonnes mesures sur le plan grâce aux propriétés.' },
+              { id: 'armature', type: 'kt-armature', groupe: 'B', nom: 'Les baguettes croisées', genre: 'Partie II', resume: 'Longueur, croisement, angle : règle les deux diagonales pour obtenir la toile commandée.' },
+              { id: 'piquet', type: 'kt-piquet', groupe: 'B', nom: 'Le quatrième piquet', genre: 'Partie III', resume: 'Trois piquets sont plantés : où mettre le quatrième pour tendre un losange ou un carré ?' },
+              { id: 'notice', type: 'kt-notice', groupe: 'B', nom: 'La notice de montage', genre: 'Partie III', resume: 'Remets le programme de construction dans l’ordre et regarde la figure se tracer.' }
+            ]
+          }),
+          ch(20, 'Pavé droit et volume', {
+            theme: 'demenageurs',
+            univers: 'Les Déménageurs de Costaud',
+            accroche: 'Des cartons à plier, un camion à remplir, un aquarium à transporter : avec Costaud le rhinocéros, prépare le grand déménagement !',
+            cours: {
+              titre: 'Chapitre 20 · Pavé droit et volume',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1R5ha9FMRcQuZPX14ELbEeH_wbD7FEKhr/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le pavé droit et le cube', genre: 'Partie I', resume: 'Faces, arêtes, sommets, perspective cavalière et patrons : décris le carton sous toutes ses faces.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Volume', genre: 'Partie II', resume: 'Compte les cubes, utilise les formules, convertis les cm³, les dm³ et les litres.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois camions', genre: 'Glisser-déposer', resume: 'Un dé, une boîte à chaussures, un ballon… Cube, pavé droit ou autre solide ? Charge le bon camion.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le papier bulle', genre: 'Jeu de tir', resume: 'Pop ! Éclate la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'scotch', type: 'dm-scotch', groupe: 'B', nom: 'Le rouleau de scotch', genre: 'Partie I', resume: 'Colle du scotch sur les bonnes arêtes et des gommettes sur les bons sommets, même cachés !' },
+              { id: 'rabat', type: 'dm-rabat', groupe: 'B', nom: 'Le rabat manquant', genre: 'Partie I', resume: 'Il manque une face au patron : où la coller pour que le carton se ferme ? Regarde-le se plier.' },
+              { id: 'pile', type: 'dm-pile', groupe: 'B', nom: 'La pile à compléter', genre: 'Partie II', resume: 'La caisse n’est pas pleine. Compte les cubes couche par couche et trouve combien il en manque.' },
+              { id: 'camion', type: 'dm-camion', groupe: 'B', nom: 'Le camion à remplir', genre: 'Partie II', resume: 'Combien de cartons en longueur, en largeur, en hauteur ? Charge le camion sans perdre de place.' },
+              { id: 'aquarium', type: 'dm-aquarium', groupe: 'B', nom: 'Le voyage de l’aquarium', genre: 'Partie II', resume: 'Bulle le poisson déménage : calcule le volume d’eau, puis donne-le en litres.' },
+              { id: 'duel', type: 'dm-duel', groupe: 'B', nom: 'Le plus gros carton', genre: 'Jeu de rapidité', resume: 'Deux cartons, un seul gagnant : lequel a le plus grand volume ? Le plus haut n’est pas toujours le plus gros !' }
+            ]
+          })
         ]
       },
       {

@@ -417,7 +417,28 @@
           }),
           ch(18, 'Proportionnalité et pourcentages'),
           ch(19, 'Quadrilatères'),
-          ch(20, 'Pavé droit et volume')
+          ch(20, 'Pavé droit et volume', {
+            theme: 'demenageurs',
+            univers: 'Les Déménageurs de Costaud',
+            accroche: 'Des cartons à plier, un camion à remplir, un aquarium à transporter : avec Costaud le rhinocéros, prépare le grand déménagement !',
+            cours: {
+              titre: 'Chapitre 20 · Pavé droit et volume',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/1R5ha9FMRcQuZPX14ELbEeH_wbD7FEKhr/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le pavé droit et le cube', genre: 'Partie I', resume: 'Faces, arêtes, sommets, perspective cavalière et patrons : décris le carton sous toutes ses faces.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Volume', genre: 'Partie II', resume: 'Compte les cubes, utilise les formules, convertis les cm³, les dm³ et les litres.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois camions', genre: 'Glisser-déposer', resume: 'Un dé, une boîte à chaussures, un ballon… Cube, pavé droit ou autre solide ? Charge le bon camion.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Le papier bulle', genre: 'Jeu de tir', resume: 'Pop ! Éclate la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
+              { id: 'scotch', type: 'dm-scotch', groupe: 'B', nom: 'Le rouleau de scotch', genre: 'Partie I', resume: 'Colle du scotch sur les bonnes arêtes et des gommettes sur les bons sommets, même cachés !' },
+              { id: 'rabat', type: 'dm-rabat', groupe: 'B', nom: 'Le rabat manquant', genre: 'Partie I', resume: 'Il manque une face au patron : où la coller pour que le carton se ferme ? Regarde-le se plier.' },
+              { id: 'pile', type: 'dm-pile', groupe: 'B', nom: 'La pile à compléter', genre: 'Partie II', resume: 'La caisse n’est pas pleine. Compte les cubes couche par couche et trouve combien il en manque.' },
+              { id: 'camion', type: 'dm-camion', groupe: 'B', nom: 'Le camion à remplir', genre: 'Partie II', resume: 'Combien de cartons en longueur, en largeur, en hauteur ? Charge le camion sans perdre de place.' },
+              { id: 'aquarium', type: 'dm-aquarium', groupe: 'B', nom: 'Le voyage de l’aquarium', genre: 'Partie II', resume: 'Bulle le poisson déménage : calcule le volume d’eau, puis donne-le en litres.' },
+              { id: 'duel', type: 'dm-duel', groupe: 'B', nom: 'Le plus gros carton', genre: 'Jeu de rapidité', resume: 'Deux cartons, un seul gagnant : lequel a le plus grand volume ? Le plus haut n’est pas toujours le plus gros !' }
+            ]
+          })
         ]
       },
       {

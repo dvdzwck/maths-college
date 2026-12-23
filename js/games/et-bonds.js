@@ -19,7 +19,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let sac = [];
     return MJ.Explo.jeu(root, {
-      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'Les grands bonds', bouton: '🐸 Prête, saute !', unite: ['bond calculé', 'bonds calculés'], titreFin: 'Rainette est championne de saut !',
+      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'Les grands bonds', bouton: '🐸 Prête, saute !', unite: ['bond calculé', 'bonds calculés'], titreFin: 'Rainette est championne de saut !',
       regles: ['La distance entre deux points est la <strong>différence</strong> entre la plus grande et la plus petite abscisse.', 'Calcule la longueur du bond, le départ, l’arrivée ou le milieu, puis tape ta réponse. Tu as deux essais.'],
       tour(api) {
         if (!sac.length) sac = shuffle(['distance', 'distance', 'distance', 'arrivee', 'arrivee', 'depart', 'depart', 'milieu']);

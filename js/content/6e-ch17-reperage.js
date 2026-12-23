@@ -144,7 +144,7 @@
   };
   C.triExplain = it => it.why;
   C.triTextes = {
-    titre: 'Toutes les mares sont pleines !', parfait: 'Aucune erreur : Rainette t’applaudit des quatre pattes !', reste: 'Graduations', unite: 'graduation',
+    titre: 'Toutes les mares sont pleines !', parfait: 'Aucune erreur : Rainette t’applaudit des quatre pattes !', reste: 'Graduations', unite: 'graduation',
     consigne: 'Combien vaut un intervalle ? Glisse chaque graduation dans la bonne mare.', choisir: 'Choisis maintenant une mare.', rate: 'Pas cette mare !', nomCible: 'Mare'
   };
 
@@ -189,7 +189,7 @@
   let sac = [];
   C.bubbleQuestion = () => { if (!sac.length) sac = shuffle(QB); return sac.pop()(); };
   C.QB = QB;   // pour les vérifications
-  C.bullesTextes = { titre: 'Les bulles de l’étang', intro: 'Une question s’affiche en haut. Vise avec la sarbacane en roseau la bulle qui porte la bonne réponse.', feu: '🫧 À l’eau !', perdu: 'Plus de graines dans la sarbacane !', fini: 'L’étang s’endort !' };
+  C.bullesTextes = { titre: 'Les bulles de l’étang', intro: 'Une question s’affiche en haut. Vise avec la sarbacane en roseau la bulle qui porte la bonne réponse.', feu: '🫧 À l’eau !', perdu: 'Plus de graines dans la sarbacane !', fini: 'L’étang s’endort !' };
 
   MJ.CONTENT = MJ.CONTENT || {};
   MJ.CONTENT['6e/ch17'] = C;

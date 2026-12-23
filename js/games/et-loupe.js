@@ -15,7 +15,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let sac = [];
     return MJ.Explo.jeu(root, {
-      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'La loupe de la libellule', bouton: '🔍 Zoomer !', unite: ['nombre bien placé', 'nombres bien placés'], titreFin: 'Rien n’échappe à la libellule !',
+      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'La loupe de la libellule', bouton: '🔍 Zoomer !', unite: ['nombre bien placé', 'nombres bien placés'], titreFin: 'Rien n’échappe à la libellule !',
       regles: ['Le nombre tombe entre deux graduations. <strong>Touche l’intervalle à agrandir</strong> : la loupe le partage en 10.', 'Dans la loupe, <strong>touche ensuite la bonne graduation</strong>. Tu as deux essais en tout.'],
       tour(api) {
         if (!sac.length) sac = shuffle(GENS);

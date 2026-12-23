@@ -26,7 +26,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let sac = [];
     return MJ.Explo.jeu(root, {
-      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'De nénuphar en nénuphar', bouton: '🐸 Sauter !', unite: ['bond réussi', 'bonds réussis'], titreFin: 'Rainette a traversé l’étang !',
+      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'De nénuphar en nénuphar', bouton: '🐸 Sauter !', unite: ['bond réussi', 'bonds réussis'], titreFin: 'Rainette a traversé l’étang !',
       regles: ['Il y a un nénuphar au-dessus de chaque graduation. <strong>Touche celui qui a la bonne abscisse</strong> : Rainette y saute.',
         'Cherche d’abord combien vaut un intervalle. Quand elle est bien placée, valide. Tu as deux essais.'],
       tour(api) {

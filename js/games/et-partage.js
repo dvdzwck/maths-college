@@ -20,7 +20,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let sac = [];
     return MJ.Explo.jeu(root, {
-      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'Le partage de l’étang', bouton: '🪷 Planter les nénuphars', unite: ['partage réussi', 'partages réussis'], titreFin: 'Chacun a trouvé son nénuphar !',
+      serie: 8, scoreId, backHref, classe: 'et-stage', titre: 'Le partage de l’étang', bouton: '🪷 Planter les nénuphars', unite: ['partage réussi', 'partages réussis'], titreFin: 'Chacun a trouvé son nénuphar !',
       regles: ['Chaque animal veut sauter à son abscisse, entre 0 et 1. <strong>En combien de parts égales partager l’unité</strong> pour que chacun tombe sur un nénuphar ?', 'Règle le partage avec − et +, puis valide. Plusieurs partages peuvent convenir !'],
       tour(api) {
         if (!sac.length) sac = shuffle(CAS);

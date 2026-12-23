@@ -20,7 +20,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let sac = [];
     return MJ.Explo.jeu(root, {
-      serie: 6, scoreId, backHref, classe: 'et-stage', titre: 'Les drapeaux de l’étang', bouton: '🚩 Planter les drapeaux', unite: ['étang complété', 'étangs complétés'], titreFin: 'Tous les drapeaux ont leur nombre !',
+      serie: 6, scoreId, backHref, classe: 'et-stage', titre: 'Les drapeaux de l’étang', bouton: '🚩 Planter les drapeaux', unite: ['étang complété', 'étangs complétés'], titreFin: 'Tous les drapeaux ont leur nombre !',
       regles: ['Le vent a emporté les nombres ! <strong>Glisse chaque nombre sur son drapeau</strong> (ou touche un nombre, puis un drapeau). Un nombre est en trop.', 'Une fraction et un nombre à virgule peuvent repérer un point sur la même demi-droite.'],
       tour(api) {
         if (!sac.length) sac = shuffle(GENS);

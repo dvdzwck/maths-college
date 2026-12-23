@@ -14,7 +14,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let k = 0;
     return MJ.Explo.jeu(root, {
-      scoreId, backHref, classe: 'et-stage', titre: 'Gobe-mouches', bouton: '🪰 À table !', seuils: [7, 12], unite: ['mouche gobée', 'mouches gobées'], titreTemps: 'Rainette a le ventre plein !',
+      scoreId, backHref, classe: 'et-stage', titre: 'Gobe-mouches', bouton: '🪰 À table !', seuils: [7, 12], unite: ['mouche gobée', 'mouches gobées'], titreTemps: 'Rainette a le ventre plein !',
       consigne: 'Touche vite l’abscisse de la mouche.',
       regles: ['Une mouche se pose sur l’étang. <strong>Lis son abscisse</strong> et touche la bonne réponse : Rainette la gobe !', 'Combien vaut un intervalle ? Il change à chaque mouche.'],
       tour(api) {

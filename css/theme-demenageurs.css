@@ -1,0 +1,137 @@
+/* Univers « Les Déménageurs de Costaud » (6e · chapitre 20 Pavé droit et volume). Classes préfixées « dm- ».
+   Les réponses tapées utilisent MJ.Cab.saisie, donc les classes cb-saisie et cb-corps de theme-cabanes.css. */
+body[data-theme="demenageurs"] {
+  --t-bg: #e4f4fc;
+  --t-bg2: #ffeccb;
+  --t-accent: #b8401c;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd34d;
+  --t-card: #fffdf6;
+  --t-title: #33251c;
+}
+body[data-theme="demenageurs"] .game-card,
+body[data-theme="demenageurs"] .stage { border: 3px solid #33251c; }
+body[data-theme="demenageurs"] .btn { background: #b8401c; }
+body[data-theme="demenageurs"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="demenageurs"] .btn.ghost { background: #fffdf6; color: #33251c; box-shadow: 0 5px 0 #33251c33; }
+body[data-theme="demenageurs"] .chap-hero { background: #2f7ea8; }
+body[data-theme="demenageurs"] .chap-hero .overlay { background: #17506fe0; border-radius: 0 0 24px 0; }
+body[data-theme="demenageurs"] .chap-hero .overlay h1 { color: #ffd34d; text-shadow: 0 3px 0 #0b2b3d; }
+body[data-theme="demenageurs"] .carnet-livre { background: #fffaf0; border-color: #33251c; }
+body[data-theme="demenageurs"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="demenageurs"] .carnet-tabs button:nth-child(1) { --tab: #b8401c; }
+body[data-theme="demenageurs"] .carnet-tabs button:nth-child(2) { --tab: #0f5f96; }
+body[data-theme="demenageurs"] .etiquette { background: #ffd34d; }
+body[data-theme="demenageurs"] .exo-board { background: linear-gradient(#cfeaf8, #ffeccb); }
+@media (min-width: 701px) { body[data-theme="demenageurs"] .hero-mascot { width: 13%; max-width: none; right: 1.5%; bottom: 3%; } }
+@media (max-width: 700px) { body[data-theme="demenageurs"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations de la scène */
+.dm-nuage { animation: dm-nuage 18s ease-in-out infinite alternate; }
+@keyframes dm-nuage { to { transform: translateX(40px); } }
+.dm-pousse { animation: dm-pousse 3.4s ease-in-out infinite alternate; }
+@keyframes dm-pousse { from { transform: translateX(-26px); } }
+.dm-balance { animation: dm-balance 4s ease-in-out infinite; transform-origin: 1006px 50px; }
+@keyframes dm-balance { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* Figures, carnet et exercices */
+.dm-fig { display: block; width: var(--w); max-width: 100%; height: auto; margin: 6px auto; overflow: visible; }
+.dm-lab { font-family: var(--font-title); font-weight: 800; paint-order: stroke; stroke: #fffdf6; stroke-width: 4px; stroke-linejoin: round; }
+.dm-cote { display: flex; gap: 10px 22px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.dm-cote > div { flex: 1 1 200px; min-width: 0; }
+.dm-etapes { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; }
+.dm-etapes figure { margin: 0; text-align: center; font-weight: 700; }
+.dm-q { color: #0f5f96; font-weight: 700; }
+
+/* Tri : les étiquettes vont dans les camions */
+body[data-theme="demenageurs"] .tri-board { background: linear-gradient(#cfeaf8 0 62%, #a9afb9 62%); }
+body[data-theme="demenageurs"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 250px)); justify-content: center; }
+body[data-theme="demenageurs"] .tri-coin { width: 150px; height: 96px; padding: 6px 8px; border-radius: 10px; background: #fff6e2; border: 3px solid #33251c; box-shadow: inset 0 -6px 0 #f0d3a0, 0 4px 0 #33251c33; display: grid; place-items: center; }
+body[data-theme="demenageurs"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="demenageurs"] .tri-coin svg { max-height: 76px; width: auto; max-width: 100%; margin: 0; }
+.dm-carte-tri, .dm-objet { font-family: var(--font-title); font-weight: 800; font-size: 1.02rem; line-height: 1.12; text-align: center; color: #33251c; }
+.dm-objet { display: grid; justify-items: center; }
+.dm-objet b { font-size: 1.9rem; line-height: 1.15; }
+.dm-remorque { position: relative; width: 100%; max-width: 230px; margin: 0 auto; transition: transform .2s; }
+.dm-remorque svg { width: 100%; height: auto; display: block; }
+.dm-remorque-nom { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); background: #fffdf6; border: 3px solid #33251c; border-radius: 10px; padding: 2px 8px; line-height: 1.15; font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 3.2vw, 1.2rem); color: #33251c; white-space: nowrap; }
+body[data-theme="demenageurs"] .tri-chest.over .dm-remorque { transform: translateY(-6px) scale(1.04); }
+body[data-theme="demenageurs"] .tri-chest .count, body[data-theme="demenageurs"] .tri-chest .hint { color: #33251c; }
+body[data-theme="demenageurs"] .tri-chest .hint { margin-top: 6px; }
+
+/* Papier bulle */
+body[data-theme="demenageurs"] .bul-question { background: #fffdf6; border-color: #33251c; color: #33251c; line-height: 1.15; font-size: clamp(1.05rem, 2.6vw, 1.5rem); max-width: calc(100% - 16px); }
+body[data-theme="demenageurs"] .bul-question small { font-size: .8em; color: #0f5f96; }
+body[data-theme="demenageurs"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f4fcff 13%, #d6f0fb 70%, #93cfe9); border: 3px solid #33251c; color: #33251c; }
+.dm-bul { font-size: 1.02rem; line-height: 1.05; font-weight: 800; text-align: center; }
+body[data-theme="demenageurs"] .bul-ball { width: 20px; height: 20px; background: #e4572e; border: 3px solid #33251c; }
+
+/* Mini-jeux : commun */
+body[data-theme="demenageurs"] .dm-stage { background: linear-gradient(#cfeaf8, #ffeccb); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; }
+body[data-theme="demenageurs"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="demenageurs"] .hz-info { flex: 1 1 0; min-width: 0; } }
+body[data-theme="demenageurs"] .fo-rep { border-color: #33251c; color: #33251c; box-shadow: 0 5px 0 #33251c33; font-size: clamp(1.05rem, 2.6vw, 1.35rem); }
+body[data-theme="demenageurs"] .fo-rep:hover { background: #fff3c4; }
+body[data-theme="demenageurs"] .fo-mauvais { background: #ffc9bd; border-color: #c2361b; }
+.dm-ordre { max-width: 100%; padding: 8px 20px; text-align: center; background: #17506f; color: #fff; border-radius: 14px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.7vw, 1.4rem); line-height: 1.3; }
+.dm-ordre strong { color: #ffd34d; }
+.dm-ordre small { font-size: .82em; }
+.dm-ligne { display: flex; align-items: center; justify-content: center; gap: 10px 26px; width: 100%; }
+.dm-perso { height: clamp(70px, 13vw, 140px); width: auto; }
+.dm-dessin { flex: 0 1 470px; min-width: 0; background: #fffdf6; border: 3px solid #33251c; border-radius: 16px; padding: 6px 12px; }
+.dm-bas { width: 100%; display: grid; gap: 12px; justify-items: center; }
+body[data-theme="demenageurs"] .cb-saisie { border-color: #33251c; background: #fffdf6; }
+
+/* Le rouleau de scotch */
+.dm-arete, .dm-sommet { cursor: pointer; }
+.dm-ruban { opacity: 0; transition: opacity .12s; }
+.dm-arete:hover .dm-ruban { opacity: .35; }
+.dm-arete.dm-mis .dm-ruban { opacity: .95; }
+.dm-gomme { fill: #fffdf6; stroke: #33251c; stroke-width: 2.4; }
+.dm-sommet:hover .dm-gomme { fill: #ffd34d; }
+.dm-sommet.dm-mis .dm-gomme { fill: #e4572e; }
+.dm-arete.dm-juste .dm-ruban { stroke: #2f9e4f; opacity: 1; }
+.dm-sommet.dm-juste .dm-gomme { fill: #2f9e4f; }
+.dm-fige .dm-arete, .dm-fige .dm-sommet { cursor: default; pointer-events: none; }
+.dm-stage [tabindex]:focus-visible { outline: 3px solid #0f5f96; outline-offset: 2px; }
+
+/* Le rabat manquant */
+.dm-place { cursor: pointer; }
+.dm-place:hover path { fill: #ffe27a; }
+.dm-place.dm-rate { opacity: .3; pointer-events: none; }
+.dm-fige .dm-place { pointer-events: none; }
+.dm-pli { min-height: 268px; display: grid; place-items: center; }
+.dm-pli > svg { max-height: 262px; }
+.dm-rabats { width: 100%; }
+body[data-theme="demenageurs"] .dm-rabats .fo-rep { display: grid; justify-items: center; align-content: center; gap: 4px; padding: 8px 14px; }
+
+.dm-nw { white-space: nowrap; }
+
+/* L'aquarium */
+.dm-aqua { position: relative; }
+.dm-poisson { position: absolute; left: 34%; bottom: 26%; width: 74px; opacity: 0; transition: opacity .5s .5s; animation: dm-nage 3s ease-in-out infinite alternate; }
+.dm-plein .dm-poisson { opacity: 1; }
+@keyframes dm-nage { from { transform: translateX(-22px); } to { transform: translateX(34px); } }
+
+/* Le duel des cartons */
+.dm-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 14px; justify-content: center; width: 100%; }
+.dm-carte { min-width: 0; padding: 6px 10px; border: 4px solid #33251c; border-radius: 16px; background: #fffdf6; color: #33251c; font: inherit; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; cursor: pointer; touch-action: manipulation; }
+.dm-carte:hover:not(:disabled) { background: #fff3c4; }
+.dm-cadre { height: 190px; display: grid; place-items: end center; }
+.dm-cadre svg { max-height: 184px; }
+.dm-dims { display: block; color: #0f5f96; }
+.dm-carte.fo-bon { background: #c9f0c2; border-color: #2f7d3d; }
+
+@media (max-width: 700px) {
+  .dm-ligne .dm-perso { display: none; }
+  .dm-dessin { flex-basis: 100%; padding: 4px 6px; }
+  .dm-carte { padding: 4px 6px; font-size: 1.02rem; }
+  .dm-cadre { height: 156px; }
+  .dm-cadre svg { max-height: 150px; }
+  body[data-theme="demenageurs"] .tri-coin { width: 104px; height: 90px; padding: 4px; }
+  .dm-carte-tri, .dm-objet { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-nuage, .dm-pousse, .dm-balance, .dm-poisson { animation: none; }
+  .dm-poisson, .dm-ruban { transition: none; }
+}

@@ -52,7 +52,8 @@
 
   /* ================= Figures =================
      fig({ w, h, nuit, fs, pts: { A: [x, y] }, traits: [{ t: 'd' | 'dd' | 's', p: ['A', 'B'], nom: 'd1', c: 'bleu', dash, w, cl }],
-           marques: [['A', 'I', 2]], cotes: [['A', 'B', '8 cm', côté, écart]], clic (étoiles à toucher), choisis: ['A'], juste: ['B'], faux: ['C'], fond, classe, aria })
+           marques: [['A', 'I', 2]], cotes: [['A', 'B', '8 cm', côté, écart]], clic (étoiles à toucher), choisis: ['A'], juste: ['B'], faux: ['C'], fond, classe, aria,
+           sous (SVG dessiné sous la figure, ex. des cercles), plus (SVG par-dessus), evite (segments que les noms doivent éviter) })
      clic : true, ou la liste des étoiles à toucher. Un point dont le nom commence par « _ » n'a pas d'étiquette.
      Le nom de chaque point se place tout seul là où il gêne le moins. */
   function fig(o) {
@@ -103,7 +104,7 @@
         ? `<circle class="ob-aura" cx="${n1(p[0])}" cy="${n1(p[1])}" r="${touch(n) ? 24 : 15}"/><path d="${etoile(p, 12)}" class="ob-et"/>${touch(n) ? `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="34" fill="transparent"/>` : ''}`
         : `<path d="M${n1(p[0] - 5)} ${n1(p[1] - 5)} l10 10 M${n1(p[0] + 5)} ${n1(p[1] - 5)} l-10 10" stroke="${C.ink}" stroke-width="2.6" stroke-linecap="round"/>`}${best ? `<text x="${n1(best.q[0])}" y="${n1(best.q[1] + fs * .33)}" text-anchor="middle" font-size="${fs}" fill="${C.ink}" class="ob-nom" stroke="${C.halo}" stroke-width="5">${n}</text>` : ''}</g>`;
     });
-    return `<svg class="ob-fig ${o.classe || ''}" viewBox="0 0 ${W} ${H}" role="${o.clic ? 'group' : 'img'}" aria-label="${o.aria || 'Figure de géométrie'}">${o.nuit || o.fond === false ? '' : `<rect width="${W}" height="${H}" rx="10" fill="#fff"/>`}${o.nuit ? poussiere(W, H) : ''}${bas}${haut}${o.plus || ''}</svg>`;
+    return `<svg class="ob-fig ${o.classe || ''}" viewBox="0 0 ${W} ${H}" role="${o.clic ? 'group' : 'img'}" aria-label="${o.aria || 'Figure de géométrie'}">${o.nuit || o.fond === false ? '' : `<rect width="${W}" height="${H}" rx="10" fill="#fff"/>`}${o.nuit ? poussiere(W, H) : ''}${o.sous || ''}${bas}${haut}${o.plus || ''}</svg>`;
   }
   /* Toucher une étoile (souris, doigt ou clavier) : fn(nom) */
   function ecoute(el, fn) {

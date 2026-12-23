@@ -3,7 +3,7 @@
    Une image absente de img/chevaliers/ est cherchée dans img/jungle/ (Zoé, Malo, pièce, diamant…). */
 (function (MJ) {
   const O = '#2b2a33';
-  const CHATEAU = 'chateau couronne bouclier epees filou filou-dragon dragon arc pain cle porte equerre tarte cheval parchemin cible pomme flamme galette regle drapeau zoe-chevaliere malo-archer'.split(' ');
+  const CHATEAU = 'chateau couronne bouclier epees filou filou-dragon dragon arc pain cle porte equerre tarte cheval parchemin cible pomme flamme galette regle drapeau zoe-chevaliere malo-archer crayon brosse lit voiture fourmi cuillere bus livre fromage raisin miel jus arbre'.split(' ');
   const img = nom => `img/${CHATEAU.includes(nom) ? 'chevaliers' : 'jungle'}/${nom}.svg`;
   const ART = { primaire: true, image: img, tete: 'filou', prix: 'couronne', fin: ['Couronne gagnée !', 'Partie terminée !'] };
   ART.img = { carnet: img('chateau'), guide: img('filou-dragon') };
@@ -23,7 +23,9 @@
     ch12: [['parchemin', 508, 322, 62], ['flamme', 652, 176, 34, 'jg-respire'], ['flamme', 830, 176, 34, 'jg-respire'], ['pain', 594, 340, 50]],
     ch13: [['cible', 500, 300, 84], ['arc', 600, 322, 62], ['pomme', 672, 350, 36], ['pomme', 706, 356, 36]],
     ch14: [['equerre', 504, 312, 76], ['regle', 594, 318, 70], ['bouclier', 660, 180, 38], ['bouclier', 822, 180, 38]],
-    ch15: [['tarte', 506, 316, 72], ['galette', 596, 326, 60], ['couronne', 676, 344, 44]]
+    ch15: [['tarte', 506, 316, 72], ['galette', 596, 326, 60], ['couronne', 676, 344, 44]],
+    ch16: [['regle', 500, 306, 82], ['crayon', 594, 324, 60], ['cle', 664, 344, 44]],
+    ch17: [['fromage', 500, 320, 64], ['pain', 572, 330, 58], ['raisin', 636, 334, 54], ['miel', 696, 340, 50]]
   };
   const GENERAL = [['cheval', 504, 290, 104, 'jg-respire'], ['bouclier', 640, 336, 52], ['couronne', 704, 344, 44]];
 
@@ -46,7 +48,7 @@
     <rect width="560" height="420" fill="url(#cfOmbre)"/>
   </svg>`;
 
-  const ICONES = { ch12: 'parchemin', ch13: 'arc', ch14: 'equerre', ch15: 'tarte' };
+  const ICONES = { ch12: 'parchemin', ch13: 'arc', ch14: 'equerre', ch15: 'tarte', ch16: 'regle', ch17: 'fromage' };
   ART.chapIcon = c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#dbe9f4"/><path d="M8 68 q42 -18 84 0 a46 46 0 0 1 -84 0 z" fill="#6cb352"/>${im((c && ICONES[c.id]) || 'chateau', 20, 17, 60)}</svg>`;
 
   /* ----- Icônes des jeux ----- */
@@ -72,7 +74,15 @@
     'cv-tarte': () => fond(JAUNE, parts(8, 3)),
     'cv-banniere': () => fond(BLEU, `<path d="M8 22 H92" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/>` + [0, 1, 2, 3].map(i => `<path d="M${10 + i * 20} 24 h20 v40 l-10 12 -10 -12 z" fill="${i < 3 ? '#ffb03a' : '#fff'}" stroke="${O}" stroke-width="3"/>`).join('')),
     'cv-blasons': () => fond(VERT, `<path d="M8 22 h36 v28 q0 20 -18 28 q-18 -8 -18 -28 z M56 22 h36 v28 q0 20 -18 28 q-18 -8 -18 -28 z" fill="#fff" stroke="${O}" stroke-width="4"/>${txt(26, 44, '3', 20, '#cf4a10')}<path d="M18 49 h16" stroke="${O}" stroke-width="3"/>${txt(26, 66, '4', 20, U)}` + parts(4, 3, 14, 74, 46)),
-    'cv-entier': () => fond(ROSE, parts(5, 5, 30, 40, 46) + txt(84, 56, '=1', 24, R))
+    'cv-entier': () => fond(ROSE, parts(5, 5, 30, 40, 46) + txt(84, 56, '=1', 24, R)),
+    'cv-regle': () => fond(JAUNE, `<path d="M20 34h46l14 9-14 9h-46z" fill="#ef8a4a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="58" width="80" height="24" fill="#ffe89a" stroke="#a87a00" stroke-width="3"/><path d="M20 58v12M35 58v8M50 58v12M65 58v8M80 58v12" stroke="${O}" stroke-width="3"/>`),
+    'cv-corde': () => fond(BLEU, `<path d="M8 40h84" stroke="#d9a86a" stroke-width="14"/><path d="M14 35l8 10M30 35l8 10M46 35l8 10M62 35l8 10M78 35l8 10" stroke="#7a4a1e" stroke-width="3"/><path d="M56 16v44" stroke="${R}" stroke-width="4" stroke-dasharray="7 5"/><image href="img/noel/ciseaux.svg" x="38" y="54" width="36" height="36"/>`),
+    'cv-unites': () => fond(ROSE, im('filou', 4, 34, 50) + boite(52, 12, 42, 24, '#fff', 'cm', U, 17) + boite(56, 40, 36, 24, '#fff', 'm', C, 17) + boite(52, 68, 42, 24, '#fff', 'km', R, 17)),
+    'cv-parchemins': () => fond(VERT, im('parchemin', 2, 14, 50) + im('parchemin', 48, 34, 50) + txt(29, 45, '1 m', 14, R) + txt(75, 62, '100', 13, U) + txt(75, 76, 'cm', 13, U)),
+    'cv-virgule': () => fond(JAUNE, boite(10, 28, 80, 44, '#fff', '2,05 €', R, 23)),
+    'cv-etal': () => fond(VERT, im('raisin', 6, 48, 26) + im('pain', 34, 36, 30) + im('fromage', 64, 22, 32) + `<path d="M6 82h88" stroke="#7a4a2a" stroke-width="8" stroke-linecap="round"/>`),
+    'cv-monnaie': () => fond(BLEU, `<circle cx="36" cy="40" r="23" fill="#f7cf55" stroke="${O}" stroke-width="4"/>${txt(36, 48, '2 €', 20)}<circle cx="68" cy="66" r="19" fill="#f5c542" stroke="${O}" stroke-width="4"/>${txt(68, 72, '50 c', 14)}`),
+    'cv-coffre': () => fond(ROSE, `<path d="M14 48q0-26 26-26h20q26 0 26 26z" fill="#c9853f" stroke="${O}" stroke-width="4"/><rect x="14" y="48" width="72" height="34" fill="#a5662f" stroke="${O}" stroke-width="4"/><rect x="41" y="40" width="18" height="22" rx="4" fill="#ffd84a" stroke="${O}" stroke-width="3"/>${txt(50, 57, '?', 16, R)}`)
   };
 
   const TW = { auteur: 'Twitter, Inc. et contributeurs de Twemoji', site: 'Twemoji', url: 'https://github.com/jdecked/twemoji', licence: 'CC BY 4.0' };

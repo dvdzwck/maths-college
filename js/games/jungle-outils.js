@@ -32,7 +32,7 @@
       .replace(/(\d)\u00a0(?=\d{3})/g, '$1').replace(/\s*×\s*/g, ' fois ').replace(/\s*<\s*/g, ' est plus petit que ').replace(/\s*>\s*/g, ' est plus grand que ')
       .replace(/▢\s*€/g, 'combien d’euros').replace(/▢(?=\s+unité)/g, 'combien d’').replace(/▢(?=\s+(?!et\s)\p{Ll}{2})/gu, 'combien de').replace(/▢/g, 'combien') // ▢ : case à remplir
       .replace(/([=+−]\s*)…|…(?=\s*[=+−])|\?(?=\s*[=+−])/g, '$1 combien ').replace(/\s*…/g, ', ').replace(/(\d)\s*[−–-]\s*(?=\d)/g, '$1 moins ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ')
-      .replace(/→/g, ', ').replace(/[«»]/g, ' ').replace(/\s+/g, ' ').replace(/d’ unité/g, 'd’unité').replace(/(\s*\.)+/g, '.').replace(/([?!:,])\./g, '$1').trim();
+      .replace(/→/g, ', ').replace(/[«»]/g, ' ').replace(/\s+/g, ' ').replace(/d’ unité/g, 'd’unité').replace(/combien de (?=[aeiouéêèàœ])/g, 'combien d’').replace(/(\s*\.)+/g, '.').replace(/([?!:,])\./g, '$1').trim();
   };
   J.enTexte = enTexte;
   J.taire = MJ.Sons.taire;
@@ -44,6 +44,8 @@
   J.variante = nb => Math.floor(Math.random() * nb);
   /* Un jeu annonce ici les phrases qui dépendent des gestes de l'élève : outils/phrases.js les relève pour les enregistrer. */
   J.prevoir = () => {};
+  /* La clé de tirage d'un jeu fixe ses nombres, donc ses phrases enregistrées. Les jeux « ab- » gardent leur ancien nom « ru- ». */
+  J.cle = (classe, n) => `${classe.replace(/^ab-/, 'ru-')}/${n}`;
   J.tirer = (cle, nb, fn) => {
     let g = 2166136261; for (const c of `${cle}/${J.variante(nb)}`) g = Math.imul(g ^ c.charCodeAt(0), 16777619);
     const vrai = Math.random;
@@ -83,7 +85,7 @@
         nb, stage,
         get n() { return n; },
         vivant: () => alive && stage.isConnected,
-        consigne(html) { texte.innerHTML = html; },
+        consigne(html) { texte.innerHTML = html.replace(/ ([€?!:;])(?![^<]*>)/g, '\u00a0$1'); },
         plus(ms, fn) { enAttente++; minuteurs.push(setTimeout(() => { enAttente--; if (api.vivant()) fn(); }, ms)); },
         quandFini(fn) { nettoyer.push(fn); },
         dire(html, ton = 'info') {
@@ -143,7 +145,7 @@
         piste.setAttribute('aria-label', `Manche ${n} sur ${nb}`);
         retour.className = 'jg-retour'; retour.innerHTML = '';
         stage.innerHTML = '';
-        J.tirer(`${o.classe}/${n}`, o.variantes || 8, () => o.tour(api));
+        J.tirer(J.cle(o.classe, n), o.variantes || 8, () => o.tour(api));
         const haut = root.getBoundingClientRect().top; if (n > 1 && haut < 0) root.scrollIntoView({ block: 'start' });
       }
 
@@ -186,7 +188,7 @@
       const neuf = actif.classList.contains('ko');
       cases.forEach(c => c.classList.remove('ko', 'ok'));
       const lim = +actif.dataset.max || max, v = neuf ? '' : actif.valeur;
-      J.ecrire(actif, v.length >= lim ? (lim === 1 ? d : v) : (v === '0' ? d : v + d));
+      J.ecrire(actif, v.length >= lim ? (lim === 1 ? d : v) : (v === '0' && !('zeros' in actif.dataset) ? d : v + d)); // data-zeros : « 05 » est permis (centimes)
       sound('pop');
       if (avance && actif.valeur.length >= lim) { const s = cases[cases.indexOf(actif) + 1]; if (s && !s.valeur) activer(s); }
     };

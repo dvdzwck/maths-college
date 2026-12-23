@@ -1,0 +1,64 @@
+/* Univers « La ruche et les abeilles » (CE1, période 4) et outils des chapitres 16 à 20. Classes préfixées « ab- ».
+   S'ajoute à css/theme-jungle.css (règles communes), css/theme-noel.css et css/theme-chevaliers.css (outils des chapitres 6 à 15). */
+body[data-theme="abeilles"] {
+  --t-bg: #fdf3d0; --t-bg2: #f6dc94;
+  --t-accent: #a34a08; --t-accent-ink: #fff; --t-accent2: #ffd84a;
+  --t-card: #fffdf6; --t-title: #5a3206; --ink: #2b2a33; --ink-soft: #5e5240;
+  --jg-u: #1969be; --jg-d: #cf4a10; --jg-c: #14823c; --jg-trait: #2b2a33;
+  --font-body: "Andika", "Nunito", "Trebuchet MS", sans-serif;
+  font-size: 18px;
+}
+body[data-theme="abeilles"] .chap-hero { background: #6b3b06; }
+body[data-theme="abeilles"] .stage.jg-stage { background: #fff9e6; }
+body[data-theme="abeilles"] .jg-intro { background: url(../img/abeilles/ruche.svg) -14px 106% / 170px no-repeat, url(../img/abeilles/miel.svg) 102% 102% / 110px no-repeat; }
+.ab-vole { animation: ab-vole 6s ease-in-out infinite; } .ab-vole.lent { animation-duration: 8.5s; } @keyframes ab-vole { 25% { transform: translate(26px, -18px); } 50% { transform: translate(52px, 4px); } 75% { transform: translate(22px, 16px); } }
+
+/* ----- Communs ----- */
+.ab-n { white-space: nowrap; } .ab-im { width: 96px; display: block; margin: 0 auto; }
+.ab-ligne { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0; } .ab-alveole { width: 84px; }
+.ab-etiq, .ab-pancarte { background: #fffdf8; border: 3px solid var(--jg-trait, #2b2a33); border-radius: 10px; padding: 4px 14px; display: inline-block; }
+.ab-pancarte { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 700; white-space: nowrap; } .ab-pancarte .nl-trou { font-size: .8em; }
+.ab-tab { border-collapse: collapse; margin: 10px auto; text-align: center; background: #fff; } .ab-tab th, .ab-tab td { border: 2px solid #8a8794; padding: 4px 16px; } .ab-tab td:nth-child(1) { border-right: 5px solid #c62f2f; }
+.ab-place { min-width: clamp(74px, 15vw, 132px); min-height: 96px; display: grid; place-items: center; border: 3px dashed var(--jg-trait); border-radius: 12px; background: #ffffff99; padding: 4px; font-weight: 700; } .ab-place.plein { border-style: solid; } .ab-place.ok { background: #d2f2d6; } .ab-place.corrige { background: #ffefb0; }
+.ab-file { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: clamp(1rem, 2.6vw, 1.3rem); background: #c98b4a; border: 4px solid var(--jg-trait); border-radius: 14px; padding: 12px 8px; } .ab-file > b { color: #fff; font-size: 1.4em; }
+.ab-reserve { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 18px; min-height: 120px; } .ab-reserve .jg-carte { display: grid; justify-items: center; gap: 4px; min-width: 118px; } .ab-reserve .parti { opacity: .22; } .ab-reserve img, .ab-place img { width: 52px; } .ab-place .nl-fig { width: 56px; height: auto; } .ab-reserve .nl-fig { width: 88px; height: auto; }
+
+/* ===== Chapitre 16 : longueurs ===== */
+.ab-etabli { background: #f3e3c6; } .ab-mesure { width: 100%; } .ab-glisse { cursor: grab; touch-action: none; } .ab-glisse:active { cursor: grabbing; } .fini .ab-glisse { pointer-events: none; }
+.ab-fleches { display: flex; align-items: center; gap: 12px; font-weight: 700; } .ab-fleches .jg-touche { width: 64px; }
+.ab-etabli .cv-point:not(.ok):not(.ko) .cv-halo { fill: #fff; fill-opacity: .01; } .ab-etabli .cv-point:hover:not(.ok):not(.ko) .cv-halo, .ab-etabli .cv-point:focus-visible .cv-halo { fill: #ffd84a; fill-opacity: .4; } .ab-etabli .cv-point.ok .cv-halo, .ab-etabli .cv-point.ko .cv-halo { fill-opacity: .45; } .ab-coupe { pointer-events: none; }
+.ab-objet { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; } .ab-objet > img { width: 118px; } .ab-objet > .ab-filou { width: 82px; }
+.ab-unites .jg-carte { min-width: 130px; display: grid; justify-items: center; line-height: 1.2; } .ab-unites b { font-size: 1.7rem; } .ab-unites small { font-size: .9rem; }
+
+/* ===== Chapitre 17 : prix ===== */
+.ab-article { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; } .ab-article > img { width: 86px; } .ab-ecrire { padding: 10px 18px; display: flex; align-items: center; gap: 6px; } .ab-ecrire > b { font-size: 1.5em; line-height: .6; }
+.ab-coffre { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; background: #a5662f; border: 5px solid #5a3410; border-radius: 26px 26px 10px 10px; padding: 18px 20px; } .ab-coffre > i { width: 66px; height: 66px; border: 3px dashed #ffe0a8; border-radius: 50%; } .ab-coffre .nl-jeton { width: 66px; height: 66px; } .ab-coffre.ouvert { box-shadow: 0 0 0 6px #ffd84a, 0 0 30px #ffb03a; }
+.ab-enigme { display: flex; align-items: center; justify-content: center; gap: 16px; } .ab-enigme > img { width: clamp(64px, 14vw, 104px); } .ab-sauts { margin: 6px 0; } .nl-article .ab-donne b { background: none; border: 0; padding: 0; border-radius: 0; }
+
+/* ===== Chapitre 18 : tables ===== */
+.ab-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; } .ab-table { display: grid; border: 3px solid var(--c); border-radius: 12px; overflow: hidden; background: #fff; text-align: center; } .ab-table > b { background: var(--c); color: #fff; padding: 3px; } .ab-table > span:nth-child(odd) { background: #f4f1ea; }
+.ab-six { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 20px; list-style: none; padding: 0; justify-content: center; }
+.ab-rayons { display: grid; gap: 5px; justify-content: center; } .ab-rayons > span { display: flex; gap: 4px; border-bottom: 7px solid #a5662f; border-radius: 3px; padding: 0 8px; justify-content: center; } .ab-rayons img { width: clamp(18px, 4vw, 28px); display: block; } .ab-boite { width: 74px; height: 58px; display: grid; place-items: center; background: #f2a516; border: 4px solid var(--jg-trait); border-radius: 6px 6px 16px 16px; font-size: 1.4rem; font-weight: 700; }
+.ab-ciel { position: relative; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 6px 0; } .ab-lili { width: 78px; position: relative; z-index: 3; transition: transform .7s ease-in-out; pointer-events: none; }
+.ab-massif { border-bottom: 12px solid #6cb352; padding-bottom: 6px; } .ab-massif .jg-carte { background: none; border: 0; box-shadow: none; display: grid; justify-items: center; padding: 0 6px; } .ab-massif img { width: clamp(76px, 15vw, 112px); } .ab-massif b { background: #fff; border: 3px solid var(--jg-trait); border-radius: 12px; padding: 0 14px; font-size: 1.6rem; } .ab-massif .jg-carte.ok b { background: #d2f2d6; } .ab-massif .jg-carte.ko b { background: #ffd9d3; } .ab-massif .jg-carte.ok, .ab-massif .jg-carte.ko { background: none; }
+.ab-pyth { display: grid; place-items: center; } .ab-pyth table { border-collapse: separate; border-spacing: 5px; font-weight: 700; font-size: clamp(1.1rem, 3.4vw, 1.5rem); text-align: center; } .ab-pyth td, .ab-pyth th { min-width: 2.5em; height: 2.3em; border: 3px solid #c98516; border-radius: 10px; background: #fffdf6; } .ab-pyth th { background: #f7cf6a; } .ab-pyth th.vise { background: #ffa62b; box-shadow: 0 0 0 3px var(--jg-trait); } .ab-pyth td:has(.jg-trou) { border: 0; background: none; } .ab-pyth .jg-trou { font-size: 1em; min-width: 2.3em; }
+.jg-choix.ab-ruche { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 14px; justify-content: center; } .ab-ruche .jg-carte { background: none; border: 0; box-shadow: none; padding: 0; } .ab-ruche .ab-alveole { width: clamp(92px, 20vw, 136px); display: block; } .ab-ruche .jg-carte.ok, .ab-ruche .jg-carte.ko { background: none; } .ab-ruche .jg-carte.ok path { fill: #8fdc9f; } .ab-ruche .jg-carte.ko path { fill: #f5a59c; } .ab-ruche .jg-carte:hover:not(:disabled) path { fill: #ffe98f; }
+
+/* ===== Chapitre 19 : fractions ===== */
+.ab-bandes { display: grid; gap: 10px; justify-content: center; } .ab-bandes > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; } .ab-bandes svg { height: auto; }
+.jg-choix.ab-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: 18px; justify-content: center; } .ab-duel .jg-carte { min-width: 0; display: grid; justify-items: center; gap: 10px; font-size: 1.7rem; } .ab-duel .jg-carte > img { width: 72px; } .ab-tartine { width: 100%; background: #e9b872; border: 4px solid #8a5a2b; border-radius: 16px 16px 6px 6px; padding: 8px 6px; } .ab-tartine svg { opacity: 0; transition: opacity .4s; } .montre .ab-tartine svg { opacity: 1; } .ab-tartine svg { width: 100%; height: auto; display: block; }
+.ab-pot .cv-geo { width: clamp(120px, 26vw, 170px); } .ab-miel .jg-question { font-size: clamp(1.2rem, 3.6vw, 1.6rem); }
+.ab-gateaux .nl-boule .nl-fig { width: 84px; } .ab-gateaux .nl-boule { font-size: 1.35rem; }
+
+/* ===== Chapitre 20 : figures ===== */
+.ab-seule { width: 170px; } .ab-pre { background: #cfe9bd; } .ab-pre .cv-point .cv-halo { fill: #fff; fill-opacity: .01; } .ab-pre .cv-point:hover .cv-halo, .ab-pre .cv-point:focus-visible .cv-halo { fill: #ffd84a; fill-opacity: .6; } .ab-pre .cv-point.ok .cv-halo { fill: #58b86d; fill-opacity: .85; } .ab-pre .cv-point.ko .cv-halo { fill: #ee8a7d; fill-opacity: .85; }
+.ab-pre .ab-code { opacity: 0; transition: opacity .3s; } .ab-pre.mesure .ab-code { opacity: 1; }
+.ab-compas, .ab-outil, .ab-dessin { pointer-events: none; } .jg-choix.ab-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .ab-figures .jg-carte { min-width: 0; padding: 8px 2px; } .ab-figures .ab-seule { width: 100%; }
+
+@media (max-width: 720px) { .jg-choix.ab-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .cv-tableau .ab-mesure text { font-size: 32px; } .ab-objet > img { width: 92px; } .ab-objet > .ab-filou { width: 60px; } .ab-unites .jg-carte { min-width: 96px; padding: 8px; }
+  .ab-file { gap: 3px; padding: 10px 4px; font-size: .92rem; } .ab-place { min-width: 0; flex: 1 1 0; padding: 2px; min-height: 84px; } .ab-place img { width: 36px; } .ab-place .nl-fig { width: 44px; } .ab-place .ab-n { white-space: normal; text-align: center; } .ab-file > b { font-size: 1.1em; }
+  .ab-reserve { gap: 10px; } .ab-reserve .jg-carte { min-width: 44%; padding: 8px; } .ab-massif img { width: 68px; } .ab-massif .jg-carte { padding: 0 2px; } .ab-massif b { padding: 0 8px; font-size: 1.35rem; } .jg-choix.ab-duel { gap: 10px; } .ab-tab th, .ab-tab td { padding: 4px 9px; } .ab-seule { width: 150px; } .ab-coffre { padding: 12px 8px; gap: 5px; } .ab-coffre > i, .ab-coffre .nl-jeton { width: 58px; height: 58px; padding: 0; }
+  .ab-pyth table { border-spacing: 3px; }
+}

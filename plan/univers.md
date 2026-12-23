@@ -13,7 +13,12 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 6e | 4 · Droites parallèles et perpendiculaires | Le Grand Express des droites (chemin de fer) | `rails` | `img/rails/` |
 | 6e | 5 · Heures et durées | La Machine à voyager dans le temps (tunnel temporel, horloges, lapin voyageur) | `temps` | `img/temps/` |
 | 6e | 6 · Notion de proportionnalité | La Pâtisserie des proportions | `patisserie` | `img/patisserie/` |
+| 6e | 7 · Distance, cercle et triangles | Le Cirque des compas (cirque, piste, clown) | `cirque` | `img/cirque/` |
 | 6e | 8 · Fractions décimales et nombres décimaux | Les Olympiades des décimaux (stade d'athlétisme) | `stade` | `img/stade/` |
+| 6e | 9 · Les angles | Le Skatepark des angles (skatepark, rampes, grenouille en skate) | `skate` | `img/skate/` |
+| 6e | 10 · Opérations avec les nombres décimaux | Le Magasin des mille jouets (magasin de jouets, ourson Bouton) | `jouets` | `img/jouets/` |
+| 6e | 11 · La médiatrice d'un segment | La Brigade de la médiatrice (pompiers, casernes, dalmatien) | `pompiers` | `img/pompiers/` |
+| 6e | 12 · Arrondi et valeur approchée d'un nombre | Le Sentier des arrondis (sentier de randonnée, refuges, marmotte) | `sentier` | `img/sentier/` |
 | 6e | 17 · Repérage sur une demi-droite graduée | L’Étang des grands bonds (étang, grenouilles, nénuphars) | `etang` | `img/etang/` |
 | 5e | 1 · Utiliser les nombres décimaux | La Clinique des virgules (clinique vétérinaire) | `clinique` | `img/clinique/` |
 | 5e | 2 · Utiliser les triangles | La Ruche des triangles (ruche, abeilles) | `ruche` | `img/ruche/` |

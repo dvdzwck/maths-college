@@ -1,0 +1,124 @@
+/* Univers « La Brigade de la médiatrice » (6e · chapitre 11 La médiatrice d'un segment). Classes pom-*.
+   Les notations et les figures (ob-n, ob-fig, ob-nom…) viennent de theme-observatoire.css. */
+body[data-theme="pompiers"] {
+  --t-bg: #ffe9dc;
+  --t-bg2: #fff6df;
+  --t-accent: #c92a2a;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd43b;
+  --t-card: #fffdf8;
+  --t-title: #1f2a44;
+}
+body[data-theme="pompiers"] .game-card,
+body[data-theme="pompiers"] .stage { border: 3px solid #1f2a44; }
+body[data-theme="pompiers"] .btn { background: #c92a2a; }
+body[data-theme="pompiers"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="pompiers"] .btn.ghost { background: #fffdf8; color: #1f2a44; box-shadow: 0 5px 0 #1f2a4433; }
+body[data-theme="pompiers"] .chap-hero { background: #2b3264; }
+body[data-theme="pompiers"] .chap-hero .overlay h1, body[data-theme="pompiers"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1f2a44, 0 0 10px #1f2a44; }
+body[data-theme="pompiers"] .carnet-livre { background: #fffdf8; border-color: #1f2a44; }
+body[data-theme="pompiers"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="pompiers"] .carnet-tabs button:nth-child(1) { --tab: #c92a2a; }
+body[data-theme="pompiers"] .carnet-tabs button:nth-child(2) { --tab: #1c5fc4; }
+body[data-theme="pompiers"] .carnet-tabs button:nth-child(3) { --tab: #c2570c; }
+body[data-theme="pompiers"] .carnet-tabs button:nth-child(4) { --tab: #2b7a3e; }
+body[data-theme="pompiers"] .etiquette { background: #ffe58a; }
+body[data-theme="pompiers"] .exo-board { background: linear-gradient(#ffe3d3, #fff3d6); }
+
+/* Animations */
+.pom-flamme { animation: pom-flamme .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes pom-flamme { from { transform: scale(1, 1) skewX(-2deg); } to { transform: scale(1.05, 1.08) skewX(3deg); } }
+.pom-roule { animation: pom-roule 5s ease-in-out infinite alternate; }
+@keyframes pom-roule { to { transform: translateX(82px); } }
+@media (prefers-reduced-motion: reduce) { .pom-flamme, .pom-roule { animation: none; } }
+
+/* Carnet */
+.pom-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pom-cas { margin: 0; text-align: center; font-weight: 700; font-size: .92rem; }
+.pom-cas .ob-fig { border: 2px solid var(--line); border-radius: 12px; }
+
+/* Mini-jeux : commun */
+.stage.pom-stage { background: linear-gradient(#3a4478, #a35276); justify-items: center; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="pompiers"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="pompiers"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.pom-stage .fo-rep { border-color: #1f2a44; color: #1f2a44; box-shadow: 0 5px 0 #1f2a4488; }
+.pom-stage .fo-rep:hover { background: #fff3bf; }
+body[data-theme="pompiers"] .pom-stage .hz-suite { justify-self: center; background: #ffd43b; color: #1f2a44; }
+.pom-question { max-width: 760px; padding: 8px 20px; background: #fffdf8; border: 3px solid #1f2a44; border-radius: 14px; color: #1f2a44; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.35; text-align: center; }
+.pom-zone { width: 100%; max-width: 720px; background: #fff; border: 3px solid #1f2a44; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.pom-etroit { max-width: 480px; }
+.pom-plan, .pom-zone .ob-fig { display: block; width: 100%; height: auto; }
+.pom-plan [data-p] { cursor: pointer; }
+.pom-plan [data-p]:focus { outline: none; }
+.pom-trois-rep .fo-rep { font-size: clamp(1rem, 2.6vw, 1.25rem); min-width: 150px; }
+
+/* L'incendie à égale distance */
+.pom-noeud circle:first-child { fill: #fff; stroke: #1f2a44; stroke-width: 3; }
+.pom-noeud:hover circle:first-child, .pom-noeud:focus-visible circle:first-child { fill: #d62828; stroke: #fff; }
+
+/* Les deux lances */
+.pom-reglages { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; max-width: 620px; }
+.pom-reglage { display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #fffdf8; border: 3px solid #1f2a44; border-radius: 14px; color: #1f2a44; font-weight: 800; font-size: 1.1rem; }
+.pom-reglage > span { min-width: 6em; }
+.pom-reglage input { flex: 1 1 120px; min-width: 0; height: 34px; accent-color: #1c7ed6; }
+.pom-reglage output { min-width: 2.6em; text-align: right; font-family: var(--font-title); font-size: 1.3rem; }
+.pom-bloque { background: #e9ecef; }
+.pom-pas { width: 44px; height: 44px; flex: none; border: 3px solid #1f2a44; border-radius: 12px; background: #ffd43b; color: #1f2a44; font-weight: 800; font-size: 1.4rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.pom-pas:disabled { opacity: .35; cursor: default; }
+
+/* Les bouches d'incendie */
+.pom-bouches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 900px; }
+.pom-bouche { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 176px; padding: 10px 6px; background: #fffdf8; border: 3px solid #1f2a44; border-radius: 16px; color: #1f2a44; font-family: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.5; box-shadow: 0 5px 0 #1f2a4488; cursor: pointer; touch-action: manipulation; }
+.pom-bouche img { height: 66px; width: auto; }
+.pom-bouche b { font-size: 1.35rem; line-height: 1; }
+.pom-bouche:hover { background: #fff3bf; }
+.pom-bouche[aria-pressed="true"] { background: #ffd43b; outline: 4px solid #fff; }
+.pom-bouche:disabled { cursor: default; }
+.pom-bouche.pom-non { background: #ffc9c9; }
+.pom-bouche.pom-oui { background: #b2f2bb; }
+.pom-bouche.pom-gris { opacity: .7; background: #e9ecef; }
+
+/* La caserne des trois villages */
+.pom-site circle { fill: #fff; stroke: #d62828; stroke-width: 4; }
+.pom-site text { font-family: var(--font-title); font-weight: 800; fill: #1f2a44; }
+.pom-site[data-p]:hover circle, .pom-site[data-p]:focus-visible circle { fill: #ffd43b; }
+.pom-site.pom-rate circle { fill: #ffa8a8; }
+.pom-cote:hover line, .pom-cote:focus-visible line { stroke: #ffd43b99; }
+
+/* Tri : les fiches vont dans les garages */
+body[data-theme="pompiers"] .tri-board { background: linear-gradient(#ffd9b8 0 60%, #8a90a8 60%); }
+body[data-theme="pompiers"] .tri-coin { width: 158px; height: 104px; border-radius: 14px; background: #fffdf8; border: 3px solid #1f2a44; box-shadow: 0 5px 0 #1f2a4455; padding: 2px 6px; display: grid; place-items: center; color: #1f2a44; }
+body[data-theme="pompiers"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="pompiers"] .tri-coin svg { pointer-events: none; }
+.pom-mini { max-height: 94px; }
+.pom-dit { font-weight: 800; font-size: .88rem; line-height: 1.2; text-align: center; }
+.pom-garage { position: relative; width: 100%; max-width: 200px; margin: 0 auto; }
+.pom-garage svg { display: block; width: 100%; height: auto; }
+.pom-garage-nom { position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%); text-align: center; color: #fff; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2.4vw, 1.25rem); white-space: nowrap; }
+body[data-theme="pompiers"] .tri-chest.over { background: #ffffff55; }
+body[data-theme="pompiers"] .tri-chest .count, body[data-theme="pompiers"] .tri-chest .hint { color: #fff; text-shadow: 0 1px 3px #1f2a44; }
+
+/* Bulles : des boules de feu */
+body[data-theme="pompiers"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="pompiers"] .bul-question { background: #fffdf8; border-color: #1f2a44; color: #1f2a44; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.25; width: max-content; max-width: calc(100% - 16px); white-space: normal; }
+body[data-theme="pompiers"] .bul-bubble { background: radial-gradient(circle at 50% 58%, #fffbe0 0 28%, #ffe066 52%, #ffa94d 80%, #f76707); border: 3px solid #1f2a44; color: #1f2a44; box-shadow: 0 0 18px #ff922bbb; }
+body[data-theme="pompiers"] .bul-ball { width: 18px; height: 18px; background: #74c0fc; box-shadow: 0 0 10px #a5d8ff; }
+.pom-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.pom-bul.pom-petit { font-size: .84rem; }
+
+@media (max-width: 620px) {
+  .pom-trois { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .pom-cas { width: 210px; }
+  .pom-trois-rep { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 8px; }
+  .pom-trois-rep .fo-rep { min-width: 0; padding: 4px; line-height: 1.1; }
+  .pom-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .pom-bouches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pom-bouche { grid-template-columns: auto auto; min-height: 0; justify-content: center; align-items: center; column-gap: 10px; }
+  .pom-bouche img { height: 40px; }
+  .pom-bouche span { grid-column: 1 / -1; }
+  .pom-reglage { gap: 6px; padding: 5px 8px; font-size: 1rem; }
+  .pom-reglage > span { min-width: 0; }
+  .pom-reglage input { flex-basis: 40px; }
+  body[data-theme="pompiers"] .tri-coin { width: 106px; height: 84px; padding: 2px 4px; }
+  .pom-dit { font-size: .7rem; }
+}

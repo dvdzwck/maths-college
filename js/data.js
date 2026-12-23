@@ -295,7 +295,29 @@
           ch(13, 'Unités de longueur, de masse et de contenance'),
           ch(14, 'Symétrie axiale'),
           ch(15, 'Nombres en écriture fractionnaire'),
-          ch(16, 'Aires et périmètres'),
+          ch(16, 'Aires et périmètres', {
+            theme: 'cabanes',
+            univers: 'Le Village des cabanes perchées',
+            accroche: 'Un plancher à poser, une barrière à installer : avec Noisette l’écureuil, aide à construire le village dans les arbres !',
+            cours: {
+              titre: 'Chapitre 16 · Aires et périmètres',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
+              url: 'https://drive.google.com/file/d/11YO2gZ8KOjLmBtRQ9ThAar_KeOxjUbO2/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Périmètres', genre: 'Partie I', resume: 'Polygones, carrés, rectangles, cercles : fais le tour de chaque figure sans oublier un côté.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Aires', genre: 'Partie II', resume: 'Compte les carreaux, utilise les formules, convertis les unités et découpe les figures.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Aire ou périmètre ?', genre: 'Partie III', resume: 'Clôturer ou carreler ? m ou m² ? Choisis la bonne grandeur, puis calcule-la.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Plancher ou barrière ?', genre: 'Glisser-déposer', resume: 'Semer du gazon, clôturer un champ, 24 m²… Range chaque pancarte : aire ou périmètre ?' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la canopée', genre: 'Jeu de tir', resume: 'Lance un gland sur la bulle qui porte la bonne réponse, avant qu’elle s’envole au-dessus des arbres.' },
+              { id: 'guirlande', type: 'cb-guirlande', groupe: 'B', nom: 'La guirlande de lumières', genre: 'Partie I', resume: 'Quelle longueur de guirlande pour faire le tour de la terrasse ? Trouve-la, et tout s’allume !' },
+              { id: 'rondin', type: 'cb-rondin', groupe: 'B', nom: 'Le rondin qui roule', genre: 'Partie I', resume: 'Le rondin fait un tour complet : plante le drapeau là où il s’arrêtera. Pense au nombre π !' },
+              { id: 'scie', type: 'cb-scie', groupe: 'B', nom: 'La scie du charpentier', genre: 'Partie II', resume: 'Scie le plancher en deux rectangles, là où tu veux, puis calcule son aire. Attention à la trappe !' },
+              { id: 'lift', type: 'cb-lift', groupe: 'B', nom: 'Le monte-charge des unités', genre: 'Partie II', resume: 'De m² à dm², de cm² à mm² : multiplie ou divise par 100 à chaque branche.' },
+              { id: 'terrasse', type: 'cb-terrasse', groupe: 'B', nom: 'La terrasse sur commande', genre: 'Partie III', resume: 'Aire 12 m² et périmètre 14 m ? Tire le coin de la terrasse pour lui donner la bonne taille.' },
+              { id: 'duel', type: 'cb-duel', groupe: 'B', nom: 'Plancher contre barrière', genre: 'Jeu de rapidité', resume: 'Quelle cabane a le plus grand plancher ? Et la plus longue barrière ? Pas toujours la même !' }
+            ]
+          }),
           ch(17, 'Repérage sur une demi-droite graduée'),
           ch(18, 'Proportionnalité et pourcentages'),
           ch(19, 'Quadrilatères'),

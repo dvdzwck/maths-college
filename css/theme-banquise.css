@@ -1,0 +1,161 @@
+/* Univers « La Banquise des relatifs » (5e · chapitre 13 Découvrir les nombres décimaux relatifs) */
+body[data-theme="banquise"] {
+  --t-bg: #e4f5fe;
+  --t-bg2: #efeaff;
+  --t-accent: #17609c;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd84a;
+  --t-card: #fff;
+  --t-title: #12304f;
+}
+body[data-theme="banquise"] .game-card,
+body[data-theme="banquise"] .stage { border: 3px solid #12304f; }
+body[data-theme="banquise"] .btn { background: #17609c; }
+body[data-theme="banquise"] .btn.ghost { background: #fff; color: #12304f; box-shadow: 0 5px 0 #12304f33; }
+body[data-theme="banquise"] .chap-hero { background: #12304f; }
+body[data-theme="banquise"] .chap-hero .overlay { background: #12304fe0; border-radius: 0 0 24px 0; max-width: 36%; }
+body[data-theme="banquise"] .chap-hero .overlay h1 { color: #ffd84a; text-shadow: 0 3px 0 #071a2c; }
+body[data-theme="banquise"] .carnet-livre { background: #fcfeff; border-color: #12304f; }
+body[data-theme="banquise"] .carnet-tabs button[aria-selected="true"] { background: #fcfeff; }
+body[data-theme="banquise"] .carnet-tabs button:nth-child(1) { --tab: #17609c; }
+body[data-theme="banquise"] .carnet-tabs button:nth-child(2) { --tab: #8a3a86; }
+body[data-theme="banquise"] .carnet-tabs button:nth-child(3) { --tab: #b44a08; }
+body[data-theme="banquise"] .carnet-tabs button:nth-child(4) { --tab: #0b6e73; }
+body[data-theme="banquise"] .course-pirate { width: auto; height: 120px; }
+body[data-theme="banquise"] .exo-board,
+body[data-theme="banquise"] .dom-board { background: linear-gradient(#e4f5fe, #efeaff); }
+@media (min-width: 701px) { body[data-theme="banquise"] .hero-mascot { width: 8.5%; right: 1.5%; } }
+@media (max-width: 700px) { body[data-theme="banquise"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Écritures communes */
+.bq-cpl, .bq-nb { white-space: nowrap; }
+.bq-note { color: #17609c; font-style: normal; font-weight: 700; }
+.bq-tab { border-collapse: collapse; margin: 8px auto; background: #fff; font-weight: 700; text-align: center; max-width: 100%; line-height: 1.4; }
+.bq-tab th, .bq-tab td { border: 2px solid #12304f; padding: 3px 8px; }
+.bq-tab th { background: #cdeefe; font-size: clamp(.68rem, 2.6vw, 1rem); }
+.bq-tab td { font-family: var(--font-title); font-size: clamp(.8rem, 3vw, 1.2rem); white-space: nowrap; }
+.bq-num { font-family: var(--font-title); font-weight: 800; font-size: 16px; fill: #12304f; }
+.bq-gros { font-size: 22px; }
+.bq-comp { font-size: 20px; }
+.bq-blanc { fill: #fff; font-size: 20px; }
+.bq-ital { font-family: 'STIX Two Text', 'Cambria Math', Cambria, serif; font-style: italic; }
+.bq-champ { display: inline-flex; align-items: center; gap: 4px; }
+.bq-champ .q-trou { font-size: 1.3rem; font-weight: 800; }
+.bq-signe { width: 42px; height: 42px; border: 3px solid #12304f; border-radius: 10px; background: #ffd84a; color: #12304f; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; line-height: 1; padding: 0; cursor: pointer; touch-action: manipulation; }
+
+/* Repère du plan */
+.bq-plan { display: block; width: 100%; max-width: 480px; height: auto; margin: 4px auto 8px; }
+.bq-feuille { fill: #fff; }
+.bq-grille { stroke: #a9cbe0; stroke-width: 1.5; fill: none; }
+.bq-axe { stroke: #12304f; stroke-width: 3; fill: none; } .bq-fleche { fill: #12304f; }
+.bq-plan .bq-num { paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.bq-nom { font-family: var(--font-title); font-weight: 800; font-size: 21px; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.bq-relie { fill: none; stroke: #17609c; stroke-width: 3; stroke-linejoin: round; }
+.bq-pointille { fill: none; stroke: #c2341f; stroke-width: 2.6; stroke-dasharray: 6 5; }
+.bq-trajet { fill: none; stroke: #ffd84a; stroke-width: 4; stroke-linejoin: round; }
+.bq-viseur { fill: none; stroke: #ffd84a; stroke-width: 3.5; }
+
+/* Animations de la scène */
+.bq-dandine { animation: bq-dandine 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes bq-dandine { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.bq-nage { animation: bq-nage 5s ease-in-out infinite; } .bq-nage2 { animation-delay: -2s; }
+@keyframes bq-nage { 50% { transform: translate(8px, -7px); } }
+.bq-tombe { animation: bq-tombe 6s ease-in-out infinite; }
+@keyframes bq-tombe { 50% { transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .bq-dandine, .bq-nage, .bq-tombe, .bq-ko { animation: none !important; } }
+
+/* Dominos */
+.bq-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.1; color: #17609c; text-align: center; }
+.bq-dom.bq-petit { font-size: clamp(.8rem, 1.5vw, .95rem); line-height: 1.2; color: #8a3a86; }
+.bq-mini { display: block; width: 100%; min-width: 74px; height: auto; } .bq-mini .bq-num { font-size: 17px; }
+.dom-half:has(.bq-mini) { padding: 1px; }
+.bq-dom:has(.bq-mini) { width: 100%; }
+
+/* Tri : les glaçons vont sur les icebergs */
+body[data-theme="banquise"] .tri-board { background: linear-gradient(#e4f5fe 0 62%, #3a93cf 62%); }
+body[data-theme="banquise"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="banquise"] .tri-chest .hint, body[data-theme="banquise"] .tri-chest .count { color: #12304f; background: #ffffffd9; border-radius: 8px; padding: 0 6px; width: fit-content; margin: 2px auto 0; }
+body[data-theme="banquise"] .tri-coin { width: 106px; height: 78px; border-radius: 16px; background: linear-gradient(135deg, #fff, #cdeefe 70%, #a9dcf5); border: 3px solid #12304f; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 4px; }
+.bq-carte { font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; color: #12304f; line-height: 1.05; text-align: center; }
+.bq-carte small { font-size: .84rem; display: block; }
+.bq-iceberg { position: relative; width: 100%; max-width: 230px; margin: 0 auto; transition: transform .2s; }
+.bq-iceberg svg { width: 100%; height: auto; display: block; }
+.bq-etiq { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); width: max-content; max-width: 96%; background: #fff; border: 3px solid #12304f; border-radius: 8px; padding: 2px 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.78rem, 2.2vw, 1.12rem); line-height: 1.15; color: #12304f; }
+body[data-theme="banquise"] .tri-chest.over .bq-iceberg { transform: translateY(-6px) scale(1.04); }
+
+/* Les bulles du phoque */
+body[data-theme="banquise"] .bul-question { background: #12304f; border-color: #12304f; color: #ffd84a; line-height: 1.25; }
+body[data-theme="banquise"] .bul-question .dc-droite { width: min(400px, 70vw); margin: 0 auto; background: #fff; border-radius: 10px; color: #12304f; }
+body[data-theme="banquise"] .bul-bubble { background: radial-gradient(circle at 32% 28%, #fff 0 12%, #f4fcff 13%, #cdeefe 72%, #93cfee); border: 3px solid #12304f; color: #12304f; text-align: center; }
+.bq-bul { font-size: 1.25rem; font-weight: 800; line-height: 1.15; } .bq-bul .bq-cpl { font-size: 1.1rem; }
+body[data-theme="banquise"] .bul-ball { width: 16px; height: 16px; background: #fff; border: 3px solid #12304f; }
+
+/* Mini-jeux de la banquise : commun */
+body[data-theme="banquise"] .bq-stage { background: linear-gradient(#e4f5fe, #efeaff); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="banquise"] .hz-info { min-height: 3em; }
+body[data-theme="banquise"] .fo-panneau-q { background: #12304f; border-color: #12304f; max-width: 100%; }
+body[data-theme="banquise"] .fo-panneau-q small { color: #cdeefe; }
+body[data-theme="banquise"] .fo-panneau-q strong { color: #ffd84a; line-height: 1.3; }
+body[data-theme="banquise"] .bq-long strong { font-size: clamp(1rem, 2.6vw, 1.3rem); }
+.bq-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; max-width: 100%; }
+.bq-pas { width: 50px; height: 50px; border: 3px solid #12304f; border-radius: 50%; background: #ffd84a; color: #12304f; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; padding: 0; }
+.bq-pas:hover, .bq-signe:hover { filter: brightness(1.06); }
+.bq-lu { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: 1.7rem; color: #12304f; } .bq-lu:empty { display: none; }
+.bq-juste { color: #1b7a42; } .bq-rate { color: #b3261a; }
+.bq-ok { background: #bff0cf !important; border-color: #1b8a4c !important; }
+.bq-ko { background: #ffc9cb !important; border-color: #c23a2b !important; animation: shake .35s; }
+.bq-viser { cursor: crosshair; touch-action: manipulation; }
+
+/* La plongée de Flocon */
+.bq-duo { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 4vw, 44px); width: 100%; }
+.bq-echelle { flex: 0 1 400px; min-width: 0; cursor: ns-resize; touch-action: none; }
+.bq-mer, .bq-glace, .bq-marches { display: block; width: 100%; height: auto; border: 4px solid #12304f; border-radius: 16px; }
+.bq-cote { flex: 0 1 320px; min-width: 0; display: grid; justify-items: center; gap: 14px; }
+body[data-theme="banquise"] .bq-indice { font-family: var(--font-title); font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.3rem); line-height: 1.3; color: #fff; }
+body[data-theme="banquise"] .bq-indice strong { font-size: inherit; }
+
+/* La pêche au trou */
+.bq-pechoir { width: 100%; max-width: 760px; }
+
+/* Alerte au blizzard */
+.bq-stations { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.bq-station { display: grid; justify-items: center; gap: 4px; width: 168px; padding: 10px 6px; background: #fff; border: 3px solid #12304f; border-radius: 18px; color: #12304f; font: inherit; cursor: pointer; box-shadow: 0 5px 0 #12304f33; touch-action: manipulation; }
+.bq-station:hover { background: #fff7d6; }
+.bq-station img { height: 92px; width: auto; }
+.bq-station span { font-weight: 700; font-size: .92rem; }
+.bq-station strong { font-family: var(--font-title); font-size: 1.6rem; white-space: nowrap; }
+body[data-theme="banquise"] .bq-chaud { background: #8a3a06; border-color: #8a3a06; } body[data-theme="banquise"] .bq-chaud small { color: #ffe9d8; }
+
+/* L'escalier de glace */
+.bq-escalier { width: 100%; max-width: 700px; }
+.bq-blocs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 66px; }
+.bq-bloc { min-width: 92px; height: 62px; padding: 0 12px; border: 3px solid #12304f; border-radius: 12px; background: linear-gradient(135deg, #fff, #cdeefe 70%, #a9dcf5); color: #12304f; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 0 #12304f33; touch-action: manipulation; }
+.bq-bloc:hover { transform: translateY(-2px); }
+
+/* Le sonar du sous-marin */
+.bq-sonar { width: 100%; max-width: 620px; background: #0b2a45; border: 4px solid #12304f; border-radius: 18px; padding: 6px; }
+.bq-sonar .bq-plan { max-width: none; margin: 0; }
+.bq-ecran .bq-feuille { fill: #0a2238; }
+.bq-ecran .bq-grille { stroke: #2f6f8f; }
+.bq-ecran .bq-axe { stroke: #7ff0dc; } .bq-ecran .bq-fleche { fill: #7ff0dc; }
+.bq-ecran .bq-num { fill: #d7fff6; stroke: #0a2238; }
+.bq-ecran .bq-pointille { stroke: #7ff0dc; }
+.bq-coord { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; color: #12304f; }
+
+@media (max-width: 700px) {
+  body[data-theme="banquise"] .bq-stage { padding: 10px 8px; }
+  .bq-duo { flex-direction: column-reverse; }
+  .bq-echelle { flex: none; width: min(100%, 330px); }
+  .bq-cote { flex: none; width: 100%; grid-template-columns: auto auto; justify-content: center; align-items: center; }
+  .bq-cote .fo-panneau-q { grid-column: 1 / -1; padding: 8px 12px; }
+  .bq-stations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .bq-station { width: 100%; } .bq-station img { height: 64px; } .bq-station strong { font-size: 1.35rem; }
+  .bq-bloc { min-width: 76px; height: 54px; font-size: 1.25rem; padding: 0 8px; }
+  .bq-gros { font-size: 27px; } .bq-marches .bq-gros { font-size: 25px; }
+  .bq-sonar .bq-num { font-size: 19px; }
+  .bq-coord { gap: 4px; } .bq-coord .q-trou { width: 74px; }
+  body[data-theme="banquise"] .tri-coin { width: 90px; height: 68px; }
+  .bq-carte { font-size: 1.15rem; } .bq-carte small { font-size: .74rem; }
+  .bq-etiq { font-size: .72rem; padding: 1px 3px; border-width: 2px; }
+  body[data-theme="banquise"] .tri-board { background: linear-gradient(#e4f5fe, #8fcdf0); }
+}

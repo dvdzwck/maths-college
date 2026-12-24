@@ -1,0 +1,136 @@
+/* Univers « Le Manoir des mille portes » (4e · chapitre 14 Probabilités). Classes préfixées « mn- ». */
+body[data-theme="manoir"] {
+  --t-bg: #f3ecff;
+  --t-bg2: #e2d4ff;
+  --t-accent: #6a3fc4;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd166;
+  --t-card: #fffdfa;
+  --t-title: #24163f;
+}
+body[data-theme="manoir"] .game-card,
+body[data-theme="manoir"] .stage { border: 3px solid #24163f; }
+body[data-theme="manoir"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="manoir"] .btn.ghost { background: #fffdfa; color: #24163f; box-shadow: 0 5px 0 #24163f33; }
+body[data-theme="manoir"] .chap-hero { background: #24163f; }
+body[data-theme="manoir"] .chap-hero .overlay { background: #24163fe6; border-radius: 0 0 24px 0; max-width: 37%; }
+body[data-theme="manoir"] .chap-hero .overlay h1 { color: #ffd166; text-shadow: 0 3px 0 #150b29; }
+body[data-theme="manoir"] .carnet-livre { background: #fffdfa; border-color: #24163f; }
+body[data-theme="manoir"] .carnet-tabs button[aria-selected="true"] { background: #fffdfa; }
+body[data-theme="manoir"] .carnet-tabs button:nth-child(1) { --tab: #6a3fc4; }
+body[data-theme="manoir"] .carnet-tabs button:nth-child(2) { --tab: #a8480c; }
+body[data-theme="manoir"] .carnet-tabs button:nth-child(3) { --tab: #2a6f45; }
+body[data-theme="manoir"] .course-pirate { width: auto; height: 104px; }
+body[data-theme="manoir"] .exo-board { background: linear-gradient(#5a3a9e, #a77fdc); }
+@media (min-width: 701px) { body[data-theme="manoir"] .hero-mascot { width: 7.5%; right: auto; left: 38%; bottom: 0; } }
+@media (max-width: 700px) { body[data-theme="manoir"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations de la scène */
+.mn-flotte { animation: mn-flotte 3.4s ease-in-out infinite; } .mn-f2 { animation-delay: -1.6s; }
+@keyframes mn-flotte { 50% { transform: translate(6px, -12px); } }
+.mn-vole { animation: mn-vole 7s ease-in-out infinite alternate; } .mn-v2 { animation-delay: -3s; }
+@keyframes mn-vole { 50% { transform: translate(-36px, 14px); } to { transform: translate(30px, -8px); } }
+
+/* Figures */
+.mn-bocal { display: block; width: 100%; max-width: 210px; height: auto; }
+.mn-horloge { display: block; width: 100%; max-width: 230px; height: auto; }
+.mn-aiguille { transform-box: view-box; transform-origin: 120px 120px; }
+.mn-parquet { display: block; width: 100%; max-width: 230px; height: auto; }
+body[data-theme="manoir"] .hz-duo > svg { flex: 0 1 215px; width: 215px; }
+body[data-theme="manoir"] .hz-duo > svg.ov-courbe { flex: 0 1 360px; width: 360px; }
+body[data-theme="manoir"] .hz-tab { color: #24163f; }
+body[data-theme="manoir"] .hz-tab th { background: #6a3fc4; }
+body[data-theme="manoir"] .hz-tab td { background: #efe6ff; border-color: #24163f; }
+
+/* Tri : les étiquettes vont dans les armoires */
+body[data-theme="manoir"] .tri-board { background: linear-gradient(#5a3a9e 0 66%, #8a5a2e 66%); }
+body[data-theme="manoir"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="manoir"] .tri-chest .hint, body[data-theme="manoir"] .tri-chest .count { color: #24163f; background: #fffdfae6; border-radius: 8px; padding: 0 6px; width: fit-content; margin: 3px auto 0; }
+body[data-theme="manoir"] .tri-coin { width: 178px; min-height: 62px; height: auto; border-radius: 12px; background: linear-gradient(#fffdfa, #efe6ff); border: 3px solid #24163f; box-shadow: 0 5px 0 #0004; display: grid; place-items: center; padding: 5px 8px; }
+.mn-fiche { font-weight: 800; font-size: .98rem; line-height: 1.15; color: #24163f; text-align: center; }
+.mn-armoire { width: 100%; max-width: 170px; margin: 0 auto; transition: transform .2s; }
+.mn-armoire svg { display: block; width: 100%; height: auto; }
+.mn-panneau { display: block; width: fit-content; margin: -8px auto 0; position: relative; background: #fff; border: 3px solid #24163f; border-radius: 8px; padding: 0 9px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 3vw, 1.2rem); color: #24163f; white-space: nowrap; }
+body[data-theme="manoir"] .tri-chest.over .mn-armoire { transform: translateY(-6px) scale(1.04); }
+@media (max-width: 520px) { body[data-theme="manoir"] .tri-coin { width: 142px; min-height: 56px; } .mn-fiche { font-size: .9rem; } .mn-panneau { padding: 0 4px; } body[data-theme="manoir"] .tri-chest { padding-left: 2px; padding-right: 2px; } }
+
+/* Les bulles d'ectoplasme */
+body[data-theme="manoir"] .bul-question { background: #24163f; border-color: #ffd166; color: #fff; line-height: 1.25; width: max-content; max-width: calc(100% - 16px); white-space: normal; text-align: center; font-size: clamp(1rem, 2.6vw, 1.35rem); }
+body[data-theme="manoir"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 12%, #e6ffd6 32%, #a5e884); border: 3px solid #3f8a24; color: #24163f; text-align: center; }
+body[data-theme="manoir"] .bul-ball { width: 18px; height: 18px; background: #8fdc6a; border: 3px solid #3f8a24; border-radius: 50%; }
+.mn-bul { font-size: 1.15rem; font-weight: 800; line-height: 1.05; } .mn-petit { font-size: .92rem; }
+
+/* ----- Mini-jeux : commun ----- */
+body[data-theme="manoir"] .mn-stage { background: linear-gradient(#5a3a9e, #8a63c9 62%, #8a5a2e 62.2%, #6f4522); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="manoir"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="manoir"] .hz-info { flex: 1 1 0; min-width: 0; } }
+body[data-theme="manoir"] .fo-rep { border-color: #24163f; color: #24163f; box-shadow: 0 5px 0 #24163f88; }
+body[data-theme="manoir"] .fo-rep:disabled { cursor: default; transform: none; }
+body[data-theme="manoir"] .etiquette:hover { transform: none; }
+.mn-question { margin: 0; max-width: 100%; background: #24163f; border: 4px solid #ffd166; border-radius: 16px; padding: 6px 20px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 3.6vw, 1.6rem); line-height: 1.3; color: #fff; text-align: center; }
+.mn-duo { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 30px); width: 100%; }
+.mn-cote { flex: 1 1 340px; max-width: 460px; min-width: 0; display: grid; gap: 12px; justify-items: center; grid-template-columns: minmax(0, 1fr); }
+.mn-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.mn-reglage { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.mn-reglage input[type="range"] { width: 100%; max-width: 340px; height: 34px; accent-color: #ffd166; }
+.mn-reglage .mn-ligne > span { min-width: 5em; text-align: center; font-weight: 800; background: #fffdfa; border-radius: 10px; padding: 4px 8px; color: #24163f; }
+body[data-theme="manoir"] .mn-pas { min-width: 56px; min-height: 52px; padding: 0; }
+.mn-angle { min-width: 4.2em; text-align: center; background: #fffdfa; border: 3px solid #24163f; border-radius: 12px; font-family: var(--font-title); font-size: 1.8rem; line-height: 1.5; color: #24163f; }
+.mn-sortie, .mn-taille { margin: 0; background: #fffdfa; border-radius: 12px; padding: 6px 14px; font-weight: 700; text-align: center; color: #24163f; } .mn-sortie:empty { display: none; }
+.mn-sortie img { height: 44px; width: auto; vertical-align: middle; } .mn-taille { font-size: 1.15rem; }
+.mn-quatre .fo-rep { min-width: 96px; }
+.mn-ok { outline: 5px solid #35b566; outline-offset: 1px; } .mn-ko { outline: 5px solid #e2483d; outline-offset: 1px; animation: shake .35s; }
+.mn-echo { display: none; }
+
+/* Les portes mystères */
+.mn-portes { display: flex; justify-content: center; gap: clamp(8px, 3vw, 30px); width: 100%; padding-top: 10px; }
+.mn-choix-porte { flex: 0 1 210px; min-width: 0; display: grid; justify-items: center; gap: 8px; padding: 8px 4px; border: 0; border-radius: 18px; background: #ffffff26; cursor: pointer; font-family: var(--font-title); color: #24163f; touch-action: manipulation; }
+.mn-choix-porte:hover:enabled, .mn-choix-porte:focus-visible { background: #ffffff55; } .mn-choix-porte:disabled { cursor: default; }
+.mn-vue { width: 100%; max-width: 170px; } .mn-porte { display: block; width: 100%; height: auto; }
+.mn-battant { transform-box: view-box; transform-origin: 20px 90px; transition: transform .5s ease-in; } .mn-ouverte .mn-battant { transform: scaleX(.12); }
+.mn-dedans { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 14px; min-height: 58px; padding: 4px 12px; background: #fff8e6; border: 3px solid #24163f; border-radius: 12px; font-size: clamp(1.05rem, 3.4vw, 1.4rem); }
+.mn-dedans b { display: inline-flex; align-items: center; gap: 6px; } .mn-dedans img { width: 40px; height: auto; }
+
+/* Le miroir des contraires */
+.mn-reflets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 860px; }
+.mn-paire { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: stretch; background: #ffffff26; border-radius: 18px; padding: 8px; }
+.mn-hote { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; background: #fffdfa; border: 3px solid #24163f; border-radius: 14px; padding: 6px; color: #24163f; text-align: center; line-height: 1.15; }
+.mn-hote img { width: 40px; height: 48px; object-fit: contain; flex: none; } .mn-hote strong { min-width: 0; font-family: var(--font-title); font-size: 1.05rem; }
+.mn-miroir { min-width: 0; min-height: 82px; padding: 4px; display: grid; place-items: center; border: 6px solid #c98f3c; border-radius: 40px; background: linear-gradient(135deg, #eaf8ff, #b9def2 50%, #eaf8ff); cursor: pointer; touch-action: manipulation; }
+.mn-miroir.drop-over { background: #ffe9a8; } .mn-vide { font-family: var(--font-title); font-weight: 800; font-size: 1.8rem; color: #24163f88; }
+.mn-tas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-height: 58px; width: 100%; }
+body[data-theme="manoir"] .mn-etiq { background: #ffd166; border: 3px solid #24163f; color: #24163f; font-weight: 800; font-size: 1.02rem; line-height: 1.15; padding: 7px 12px; text-align: center; white-space: normal; max-width: 100%; }
+.mn-miroir .mn-etiq { padding: 5px 8px; } .mn-choisie { outline: 4px solid #fff; }
+
+/* L'horloge de minuit, le tapis du salon */
+.mn-cadran { flex: 0 1 340px; min-width: 0; width: 100%; } .mn-cadran .mn-horloge { max-width: 340px; margin: 0 auto; } .mn-cadran:has(.mn-reglable), .mn-sol { cursor: pointer; touch-action: none; }
+.mn-sol { flex: 0 1 380px; min-width: 0; width: 100%; } .mn-sol .mn-parquet { max-width: 380px; margin: 0 auto; }
+
+/* La course des fantômes */
+.mn-tableau { flex: 0 0 auto; background: #fffdfa; border: 3px solid #24163f; border-radius: 14px; padding: 8px; text-align: center; color: #24163f; } .mn-tableau small { font-weight: 800; }
+.mn-des { border-collapse: separate; border-spacing: 3px; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; line-height: 1; }
+.mn-des th { width: 38px; height: 36px; background: #6a3fc4; color: #fff; border-radius: 6px; } .mn-des td { height: 36px; background: #efe6ff; border-radius: 6px; } .mn-des td.mn-fav { background: #8fdc6a; }
+.mn-pistes { display: grid; gap: 10px; width: 100%; }
+.mn-piste { display: grid; grid-template-columns: 8.4em minmax(0, 1fr) 2.2em; align-items: center; gap: 8px; min-height: 66px; padding: 4px 10px; border: 3px solid #24163f; border-radius: 14px; background: #d3f0c1; font-family: var(--font-title); font-size: 1.05rem; color: #24163f; cursor: pointer; touch-action: manipulation; }
+.mn-piste:hover:enabled, .mn-piste:focus-visible { background: #fff0b8; } .mn-piste:disabled { cursor: default; }
+.mn-piste strong { line-height: 1.1; text-align: left; } .mn-piste > b { font-size: 1.3rem; text-align: right; }
+.mn-couloir { position: relative; display: block; height: 50px; border-bottom: 3px dashed #24163f88; border-right: 5px double #24163f; }
+.mn-couloir img { position: absolute; bottom: 0; left: calc(var(--x, 0) * (100% - 42px)); width: 38px; height: 46px; object-fit: contain; transition: left .12s linear; }
+
+/* Le chat tricheur */
+.mn-perso { height: 84px; width: auto; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff); }
+.mn-parole { margin: 0; flex: 0 1 auto; min-width: 0; max-width: 460px; background: #fffdfa; border: 3px solid #24163f; border-radius: 18px; padding: 8px 16px; font-weight: 700; color: #24163f; } .mn-emoji { font-size: 1.5rem; }
+.mn-enquete { display: grid; gap: 14px; justify-items: center; width: 100%; grid-template-columns: minmax(0, 1fr); }
+.mn-graphe { flex: 1 1 380px; max-width: 480px; min-width: 0; width: 100%; background: #fffdfa; border: 3px solid #24163f; border-radius: 14px; padding: 6px; }
+body[data-theme="manoir"] .mn-lot { min-width: 0; min-height: 50px; font-size: 1.05rem; padding: 4px 12px; } body[data-theme="manoir"] .mn-verdict { font-size: 1.2rem; } body[data-theme="manoir"] .fo-rep:disabled:not(.fo-bon):not(.fo-mauvais) { opacity: .6; }
+
+@media (max-width: 700px) {
+  .mn-echo:not(:empty) { display: block; margin: 0; padding: 6px 12px; background: #fffdfa; border: 3px solid #24163f; border-radius: 12px; font-weight: 700; text-align: center; color: #24163f; }
+  .mn-duo { flex-direction: column; } .mn-duo > * { flex: none; width: 100%; max-width: 100%; } .mn-duo > .mn-tableau { width: auto; }
+  .mn-cadran .mn-horloge { max-width: 250px; } .mn-sol .mn-parquet { max-width: 300px; }
+  .mn-reflets { grid-template-columns: minmax(0, 1fr); gap: 8px; } .mn-paire { padding: 5px; } .mn-miroir { min-height: 66px; }
+  .mn-dedans { padding: 4px 6px; } .mn-dedans img { width: 32px; } .mn-des th, .mn-des td { height: 30px; } .mn-piste { grid-template-columns: 6.6em minmax(0, 1fr) 1.8em; font-size: 1rem; padding: 4px 7px; }
+  .mn-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; } .mn-quatre .fo-rep { min-width: 0; }
+  .mn-perso { height: 60px; } .mn-parole { flex: 1 1 0; padding: 6px 12px; } .mn-stage > .mn-ligne { flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .mn-flotte, .mn-vole { animation: none; } .mn-ko { animation-duration: .01s; } .mn-battant, .mn-couloir img { transition: none; } }

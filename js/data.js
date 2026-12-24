@@ -1103,7 +1103,29 @@
               { id: 'maitre', type: 'nj-sensei', groupe: 'B', nom: 'Le tour du maître', genre: 'Partie IV', resume: 'Perce le secret des tours de magie, et départage deux programmes de calcul.' }
             ]
           }),
-          ch(8, 'Triangles égaux'),
+          ch(8, 'Triangles égaux', {
+            theme: 'vitraux',
+            univers: 'L’Atelier des vitraux jumeaux',
+            accroche: 'Dans l’atelier du maître verrier, chaque pièce cassée doit retrouver sa jumelle. Avec Iris le caméléon, repère les triangles égaux, dicte tes commandes et prouve ce que tu affirmes !',
+            cours: {
+              titre: 'Chapitre 8 · Triangles égaux',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1Awf4rYSJSeBpexD5-7rq-wGxQZMUauHB/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Des triangles superposables', genre: 'Partie I', resume: 'Triangles égaux, sommets, côtés et angles homologues : qui se place sur qui ?' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les trois cas d’égalité', genre: 'Partie II', resume: 'Trois côtés, un angle entre deux côtés, un côté entre deux angles : reconnais chaque cas.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Démontrer', genre: 'Partie III', resume: 'Rivière, cerf-volant, médiatrice : justifie, puis trouve la longueur ou l’angle qui manque.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les casiers du verrier', genre: 'Glisser-déposer', resume: 'Quel cas d’égalité ? Range chaque paire de verres, et méfie-toi des paires pas sûres.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du souffleur', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle de verre qui porte la bonne réponse.' },
+              { id: 'jumelle', type: 'vx-jumelle', groupe: 'B', nom: 'La pièce jumelle', genre: 'Partie I', resume: 'Tournée, retournée ou plus petite ? Trouve le verre égal au modèle, en 60 secondes chrono.' },
+              { id: 'homologue', type: 'vx-homologue', groupe: 'B', nom: 'Qui va sur qui ?', genre: 'Partie I', resume: 'Un côté ou un angle brille : touche son homologue, puis regarde les verres se superposer.' },
+              { id: 'etiquettes', type: 'vx-etiquettes', groupe: 'B', nom: 'Les étiquettes de l’atelier', genre: 'Glisser-associer', resume: 'Les étiquettes du second verre sont tombées : raccroche chaque mesure à sa place.' },
+              { id: 'message', type: 'vx-message', groupe: 'B', nom: 'Le message de Sam', genre: 'Partie II', resume: 'Trois mesures au téléphone, pas plus : lesquelles dicter pour obtenir un verre égal ?' },
+              { id: 'verriere', type: 'vx-verriere', groupe: 'B', nom: 'La verrière à colorier', genre: 'Parties I et II', resume: 'Peins de la même couleur tous les triangles égaux de la verrière.' },
+              { id: 'preuve', type: 'vx-preuve', groupe: 'B', nom: 'La vitre de la preuve', genre: 'Partie III', resume: 'Justifie, choisis le cas, conclus : chaque ligne juste allume un carreau.' }
+            ]
+          }),
           ch(9, 'Statistiques', {
             theme: 'football',
             univers: 'Le FC Médiane',

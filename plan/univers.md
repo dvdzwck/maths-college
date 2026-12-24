@@ -54,6 +54,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 4e | 8 · Triangles égaux | L’Atelier des vitraux jumeaux (atelier de vitraux, verrière, four de verrier, Iris le caméléon) | `vitraux` | `img/vitraux/` |
 | 4e | 9 · Statistiques | Le FC Médiane (club de football, stade, tableau d'affichage, Rebond le kangourou) | `football` | `img/football/` |
 | 4e | 10 · Équations du premier degré | La Caravane des sables (caravane du désert, oasis, tentes, Babouche le chameau) | `caravane` | `img/caravane/` |
+| 4e | 13 · Théorème de Thalès | Le Théâtre des ombres (théâtre d'ombres la nuit, lampe, marionnettes, rideau rouge, Pénombre le raton laveur) | `theatre` | `img/theatre/` |
 | 4e | 7 · Calcul littéral | Le Dojo des lettres masquées (dojo de ninjas au clair de lune, portiques, lanternes, Kata le hibou ninja) | `ninja` | `img/ninja/` |
 | 4e | 12 · Puissances | L’Élevage des petits monstres (ferme de monstres qui se multiplient, enclos, œufs tachetés, Doublon le monstre vert) | `monstres` | `img/monstres/` |
 | 4e | 14 · Probabilités | Le Manoir des mille portes (manoir hanté rigolo, portes mystères, horloge de minuit, Drapo le fantôme) | `manoir` | `img/manoir/` |

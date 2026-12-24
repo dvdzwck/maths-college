@@ -960,7 +960,30 @@
               { id: 'journal', type: 'aby-journal', groupe: 'B', nom: 'Le journal de bord', genre: 'Partie IV', resume: 'Le capitaine Poulpe s’est trompé quelque part : trouve la première ligne fausse.' }
             ]
           }),
-          ch(2, 'Arithmétique et nombres premiers'),
+          ch(2, 'Arithmétique et nombres premiers', {
+            theme: 'bonbons',
+            univers: 'La Fabrique de bonbons',
+            accroche: 'Tapis roulant, moules et brochettes : avec Praline le hamster, casse les nombres en facteurs premiers et partage tout sans reste.',
+            cours: {
+              titre: 'Chapitre 2 · Arithmétique et nombres premiers',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1ElT7XU01-KpVhoOSDgoFVvtkBm2DLihk/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Multiples et diviseurs', genre: 'Partie I', resume: 'Rangées complètes, liste des diviseurs et critères de divisibilité.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Nombres premiers', genre: 'Partie II', resume: 'Exactement deux diviseurs : démasque les nombres premiers, leurs jumeaux et les faux amis.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Décomposer', genre: 'Partie III', resume: 'Casse les nombres en facteurs premiers et lis une décomposition sans rien calculer.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Utiliser les décompositions', genre: 'Partie IV', resume: 'Fractions irréductibles, sachets identiques et phares : cherche les facteurs communs.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le contrôle des étiquettes', genre: 'Glisser-déposer', resume: 'Bien emballé, à recasser ou recette ratée ? Vérifie chaque décomposition.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de chewing-gum', genre: 'Jeu de tir', resume: 'Une question s’affiche : éclate la bulle qui porte la bonne réponse.' },
+              { id: 'tapis', type: 'bb-tapis', groupe: 'B', nom: 'Le tapis d’emballage', genre: 'Partie I', resume: 'Boîtes de 3, de 5 ou de 9 ? Emballe chaque lot sans reste avant le bout du tapis.' },
+              { id: 'moule', type: 'bb-moule', groupe: 'B', nom: 'Le moule à chocolat', genre: 'Parties I et II', resume: 'Moule toutes les tablettes possibles : s’il n’y en a qu’une, le nombre est premier.' },
+              { id: 'goldbach', type: 'bb-goldbach', groupe: 'B', nom: 'Le distributeur de Goldbach', genre: 'Partie II', resume: 'Trouve deux nombres premiers qui donnent la somme affichée. Gare aux intrus !' },
+              { id: 'brochette', type: 'bb-brochette', groupe: 'B', nom: 'La brochette de bonbons', genre: 'Partie III', resume: 'Décroche les facteurs qui donnent 14, 15 ou 28… ou annonce que c’est impossible.' },
+              { id: 'presse', type: 'bb-presse', groupe: 'B', nom: 'La presse à fractions', genre: 'Partie IV', resume: 'Divise en haut et en bas jusqu’à obtenir une fraction irréductible.' },
+              { id: 'nougat', type: 'bb-nougat', groupe: 'B', nom: 'Le nougat sans chute', genre: 'Partie IV', resume: 'Découpe la plaque en carrés identiques, les plus grands possibles.' }
+            ]
+          }),
           ch(3, 'Racine carrée'),
           ch(4, 'Théorème de Pythagore'),
           ch(5, 'Fractions'),

@@ -1243,7 +1243,30 @@
               { id: 'tricheur', type: 'mn-tricheur', groupe: 'B', nom: 'Le chat tricheur', genre: 'Partie III', resume: 'Dé, pièce ou roue : fais des centaines d’essais et décide si le chat a truqué ses jeux.' }
             ]
           }),
-          ch(15, 'Cosinus d’un angle aigu'),
+          ch(15, 'Cosinus d’un angle aigu', {
+            calculatrice: true,   // cachée dans les jeux chronométrés
+            theme: 'himalaya',
+            univers: 'L’Expédition du mont Cosinus',
+            accroche: 'Cordes, échelles et tyroliennes : là-haut, chaque pente cache un triangle rectangle. Avec Cosmo le yak, relie les longueurs et les angles pour atteindre le sommet !',
+            cours: {
+              titre: 'Chapitre 15 · Cosinus d’un angle aigu',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1rih2PYwp9GzWDnwE6UTM93_eZErCYHVE/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Définition du cosinus', genre: 'Partie I', resume: 'Repère l’hypoténuse et le côté adjacent, puis écris le cosinus sous forme de quotient.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une longueur', genre: 'Partie II', resume: 'Multiplier ou diviser par le cosinus ? Toit, cerf-volant, phare : trouve la longueur qui manque.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Calculer un angle', genre: 'Partie III', resume: 'Du cosinus à l’angle avec arccos ou la table du guide. L’échelle du pompier est-elle stable ?' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois sacs à dos', genre: 'Glisser-déposer', resume: 'Hypoténuse, côté adjacent ou autre côté ? Range chaque carte dans le bon sac.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la source chaude', genre: 'Jeu de tir', resume: 'Pause au chaud avec Cosmo : vise la bulle qui porte la bonne réponse.' },
+              { id: 'piolet', type: 'hm-piolet', groupe: 'B', nom: 'Plante ton piolet', genre: 'Partie I', resume: 'Hypoténuse ou côté adjacent : touche vite le bon côté du triangle gravé dans la glace, en 60 secondes.' },
+              { id: 'mousquetons', type: 'hm-mousquetons', groupe: 'B', nom: 'Les deux mousquetons', genre: 'Glisser-associer', resume: 'Accroche les deux bonnes longueurs pour écrire le cosinus, même quand une hauteur coupe le triangle.' },
+              { id: 'tyrolienne', type: 'hm-tyrolienne', groupe: 'B', nom: 'La tyrolienne de Cosmo', genre: 'Partie II', resume: 'Longueur du câble et angle connus : pose le camp là où Cosmo va atterrir.' },
+              { id: 'corde', type: 'hm-corde', groupe: 'B', nom: 'La corde sur mesure', genre: 'Partie II', resume: 'Choisis la bonne égalité, puis le bon calcul, pour couper la corde à la bonne longueur.' },
+              { id: 'echelle', type: 'hm-echelle', groupe: 'B', nom: 'L’échelle de glace', genre: 'Partie III', resume: 'Calcule le cosinus, lis l’angle dans la table et dresse l’échelle pile sur le fanion.' },
+              { id: 'corniche', type: 'hm-corniche', groupe: 'B', nom: 'Les deux versants', genre: 'Jeu de rapidité', resume: 'Plus c’est raide, plus le cosinus est petit : choisis le bon versant en 60 secondes.' }
+            ]
+          }),
           ch(16, 'Vitesses, débits et grandeurs composées', {
             theme: 'velo',
             univers: 'La Ronde des cinq étapes',

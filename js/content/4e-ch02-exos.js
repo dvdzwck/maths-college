@@ -126,7 +126,7 @@
       return { consigne: 'Écris avec des puissances.', html: `${dev(n)} = ${i > 1 ? `${p}<sup>{0}</sup> × ${q}` : `${p} × ${q}<sup>{0}</sup>`}`, trous: [ent(i > 1 ? i : j)], pourquoi: `${n} = ${deux(n)}. L’exposant compte les facteurs égaux.`, taille: 2 };
     },
     () => { // retrouver le nombre
-      const n = pick([60, 42, 70, 36, 50, 84, 90, 100]);
+      const n = pick([60, 42, 70, 36, 50, 30, 90, 100]);
       return { consigne: 'Retrouve le nombre.', html: `${ecrDecomp(n)} = {0}`, trous: [ent(n)], pourquoi: `${deux(n)} = ${n}.`, taille: 5 };
     },
     () => { // décomposition ou pas ?

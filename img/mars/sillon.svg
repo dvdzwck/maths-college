@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 230" width="240" height="230"><!-- Sillon, le rover : dessin original du site -->
+<g stroke="#3b1a24" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M196 122 L222 104 L226 78" fill="none" stroke-width="9"/><path d="M215 78 l4 -16 l8 10 l8 -8 l-2 18 z" fill="#ffc83d"/>
+<path d="M34 118 V66" fill="none"/><circle cx="34" cy="58" r="9" fill="#ff6b4a"/>
+<path d="M112 112 V76" stroke-width="14"/>
+<rect x="54" y="14" width="118" height="66" rx="24" fill="#f4f7fb"/>
+<circle cx="88" cy="46" r="21" fill="#2fc4d6"/><circle cx="138" cy="46" r="21" fill="#2fc4d6"/>
+<path d="M12 104 H168 L190 124 H28 Z" fill="#3564c9"/><path d="M50 105 l14 18 M88 105 l12 18 M126 105 l12 18" stroke="#a8c6ff" stroke-width="4"/>
+<rect x="36" y="124" width="156" height="50" rx="14" fill="#ffb03a"/>
+<path d="M44 190 L74 160 H160 L196 190 M118 160 V190" fill="none" stroke-width="9"/>
+<g fill="#5a4a5e"><circle cx="44" cy="196" r="24"/><circle cx="118" cy="196" r="24"/><circle cx="194" cy="196" r="24"/></g>
+<g fill="#e9e3ee" stroke-width="4"><circle cx="44" cy="196" r="9"/><circle cx="118" cy="196" r="9"/><circle cx="194" cy="196" r="9"/></g>
+</g>
+<g fill="#3b1a24"><circle cx="92" cy="48" r="10"/><circle cx="142" cy="48" r="10"/></g><g fill="#fff"><circle cx="96" cy="43" r="4"/><circle cx="146" cy="43" r="4"/></g>
+<path d="M96 140 q18 18 36 0" fill="none" stroke="#3b1a24" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="148" r="6" fill="#ff6b4a"/><circle cx="168" cy="148" r="6" fill="#4ccf7a"/>
+</svg>

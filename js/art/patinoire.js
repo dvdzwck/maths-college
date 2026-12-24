@@ -34,13 +34,13 @@
     <path d="M0 210 L150 96 L270 190 L420 80 L590 200 L760 110 L900 196 L1050 120 L1200 200 V260 H0 Z" fill="#7d8fcb"/><path d="M118 120 L150 96 L184 122 L164 128 L148 118 Z M384 106 L420 80 L456 106 L436 116 L418 104 Z M730 128 L760 110 L790 129 L764 136 Z" fill="#fff"/>
     <path d="M0 232 Q300 196 600 226 T1200 214 V270 H0 Z" fill="#eef4ff"/>
     ${sapin(60, 246, 130)}${sapin(330, 240, 104, '#237a50')}${sapin(850, 244, 112)}${sapin(1150, 248, 138, '#237a50')}${chalet(150, 246, 120, '#c98a55')}${chalet(930, 246, 128, '#b5654a')}
-    ${im('ours', 440, 158, 92, 87)}${im('bonhomme', 690, 146, 84, 101)}
+    ${im('ours', 540, 158, 92, 87)}${im('bonhomme', 690, 146, 84, 101)}
     <rect y="286" width="1200" height="134" fill="url(#patGlace)"/>${barriere(240)}
     <path d="M590 288 V420" stroke="#e03131" stroke-width="7" opacity=".45"/><ellipse cx="590" cy="364" rx="150" ry="36" fill="none" stroke="#1c7ed6" stroke-width="6" opacity=".45"/>
     <path d="M60 330 q160 26 320 -4 M760 398 q180 -20 380 4 M250 402 q120 -14 210 2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
     <g opacity=".28">${im('axel', 700, 262, 133, 140)}</g><g opacity=".5">${im('axel', 800, 262, 133, 140)}</g>${fleche(716, 408, 904, 408, F, 7, 16)}
     <g class="pat-glisse-s">${im('axel', 900, 262, 133, 140)}</g>
-    <g class="pat-glisse-p">${im('panda', 270, 262, 109, 140)}</g>${im('palet', 478, 372, 46, 32)}
+    <g class="pat-glisse-p">${im('panda', 530, 262, 109, 140)}</g>${im('palet', 430, 364, 46, 32)}
     ${guirlande(-10, 400, 14, 11)}${guirlande(400, 800, 14, 11)}${guirlande(800, 1210, 14, 11)}
     <g fill="#fff" class="pat-neige">${Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * i * 71 + i * 331) % 1200}" cy="${(i * i * 37 + i * 59) % 240}" r="${2 + i % 3}"/>`).join('')}</g>
   </svg>`;

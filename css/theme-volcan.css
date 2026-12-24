@@ -25,6 +25,9 @@ body[data-theme="volcan"] .etiquette { background: #ffdf8f; color: #3a1f1a; }
 body[data-theme="volcan"] .etiquette:hover { transform: none; box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 0 0 3px #fff; }   /* sans décalage : elle tremblait quand le pointeur touchait son bord */
 body[data-theme="volcan"] .exo-board { background: linear-gradient(#ffd9a8, #bfe9e4); }
 /* Piton est déjà dans la scène */
+@media (min-width: 701px) { body[data-theme="volcan"] .chap-hero .overlay p { max-width: 30vw; } }
+@media (min-width: 701px) and (max-width: 1000px) { body[data-theme="volcan"] .chap-hero .overlay { padding: 14px 18px 4px; } body[data-theme="volcan"] .chap-hero .overlay h1 { font-size: 1.6rem; } body[data-theme="volcan"] .chap-hero .overlay p { font-size: .82rem; margin-bottom: 6px; } }
+@media (min-width: 1100px) { body[data-theme="volcan"] .chap-hero .overlay p { max-width: 350px; } }
 @media (min-width: 701px) { body[data-theme="volcan"] .hero-mascot { display: none; } }
 
 /* Animations */

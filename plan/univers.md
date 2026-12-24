@@ -61,6 +61,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 4e | 12 · Puissances | L’Élevage des petits monstres (ferme de monstres qui se multiplient, enclos, œufs tachetés, Doublon le monstre vert) | `monstres` | `img/monstres/` |
 | 4e | 14 · Probabilités | Le Manoir des mille portes (manoir hanté rigolo, portes mystères, horloge de minuit, Drapo le fantôme) | `manoir` | `img/manoir/` |
 | 4e | 16 · Vitesses, débits et grandeurs composées | La Ronde des cinq étapes (course cycliste imaginaire, peloton, col, ravitaillement, Braquet la girafe) | `velo` | `img/velo/` |
+| 4e | 18 · Algorithmique et programmation | Mission Mars : le rover Sillon (planète rouge, cratères, cristaux, Sillon le rover) | `mars` | `img/mars/` |
 | 4e | 17 · Pyramides, cônes et volumes | L’Île du volcan mystérieux (île tropicale, volcan en cône, temple en pyramide, Piton le toucan) | `volcan` | `img/volcan/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |

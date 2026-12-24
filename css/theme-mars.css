@@ -1,0 +1,182 @@
+/* Univers « Mission Mars : le rover Sillon » (4e · chapitre 18 Algorithmique et programmation). Classes préfixées « rov- ». */
+body[data-theme="mars"] {
+  --t-bg: #fff1e4;
+  --t-bg2: #f9d3b0;
+  --t-accent: #b5401f;
+  --t-accent-ink: #fff;
+  --t-accent2: #2b2350;
+  --t-card: #fffaf4;
+  --t-title: #3b1a24;
+}
+body[data-theme="mars"] .game-card,
+body[data-theme="mars"] .stage { border: 3px solid #3b1a24; }
+body[data-theme="mars"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="mars"] .btn.ghost { background: #fffaf4; color: #3b1a24; box-shadow: 0 5px 0 #3b1a2433; }
+body[data-theme="mars"] .chap-hero { background: #2b2350; }
+body[data-theme="mars"] .chap-hero .overlay { background: #2b2350e6; border-radius: 0 0 24px 0; max-width: 42%; }
+body[data-theme="mars"] .chap-hero .overlay h1 { color: #ffc83d; text-shadow: 0 3px 0 #150f2e; }
+body[data-theme="mars"] .chap-hero .overlay p { color: #fff; }
+body[data-theme="mars"] .hero-mascot { display: none; }   /* Sillon est déjà dans la scène */
+body[data-theme="mars"] .carnet-livre { background: #fffaf4; border-color: #3b1a24; }
+body[data-theme="mars"] .carnet-tabs button[aria-selected="true"] { background: #fffaf4; }
+body[data-theme="mars"] .carnet-tabs button:nth-child(1) { --tab: #b5401f; }
+body[data-theme="mars"] .carnet-tabs button:nth-child(2) { --tab: #a16207; }
+body[data-theme="mars"] .carnet-tabs button:nth-child(3) { --tab: #17707c; }
+body[data-theme="mars"] .carnet-tabs button:nth-child(4) { --tab: #2f7a3a; }
+body[data-theme="mars"] .exo-board { background: linear-gradient(#fff1e4, #f3b98a); grid-template-columns: minmax(0, 1fr); }
+body[data-theme="mars"] .etiquette { background: #ffdf8a; }
+body[data-theme="mars"] .etiquette:hover { transform: none; }
+body[data-theme="mars"] .hz-info { min-height: 3em; }
+@media (max-width: 700px) { body[data-theme="mars"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations de la scène */
+.rov-roule { animation: rov-roule 5s ease-in-out infinite alternate; }
+@keyframes rov-roule { from { transform: translateX(-10px); } to { transform: translateX(34px); } }
+.rov-saute { animation: rov-saute 2.4s ease-in-out infinite; }
+@keyframes rov-saute { 50% { transform: translateY(-9px); } }
+.rov-meteore { animation: rov-meteore 6s linear infinite; }
+@keyframes rov-meteore { from { transform: translate(120px, -50px); } 60%, to { transform: translate(-190px, 50px); opacity: 0; } }
+
+/* Exercices */
+.rov-scripts { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: flex-start; }
+.rov-tab .q-trou { width: 3em; min-width: 0; margin: 0; }
+.rov-lettres { display: block; line-height: 1.7; }
+@media (max-width: 520px) { .rov-tab .q-trou { width: 2.7em; padding: 0; } .rov-tab th, .rov-tab td { padding: 4px; } }
+
+/* La carte de Mars */
+.rov-carte > rect { fill: #efa56c; }
+.rov-carte .ro-grille { stroke: #d5814a; stroke-width: 1.2; }
+.rov-carte .ro-axe { stroke: #3b1a24; }
+.rov-carte .ro-num { fill: #3b1a24; }
+.rov-carte .ro-trait { stroke: #7d2a17; stroke-linecap: round; }
+.rov-carte .ro-depart { fill: #d6202c; }
+.rov-carte .rov-modele { stroke: #7d2a17; }
+.rov-juste .ro-trait-anim { stroke: #12803a; }
+.rov-rate .ro-trait-anim { stroke: #2437c9; }
+.rov-vue { width: 100%; min-width: 0; }
+.rov-vue svg { display: block; width: 100%; height: auto; max-height: 400px; }
+.rov-petite svg { max-height: 300px; }
+
+/* Tri : les capsules */
+body[data-theme="mars"] .tri-board { background: linear-gradient(#fde2c8 0 60%, #e39058 60%); }
+body[data-theme="mars"] .tri-chests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body[data-theme="mars"] .tri-coin { width: auto; max-width: 250px; height: auto; min-height: 60px; border-radius: 12px; background: #fff; border: 3px solid #3b1a24; box-shadow: 0 5px 0 #0003; padding: 8px 12px; display: grid; place-items: center; }
+body[data-theme="mars"] .tri-coin:hover { transform: rotate(-1deg) scale(1.02); }
+.rov-carte-tri { font-family: var(--font-body); font-weight: 800; font-size: .95rem; line-height: 1.25; color: #3b1a24; text-align: center; min-width: 0; max-width: 100%; }
+.rov-capsule { display: grid; justify-items: center; transition: transform .2s; }
+.rov-capsule svg { width: 100%; max-width: 130px; height: auto; display: block; }
+.rov-capsule span { background: #fffaf4; border: 3px solid #3b1a24; border-radius: 8px; padding: 1px 8px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.8rem, 2vw, 1.1rem); color: #3b1a24; }
+body[data-theme="mars"] .tri-chest.over .rov-capsule { transform: translateY(-6px) scale(1.04); }
+body[data-theme="mars"] .tri-chest .hint, body[data-theme="mars"] .tri-chest .count { color: #3b1a24; background: #fffaf4e6; border-radius: 8px; padding: 0 6px; width: fit-content; margin: 3px auto 0; }
+@media (max-width: 620px) {
+  body[data-theme="mars"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-theme="mars"] .tri-coin { max-width: 100%; }
+  .rov-carte-tri .sb-petit { font-size: .68rem; }
+  .rov-capsule svg { max-width: 84px; }
+}
+
+/* Bulles : les météorites */
+body[data-theme="mars"] .bul-question { background: #2b2350; border-color: #ffc83d; color: #fff; line-height: 1.2; font-size: clamp(1.02rem, 2.5vw, 1.35rem); }
+body[data-theme="mars"] .bul-question small { font-size: .88em; color: #ffdf8a; }
+body[data-theme="mars"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 8%, #ffd9b8 9%, #ffb27a 70%, #e88548); border: 3px solid #3b1a24; color: #3b1a24; }
+body[data-theme="mars"] .bul-bubble:nth-child(3n) { background: radial-gradient(circle at 32% 26%, #fff 0 8%, #fff0c0 9%, #ffd768 70%, #e6b335); }
+body[data-theme="mars"] .bul-ball { background: #2fc4d6; border: 3px solid #fff; }
+.rov-bul { display: block; font-size: .95rem; line-height: 1.05; font-weight: 800; text-align: center; padding: 0 5px; }
+
+/* ----- Mini-jeux : commun ----- */
+.stage.rov-stage { background: linear-gradient(#fde2c8, #fff1e4 60%, #f0b483); }
+.rov-2col { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; width: 100%; align-items: start; }
+.rov-colonne { display: grid; gap: 12px; min-width: 0; }
+.rov-panneau { background: #fffaf4; border: 3px solid #3b1a24; border-radius: 16px; padding: 10px 12px; min-width: 0; color: #3b1a24; }
+.rov-etiq { margin: 0 0 8px; font-weight: 800; color: #3b1a24; }
+.rov-vide { margin: 6px 0; color: #6b4650; font-weight: 700; }
+.rov-pile { display: flex; flex-direction: column; align-items: flex-start; min-height: 60px; }
+.rov-banque { flex-flow: row wrap; gap: 8px 12px; }
+.rov-bloc { background: none; border: 0; padding: 3px 0; border-radius: 10px; cursor: pointer; touch-action: manipulation; text-align: left; max-width: 100%; }
+.rov-bloc:hover, .rov-bloc:focus-visible { filter: brightness(1.1); outline: 3px solid #2b2350; outline-offset: 1px; }
+.rov-bloc .sb-script, .rov-ligne .sb-script, .rov-touche .sb-script { pointer-events: none; }
+.rov-pile:not(.rov-banque) .rov-bloc { padding: 1px 0; }
+.rov-stage .rov-ok { background: #b4ebc4; border-color: #14733b; }
+.rov-stage .rov-ko { background: #ffc4c6; border-color: #b3202c; }
+.rov-perso { width: 96px; height: auto; }
+.rov-stage .hz-suite { justify-self: center; }
+
+/* La télécommande */
+.rov-bandeau { margin: 0; display: flex; align-items: center; gap: 10px; background: #2b2350; color: #fff; border-radius: 14px; padding: 4px 18px; font-weight: 800; }
+.rov-bandeau img { height: 40px; width: auto; }
+.rov-neuf { animation: rov-neuf .5s ease-in-out 3 alternate; }
+@keyframes rov-neuf { to { background: #b5401f; transform: scale(1.05); } }
+.rov-touches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rov-touche { background: #fffaf4; border: 3px solid #3b1a24; border-radius: 16px; padding: 14px 8px; min-height: 110px; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; box-shadow: 0 5px 0 #3b1a2455; min-width: 0; }
+.rov-touche:hover { background: #fff0b8; }
+.rov-touche:active { transform: translateY(3px); box-shadow: 0 2px 0 #3b1a2455; }
+.rov-touche .sb-script { font-size: .84rem; max-width: 100%; }
+.rov-touche .sb-hat, .rov-carte-tri .sb-hat { white-space: normal; flex-wrap: wrap; max-width: 100%; }
+
+/* Le message compressé */
+.rov-long { display: grid; justify-items: start; }
+.rov-ligne { background: none; border: 0; border-left: 6px solid transparent; padding: 1px 6px; min-height: 30px; cursor: pointer; touch-action: manipulation; }
+.rov-ligne:hover { background: #fde2c8; }
+.rov-ligne.rov-pris { background: #ffe08a; border-left-color: #b5401f; }
+.rov-reglage { align-items: center; margin-bottom: 10px; font-weight: 800; }
+.rov-nb { font-family: var(--font-title); font-size: 1.5rem; min-width: 2.2em; text-align: center; }
+.rov-onde { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+.rov-onde img { height: 58px; width: auto; }
+.rov-onde i { width: 14px; height: 14px; border-radius: 50%; background: #d9c3b4; }
+.rov-envoye .rov-onde i { background: #2f9e44; animation: rov-onde .6s ease-in-out infinite alternate; }
+.rov-envoye .rov-onde i:nth-of-type(2) { animation-delay: .2s; } .rov-envoye .rov-onde i:nth-of-type(3) { animation-delay: .4s; }
+@keyframes rov-onde { to { transform: scale(1.5); } }
+
+/* Les traces : trois programmes au choix */
+.rj-stage .rov-scripts-choix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.rj-stage .rov-scripts-choix .fo-rep { display: grid; place-items: center; min-width: 0; padding: 12px 6px; background: #fffaf4; font-size: 1rem; }
+.rj-stage .rov-scripts-choix .fo-bon { background: #b4ebc4; } .rj-stage .rov-scripts-choix .fo-mauvais { background: #ffc4c6; }
+.rov-scripts-choix .sb-script { font-size: .86rem; }
+
+/* La batterie */
+.rov-milieu { display: grid; justify-items: center; gap: 10px; }
+.rov-valeur { font-family: var(--font-title); font-size: 1.8rem; line-height: 1; color: #b5401f; display: inline-block; min-width: 1.4em; }
+.rov-accu { position: relative; width: calc(100% - 16px); max-width: 420px; margin-right: 16px; border: 5px solid #3b1a24; border-radius: 14px; background: #fff; padding: 6px; }
+.rov-accu::after { content: ""; position: absolute; right: -19px; top: 30%; width: 14px; height: 40%; background: #3b1a24; border-radius: 0 6px 6px 0; }
+.rov-cells { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.rov-cell { min-width: 0; height: 46px; padding: 0; border: 2px solid #3b1a2466; border-radius: 6px; background: #eee3da; cursor: pointer; touch-action: manipulation; }
+.rov-cell.rov-plein { background: #ffb03a; border-color: #3b1a24; }
+.rov-cell.rov-plein.rov-juste { background: #4ccf7a; } .rov-cell.rov-plein.rov-rate { background: #ff8a7a; }
+.rov-suivi { margin: 0; min-height: 1.6em; font-size: 1.15rem; font-weight: 700; text-align: center; }
+.rov-actif { outline: 4px solid #2b2350; outline-offset: 1px; z-index: 1; }
+
+/* Le détecteur */
+.rov-terrain { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; width: 100%; background: #e39058; border: 3px solid #3b1a24; border-radius: 16px; padding: 12px; }
+.rov-pierre { display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border-radius: 12px; border: 3px solid transparent; min-width: 0; }
+.rov-pierre img { height: 62px; width: 100%; object-fit: contain; }
+.rov-pierre b { font-family: var(--font-title); font-size: 1.35rem; line-height: 1.1; background: #fffaf4; border-radius: 8px; padding: 0 8px; color: #3b1a24; }
+.rov-pierre.rov-pris { background: #b4ebc4; border-color: #14733b; }
+.rov-pierre.rov-faute { background: #ffc4c6; border-color: #b3202c; }
+.rov-inconnu { padding: 0 1em; }
+.rj-stage .rov-conditions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.rj-stage .rov-conditions .fo-rep { min-width: 0; padding: 10px 4px; display: grid; place-items: center; }
+.rj-stage .rov-conditions .sb-script { font-size: .92rem; }
+
+@media (max-width: 860px) {
+  .rov-2col { grid-template-columns: minmax(0, 1fr); }
+  .rov-telec .rov-vue svg { max-height: 230px; }
+  .rj-stage .rov-conditions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rov-mess { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 620px) {
+  .rov-panneau { padding: 8px; }
+  .rov-vue svg { max-height: 270px; }
+  .rov-mess { grid-template-columns: minmax(0, 1fr); }
+  .rov-mess .sb-script { font-size: .84rem; }
+  .rov-onde img { height: 44px; }
+  .rov-touches { gap: 8px; } .rov-touche { padding: 10px 2px; min-height: 84px; } .rov-touche .sb-script { font-size: .74rem; }
+  .rj-stage .rov-scripts-choix { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .rov-scripts-choix .sb-script { font-size: .8rem; }
+  .rov-terrain { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+  .rov-pierre img { height: 48px; }
+  .rj-stage .rov-conditions .sb-script { font-size: .72rem; }
+  .rov-bloc .sb-script { font-size: .84rem; }
+  .rov-perso { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .rov-roule, .rov-saute, .rov-meteore, .rov-neuf, .rov-envoye .rov-onde i { animation: none; } }
+@media (max-width: 520px) { body[data-theme="mars"] .carnet .ro-tab { font-size: .82rem; } body[data-theme="mars"] .carnet .ro-tab th, body[data-theme="mars"] .carnet .ro-tab td { padding: 4px; } }

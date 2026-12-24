@@ -12,7 +12,7 @@
   const tirer = (gens, n) => { const out = []; let pool = []; while (out.length < n) { if (!pool.length) pool = shuffle(gens); out.push(pool.pop()()); } return out; };
   const vf = (L, why) => { const T = shuffle(L).slice(0, 3); return { consigne: 'Vrai ou faux ?', html: T.map(([t], i) => `${t} : {${i}}`).join('<br>'), trous: T.map(([, x]) => vraiFaux(x)), etiquettes: ['vrai', 'faux'], pourquoi: why }; };
   const signeEgal = exact => ({ rep: exact ? '=' : '≈', check: s => ({ ok: (/≈|~|environ/.test(s) ? '≈' : /^\s*=\s*$/.test(s) ? '=' : '') === (exact ? '=' : '≈'), msg: 'Le signe = est réservé aux valeurs exactes.' }) });
-  const AIDE_R = 'Pour écrire √20, utilise la touche √ ou tape « racine de 20 ».';
+  const AIDE_R = 'Pour écrire une racine carrée, utilise la touche √ ou tape « racine de ».';
   const double = r => ({ [2 * r]: `${r}² = ${r} × ${r}, et non ${r} × 2.` });
 
   /* ================= Partie I : carrés parfaits ================= */

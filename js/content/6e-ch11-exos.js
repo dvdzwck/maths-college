@@ -44,7 +44,7 @@
 
   /* ================= Partie III : construire ================= */
   const P3 = [
-    () => ({ consigne: 'Complète la méthode à l’équerre.', html: 'Je place le {0} du segment, puis je trace la perpendiculaire avec l’{1}.', trous: [mot('milieu'), mot('équerre')], etiquettes: ['milieu', 'bout', 'équerre', 'éponge'], pourquoi: 'La médiatrice passe par le milieu, à angle droit.' }),
+    () => ({ consigne: 'Complète la méthode sans compas.', html: 'Je place le {0} du segment, puis je trace la perpendiculaire avec l’{1}.', trous: [mot('milieu'), mot('équerre')], etiquettes: ['milieu', 'bout', 'équerre', 'éponge'], pourquoi: 'La médiatrice passe par le milieu, à angle droit.' }),
     () => ({ consigne: 'Complète la méthode au compas.', html: 'J’ouvre le compas d’un écart plus {0} que la {1} du segment.', trous: [mot('grand'), mot('moitié')], etiquettes: ['grand', 'petit', 'moitié', 'double'], pourquoi: 'Sinon, les arcs ne se coupent pas.' }),
     () => ({ consigne: 'Complète la méthode au compas.', html: 'Quand je passe du centre $A$ au centre $B$, je {0} l’écartement du compas.', trous: [mot(['garde', 'conserve', 'ne change pas'])], etiquettes: ['garde', 'double', 'change'], pourquoi: 'Les points d’intersection doivent être à égale distance de $A$ et de $B$.' }),
     () => { const [a, b] = lettres(2), n = pick([5, 6, 7, 8, 9, 10, 3, 11]); return { consigne: 'Calcule où placer le milieu.', html: `Je trace la médiatrice de $[${a}${b}]$ à l’équerre. $${a}${b}$ = ${n} cm.<br>Je place le milieu à {0} cm de $${a}$.`, trous: [num(n / 2, { [dec(2 * n)]: DOUBLE })], pourquoi: `${n} ÷ 2 = ${dec(n / 2)} cm.` }; },

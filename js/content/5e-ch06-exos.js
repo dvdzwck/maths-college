@@ -26,8 +26,8 @@
     return out;
   };
   const vraiFaux = v => mot(v ? ['vraie', 'vrai'] : ['fausse', 'faux']);
-  const AIDE_SIMPLE = 'Écris sans signe × quand c’est possible, le nombre devant la lettre. Pour x², tape x² ou x^2.';
-  const AIDE_REDUIRE = 'Écris l’expression réduite, par exemple 7x + 5. Pour x², tape x² ou x^2.';
+  const AIDE_SIMPLE = 'Écris sans signe × quand c’est possible, le nombre devant la lettre. Pour un carré, tape ² ou ^2.';
+  const AIDE_REDUIRE = 'Écris l’expression réduite, par exemple 7x + 5. Pour un carré, tape ² ou ^2.';
 
   /* ================= Partie I : produire une expression littérale ================= */
   const P1 = [

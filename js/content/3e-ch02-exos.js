@@ -99,9 +99,9 @@
     },
     () => { // écrire l'égalité en entier (exercice du cours)
       const n = { S: 'O', M: 'R', N: 'T', B: 'S', C: 'U' };
-      return { consigne: 'Écris l’égalité des trois rapports (par exemple OR/OS = …).', html: `${fig({ type: 'pap', n, k: .75 })}<p class="eg-leg">Les droites (RS) et (TU) sont sécantes en O et (RT) // (SU).</p>{0}`,
-        trous: [{ rep: 'OR/OS = OT/OU = RT/SU', check: s => { const r = MJ.Th.memeRapports(n, s); return r === null ? { ok: false, msg: 'Écris trois rapports séparés par « = », comme OR/OS = … = …' } : r ? { ok: true } : { ok: false, msg: 'Petit triangle ORT en haut, grand triangle OSU en bas, dans le même ordre.' }; } }],
-        pourquoi: 'OR/OS = OT/OU = RT/SU (les rapports inverses OS/OR = OU/OT = SU/RT sont aussi justes).', taille: 22, aide: 'Tape les rapports avec / et = : OR/OS = OT/OU = RT/SU.' };
+      return { consigne: 'Écris l’égalité des trois rapports.', html: `${fig({ type: 'pap', n, k: .75 })}<p class="eg-leg">Les droites (RS) et (TU) sont sécantes en O et (RT) // (SU).</p>{0}`,
+        trous: [{ rep: 'OR/OS = OT/OU = RT/SU', check: s => { const r = MJ.Th.memeRapports(n, s); return r === null ? { ok: false, msg: 'Écris trois rapports séparés par « = », sur le modèle XY/XZ = …/… = …/…' } : r ? { ok: true } : { ok: false, msg: 'Petit triangle ORT en haut, grand triangle OSU en bas, dans le même ordre.' }; } }],
+        pourquoi: 'OR/OS = OT/OU = RT/SU (les rapports inverses OS/OR = OU/OT = SU/RT sont aussi justes).', taille: 22, aide: 'Tape les trois rapports avec / et =, par exemple : XY/XZ = …/… = …/…' };
     },
     () => { // conjecturer : calculer les trois rapports
       const c = cas(), n = noms(true);

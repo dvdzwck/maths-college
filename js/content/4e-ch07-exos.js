@@ -24,7 +24,7 @@
   const vraiFaux = b => mot(b ? ['vraie', 'vrai'] : ['fausse', 'faux']);
   const R = (attendu, msgs = {}) => expr(attendu, { forme: 'reduite', rep: attendu, msgs });
   const L = (attendu, msgs = {}) => expr(attendu, { rep: attendu, msgs });
-  const AIDE = 'Tape l’expression réduite, par exemple 3x² − 5x + 2 (pour x², touche x² ou tape x^2).';
+  const AIDE = 'Tape l’expression réduite, par exemple 3x² − 5x + 2 (pour un carré, utilise la touche ou tape ^2).';
   const AIDE_F = 'Tape un produit, par exemple 3(x + 2) ou x(x − 5).';
   /* Trois égalités à juger : [texte, vraie ?] */
   const egalites = (liste, pourquoi) => {

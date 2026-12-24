@@ -99,7 +99,7 @@
     },
     () => {
       const k = rand(2, 4);
-      return { consigne: 'Un exposant négatif, un nombre positif.', html: `10^−${k} = ${frac(1, '{0}')} = {1}<br>Ce nombre est {2} et proche de 0.`, trous: [val(deci(1, k)), dcm(deci(1, -k), { [`−${deci(1, k)}`]: 'Un exposant négatif ne donne pas un nombre négatif.' }), mot('positif')],
+      return { consigne: 'Un exposant négatif : quel nombre est-ce ?', html: `10^−${k} = ${frac(1, '{0}')} = {1}<br>Ce nombre est {2} et proche de 0.`, trous: [val(deci(1, k)), dcm(deci(1, -k), { [`−${deci(1, k)}`]: 'Un exposant négatif ne donne pas un nombre négatif.' }), mot('positif')],
         pourquoi: `10^−${k}, c’est 1 ÷ 10^${k} = 1 ÷ ${deci(1, k)} = ${deci(1, -k)}.`, aide: 'Tape deux nombres, puis « positif » ou « négatif ».', taille: 7 };
     },
     () => {

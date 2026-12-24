@@ -253,7 +253,7 @@
      expr(attendu, { forme, msgs, rep })
        forme : 'libre' (toute écriture égale), 'simple' (sans signe × inutile), 'reduite' (expression réduite)
        msgs  : { 'expression fausse fréquente': 'message' } */
-  const AIDE_EXPR = 'Tape une expression comme 3x + 2 (ou 3*x+2). Pour x², tape x² ou x^2.';
+  const AIDE_EXPR = 'Tape une expression comme 3x + 2 (ou 3*x+2). Pour un carré, tape ² ou ^2.';
   function expr(attendu, { forme = 'libre', msgs = {}, rep } = {}) {
     const ref = lire(attendu);
     if (!ref) throw new Error('Expression de référence illisible : ' + attendu);

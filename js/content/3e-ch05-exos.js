@@ -41,8 +41,8 @@
     return out;
   };
   const sg = (s, t) => (s < 0 ? ' − ' : ' + ') + t;
-  const AIDE = 'Tape l’expression réduite, par exemple 3x² − 5x + 2 (pour x², tape x² ou x^2).';
-  const AIDE_DEV = 'Développe puis réduis : tape par exemple x² + 8x + 15 (pour x², tape x² ou x^2).';
+  const AIDE = 'Tape l’expression réduite, par exemple 3x² − 5x + 2 (pour un carré, tape ² ou ^2).';
+  const AIDE_DEV = 'Développe puis réduis : tape par exemple x² + 8x + 15 (pour un carré, tape ² ou ^2).';
 
   /* ================= Partie I : réduire ================= */
   const P1 = [
@@ -296,8 +296,8 @@
       pourquoi: 'Des exemples ne prouvent rien pour tous les nombres ; un seul contre-exemple suffit à montrer qu’une affirmation est fausse.'
     }),
     () => ({
-      consigne: 'Deux carrés qui se suivent.', html: '(n + 1)² − n² = (n + 1)(n + 1) − n² = {0}<br>Exemple : 8² − 7² = {1}, et 7 + 8 = 15.',
-      trous: [R('2n + 1'), num(15)], pourquoi: '(n + 1)² − n² = n² + 2n + 1 − n² = 2n + 1 = n + (n + 1) : c’est la somme des deux nombres.', aide: 'Tape l’expression réduite avec la lettre n.', taille: 7
+      consigne: 'Deux carrés qui se suivent.', html: '(n + 1)² − n² = (n + 1)(n + 1) − n² = {0}<br>Exemple : 8² − 7² = {1}.',
+      trous: [R('2n + 1'), num(15)], pourquoi: '(n + 1)² − n² = n² + 2n + 1 − n² = 2n + 1 = n + (n + 1) : c’est la somme des deux nombres. Ici, 7 + 8 = 15.', aide: 'Tape l’expression réduite avec la lettre n.', taille: 7
     })
   ];
 

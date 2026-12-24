@@ -87,7 +87,10 @@
   ];
 
   /* ================= Partie II : nombres premiers ================= */
-  const COMPOSES = [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 87, 93];
+  /* Règle de David : un critère de divisibilité (3, 5 ou 9) suffit toujours à trouver un diviseur ; ni 49, ni 77, ni 91, ni 119. */
+  const COMPOSES = [21, 27, 33, 35, 39, 45, 51, 55, 57, 63, 65, 69, 75, 81, 85, 87, 93, 95];
+  const critere = n => (n % 5 === 0 ? `Le chiffre des unités de ${n} est ${n % 10} : ${n} est divisible par 5.`
+    : `${String(n).split('').join(' + ')} = ${sommeChiffres(n)}, un multiple de ${n % 9 ? 3 : 9} : ${n} est divisible par ${n % 9 ? 3 : 9}.`);
   const P2 = [
     () => ({ // définition
       consigne: 'Complète la définition.', html: 'Un nombre premier est un nombre entier qui admet exactement {0} diviseurs : 1 et {1}.',
@@ -98,10 +101,10 @@
       { consigne: 'Attention !', html: 'Le seul nombre premier pair est {0}.', trous: [ent(2)], pourquoi: 'Tout autre nombre pair est divisible par 2 : il a au moins trois diviseurs.' }
     ]),
     () => { // premier ou pas ? (et un diviseur)
-      const n = pick(COMPOSES), p = decomp(n)[0][0];
+      const n = pick(COMPOSES), p = n % 5 === 0 ? 5 : n % 9 === 0 ? 9 : 3;
       return { consigne: 'Premier ou pas ?', html: `${n} est-il premier ? {0}<br>Un diviseur de ${n} autre que 1 et ${n} : {1}`,
-        trous: [ouiNon(false, `Cherche un diviseur : essaie 3, 7…`), unNombre(x => x > 1 && x < n && n % x === 0, p, x => `${x} n’est pas un diviseur de ${n}.`)], etiquettes: ['oui', 'non'],
-        pourquoi: `${n} = ${p} × ${n / p} : il n’est pas premier.`, taille: 4 };
+        trous: [ouiNon(false, 'Utilise les critères : regarde le chiffre des unités, puis additionne les chiffres.'), unNombre(x => x > 1 && x < n && n % x === 0, p, x => `${x} n’est pas un diviseur de ${n}.`)], etiquettes: ['oui', 'non'],
+        pourquoi: `${critere(n)} ${n} = ${p} × ${n / p} : il n’est pas premier.`, taille: 4 };
     },
     () => { // lequel est premier ?
       const p = pick([29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]);

@@ -1,12 +1,12 @@
 /* Mini-jeu « Le scanner des nombres premiers » (3e · arithmétique, partie II : nombres premiers).
    Neuf écrans de surveillance affichent chacun un nombre : touche tous les nombres premiers (les agents à repérer),
-   sans toucher les autres. Pièges : 1, 51 = 3 × 17, 91 = 7 × 13, 57 = 3 × 19… Jeu de réflexes : 60 s et 3 vies. */
+   sans toucher les autres. Pièges : 1, 51 = 3 × 17, 87 = 3 × 29, 57 = 3 × 19… Jeu de réflexes : 60 s et 3 vies. */
 (function (MJ) {
   const { h, pick, rand, shuffle } = MJ.U;
 
   function mount(root, { art, scoreId, backHref }) {
     const { estPremier, decomp, PREMIERS } = MJ.Arith;
-    const PIEGES = [1, 9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 57, 63, 69, 77, 81, 85, 87, 91, 93, 95, 99];
+    const PIEGES = [1, 9, 15, 21, 25, 27, 33, 35, 39, 45, 51, 55, 57, 63, 69, 75, 81, 85, 87, 93, 95, 99];
     const why = n => {
       if (n === 1) return '1 n’a qu’un seul diviseur : il n’est pas premier.';
       const p = decomp(n)[0][0];
@@ -18,7 +18,7 @@
       scoreId, backHref, classe: 'ag-scanner', titre: 'Le scanner des nombres premiers', bouton: '🔎 Allumer le scanner',
       consigne: 'Touche tous les nombres premiers des écrans.', seuils: [14, 24], unite: ['nombre premier repéré', 'nombres premiers repérés'],
       regles: ['Les écrans de surveillance affichent des nombres. Touche <strong>tous les nombres premiers</strong> : ils n’ont que deux diviseurs, 1 et eux-mêmes.',
-        'Ne touche pas les autres : 1 n’est pas premier, et méfie-toi de 51, 57 ou 91 ! Quand tous les premiers d’un écran sont repérés, un nouvel écran s’allume.'],
+        'Ne touche pas les autres : 1 n’est pas premier, et méfie-toi de 51, 57 ou 87 ! Quand tous les premiers d’un écran sont repérés, un nouvel écran s’allume.'],
       tour(api) {
         manche++;
         const nbP = rand(2, 4);

@@ -4,7 +4,7 @@
    Toucher un facteur qui n'est pas commun, ou décoder trop tôt, compte comme une erreur. Jeu de réflexion : 8 messages. */
 (function (MJ) {
   const { h, shuffle } = MJ.U;
-  const FRACS = [[12, 18], [24, 36], [30, 45], [84, 126], [60, 84], [90, 150], [72, 120], [42, 56], [35, 50], [340, 140], [30, 66], [45, 60], [28, 42], [54, 90], [63, 105], [48, 80], [20, 50], [66, 110], [18, 42], [40, 56]];
+  const FRACS = [[12, 18], [24, 36], [30, 45], [30, 42], [20, 28], [40, 60], [18, 24], [35, 50], [30, 70], [45, 60], [28, 42], [27, 36], [20, 50], [18, 42], [40, 56], [50, 60], [16, 24], [60, 90], [15, 25], [42, 70]];
 
   function mount(root, { art, scoreId, backHref }) {
     const { facteurs, frac, fmt } = MJ.Arith;

@@ -4,7 +4,8 @@
    Diviser par un nombre qui ne tombe pas juste est une erreur. Jeu de réflexion : 8 codes, sans limite de temps. */
 (function (MJ) {
   const { h, pick, shuffle } = MJ.U;
-  const CODES = [24, 36, 40, 45, 48, 54, 56, 60, 63, 72, 75, 84, 90, 98, 100, 105, 108, 120, 126, 132, 135, 140, 150, 154, 165, 168, 180, 195, 196, 210, 225, 231, 252, 260, 270, 286, 300, 330, 360, 390];
+  /* Codes de 100 au plus : chaque division se fait de tête. */
+  const CODES = [12, 18, 20, 24, 26, 28, 30, 33, 36, 39, 40, 42, 44, 45, 48, 50, 54, 55, 56, 60, 63, 65, 66, 70, 72, 75, 77, 80, 84, 88, 90, 100];
   const PREMIERS = [2, 3, 5, 7, 11, 13];
 
   function mount(root, { art, scoreId, backHref }) {

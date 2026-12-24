@@ -55,6 +55,8 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 4e | 9 · Statistiques | Le FC Médiane (club de football, stade, tableau d'affichage, Rebond le kangourou) | `football` | `img/football/` |
 | 4e | 10 · Équations du premier degré | La Caravane des sables (caravane du désert, oasis, tentes, Babouche le chameau) | `caravane` | `img/caravane/` |
 | 4e | 7 · Calcul littéral | Le Dojo des lettres masquées (dojo de ninjas au clair de lune, portiques, lanternes, Kata le hibou ninja) | `ninja` | `img/ninja/` |
+| 4e | 12 · Puissances | L’Élevage des petits monstres (ferme de monstres qui se multiplient, enclos, œufs tachetés, Doublon le monstre vert) | `monstres` | `img/monstres/` |
+| 4e | 14 · Probabilités | Le Manoir des mille portes (manoir hanté rigolo, portes mystères, horloge de minuit, Drapo le fantôme) | `manoir` | `img/manoir/` |
 | 4e | 18 · Algorithmique et programmation | Mission Mars : le rover Sillon (planète rouge, cratères, cristaux, Sillon le rover) | `mars` | `img/mars/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |

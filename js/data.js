@@ -1007,7 +1007,30 @@
               { id: 'clairiere', type: 'rm-clairiere', groupe: 'B', nom: 'La clairière des gnomes', genre: 'Partie III', resume: 'Côté, barrière, agrandissement : trouve la bonne longueur à partir de l’aire.' }
             ]
           }),
-          ch(4, 'Théorème de Pythagore'),
+          ch(4, 'Théorème de Pythagore', {
+            calculatrice: true,   // cachée dans les jeux chronométrés
+            theme: 'grece',
+            univers: 'Les Bâtisseurs de Samos',
+            accroche: 'Sur l’île de Pythagore, un temple sort de terre. Corde à nœuds, échelles et mosaïques : avec Hypo la chèvre, trouve l’hypoténuse et trace des angles parfaitement droits !',
+            cours: {
+              titre: 'Chapitre 4 · Théorème de Pythagore',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1kj-3WIDCvUJGKi3S_oFGpzWQtn3Ufgu1/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le théorème', genre: 'Partie I', resume: 'Repère l’hypoténuse, écris l’égalité de Pythagore et comprends le puzzle des carrés.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une longueur', genre: 'Partie II', resume: 'Ajouter ou soustraire les carrés ? Échelle, raccourci, ficelle : calcule la longueur qui manque.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Rectangle ou non ?', genre: 'Partie III', resume: 'Réciproque ou contraposée : prouve qu’un triangle est rectangle, ou qu’il ne l’est pas.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois jarres', genre: 'Glisser-déposer', resume: 'Théorème, réciproque ou contraposée ? Glisse chaque tablette dans la bonne jarre.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la mer Égée', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la corne la bulle qui porte la bonne réponse.' },
+              { id: 'fronde', type: 'gr-fronde', groupe: 'B', nom: 'La fronde de l’hypoténuse', genre: 'Partie I', resume: 'Touche l’hypoténuse de chaque triangle rectangle avec ta pierre, en 60 secondes chrono.' },
+              { id: 'mosaique', type: 'gr-mosaique', groupe: 'B', nom: 'La mosaïque des trois carrés', genre: 'Parties I et II', resume: 'Un carré sur chaque côté du triangle : trouve l’aire qui manque, puis la longueur du côté.' },
+              { id: 'echelle', type: 'gr-echelle', groupe: 'B', nom: 'Les défis du chantier', genre: 'Partie II', resume: 'Échelle, mât, rampe, raccourci : choisis la bonne égalité, puis calcule la longueur.' },
+              { id: 'escargot', type: 'gr-escargot', groupe: 'B', nom: 'L’escargot de Pythagore', genre: 'Partie II', resume: '√2, √3, 2, √5… : fais grandir la coquille, un triangle rectangle à la fois.' },
+              { id: 'corde', type: 'gr-corde', groupe: 'B', nom: 'La corde des bâtisseurs', genre: 'Partie III', resume: 'Partage les nœuds de la corde entre les côtés pour obtenir un angle droit, sans équerre.' },
+              { id: 'parchemin', type: 'gr-parchemin', groupe: 'B', nom: 'Le parchemin de la preuve', genre: 'Glisser-associer', resume: 'Rédige la démonstration ligne par ligne : ce triangle est-il vraiment rectangle ?' }
+            ]
+          }),
           ch(5, 'Fractions'),
           ch(6, 'Proportionnalité et fonctions'),
           ch(7, 'Calcul littéral'),

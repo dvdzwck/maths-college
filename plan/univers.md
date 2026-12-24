@@ -68,6 +68,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 19 · Problèmes ouverts : trigonométrie, Thalès et calcul littéral | Le Village viking des énigmes (fjord, drakkars, runes) | `vikings` | `img/vikings/` |
 | 3e | 20 · Algorithmique : sujets DNB Scratch | L’Atelier des lutins de Noël (atelier de jouets, sapin, traîneau) | `lutins` | `img/lutins/` |
 | 4e | 1 · Nombres relatifs | Le Sous-marin des abysses (océan profond, échelle des altitudes, épave, Lumo la baudroie) | `abysses` | `img/abysses/` |
+| 4e | 4 · Théorème de Pythagore | Les Bâtisseurs de Samos (Grèce antique, chantier de temple, corde à nœuds, Hypo la chèvre) | `grece` | `img/grece/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
 

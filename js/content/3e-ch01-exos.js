@@ -1,7 +1,8 @@
 /* Exercices (type A) du chapitre 1 de 3e « Arithmétique et nombres premiers ».
    Un exercice par grande partie de la leçon de David (I. Multiples, diviseurs et divisibilité, II. Nombres premiers,
    III. Décomposition en produit de facteurs premiers, IV. Applications), avec ses exemples et sa fiche d'exercices.
-   Les calculs restent faisables de tête.
+   Tout se fait de tête, sans calculatrice à côté : divisions dans les tables de multiplication, nombres à décomposer
+   petits (100 au plus) ou ronds (120, 150, 200).
    Chaque question : { consigne, html (avec des trous {0}, {1}…), trous: [{ check, rep }], etiquettes?: [...], pourquoi }
    Toutes les écritures correctes sont acceptées : 2340 = 2 340 ; listes dans n'importe quel ordre (1 ; 2 ; 3 ou 1, 2, 3) ;
    décompositions dans n'importe quel ordre, avec ou sans puissances (2³ × 3 = 2^3*3 = 2×2×2×3) ; 17/7 ;
@@ -24,18 +25,18 @@
   /* ================= Partie I : multiples, diviseurs et divisibilité ================= */
   const P1 = [
     () => { // division euclidienne
-      const d = rand(3, 12), q = rand(4, 15), r = rand(1, d - 1), a = d * q + r;
+      const d = rand(3, 10), q = rand(3, 10), r = rand(1, d - 1), a = d * q + r;
       return { consigne: 'Division euclidienne.', html: `Division euclidienne de ${a} par ${d} :<br>${a} = ${d} × {0} + {1}`,
         trous: [ent(q, { [q - 1]: `Avec ${q - 1}, le reste serait plus grand que ${d} : on peut remplir un paquet de plus.` }), unNombre(x => x === r, r, x => (x >= d ? `Le reste doit être plus petit que ${d}.` : ''))],
         pourquoi: `${d} × ${q} = ${d * q} et ${a} − ${d * q} = ${r}, avec ${r} &lt; ${d}.` };
     },
     () => { // les œufs en boîtes (situation de la leçon)
-      const [boite, quoi] = pick([[6, 'œufs'], [12, 'œufs'], [8, 'gadgets'], [10, 'badges'], [4, 'piles']]), q = rand(4, 12), r = rand(1, boite - 1), n = boite * q + r;
+      const [boite, quoi] = pick([[6, 'œufs'], [10, 'œufs'], [8, 'gadgets'], [5, 'badges'], [4, 'piles']]), q = rand(3, 9), r = rand(1, boite - 1), n = boite * q + r;
       return { consigne: 'Les boîtes pleines.', html: `On range ${n} ${quoi} dans des boîtes de ${boite}.<br>On remplit {0} boîtes et il reste {1} ${quoi}.`,
         trous: [ent(q), ent(r)], pourquoi: `${n} = ${boite} × ${q} + ${r}, avec ${r} &lt; ${boite}.` };
     },
     () => { // est-ce la division euclidienne ?
-      const d = rand(4, 9), q = rand(5, 12), r = rand(1, d - 1), a = d * q + r;
+      const d = rand(4, 9), q = rand(4, 10), r = rand(1, d - 1), a = d * q + r;
       const piege = Math.random() < .5;
       const [qq, rr] = piege ? [q - 1, r + d] : [q, r];
       return { consigne: 'Division euclidienne ou pas ?', html: `L’égalité ${a} = ${d} × ${qq} + ${rr} est-elle la division euclidienne de ${a} par ${d} ? {0}`,
@@ -43,13 +44,13 @@
         pourquoi: piege ? `Non : l’égalité est vraie, mais ${rr} &gt; ${d}. La division euclidienne est ${a} = ${d} × ${q} + ${r}.` : `Oui : l’égalité est vraie et ${r} &lt; ${d}.`, taille: 4 };
     },
     () => { // vocabulaire
-      const [x, y] = pick([[7, 12], [6, 9], [8, 7], [13, 7], [15, 9], [12, 11]]), n = x * y;
+      const [x, y] = pick([[7, 5], [6, 9], [8, 7], [9, 4], [3, 15], [12, 5]]), n = x * y;
       return { consigne: 'Multiple ou diviseur ?', html: `${n} = ${x} × ${y}, donc ${n} est un {0} de ${x}, et ${x} est un {1} de ${n}.`,
         trous: [mot(['multiple'], { diviseur: 'Le plus grand nombre est le multiple.' }), mot(['diviseur'], { multiple: 'Le plus petit nombre est le diviseur.' })], etiquettes: ['multiple', 'diviseur'],
         pourquoi: `${n} = ${x} × ${y} : ${n} est un multiple de ${x} et ${x} est un diviseur de ${n} (on dit aussi que ${n} est divisible par ${x}).`, taille: 9 };
     },
     () => { // liste des diviseurs (par paires)
-      const n = pick([12, 18, 20, 24, 28, 30, 32, 36, 40, 45, 48, 50, 60]);
+      const n = pick([10, 12, 14, 15, 16, 18, 20, 21, 24, 27, 28, 30]);
       const ds = diviseurs(n), paires = ds.filter(k => k * k <= n).map(k => `${k} × ${n / k}`);
       return { consigne: 'Tous les diviseurs.', html: `La liste de tous les diviseurs de ${n} est : {0}`, trous: [liste(ds, { aide: 'Cherche-les par paires : 1 × …, 2 × …, 3 × …' })],
         aide: AIDE_LISTE, pourquoi: `Par paires : ${n} = ${paires.join(' = ')}. Les diviseurs : ${ds.join(' ; ')}.`, taille: 22 };
@@ -65,7 +66,7 @@
       return { consigne: 'Complète le critère de divisibilité.', html: txt, trous: [trou], etiquettes: etq, pourquoi: why, taille: 10 };
     },
     () => { // vrai ou faux (exercice de la leçon)
-      const [n, dv] = pick([[96, 8], [4725, 9], [1234, 4], [3051, 3], [2340, 4], [1350, 4], [2724, 3], [8505, 9], [7016, 3], [135, 15], [250, 4], [84, 7], [195, 13], [100, 7], [612, 9]]);
+      const [n, dv] = pick([[48, 8], [135, 9], [234, 9], [214, 9], [123, 3], [251, 3], [402, 3], [124, 4], [340, 4], [130, 4], [250, 4], [60, 15], [63, 7], [50, 7], [612, 9]]);
       const vrai = n % dv === 0;
       const why = dv === 3 || dv === 9 ? `Somme des chiffres : ${String(n).split('').join(' + ')} = ${sommeChiffres(n)}${vrai ? '' : `, qui n’est pas un multiple de ${dv}`}.`
         : dv === 4 ? `Les deux derniers chiffres forment ${n % 100}${vrai ? ` = 4 × ${(n % 100) / 4}` : ', qui n’est pas un multiple de 4'}.`
@@ -79,14 +80,14 @@
         pourquoi: `${debut} + D + ${fin} doit être un multiple de ${dv} : D = ${sols.join(' ou ')}.` };
     },
     () => { // un multiple entre deux nombres
-      const k = pick([7, 13, 17, 15, 12]), a = k * rand(3, 6) + rand(1, k - 1), m = Math.ceil(a / k) * k;
+      const k = pick([6, 7, 8, 9, 11, 12]), a = k * rand(2, 5) + rand(1, k - 1), m = Math.ceil(a / k) * k;
       return { consigne: 'Trouver un multiple.', html: `Donne un multiple de ${k} compris entre ${a} et ${a + k} : {0}`,
         trous: [unNombre(x => x % k === 0 && x > a && x < a + k, m, x => (x % k ? `${x} n’est pas un multiple de ${k}.` : `${x} n’est pas entre ${a} et ${a + k}.`))], pourquoi: `${m} = ${k} × ${m / k}.` };
     }
   ];
 
   /* ================= Partie II : nombres premiers ================= */
-  const COMPOSES = [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 87, 91, 93, 119];
+  const COMPOSES = [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 87, 93];
   const P2 = [
     () => ({ // définition
       consigne: 'Complète la définition.', html: 'Un nombre premier est un nombre entier qui admet exactement {0} diviseurs : 1 et {1}.',
@@ -114,12 +115,12 @@
       return { consigne: 'Les nombres premiers.', html: `Les nombres premiers compris entre ${a} et ${bb} sont : {0}`, trous: [liste(ps, { trop: t => t.map(x => `${x} = ${decomp(x)[0][0]} × ${x / decomp(x)[0][0]}`).join(' ; ') + ' : pas premier.' })], aide: AIDE_LISTE, pourquoi: `Entre ${a} et ${bb} : ${ps.join(' ; ')}.`, taille: 14 };
     },
     () => { // méthode : s'arrêter quand p² dépasse n
-      const [n, p] = pick([[113, 11], [101, 11], [127, 13], [97, 11], [53, 11], [89, 11], [61, 11], [131, 13]]);
+      const [n, p] = pick([[23, 5], [31, 7], [37, 7], [43, 7], [47, 7], [101, 11], [97, 11], [53, 11], [89, 11], [61, 11]]);
       return { consigne: 'La méthode des carrés.', html: `Pour savoir si ${n} est premier, on teste 2 ; 3 ; 5 ; 7… On peut s’arrêter à ${p}, car ${p} × ${p} = {0}, qui dépasse ${n}.`,
         trous: [ent(p * p)], pourquoi: `${p}² = ${p * p} &gt; ${n} : si aucune division n’est tombée juste avant, ${n} est premier.` };
     },
     () => { // le code de l'accroche
-      const [x, y] = pick([[13, 17], [7, 13], [11, 13], [7, 11], [3, 37], [11, 17]]);
+      const [x, y] = pick([[7, 11], [3, 13], [5, 11], [5, 13], [3, 17], [3, 23], [5, 7]]);
       return { consigne: 'Le code secret.', html: `${x * y} est le produit de deux nombres premiers : ${x * y} = ${x} × {0}.`, trous: [ent(y)], pourquoi: `${x} × ${y} = ${x * y}, et ${y} est premier.` };
     },
     () => pick([ // combien de premiers ?
@@ -134,29 +135,29 @@
   ];
 
   /* ================= Partie III : décomposition en produit de facteurs premiers ================= */
-  const A_DECOMPOSER = [12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48, 50, 54, 56, 60, 63, 72, 75, 84, 90, 98, 100, 126, 150];
+  const A_DECOMPOSER = [12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 50, 60, 63];
   const P3 = [
     () => { // décomposer
       const n = pick(A_DECOMPOSER);
       return { consigne: 'Décompose en produit de facteurs premiers.', html: `${n} = {0}`, trous: [produit(n)], aide: AIDE_PRODUIT,
         pourquoi: `${n} = ${ecrDecomp(n, { developpe: true })} = ${ecrDecomp(n)}.`, taille: 16 };
     },
-    () => { // décomposer un plus grand nombre
-      const n = pick([120, 180, 200, 210, 300, 360, 1000, 196, 225]);
+    () => { // décomposer un nombre plus grand, mais rond
+      const n = pick([70, 80, 90, 100, 120, 150, 200]);
       return { consigne: 'Décompose en produit de facteurs premiers.', html: `${fmt(n)} = {0}`, trous: [produit(n)], aide: AIDE_PRODUIT,
         pourquoi: `${fmt(n)} = ${ecrDecomp(n, { developpe: true })} = ${ecrDecomp(n)}.`, taille: 18 };
     },
     () => { // compléter les exposants
-      const [n, p1, p2] = pick([[72, 2, 3], [24, 2, 3], [200, 2, 5], [108, 2, 3], [48, 2, 3], [45, 3, 5], [100, 2, 5], [54, 2, 3]]);
+      const [n, p1, p2] = pick([[72, 2, 3], [24, 2, 3], [40, 2, 5], [18, 2, 3], [36, 2, 3], [45, 3, 5], [100, 2, 5], [20, 2, 5], [50, 2, 5]]);
       const d = Object.fromEntries(decomp(n));
       return { consigne: 'Les puissances.', html: `${n} = ${p1}<sup>{0}</sup> × ${p2}<sup>{1}</sup>`, trous: [ent(d[p1]), ent(d[p2])], pourquoi: `${n} = ${ecrDecomp(n, { developpe: true })} = ${ecrDecomp(n)}.`, taille: 2 };
     },
     () => { // retrouver le nombre (exercice 8)
-      const n = pick([60, 90, 84, 120, 150, 72, 180, 1200, 200, 132]);
+      const n = pick([12, 18, 20, 24, 30, 36, 40, 45, 50, 60, 70, 90, 100]);
       return { consigne: 'Retrouve le nombre.', html: `${ecrDecomp(n)} = {0}`, trous: [ent(n)], pourquoi: `${ecrDecomp(n)} = ${ecrDecomp(n, { developpe: true })} = ${fmt(n)}.` };
     },
     () => { // divisions successives (méthode)
-      const n = pick([90, 60, 84, 126, 150]), f = facteurs(n);
+      const n = pick([24, 36, 40, 60, 90]), f = facteurs(n);
       let m = n; const etapes = f.slice(0, 3).map(p => (m /= p));
       return { consigne: 'Divisions successives.', html: `On divise par le plus petit nombre premier possible :<br>${n} = ${f[0]} × {0} = ${f[0]} × ${f[1]} × {1} = ${f[0]} × ${f[1]} × ${f[2]} × {2}`,
         trous: etapes.map(x => ent(x)), pourquoi: `${n} = ${ecrDecomp(n, { developpe: true })} = ${ecrDecomp(n)}.`, taille: 3 };
@@ -177,7 +178,7 @@
   ];
 
   /* ================= Partie IV : applications ================= */
-  const FRACS = [[12, 18], [24, 36], [30, 45], [14, 21], [20, 30], [18, 24], [15, 25], [35, 50], [42, 56], [84, 126], [30, 66], [12, 51], [340, 140], [45, 60], [28, 42]];
+  const FRACS = [[12, 18], [24, 36], [30, 45], [14, 21], [20, 30], [18, 24], [15, 25], [35, 50], [16, 20], [10, 15], [27, 36], [45, 60], [28, 42]];
   const P4 = [
     () => ({ // définition
       consigne: 'Complète la définition.', html: 'Une fraction est irréductible lorsque son numérateur et son dénominateur n’ont pas d’autre diviseur commun que {0}.',
@@ -189,12 +190,12 @@
         pourquoi: `${n} = ${ecrDecomp(n)} et ${d} = ${ecrDecomp(d)} : on simplifie par ${gcd(n, d)}. ${frac(n, d)} = ${frac(n / gcd(n, d), d / gcd(n, d))}.`, taille: 6 };
     },
     () => { // avec les décompositions données
-      const [n, d] = pick([[84, 126], [30, 66], [12, 51], [340, 140], [60, 84], [90, 150], [72, 120]]);
+      const [n, d] = pick([[12, 18], [30, 42], [20, 50], [40, 60], [30, 70], [45, 60], [60, 90]]);
       return { consigne: 'Simplifie par les facteurs communs.', html: `${frac(n, d)} = ${frac(ecrDecomp(n), ecrDecomp(d))} = {0}`, trous: [fracIrr(n, d)], aide: 'Tape une fraction, par exemple 17/7.',
         pourquoi: `Les facteurs communs donnent ${gcd(n, d)} : ${frac(n, d)} = ${frac(n / gcd(n, d), d / gcd(n, d))}.`, taille: 6 };
     },
     () => { // irréductible ou pas ?
-      const [n, d, oui] = pick([[15, 28, true], [21, 35, false], [9, 16, true], [14, 21, false], [25, 36, true], [33, 51, false], [17, 7, true], [26, 39, false]]);
+      const [n, d, oui] = pick([[15, 28, true], [21, 35, false], [9, 16, true], [14, 21, false], [25, 36, true], [12, 15, false], [17, 7, true], [10, 25, false]]);
       return { consigne: 'Irréductible ou pas ?', html: `La fraction ${frac(n, d)} est-elle irréductible ? {0}`, trous: [ouiNon(oui, oui ? '' : `${n} et ${d} ont un diviseur commun.`)], etiquettes: ['oui', 'non'],
         pourquoi: oui ? `${n} = ${ecrDecomp(n)} et ${d} = ${ecrDecomp(d)} : aucun facteur commun.` : `${n} et ${d} sont divisibles par ${gcd(n, d)}.`, taille: 4 };
     },
@@ -204,7 +205,7 @@
       pourquoi: 'Partage → diviseur commun (souvent le plus grand). Phénomènes qui se répètent → multiple commun (souvent le plus petit).', taille: 9
     }),
     () => { // problème de partage (le fleuriste, les paniers)
-      const g = pick([3, 4, 5, 6, 7, 8, 9, 12]), [m, n] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 7], [3, 7]]);
+      const g = pick([3, 4, 5, 6, 7, 8, 9, 10]), [m, n] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5]]);
       const [o1, o2, cont] = pick([['roses', 'tulipes', 'bouquets'], ['macarons', 'chocolats', 'paniers'], ['badges', 'stylos-caméras', 'mallettes']]);
       return { consigne: 'Le partage.', html: `On a ${g * m} ${o1} et ${g * n} ${o2}. On fait le plus grand nombre possible de ${cont} identiques en utilisant tout.<br>On fait {0} ${cont}, contenant chacun {1} ${o1} et {2} ${o2}.`,
         trous: [ent(g, { [g * m * g * n]: 'On cherche un diviseur commun, pas un produit.' }), ent(m), ent(n)], pourquoi: `Le plus grand diviseur commun de ${g * m} et ${g * n} est ${g} : ${g * m} ÷ ${g} = ${m} et ${g * n} ÷ ${g} = ${n}.`, taille: 3 };
@@ -216,13 +217,13 @@
         trous: [ent(ppcm(a, b), { [a * b]: `${a * b} marche aussi, mais ce n’est pas le premier rendez-vous : cherche le plus petit multiple commun.` })], pourquoi: `Multiples de ${a} : ${[1, 2, 3, 4, 5].map(k => k * a).join(', ')}… ; multiples de ${b} : ${[1, 2, 3, 4].map(k => k * b).join(', ')}… Le plus petit multiple commun est ${ppcm(a, b)}.` };
     },
     () => { // diviseurs communs
-      const [a, b] = pick([[12, 18], [20, 30], [16, 24], [18, 27], [24, 36], [15, 25], [14, 21]]);
+      const [a, b] = pick([[12, 18], [20, 30], [16, 24], [18, 27], [8, 12], [15, 25], [14, 21]]);
       const dc = diviseurs(a).filter(k => b % k === 0);
       return { consigne: 'Les diviseurs communs.', html: `Les diviseurs communs de ${a} et ${b} sont : {0}`, trous: [liste(dc)], aide: AIDE_LISTE,
         pourquoi: `Diviseurs de ${a} : ${diviseurs(a).join(' ; ')}. Diviseurs de ${b} : ${diviseurs(b).join(' ; ')}. Communs : ${dc.join(' ; ')}.`, taille: 14 };
     },
     () => { // les engrenages (exercice 12)
-      const [g, p] = pick([[12, 8], [18, 12], [20, 8], [24, 16], [15, 10], [12, 9]]);
+      const [g, p] = pick([[12, 8], [18, 12], [20, 8], [6, 4], [15, 10], [12, 9]]);
       const m = ppcm(g, p);
       return { consigne: 'Les engrenages.', html: `Une grande roue de ${g} dents entraîne une petite roue de ${p} dents. Les marques sont en contact au départ.<br>Elles se retrouvent après {0} dents, soit {1} tours de la grande roue.`,
         trous: [ent(m), ent(m / g)], pourquoi: `Le plus petit multiple commun de ${g} et ${p} est ${m} : ${m} ÷ ${g} = ${m / g} tours (et ${m / p} tours de la petite roue).`, taille: 3 };

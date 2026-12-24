@@ -1381,7 +1381,7 @@
             },
             games: [
               { id: 'partie1', type: 'exo', calculatrice: false, partie: 'p1', groupe: 'A', nom: 'Multiples, diviseurs et divisibilité', genre: 'Partie I', resume: 'Division euclidienne, multiple ou diviseur, liste des diviseurs, critères de divisibilité et chiffre manquant.' },
-              { id: 'partie2', type: 'exo', calculatrice: false, partie: 'p2', groupe: 'A', nom: 'Les nombres premiers', genre: 'Partie II', resume: 'Définition, premier ou pas, nombres premiers entre deux nombres, la méthode des carrés et le code 221 = 13 × 17.' },
+              { id: 'partie2', type: 'exo', calculatrice: false, partie: 'p2', groupe: 'A', nom: 'Les nombres premiers', genre: 'Partie II', resume: 'Définition, premier ou pas, nombres premiers entre deux nombres, la méthode des carrés et le code 77 = 7 × 11.' },
               { id: 'partie3', type: 'exo', calculatrice: false, partie: 'p3', groupe: 'A', nom: 'Décomposer en facteurs premiers', genre: 'Partie III', resume: 'Décomposer avec des puissances, retrouver le nombre, divisions successives, divisible sans calculer.' },
               { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Fractions et problèmes', genre: 'Partie IV', resume: 'Rendre une fraction irréductible, partager en paquets identiques, phares et engrenages.' },
               { id: 'dominos', type: 'dominos', calculatrice: false, groupe: 'B', nom: 'Les dominos de l’agence', genre: 'Glisser-associer', resume: '72 ; 2³ × 3² ; 8 × 9 ; 2 × 2 × 2 × 3 × 3 : accroche les dominos qui codent le même nombre.' },

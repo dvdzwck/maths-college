@@ -48,7 +48,7 @@
     },
     () => { // vrai ou faux (exercice 4)
       const [t, ok, why] = pick([['56 est un multiple de 8', true, '56 = 8 × 7.'], ['9 est un diviseur de 72', true, '72 = 9 × 8.'], ['45 est divisible par 6', false, '45 = 6 × 7 + 3 : le reste n’est pas nul.'], ['4 est un multiple de 20', false, 'C’est 20 qui est un multiple de 4 : 20 = 4 × 5.'],
-        ['1 est un diviseur de tous les nombres', true, 'Tout nombre s’écrit 1 × lui-même.'], ['0 est un multiple de 7', true, '0 = 7 × 0.'], ['91 est divisible par 7', true, '91 = 7 × 13.'], ['50 est divisible par 7', false, '50 = 7 × 7 + 1.']]);
+        ['1 est un diviseur de tous les nombres', true, 'Tout nombre s’écrit 1 × lui-même.'], ['0 est un multiple de 7', true, '0 = 7 × 0.'], ['63 est divisible par 7', true, '63 = 7 × 9.'], ['50 est divisible par 7', false, '50 = 7 × 7 + 1.']]);
       return { consigne: 'Vrai ou faux ?', html: `${t} : {0}`, trous: [vraiFaux(ok)], etiquettes: ['vrai', 'faux'], pourquoi: why, taille: 5 };
     },
     () => { // tous les diviseurs
@@ -131,7 +131,7 @@
       return { consigne: 'Attention !', html: t, trous: [trou], etiquettes: etq || undefined, pourquoi: why, taille: 5 };
     },
     () => { // premier ou pas ?
-      const n = pick([21, 29, 51, 53, 87, 97, 39, 41, 57, 91, 49, 37]);
+      const n = pick([21, 29, 51, 53, 87, 97, 39, 41, 57, 93, 49, 37]);
       return { consigne: 'Premier ou pas ?', html: `${n} est-il un nombre premier ? {0}`, trous: [ouiNon(estPremier(n), estPremier(n) ? 'Cherche bien : 2, 3, 5, 7 ne le divisent pas.' : 'Essaie de diviser par 3 ou par 7.')], etiquettes: ['oui', 'non'], pourquoi: pourquoiPremier(n), taille: 5 };
     },
     () => { // repérer les premiers dans une liste

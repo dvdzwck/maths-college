@@ -5,7 +5,7 @@
 (function (MJ) {
   const { h, pick, shuffle } = MJ.U;
   /* Codes de 100 au plus : chaque division se fait de tête. */
-  const CODES = [12, 18, 20, 24, 26, 28, 30, 33, 36, 39, 40, 42, 44, 45, 48, 50, 54, 55, 56, 60, 63, 65, 66, 70, 72, 75, 77, 80, 84, 88, 90, 100];
+  const CODES = [12, 18, 20, 24, 26, 28, 30, 33, 36, 39, 40, 42, 44, 45, 48, 50, 54, 55, 56, 60, 63, 65, 66, 70, 72, 75, 80, 84, 88, 90, 100];
   const PREMIERS = [2, 3, 5, 7, 11, 13];
 
   function mount(root, { art, scoreId, backHref }) {

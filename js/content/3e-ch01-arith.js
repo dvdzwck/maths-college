@@ -140,7 +140,7 @@
   const b = s => `<span class="ag-bul">${s}</span>`;
 
   /* ---------- Glisser-déposer : premier, pair ou impair non premier ---------- */
-  const NON_PREMIERS_IMPAIRS = [9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 57, 63, 65, 69, 77, 81, 85, 87, 91, 93, 95, 99, 1];
+  const NON_PREMIERS_IMPAIRS = [9, 15, 21, 25, 27, 33, 35, 39, 45, 51, 55, 57, 63, 65, 69, 75, 81, 85, 87, 93, 95, 99, 1];
   const PAIRS = [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 70, 74, 82, 86, 94, 98];
   const pourquoi = n => {
     if (n === 1) return '1 n’a qu’un seul diviseur : il n’est pas premier.';
@@ -165,7 +165,7 @@
   C.triExplain = it => it.why;
   C.triTextes = {
     titre: 'Dossiers classés !', parfait: 'Aucune erreur : digne d’un agent secret !', reste: 'Dossiers', unite: 'dossier',
-    consigne: 'Glisse chaque dossier dans le bon tiroir : nombre premier, pair non premier ou impair non premier. Gare aux pièges comme 51 ou 91 !',
+    consigne: 'Glisse chaque dossier dans le bon tiroir : nombre premier, pair non premier ou impair non premier. Gare aux pièges comme 51 ou 87 !',
     choisir: 'Choisis maintenant un tiroir.', rate: 'Pas ce tiroir !', nomCible: 'Tiroir'
   };
 
@@ -209,8 +209,8 @@
     () => { const k = pick([6, 7, 8, 9, 11, 12]); const m = k * rand(3, 9); return { q: `Un multiple de ${k} ?`, why: `${m} = ${k} × ${m / k}.`, choices: choix(b(m), [b(m + 1), b(m - 2), b(m + k - 1)].filter(x => x !== b(m))) }; },
     () => ({ q: 'Le seul nombre premier pair ?', why: '2 est premier (diviseurs 1 et 2) et c’est le seul pair.', choices: choix(b(2), [b(4), b(0), b(1)]) }),
     () => ({ q: '1 est-il un nombre premier ?', why: '1 n’a qu’un seul diviseur : il n’est pas premier.', choices: choix(b('non'), [b('oui')]) }),
-    () => { const p = pick([11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]); return { q: 'Lequel est premier ?', why: pourquoi(p), choices: choix(b(p), shuffle([51, 57, 91, 87, 49, 77, 39, 21, 27, 63, 33, 69, 93, 81]).slice(0, 3).map(b)) }; },
-    () => { const n = pick([49, 77, 39, 21, 27, 63, 33, 69, 93, 51]); const p = decomp(n)[0][0]; return { q: `${n} n’est pas premier :<br><small>${n} = ${p} × … ?</small>`, why: `${n} = ${p} × ${n / p}.`, choices: choix(b(n / p), [b(n / p + 2), b(n / p - 2), b(n / p + 4)]) }; },
+    () => { const p = pick([11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]); return { q: 'Lequel est premier ?', why: pourquoi(p), choices: choix(b(p), shuffle([51, 57, 87, 39, 21, 27, 63, 33, 69, 93, 81, 35, 55]).slice(0, 3).map(b)) }; },
+    () => { const n = pick([39, 21, 27, 63, 33, 69, 93, 51, 35, 55]); const p = decomp(n)[0][0]; return { q: `${n} n’est pas premier :<br><small>${n} = ${p} × … ?</small>`, why: `${n} = ${p} × ${n / p}.`, choices: choix(b(n / p), [b(n / p + 2), b(n / p - 2), b(n / p + 4)]) }; },
     () => { const [n, dv] = pick([[2340, 9], [1350, 9], [4725, 9], [3051, 3], [2724, 4], [8505, 5], [1234, 2], [7016, 4], [5310, 10], [612, 9], [416, 4]]); return { q: `${fmt(n)} est divisible par ${dv} ?`, why: dv === 9 || dv === 3 ? `La somme des chiffres vaut ${String(n).split('').reduce((a, c) => a + +c, 0)}.` : dv === 4 ? `Les deux derniers chiffres : ${n % 100}.` : `Le chiffre des unités est ${n % 10}.`, choices: choix(b(n % dv === 0 ? 'oui' : 'non'), [b(n % dv === 0 ? 'non' : 'oui')]) }; },
     () => { const n = pick([253, 1234, 7016, 2724, 316, 950, 1352]); return { q: `${fmt(n)} est divisible par 4 ?`, why: `Les deux derniers chiffres forment ${n % 100}${n % 4 ? ', qui n’est pas un multiple de 4' : ' = 4 × ' + (n % 100) / 4}.`, choices: choix(b(n % 4 === 0 ? 'oui' : 'non'), [b(n % 4 === 0 ? 'non' : 'oui')]) }; },
     () => { const n = pick([12, 18, 20, 24, 28, 36, 40, 45, 50, 60, 72, 84, 90, 100]); const bon = ecrDecomp(n); const f = facteurs(n); const faux = [ecrDecomp(n * 2), ecrDecomp(n / f[0] * (f[0] === 2 ? 3 : 2)), `${f[0] * f[1]} × ${n / (f[0] * f[1])}`, ecrDecomp(n, { developpe: true }).replace(/^\d+ × /, '')]; return { q: `Décomposition de ${n} ?`, why: `${n} = ${ecrDecomp(n, { developpe: true })} = ${bon}.`, choices: choix(b(bon), faux.map(b)) }; },

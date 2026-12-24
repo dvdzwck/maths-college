@@ -51,7 +51,7 @@
             montrer(k); api.info.innerHTML = '<strong>Les cordes sont accordées !</strong> Maintenant, calcule.';
             calculer(d1);
           } else {
-            MJ.Orch.jouer([[330, 0, .6], [349, 0, .6]], 'sawtooth');
+            MJ.Orch.jouer([[330, 0, .6], [349, 0, .6]]);
             const [, D] = resultat(c);
             if (++essais === 1) api.essai(`Les dénominateurs sont ${c.d} × ${k[0]} = ${d1} et ${c.e} × ${k[1]} = ${d2} : ils ne sont pas égaux.`);
             else { api.essai(`Voici un accord possible : ${D} est un multiple de ${c.d} et de ${c.e}.`); api.info.innerHTML = `Voici un accord possible : <strong>${D}</strong> est un multiple de ${c.d} et de ${c.e}. À toi de calculer !`; k[0] = D / c.d; k[1] = D / c.e; montrer(k); calculer(D); }

@@ -24,7 +24,7 @@
         const rep = MJ.Orch.choix([{ html: '🎵 Juste', bon: juste }, { html: '💥 Fausse note', bon: !juste }], ok => {
           chef.src = juste ? art.img.chef3 : art.img.chef2;
           portee.classList.add(juste ? 'or-ok' : 'or-ko');
-          MJ.Orch.jouer(juste ? [[523, 0, .3], [659, .08, .3], [784, .16, .4]] : [[311, 0, .4], [330, 0, .4]], juste ? 'triangle' : 'sawtooth');
+          MJ.Orch.jouer(juste ? [[523, 0, .3], [659, .08, .3], [784, .16, .4]] : [[311, 0, .4], [330, 0, .4]]);
           if (ok) { api.bon(`${explique(c)}.`); api.suivant(900); } else { api.faux(`${explique(c)}.`); api.suivant(2800); }
         }, 'or-vf');
         api.stage.innerHTML = '';

@@ -1220,10 +1220,76 @@
               { id: 'echelle', type: 'mn-echelle', groupe: 'B', nom: 'L’échelle des tailles', genre: 'Glisser-associer', resume: 'De l’atome au Soleil, place chaque objet sur le barreau de sa puissance de 10.' }
             ]
           }),
-          ch(13, 'Théorème de Thalès'),
-          ch(14, 'Probabilités'),
+          ch(13, 'Théorème de Thalès', {
+            theme: 'theatre',
+            univers: 'Le Théâtre des ombres',
+            accroche: 'Une lampe, une marionnette, et l’ombre devient géante ! Avec Pénombre le raton laveur, règle les lumières, redresse les tringles et calcule tout avec Thalès.',
+            cours: {
+              titre: 'Chapitre 13 · Théorème de Thalès',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1agvqKtujkRd1eSIH-UFOcKvqdKaG7LEu/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le théorème de Thalès', genre: 'Partie I', resume: 'Écris les trois quotients égaux, puis calcule une longueur, ou la hauteur d’un arbre.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Parallèles ou non ?', genre: 'Partie II', resume: 'Compare deux quotients pour prouver que des droites sont parallèles, ou qu’elles ne le sont pas.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Agrandir et réduire', genre: 'Partie III', resume: 'Rapport, longueurs, angles et aires : que devient une figure agrandie ou réduite ?' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les malles des coulisses', genre: 'Glisser-déposer', resume: 'Théorème, réciproque ou conséquence ? Glisse chaque plan dans la bonne malle.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du spectacle', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le projecteur la bulle qui porte la bonne réponse.' },
+              { id: 'taille', type: 'om-taille', groupe: 'B', nom: 'L’ombre à la bonne taille', genre: 'Partie I', resume: 'Glisse la marionnette entre la lampe et l’écran : son ombre doit remplir le contour.' },
+              { id: 'quotients', type: 'om-quotients', groupe: 'B', nom: 'Les quotients en lumière', genre: 'Partie I', resume: 'Touche sur la figure les segments qui manquent dans l’égalité de Thalès.' },
+              { id: 'decors', type: 'om-spectacle', groupe: 'B', nom: 'Les grands décors', genre: 'Partie I', resume: 'Arbre, tyrolienne, étang, échelle : choisis la bonne égalité, puis calcule la longueur.' },
+              { id: 'tringle', type: 'om-droite', groupe: 'B', nom: 'La tringle penchée', genre: 'Partie II', resume: 'Parallèle, ou ça penche ? Compare vite les deux quotients, en 60 secondes.' },
+              { id: 'atelier', type: 'om-atelier', groupe: 'B', nom: 'L’atelier des marionnettes', genre: 'Glisser-associer', resume: 'Accroche les mesures de la copie agrandie ou réduite. Attention à l’angle et à l’aire !' },
+              { id: 'rideau', type: 'om-rideau', groupe: 'B', nom: 'Le rideau partagé', genre: 'Parties I et III', resume: 'Place un anneau aux 2/5 de la tringle sans la mesurer, avec des repères et une parallèle.' }
+            ]
+          }),
+          ch(14, 'Probabilités', {
+            theme: 'manoir',
+            univers: 'Le Manoir des mille portes',
+            accroche: 'Bonbon ou araignée ? Suis Drapo le fantôme dans son manoir pas très effrayant, mesure tes chances et démasque le chat tricheur !',
+            cours: {
+              titre: 'Chapitre 14 · Probabilités',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1Uua6qwF__Jro3Aq3COsI9L6rlDGmAW8A/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire du hasard', genre: 'Partie I', resume: 'Issue, événement, contraire, certain, impossible : trouve les bons mots et les bonnes issues.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une probabilité', genre: 'Partie II', resume: 'Bocaux, cartes, roues, parquet et dés : fraction, décimal ou pourcentage, à toi de calculer.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie III', resume: 'Prévois un résultat, calcule une fréquence et décide si un dé est truqué.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois armoires', genre: 'Glisser-déposer', resume: 'Moins d’une chance sur deux, exactement une sur deux, ou plus ? Range chaque étiquette.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles d’ectoplasme', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le lance-gelée la bulle qui porte la bonne réponse.' },
+              { id: 'portes', type: 'mn-portes', groupe: 'B', nom: 'Les portes mystères', genre: 'Partie II', resume: 'Quelle porte donne le plus de chances d’avoir un bonbon ? Choisis vite, en 60 secondes.' },
+              { id: 'miroir', type: 'mn-miroir', groupe: 'B', nom: 'Le miroir des contraires', genre: 'Glisser-associer', resume: 'Ces miroirs hantés montrent le contraire : glisse le bon événement dans chaque reflet.' },
+              { id: 'horloge', type: 'mn-horloge', groupe: 'B', nom: 'L’horloge de minuit', genre: 'Partie II', resume: 'Règle l’angle du secteur vert pour obtenir la probabilité demandée, puis lance l’aiguille folle.' },
+              { id: 'tapis', type: 'mn-tapis', groupe: 'B', nom: 'Le tapis du salon', genre: 'Partie II', resume: 'Déroule un tapis sur le parquet de 100 dalles : quelle probabilité que le fantôme tombe dessus ?' },
+              { id: 'course', type: 'mn-course', groupe: 'B', nom: 'La course des fantômes', genre: 'Parties II et III', resume: 'Deux dés font avancer les fantômes : compte les cases du tableau et parie sur le favori.' },
+              { id: 'tricheur', type: 'mn-tricheur', groupe: 'B', nom: 'Le chat tricheur', genre: 'Partie III', resume: 'Dé, pièce ou roue : fais des centaines d’essais et décide si le chat a truqué ses jeux.' }
+            ]
+          }),
           ch(15, 'Cosinus d’un angle aigu'),
-          ch(16, 'Vitesses, débits et grandeurs composées'),
+          ch(16, 'Vitesses, débits et grandeurs composées', {
+            theme: 'velo',
+            univers: 'La Ronde des cinq étapes',
+            accroche: 'Le départ est donné ! Règle ton allure, évite le piège de la moyenne et remplis les bidons à temps avec Braquet la girafe.',
+            cours: {
+              titre: 'Chapitre 16 · Vitesses, débits et grandeurs composées',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1woh8SNTMtE6f4fZ0a26R5StqJA-dAyVz/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vitesse moyenne', genre: 'Partie I', resume: 'Vitesse, distance, durée : choisis le bon calcul et convertis les minutes en heures.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Convertir des vitesses', genre: 'Partie II', resume: 'Des km/h aux m/s et retour : convertis la distance et la durée, puis compare les coureurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Autres grandeurs composées', genre: 'Partie III', resume: 'Débits, masses volumiques et énergie : on divise ou on multiplie ? L’unité te le dit.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bidons', genre: 'Glisser-déposer', resume: 'Vitesse, distance ou durée : quelle grandeur manque ? Glisse chaque dossard vers le bon calcul.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons de l’arrivée', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la pompe à vélo le ballon qui porte la bonne réponse.' },
+              { id: 'derailleur', type: 'vl-derailleur', groupe: 'B', nom: 'Le dérailleur', genre: 'Partie I', resume: '1,4 h, ce n’est pas 1 h 40 min ! Fais sauter la chaîne sur le bon pignon. En 60 secondes.' },
+              { id: 'allure', type: 'vl-allure', groupe: 'B', nom: 'Pile à l’heure', genre: 'Partie I', resume: 'Règle la vitesse, la distance ou la durée, puis lance le cycliste : arrivera-t-il à temps ?' },
+              { id: 'col', type: 'vl-col', groupe: 'B', nom: 'La moyenne piège', genre: 'Partie I', resume: 'Lent dans la montée, rapide dans la descente : quelle est la vraie vitesse moyenne ?' },
+              { id: 'animaux', type: 'vl-animaux', groupe: 'B', nom: 'La course des animaux', genre: 'Partie II', resume: 'Guépard, autruche, lièvre ou tortue : convertis les vitesses et compose le podium.' },
+              { id: 'citerne', type: 'vl-citerne', groupe: 'B', nom: 'Le ravitaillement', genre: 'Partie III', resume: 'Ouvre les bons robinets pour remplir la citerne juste avant le passage du peloton.' },
+              { id: 'flotte', type: 'vl-flotte', groupe: 'B', nom: 'Flotte ou coule ?', genre: 'Partie III', resume: 'Un colis mystère tombe du pont : compare sa masse volumique à celle de l’eau. En 60 secondes.' }
+            ]
+          }),
           ch(17, 'Pyramides, cônes et volumes'),
           ch(18, 'Algorithmique et programmation')
         ]

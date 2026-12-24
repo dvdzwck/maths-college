@@ -27,25 +27,25 @@
     let num = 0;
     const COUREURS = ['drapo', 'citrouillon', 'porcelaine'];
     return MJ.Explo.jeu(root, {
-      serie: 6, scoreId, backHref, classe: 'mn-stage', titre: 'La course des fantômes', bouton: '🏁 À vos draps !', unite: ['bon pari', 'bons paris'], titreFin: 'Tous les fantômes sont essoufflés\u00a0!',
+      serie: 6, scoreId, backHref, classe: 'mah-stage', titre: 'La course des fantômes', bouton: '🏁 À vos draps !', unite: ['bon pari', 'bons paris'], titreFin: 'Tous les fantômes sont essoufflés\u00a0!',
       consigne: 'Compte les cases du tableau : quel fantôme a le plus de chances d’avancer ?',
       regles: ['On lance <strong>deux dés</strong>. Chaque fantôme avance d’un pas quand son événement se réalise.', 'Les 36 cases du tableau ont toutes la même chance. Compte-les et parie sur le fantôme qui a <strong>le plus de chances</strong> d’avancer.'],
       tour(api) {
         const { L, i: bon } = course(num++ % 6), { nb } = MJ.Proba; let essais = 0, fait = false;
-        const cases = h('table', { class: 'mn-des' }), dessiner = montre => {
-          cases.innerHTML = `<tr><th>+</th>${[1, 2, 3, 4, 5, 6].map(x => `<th>${x}</th>`).join('')}</tr>` + [1, 2, 3, 4, 5, 6].map(i => `<tr><th>${i}</th>${[1, 2, 3, 4, 5, 6].map(j => `<td${montre && L[bon].f(i + j, i, j) ? ' class="mn-fav"' : ''}>${i + j}</td>`).join('')}</tr>`).join('');
+        const cases = h('table', { class: 'mah-des' }), dessiner = montre => {
+          cases.innerHTML = `<tr><th>+</th>${[1, 2, 3, 4, 5, 6].map(x => `<th>${x}</th>`).join('')}</tr>` + [1, 2, 3, 4, 5, 6].map(i => `<tr><th>${i}</th>${[1, 2, 3, 4, 5, 6].map(j => `<td${montre && L[bon].f(i + j, i, j) ? ' class="mah-fav"' : ''}>${i + j}</td>`).join('')}</tr>`).join('');
         };
-        const sortie = h('p', { class: 'mn-sortie', 'aria-live': 'polite' });
+        const sortie = h('p', { class: 'mah-sortie', 'aria-live': 'polite' });
         const pistes = L.map((x, k) => {
           const f = h('img', { src: art.img[COUREURS[k]], alt: '' }), compte = h('b', {}, '');
-          const bt = h('button', { type: 'button', class: 'mn-piste', onclick: () => parier(k) }, h('strong', {}, x.t), h('span', { class: 'mn-couloir' }, f), compte);
+          const bt = h('button', { type: 'button', class: 'mah-piste', onclick: () => parier(k) }, h('strong', {}, x.t), h('span', { class: 'mah-couloir' }, f), compte);
           return { bt, f, compte, n: 0 };
         });
         function parier(k) {
           if (fait || api.fini() || pistes[k].bt.disabled) return;
-          const ok = k === bon; pistes[k].bt.classList.add(ok ? 'mn-ok' : 'mn-ko');
+          const ok = k === bon; pistes[k].bt.classList.add(ok ? 'mah-ok' : 'mah-ko');
           if (!ok && !essais++) { pistes[k].bt.disabled = true; return api.essai(`« ${L[k].t} » : ${L[k].n} case${L[k].n > 1 ? 's' : ''} sur 36. Un autre fantôme en a plus.`); }
-          fait = true; pistes.forEach((p, j) => { p.bt.disabled = true; if (j === bon) p.bt.classList.add('mn-ok'); });
+          fait = true; pistes.forEach((p, j) => { p.bt.disabled = true; if (j === bon) p.bt.classList.add('mah-ok'); });
           dessiner(true);
           (ok ? api.bon : api.faux)(`Cases sur 36 : ${L.map(x => `${x.t}, ${x.n}`).join(' ; ')}. P(${L[bon].t}) = ${frac(L[bon].n, 36)}.`);
           courir(); api.continuer();
@@ -63,11 +63,11 @@
           });
         }
         dessiner(false);
-        api.stage.replaceChildren(h('div', { class: 'mn-duo mn-haut' }, h('div', { class: 'mn-tableau' }, h('small', {}, 'Somme de deux dés'), cases), h('div', { class: 'mn-cote' }, h('p', { class: 'mn-question' }, 'Sur quel fantôme paries-tu ?'), h('div', { class: 'mn-pistes' }, pistes.map(p => p.bt)), sortie, MJ.Manoir.echo(api))));
+        api.stage.replaceChildren(h('div', { class: 'mah-duo mah-haut' }, h('div', { class: 'mah-tableau' }, h('small', {}, 'Somme de deux dés'), cases), h('div', { class: 'mah-cote' }, h('p', { class: 'mah-question' }, 'Sur quel fantôme paries-tu ?'), h('div', { class: 'mah-pistes' }, pistes.map(p => p.bt)), sortie, MJ.Manoir.echo(api))));
       }
     });
   }
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES['mn-course'] = mount;
+  MJ.GAMES['mah-course'] = mount;
   Object.assign(mount, { course });   // pour les vérifications
 })(window.MJ);

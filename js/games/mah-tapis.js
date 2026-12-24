@@ -18,14 +18,14 @@
   function mount(root, { scoreId, backHref }) {
     let sac = [];
     return MJ.Explo.jeu(root, {
-      serie: 8, scoreId, backHref, classe: 'mn-stage', titre: 'Le tapis du salon', bouton: '🧶 Dérouler le tapis', unite: ['tapis réussi', 'tapis réussis'], titreFin: 'Les fantômes atterrissent en douceur\u00a0!',
+      serie: 8, scoreId, backHref, classe: 'mah-stage', titre: 'Le tapis du salon', bouton: '🧶 Dérouler le tapis', unite: ['tapis réussi', 'tapis réussis'], titreFin: 'Les fantômes atterrissent en douceur\u00a0!',
       consigne: 'Touche une dalle : le tapis se déroule du coin jusqu’à elle.',
       regles: ['Des fantômes traversent le plafond et tombent <strong>au hasard</strong> sur une des <strong>100 dalles</strong> du parquet.', 'Déroule un tapis rectangulaire pour obtenir exactement la probabilité demandée. Plusieurs tapis peuvent convenir !'],
       tour(api) {
         const { parquet, echo } = MJ.Manoir, { nb } = MJ.Proba;
         if (!sac.length) sac = [...shuffle(['fraction', 'contraire', 'pourcent', 'decimal', 'contraire', 'fraction']), 'pourcent', 'decimal'];
         const E = tirer(sac.pop()); let l = 2, H = 2, essais = 0, fait = false;
-        const zone = h('div', { class: 'mn-sol' }), taille = h('p', { class: 'mn-taille', 'aria-live': 'polite' }), sortie = h('p', { class: 'mn-sortie', 'aria-live': 'polite' });
+        const zone = h('div', { class: 'mah-sol' }), taille = h('p', { class: 'mah-taille', 'aria-live': 'polite' }), sortie = h('p', { class: 'mah-sortie', 'aria-live': 'polite' });
         const dessiner = chutes => { zone.innerHTML = parquet(l, H, { chutes }); taille.innerHTML = `Tapis : <b>${l} × ${H}</b> dalles`; };
         const regler = (a, b) => { if (fait || api.fini()) return; a = Math.max(1, Math.min(10, a)); b = Math.max(1, Math.min(10, b)); if (a === l && b === H) return; l = a; H = b; dessiner(); };
         const viser = e => { const r = zone.firstChild.getBoundingClientRect(), c = x => Math.floor((x * 308 - 4) / 30) + 1; regler(c((e.clientX - r.left) / r.width), c((e.clientY - r.top) / r.height)); };
@@ -33,7 +33,7 @@
         zone.addEventListener('pointerdown', e => { if (fait) return; tient = true; e.preventDefault(); zone.setPointerCapture(e.pointerId); viser(e); sound('flip'); });
         zone.addEventListener('pointermove', e => { if (tient) viser(e); });
         ['pointerup', 'pointercancel'].forEach(t => zone.addEventListener(t, () => { tient = false; }));
-        const pas = (nom, f) => h('div', { class: 'mn-ligne' }, h('button', { type: 'button', class: 'fo-rep mn-pas', 'aria-label': `${nom} : moins 1`, onclick: () => f(-1) }, '−'), h('span', {}, nom), h('button', { type: 'button', class: 'fo-rep mn-pas', 'aria-label': `${nom} : plus 1`, onclick: () => f(1) }, '+'));
+        const pas = (nom, f) => h('div', { class: 'mah-ligne' }, h('button', { type: 'button', class: 'fo-rep mah-pas', 'aria-label': `${nom} : moins 1`, onclick: () => f(-1) }, '−'), h('span', {}, nom), h('button', { type: 'button', class: 'fo-rep mah-pas', 'aria-label': `${nom} : plus 1`, onclick: () => f(1) }, '+'));
         const valider = h('button', { class: 'btn', type: 'button', onclick: () => {
           if (fait || api.fini()) return;
           const a = l * H, ok = a === E.aire;
@@ -50,13 +50,13 @@
           });
           dessiner(chutes); api.continuer();
         } }, 'Laisser tomber les fantômes');
-        const reglage = h('div', { class: 'mn-reglage' }, pas('largeur', d => regler(l + d, H)), pas('hauteur', d => regler(l, H + d)), valider);
+        const reglage = h('div', { class: 'mah-reglage' }, pas('largeur', d => regler(l + d, H)), pas('hauteur', d => regler(l, H + d)), valider);
         dessiner();
-        api.stage.replaceChildren(h('p', { class: 'mn-question', html: E.but }), h('div', { class: 'mn-duo' }, zone, h('div', { class: 'mn-cote' }, taille, reglage, sortie, echo(api))));
+        api.stage.replaceChildren(h('p', { class: 'mah-question', html: E.but }), h('div', { class: 'mah-duo' }, zone, h('div', { class: 'mah-cote' }, taille, reglage, sortie, echo(api))));
       }
     });
   }
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES['mn-tapis'] = mount;
+  MJ.GAMES['mah-tapis'] = mount;
   Object.assign(mount, { tirer, RECT });   // pour les vérifications
 })(window.MJ);

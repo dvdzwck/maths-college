@@ -1104,7 +1104,29 @@
             ]
           }),
           ch(9, 'Statistiques'),
-          ch(10, 'Équations du premier degré'),
+          ch(10, 'Équations du premier degré', {
+            theme: 'caravane',
+            univers: 'La Caravane des sables',
+            accroche: 'Combien pèse une jarre ? Où est la vraie oasis ? Traverse le désert avec Babouche le chameau et démasque l’inconnue x !',
+            cours: {
+              titre: 'Chapitre 10 · Équations du premier degré',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/16bEmlSGL1vjAOfVoic7QPy0NfEV4n4at/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Tester une solution', genre: 'Partie I', resume: 'Calcule chaque membre séparément : le nombre proposé est-il solution ?' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Résoudre une équation', genre: 'Partie II', resume: 'Une étape, deux étapes, puis l’inconnue des deux côtés : garde toujours l’équilibre.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Mettre un problème en équation', genre: 'Partie III', resume: 'Choisis l’inconnue, traduis, résous et vérifie : prix, âges, périmètres et nombres mystères.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois tentes', genre: 'Glisser-déposer', resume: 'Solution négative, nulle ou positive ? Résous de tête et glisse chaque équation vers sa tente.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’oasis', genre: 'Jeu de tir', resume: 'Une question s’affiche : arrose avec la gourde la bulle qui porte la bonne réponse.' },
+              { id: 'mirage', type: 'sah-mirage', groupe: 'B', nom: 'Oasis ou mirage ?', genre: 'Partie I', resume: 'Teste vite la valeur affichée : solution, c’est une oasis ; sinon, c’est un mirage. En 60 secondes.' },
+              { id: 'chargement', type: 'sah-chargement', groupe: 'B', nom: 'Le chameau bien chargé', genre: 'Partie II', resume: 'Enlève la même chose des deux côtés pour garder l’équilibre et trouve la masse d’une jarre.' },
+              { id: 'retour', type: 'sah-retour', groupe: 'B', nom: 'Le chemin du retour', genre: 'Partie II', resume: 'Reviens sur tes pas : chaque opération se défait avec son contraire, jusqu’à la tente x.' },
+              { id: 'tapis', type: 'sah-tapis', groupe: 'B', nom: 'Le tapis du marchand', genre: 'Partie II', resume: 'Tisse la résolution ligne après ligne, et méfie-toi de la bande qui contient une erreur.' },
+              { id: 'loueur', type: 'sah-loueur', groupe: 'B', nom: 'Les deux loueurs de chameaux', genre: 'Partie III', resume: 'Un prix par jour, ou une somme au départ ? Trouve quand les deux loueurs coûtent le même prix.' },
+              { id: 'message', type: 'sah-message', groupe: 'B', nom: 'Le message dans le sable', genre: 'Partie III', resume: 'Écris l’équation du problème avec des pierres gravées, puis résous-la.' }
+            ]
+          }),
           ch(11, 'Translations et parallélogrammes'),
           ch(12, 'Puissances'),
           ch(13, 'Théorème de Thalès'),

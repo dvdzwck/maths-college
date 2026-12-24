@@ -1314,7 +1314,30 @@
             ]
           }),
           ch(17, 'Pyramides, cônes et volumes'),
-          ch(18, 'Algorithmique et programmation')
+          ch(18, 'Algorithmique et programmation', {
+            theme: 'mars',
+            univers: 'Mission Mars : le rover Sillon',
+            accroche: 'Sillon n’obéit qu’à tes programmes ! Boucles, variables et conditions : guide le petit rover à travers les cratères et rapporte les cristaux.',
+            cours: {
+              titre: 'Chapitre 18 · Algorithmique et programmation',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1YdjBZ46I5oSekPuI_Di8uTLkZ4vE56Fp/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Algorithme et programme', genre: 'Partie I', resume: 'Suis les instructions dans l’ordre et pilote le rover avec les touches du clavier.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Les boucles', genre: 'Partie II', resume: 'Polygones, escaliers et rosaces : combien de répétitions, et de quel angle tourner ?' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Les variables', genre: 'Partie III', resume: 'Mettre, ajouter, multiplier : suis la valeur d’une variable, passage après passage.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Les conditions', genre: 'Partie IV', resume: 'Si… alors… sinon : prix du cinéma, nombres pairs, et toujours la valeur limite !' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les quatre capsules', genre: 'Glisser-déposer', resume: 'Événement, boucle, variable ou condition ? Glisse chaque bloc dans la bonne capsule.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les météorites', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le rayon la météorite qui porte la bonne réponse.' },
+              { id: 'ordre', type: 'rov-ordre', groupe: 'B', nom: 'Les instructions mélangées', genre: 'Partie I', resume: 'Remets les blocs dans l’ordre pour mener Sillon au cristal sans tomber dans un cratère.' },
+              { id: 'radio', type: 'rov-radio', groupe: 'B', nom: 'La télécommande martienne', genre: 'Partie I', resume: 'Quatre touches, quatre programmes : appuie vite sur la bonne, en 60 secondes.' },
+              { id: 'message', type: 'rov-message', groupe: 'B', nom: 'Le message compressé', genre: 'Partie II', resume: 'Repère le motif qui se répète et transforme un long programme en une petite boucle.' },
+              { id: 'traces', type: 'rov-traces', groupe: 'B', nom: 'Les traces dans le sable', genre: 'Partie II', resume: 'Une figure est tracée dans le sable : quel programme l’a dessinée ?' },
+              { id: 'batterie', type: 'rov-batterie', groupe: 'B', nom: 'La batterie de Sillon', genre: 'Partie III', resume: 'Prévois la valeur finale de la variable « énergie », puis lance le programme.' },
+              { id: 'detecteur', type: 'rov-detecteur', groupe: 'B', nom: 'Le détecteur de cristaux', genre: 'Partie IV', resume: 'Trouve la condition qui ramasse tous les cristaux et laisse les cailloux.' }
+            ]
+          })
         ]
       },
       {

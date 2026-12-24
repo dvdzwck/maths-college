@@ -122,11 +122,12 @@
   const val = (rep, msgs, o) => trou('valeur', String(rep), msgs, o), dcm = (rep, msgs, o) => trou('decimale', String(rep), msgs, o);
   const pui = (rep, msgs, o) => trou('puissance', rep, msgs, o), sci = (rep, msgs, o) => trou('scientifique', rep, msgs, o);
 
-  /* Pendant la frappe, 10^-3 s'affiche 10⁻³ (seulement dans ce chapitre) */
+  /* Pendant la frappe, 10^-3 s'affiche 10⁻³ (seulement dans les chapitres sur les puissances : MJ.Puis.themes) */
+  const themes = ['insectes'];
   const enExposant = t => { let av; do { av = t; t = t.replace(/\^([-−]?\d)/g, (_, e) => [...e].map(c => SUP[c]).join('')).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻])(\d)/g, (_, a, d) => a + SUP[d]); } while (t !== av); return t; };
   document.addEventListener('input', e => {
     const c = e.target;
-    if (e.isComposing || document.body.dataset.theme !== 'insectes' || !c.classList || !c.classList.contains('q-trou')) return;
+    if (e.isComposing || !themes.includes(document.body.dataset.theme) || !c.classList || !c.classList.contains('q-trou')) return;
     const t = enExposant(c.value);
     if (t === c.value) return;
     const fin = c.value.length - c.selectionStart;                  // le curseur garde sa distance à la fin
@@ -136,7 +137,7 @@
   /* Préfixes : nom, symbole, exposant */
   const PREFIXES = [['giga', 'G', 9], ['méga', 'M', 6], ['kilo', 'k', 3], ['milli', 'm', -3], ['micro', 'µ', -6], ['nano', 'n', -9]];
 
-  MJ.Puis = { H, T, P, v, ent, deci, scient, expo, lire, egal, FORMES, trou, val, dcm, pui, sci, enExposant, PREFIXES };
+  MJ.Puis = { H, T, P, v, ent, deci, scient, expo, lire, egal, FORMES, trou, val, dcm, pui, sci, enExposant, PREFIXES, themes };
 
   const C = {};
   /* Touches d'aide sous les exercices à taper (utile sur téléphone) */

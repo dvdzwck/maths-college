@@ -1,0 +1,157 @@
+/* Univers « La Ronde des cinq étapes » (4e · chapitre 16 Vitesses, débits et grandeurs composées) */
+body[data-theme="velo"] {
+  --t-bg: #eaf6fd;
+  --t-bg2: #cdeabf;
+  --t-accent: #c23a20;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffd447;
+  --t-card: #fffdf5;
+  --t-title: #22304a;
+}
+body[data-theme="velo"] .game-card,
+body[data-theme="velo"] .stage { border: 3px solid #22304a; }
+body[data-theme="velo"] .btn:disabled { opacity: .5; cursor: default; }
+body[data-theme="velo"] .btn.ghost { background: #fffdf5; color: #22304a; box-shadow: 0 5px 0 #22304a33; }
+body[data-theme="velo"] .chap-hero { background: #22304a; }
+body[data-theme="velo"] .chap-hero .overlay { background: #22304ae6; border-radius: 0 0 24px 0; max-width: 37%; }
+body[data-theme="velo"] .chap-hero .overlay h1 { color: #ffd447; text-shadow: 0 3px 0 #101a2c; }
+body[data-theme="velo"] .carnet-livre { background: #fffdf5; border-color: #22304a; }
+body[data-theme="velo"] .carnet-tabs button[aria-selected="true"] { background: #fffdf5; }
+body[data-theme="velo"] .carnet-tabs button:nth-child(1) { --tab: #c23a20; }
+body[data-theme="velo"] .carnet-tabs button:nth-child(2) { --tab: #1a6aa3; }
+body[data-theme="velo"] .carnet-tabs button:nth-child(3) { --tab: #26763f; }
+body[data-theme="velo"] .course-pirate { width: auto; height: 104px; }
+body[data-theme="velo"] .exo-board { background: linear-gradient(#dff1fb, #cdeabf); }
+@media (min-width: 701px) { body[data-theme="velo"] .hero-mascot { width: 7%; right: auto; left: 37.5%; bottom: 0; } }
+@media (max-width: 700px) { body[data-theme="velo"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Figures du carnet et des exercices */
+.vl-duo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; }
+.vl-duo > div { flex: 1 1 260px; min-width: 0; }
+.vl-route { flex: 1 1 300px; width: 100%; max-width: 440px; height: auto; }
+.vl-citerne { flex: 0 1 230px; width: 230px; height: auto; }
+.vl-profil { display: block; width: 100%; max-width: 480px; height: auto; margin: 6px auto; }
+.vl-img { flex: none; width: auto; max-width: 170px; height: 150px; object-fit: contain; }
+body[data-theme="velo"] .sh-chaine span { background: #fffdf5; border-color: #22304a; color: #22304a; }
+body[data-theme="velo"] .sh-chaine b { color: #c23a20; }
+.vl-tab-wrap { max-width: 100%; overflow-x: auto; }
+.vl-tab { border-collapse: collapse; margin: 0 auto; background: #fff; font-size: .8em; line-height: 1.9; text-align: center; }
+.vl-tab th, .vl-tab td { border: 2px solid #22304a; padding: 2px 10px; white-space: nowrap; } .vl-tab th { background: #d6ecf8; }
+
+/* Animations de la scène */
+.vl-pedale { animation: vl-pedale 1.5s ease-in-out infinite; } .vl-p2 { animation-delay: -.5s; } .vl-p3 { animation-delay: -1s; }
+@keyframes vl-pedale { 50% { transform: translate(7px, -2px); } }
+.vl-nuages { animation: vl-nuages 14s ease-in-out infinite; } @keyframes vl-nuages { 50% { transform: translateX(-26px); } }
+
+/* Tri : les dossards vont vers les bidons */
+body[data-theme="velo"] .tri-board { background: linear-gradient(#cfeafa 0 48%, #8ecb6b); }
+body[data-theme="velo"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="velo"] .tri-chest .hint, body[data-theme="velo"] .tri-chest .count { color: #22304a; background: #fffdf5e6; border-radius: 8px; padding: 0 6px; width: fit-content; margin: 3px auto 0; }
+body[data-theme="velo"] .tri-coin { width: 132px; height: 70px; border-radius: 10px; background: #fffdf5; border: 3px solid #22304a; box-shadow: 0 5px 0 #0003; display: grid; place-items: center; padding: 4px; }
+.vl-dossard { font-family: var(--font-title); font-weight: 800; font-size: 1.12rem; line-height: 1.15; color: #22304a; text-align: center; white-space: nowrap; }
+.vl-bidon { width: 100%; max-width: 128px; margin: 0 auto; transition: transform .2s; } .vl-bidon svg { display: block; width: 100%; height: auto; }
+body[data-theme="velo"] .tri-chest.over .vl-bidon { transform: translateY(-6px) scale(1.04); }
+@media (max-width: 520px) { body[data-theme="velo"] .tri-coin { width: 96px; height: 62px; } .vl-dossard { font-size: 1rem; } }
+
+/* Les ballons de l'arrivée */
+body[data-theme="velo"] .bul-question { background: #22304a; border-color: #ffd447; color: #fff; line-height: 1.2; font-size: clamp(1.1rem, 2.8vw, 1.6rem); }
+body[data-theme="velo"] .bul-question small { color: #ffd447; font-size: .78em; }
+body[data-theme="velo"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 10%, #ffe58a 32%, #ffc22e); border: 3px solid #22304a; color: #22304a; text-align: center; }
+body[data-theme="velo"] .bul-bubble:nth-of-type(even) { background: radial-gradient(circle at 32% 26%, #fff 0 10%, #c9f0b8 32%, #7ed069); }
+body[data-theme="velo"] .bul-ball { width: 18px; height: 18px; background: #fff; border: 3px solid #1a6aa3; border-radius: 50%; }
+.vl-bul { font-size: 1.12rem; font-weight: 800; line-height: 1.05; } .vl-petit { font-size: .92rem; }
+
+/* ----- Mini-jeux : commun ----- */
+body[data-theme="velo"] .vl-stage { background: linear-gradient(#dff1fb, #cfeafa 55%, #a9d97f); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="velo"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="velo"] .hz-info { flex: 1 1 0; min-width: 0; } }
+body[data-theme="velo"] .fo-rep { border-color: #22304a; color: #22304a; box-shadow: 0 5px 0 #22304a44; }
+.vl-enonce { margin: 0; max-width: 700px; background: #22304a; border: 4px solid #ffd447; border-radius: 16px; padding: 8px 20px; font-family: var(--font-title); font-weight: 700; font-size: clamp(1.08rem, 3.4vw, 1.4rem); line-height: 1.3; color: #fff; text-align: center; }
+.vl-enonce b { color: #ffd447; white-space: nowrap; }
+.vl-secoue { animation: shake .35s; }
+.vl-echo { display: none; }
+
+/* Le dérailleur */
+.vl-derailleur { width: 100%; max-width: 640px; } .vl-derailleur svg { display: block; width: 100%; height: auto; }
+.vl-chaine { fill: none; stroke: #22304a; stroke-width: 9; stroke-dasharray: 11 4; stroke-linecap: butt; }
+.vl-pignon { cursor: pointer; outline: none; } .vl-pignon:hover circle, .vl-pignon:focus-visible circle { stroke-width: 8; }
+.vl-pignon.vl-ok circle { stroke: #1b8a4c; stroke-width: 9; } .vl-pignon.vl-ko circle { fill: #ffb9bb; stroke: #b3202c; stroke-width: 9; }
+.vl-tourne .vl-roue { animation: vl-tour .9s linear; } .vl-tourne .vl-chaine { animation: vl-file .9s linear; }
+@keyframes vl-tour { to { transform: rotate(180deg); } } @keyframes vl-file { to { stroke-dashoffset: -150; } }
+
+/* La course des animaux */
+.vl-coureurs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 680px; }
+.vl-coureur { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 196px; padding: 10px 6px; background: #fffdf5; border: 4px solid #22304a; border-radius: 18px; box-shadow: 0 6px 0 #22304a55; color: #22304a; font: inherit; cursor: pointer; touch-action: manipulation; }
+.vl-coureur img { height: 84px; max-width: 92%; object-fit: contain; } .vl-coureur span { font-weight: 700; } .vl-coureur strong { font-family: var(--font-title); font-size: clamp(1.02rem, 3.6vw, 1.4rem); line-height: 1.1; color: #c23a20; }
+.vl-coureur em { font-style: normal; font-weight: 700; font-size: .9rem; color: #14568a; }
+.vl-coureur:hover:enabled, .vl-coureur:focus-visible { background: #fff3c4; } .vl-coureur:disabled { cursor: default; } .vl-parti { opacity: .85; background: #e3f3fb; } .vl-parti img { opacity: .25; }
+.vl-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; width: 100%; max-width: 470px; }
+.vl-place { display: grid; justify-items: center; } .vl-perche { min-height: 100px; display: grid; justify-items: center; align-content: end; } .vl-perche img { height: 74px; max-width: 90%; object-fit: contain; animation: vl-saute .45s ease-out; } .vl-perche small { font-weight: 800; color: #22304a; font-size: .92rem; }
+.vl-place b { display: grid; place-items: center; width: 100%; background: #fffdf5; border: 4px solid #22304a; font-family: var(--font-title); font-size: 1.4rem; color: #22304a; }
+.vl-m0 b { height: 92px; background: #ffd447; border-radius: 10px 10px 0 0; } .vl-m1 b { height: 66px; background: #dfe6ee; border-right: 0; border-radius: 10px 0 0 0; } .vl-m2 b { height: 46px; background: #f0b98a; border-left: 0; border-radius: 0 10px 0 0; }
+@keyframes vl-saute { from { transform: translateY(50px); opacity: 0; } }
+
+/* Pile à l'heure */
+.vl-duo-route { width: 100%; max-width: 760px; display: grid; justify-items: center; gap: 8px; }
+.vl-chrono { margin: 0; min-width: 7.5em; background: #fff; border: 4px solid #22304a; border-radius: 12px; padding: 0 14px; font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; text-align: center; color: #a3271c; }
+.vl-piste { position: relative; width: 100%; height: 168px; border: 4px solid #22304a; border-radius: 16px; overflow: hidden; background: linear-gradient(#bfe5f8 0 45%, #8ecb6b 45%); }
+.vl-pre { position: absolute; left: -5%; right: -5%; top: 34%; height: 40px; border-radius: 50%; background: #a9d97f; }
+.vl-bitume { position: absolute; left: 0; right: 0; bottom: 18px; height: 46px; background: repeating-linear-gradient(90deg, #fff 0 26px, transparent 26px 48px) 0 50% / auto 4px repeat-x, #5d6677; border: solid #22304a; border-width: 3px 0; }
+.vl-coureur-route { position: absolute; left: 4%; bottom: 34px; width: 74px; transform: translateX(-60%); }
+.vl-roule { animation: vl-cahot .3s linear infinite; } @keyframes vl-cahot { 50% { margin-bottom: 2px; } }
+.vl-fanion { position: absolute; bottom: 36px; width: 0; transition: left .15s; } .vl-fanion i { position: absolute; bottom: 0; left: -2px; width: 5px; height: 92px; background: #22304a; }
+.vl-fanion span { position: absolute; bottom: 74px; left: 0; transform: translateX(-50%); background: #c23a20; color: #fff; border: 3px solid #22304a; border-radius: 8px; padding: 0 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+.vl-reglage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; width: 100%; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; color: #22304a; }
+.vl-valeur { min-width: 7.6em; text-align: center; background: #fffdf5; border: 4px solid #22304a; border-radius: 12px; padding: 2px 10px; font-size: 1.4rem; } .vl-valeur.vl-juste { border-color: #1b8a4c; background: #e3f8e9; }
+.vl-curseur { flex: 0 1 260px; min-width: 0; height: 44px; accent-color: #c23a20; cursor: pointer; } .vl-reglage .vl-pas { min-width: 50px; min-height: 50px; padding: 0; font-size: 1.6rem; line-height: 1; }
+
+/* La moyenne piège */
+.vl-vue { width: 100%; } .vl-vue .vl-profil { max-width: 560px; margin: 0 auto; }
+.vl-bande { display: flex; width: 100%; max-width: 560px; height: 40px; border: 4px solid #22304a; border-radius: 12px; overflow: hidden; background: #fffdf5; }
+.vl-bande i { display: grid; place-items: center; min-width: 0; font-style: normal; font-family: var(--font-title); font-weight: 800; color: #fff; white-space: nowrap; animation: vl-barre .5s ease-out; transform-origin: 0 50%; } .vl-monte { background: #c23a20; } .vl-descend { background: #1a6aa3; }
+@keyframes vl-barre { from { transform: scaleX(0); } }
+.vl-lignes { display: grid; gap: 10px; width: 100%; max-width: 640px; }
+.vl-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; background: #fffdf5; border: 3px solid #22304a; border-radius: 14px; padding: 8px 12px; font-weight: 700; font-size: 1.12rem; color: #22304a; }
+
+/* Le ravitaillement */
+.vl-poste { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 46px); width: 100%; }
+.vl-robinets { display: grid; grid-template-columns: repeat(2, minmax(0, 118px)); gap: 12px; }
+.vl-robinet { display: grid; justify-items: center; align-content: center; gap: 0; min-height: 112px; padding: 8px 4px; background: #e4eaf1; border: 4px solid #22304a; border-radius: 18px; box-shadow: 0 6px 0 #22304a55; font: inherit; color: #22304a; cursor: pointer; touch-action: manipulation; }
+.vl-robinet strong { font-family: var(--font-title); font-size: 1.6rem; line-height: 1.05; } .vl-robinet small { font-weight: 700; font-size: .95rem; }
+.vl-volant { width: 38px; height: 38px; border: 6px solid #c23a20; border-radius: 50%; background: linear-gradient(#c23a20 0 0) 50% / 100% 6px no-repeat, linear-gradient(#c23a20 0 0) 50% / 6px 100% no-repeat; transition: transform .35s; }
+.vl-ouvert { background: #a9e2fa; box-shadow: 0 2px 0 #22304a55; transform: translateY(4px); } .vl-ouvert .vl-volant { transform: rotate(135deg); border-color: #1a6aa3; background-image: linear-gradient(#1a6aa3 0 0), linear-gradient(#1a6aa3 0 0); }
+.vl-cuve { position: relative; width: clamp(140px, 34vw, 250px); height: 246px; border: 6px solid #22304a; border-top: 0; border-radius: 0 0 22px 22px; background: #fffdf5cc; }
+.vl-eau { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#7fd4f5, #35a6dc); border-radius: 0 0 15px 15px; border-top: 4px solid #d6f3fd; }
+.vl-trait { position: absolute; left: 0; right: 0; bottom: 80%; border-bottom: 5px dashed #c23a20; font-family: var(--font-title); font-weight: 800; font-size: 1.35rem; line-height: 1.2; text-align: center; color: #a3271c; }
+.vl-jets { position: absolute; inset: -14px 12% 0; display: flex; justify-content: space-around; } .vl-jets i { width: 9px; height: 0; background: #35b6ea; border-radius: 5px; } .vl-jets .vl-coule { height: 100%; transition: height .3s; }
+.vl-deborde::after { content: ''; position: absolute; inset: 0 -20px -6px; border: solid #35a6dc; border-width: 9px 9px 0; border-radius: 18px 18px 0 0; animation: vl-saute .4s ease-out; }
+.vl-somme { margin: 0; background: #fffdf5; border-radius: 12px; padding: 4px 16px; font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; text-align: center; color: #14568a; }
+
+/* Flotte ou coule ? */
+.vl-pont { position: relative; width: 100%; max-width: 620px; height: 300px; border: 4px solid #22304a; border-radius: 18px; overflow: hidden; background: linear-gradient(#cfeafa 0 50%, #58b8e2 50%, #2a7fb4); }
+.vl-tablier { position: absolute; left: 0; right: 0; top: 14px; height: 24px; background: #b98a5a; border: solid #22304a; border-width: 4px 0; } .vl-tablier::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 16px; background: repeating-linear-gradient(90deg, #22304a 0 5px, transparent 5px 46px); }
+.vl-flots { position: absolute; left: 0; right: 0; top: calc(50% - 7px); height: 14px; background: radial-gradient(circle at 14px 16px, #58b8e2 13px, transparent 14px) 0 0 / 28px 14px repeat-x; }
+.vl-colis { position: absolute; left: 50%; top: 36px; width: 142px; height: 112px; margin-left: -71px; display: grid; place-content: center; justify-items: center; background: #e3b06d; border: 4px solid #22304a; border-radius: 8px; font-family: var(--font-title); font-weight: 800; font-size: 1.3rem; line-height: 1.1; color: #22304a; animation: vl-chute .35s ease-out; }
+.vl-colis b { color: #a3271c; font-size: 1.3rem; }
+@keyframes vl-chute { from { transform: translateY(-120px); } }
+.vl-ouvre { background: none; border-color: transparent; animation: none; transition: top .7s cubic-bezier(.5, 0, .6, 1); } .vl-ouvre img { max-width: 110px; height: 92px; object-fit: contain; }
+.vl-surface { top: 84px; } .vl-fond { top: 184px; }
+.vl-boutons { display: flex; justify-content: center; gap: 16px; width: 100%; }
+.vl-gros { flex: 0 1 240px; min-width: 0; min-height: 76px; display: grid; place-content: center; padding: 6px 10px; border: 4px solid #22304a; border-radius: 20px; font-family: var(--font-title); color: #22304a; cursor: pointer; box-shadow: 0 6px 0 #22304a; touch-action: manipulation; }
+.vl-gros strong { font-size: clamp(1.15rem, 4.4vw, 1.5rem); line-height: 1.1; } .vl-gros small { font-size: .94rem; font-weight: 700; }
+.vl-g0 { background: #ffe58a; } .vl-g1 { background: #cbd6e4; }
+.vl-gros:active { transform: translateY(4px); box-shadow: 0 2px 0 #22304a; } .vl-gros:disabled { cursor: default; opacity: .6; }
+.vl-gros.vl-ok { opacity: 1; box-shadow: 0 0 0 5px #1b8a4c; } .vl-gros.vl-ko { opacity: 1; background: #ffb9bb; animation: shake .35s; }
+
+@media (max-width: 640px) {
+  .vl-echo:not(:empty) { display: block; margin: 0; padding: 6px 12px; background: #fffdf5; border: 3px solid #22304a; border-radius: 12px; font-weight: 700; text-align: center; }
+  .vl-coureurs { gap: 6px; } .vl-coureur { min-height: 178px; padding: 8px 2px; border-width: 3px; } .vl-coureur img { height: 62px; } .vl-coureur span { font-size: .92rem; line-height: 1.1; } .vl-perche { min-height: 86px; } .vl-perche img { height: 60px; }
+  .vl-curseur { flex: 1 1 120px; } .vl-reglage > span { display: none; } .vl-valeur { flex: 1 0 100%; max-width: 260px; } .vl-piste { height: 156px; } .vl-coureur-route { width: 62px; }
+  .vl-robinet { min-height: 98px; } .vl-robinets { gap: 9px; grid-template-columns: repeat(2, minmax(0, 88px)); }
+  .vl-boutons { gap: 10px; } .vl-gros small { font-size: .86rem; } .vl-pont { height: 270px; } .vl-fond { top: 160px; } .vl-surface { top: 70px; }
+  .vl-tab th, .vl-tab td { padding: 2px 4px; } .vl-img { height: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .vl-pedale, .vl-nuages, .vl-roule { animation: none; } .vl-secoue, .vl-tourne .vl-roue, .vl-tourne .vl-chaine, .vl-perche img, .vl-colis, .vl-bande i { animation-duration: .01s; } }
+body[data-theme="velo"] .carnet-card-img { width: auto; height: 116px; margin: 0 16px; }
+body[data-theme="velo"] .tri-chests { align-items: start; }
+body[data-theme="velo"] .carnet-head img { width: auto; height: 84px; margin: 0 8px; }

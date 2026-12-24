@@ -83,9 +83,9 @@
       return { consigne: 'Attention !', html: t, trous: [trou], etiquettes: etq || undefined, pourquoi: why, taille: 5 };
     },
     ...[0, 1].map(k => () => { // premier ou pas ? (exercice de la leçon)
-      const n = pick(k ? [39, 87, 93, 51, 57, 49] : [53, 29, 37, 41, 59, 1235, 372]);
-      return { consigne: 'Premier ou pas ?', html: `${fmt(n)} est-il un nombre premier ? {0}`, trous: [ouiNon(estPremier(n), estPremier(n) ? 'Cherche bien : 2, 3, 5 et 7 ne le divisent pas.' : 'Essaie de le diviser par 2, 3, 5 ou 7.')], etiquettes: ['oui', 'non'],
-        pourquoi: n > 100 ? `${critere(n, facteurs(n)[0])} Il est divisible par ${facteurs(n)[0]}, donc il n’est pas premier.` : pourquoiPremier(n), taille: 5 };
+      const n = pick(k ? [39, 87, 93, 51, 57, 33] : [53, 29, 37, 41, 59, 1235, 372]);
+      return { consigne: 'Premier ou pas ?', html: `${fmt(n)} est-il un nombre premier ? {0}`, trous: [ouiNon(estPremier(n), estPremier(n) ? 'Cherche bien : 2, 3, 5 et 7 ne le divisent pas.' : 'Utilise les critères : regarde le chiffre des unités, puis additionne les chiffres.')], etiquettes: ['oui', 'non'],
+        pourquoi: n > 100 ? `${critere(n, facteurs(n)[0])} Il est divisible par ${facteurs(n)[0]}, donc il n’est pas premier.` : estPremier(n) || n % 2 === 0 ? pourquoiPremier(n) : `${critere(n, facteurs(n)[0])} ${pourquoiPremier(n)}`, taille: 5 };
     }),
     () => { // citer les premiers d'un intervalle (exercice 3)
       const [a, z] = pick([[50, 60], [10, 20], [20, 32], [40, 50], [60, 72], [30, 42]]), ps = []; for (let i = a; i <= z; i++) if (estPremier(i)) ps.push(i);
@@ -109,20 +109,20 @@
 
   /* ================= Partie III : décomposer ================= */
   const P3 = [
-    ...[[12, 18, 20, 28, 30, 42, 45], [54, 60, 84, 90, 100, 70, 140]].map(L => () => { // décomposer
+    ...[[12, 18, 20, 28, 30, 42, 45], [54, 60, 80, 90, 100, 70]].map(L => () => { // décomposer
       const n = pick(L);
       return { consigne: 'Décompose en produit de facteurs premiers.', html: `${n} = {0}`, trous: [produit(n)], aide: AIDE_PRODUIT, touches, pourquoi: `${n} = ${deux(n)}.`, taille: 16 };
     }),
     () => { // casser en deux fois (les briques)
-      const [n, a, c] = pick([[60, 6, 10], [60, 4, 15], [84, 4, 21], [36, 4, 9], [90, 9, 10], [40, 4, 10], [210, 14, 15]]), fa = facteurs(a), fc = facteurs(c);
+      const [n, a, c] = pick([[60, 6, 10], [60, 4, 15], [84, 4, 21], [36, 4, 9], [90, 9, 10], [40, 4, 10], [100, 10, 10]]), fa = facteurs(a), fc = facteurs(c);
       return { consigne: 'Casse les briques.', html: `${n} = ${a} × ${c}<br>${a} = ${fa[0]} × {0} &nbsp;et&nbsp; ${c} = ${fc[0]} × {1}`, trous: [ent(fa[1]), ent(fc[1])], pourquoi: `Donc ${n} = ${deux(n)}.`, taille: 3 };
     },
     () => { // divisions successives
-      const n = pick([60, 90, 84, 150, 72, 126]), f = facteurs(n), q1 = n / f[0], q2 = q1 / f[1];
+      const n = pick([36, 40, 60, 84, 90, 100]), f = facteurs(n), q1 = n / f[0], q2 = q1 / f[1];
       return { consigne: 'Divisions successives : on commence par les plus petits nombres premiers.', html: `${n} ÷ ${f[0]} = {0}<br>puis on divise le résultat par ${f[1]} : {1}`, trous: [ent(q1), ent(q2)], pourquoi: `On continue jusqu’à 1 : ${n} = ${deux(n)}.`, taille: 4 };
     },
     () => { // compléter les exposants
-      const n = pick([12, 18, 20, 24, 40, 45, 50, 54, 75]), [[p, i], [q, j]] = MJ.Arith.decomp(n);
+      const n = pick([12, 18, 20, 24, 40, 45, 50]), [[p, i], [q, j]] = MJ.Arith.decomp(n);
       return { consigne: 'Écris avec des puissances.', html: `${dev(n)} = ${i > 1 ? `${p}<sup>{0}</sup> × ${q}` : `${p} × ${q}<sup>{0}</sup>`}`, trous: [ent(i > 1 ? i : j)], pourquoi: `${n} = ${deux(n)}. L’exposant compte les facteurs égaux.`, taille: 2 };
     },
     () => { // retrouver le nombre
@@ -157,7 +157,7 @@
       return { consigne: 'Rends la fraction irréductible.', html: `${frac(a, c)} = {0}`, trous: [fracIrr(a, c)], aide: 'Tape une fraction, par exemple 3/5.', pourquoi: `${a} = ${dev(a)} et ${c} = ${dev(c)} : ${frac(a, c)} = ${irr(a, c)}.`, taille: 5 };
     },
     () => { // irréductible ?
-      const [a, c] = pick([[3, 5], [8, 15], [9, 14], [21, 35], [15, 27], [10, 21], [14, 49], [33, 44]]), g = gcd(a, c);
+      const [a, c] = pick([[3, 5], [8, 15], [9, 14], [21, 35], [15, 27], [10, 21], [14, 35], [33, 44]]), g = gcd(a, c);
       return { consigne: 'Irréductible ou pas ?', html: `La fraction ${frac(a, c)} est-elle irréductible ? {0}`, trous: [ouiNon(g === 1, g === 1 ? 'Cherche un diviseur commun.' : 'Il y a un facteur commun en haut et en bas.')], etiquettes: ['oui', 'non'], pourquoi: g === 1 ? `${a} et ${c} n’ont que 1 comme diviseur commun.` : `${a} et ${c} sont divisibles par ${g} : ${frac(a, c)} = ${irr(a, c)}.`, taille: 5 };
     },
     () => { // basket (situation de la leçon)

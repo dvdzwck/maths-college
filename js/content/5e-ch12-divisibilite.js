@@ -68,6 +68,7 @@
       if (grand && petit) continue;
       const vus = new Set();
       while (vus.size < 8) vus.add(petit ? rand(2, 60) : grand ? rand(101, 999) : rand(10, 99));
+      if (petit && vus.has(49)) continue;   // aucun critère de la leçon ne montre que 49 n'est pas premier
       const nums = [...vus];
       const etapes = [nums];
       indices.forEach(i => etapes.push(etapes[etapes.length - 1].filter(i.ok)));
@@ -93,7 +94,7 @@
   const consignePorte = () => pick([
     () => { const k = pick([4, 6, 7, 8, 9]); return { t: `un multiple de ${k}`, ok: n => n % k === 0, bon: () => k * rand(2, 9), faux: () => { const m = k * rand(2, 9); return m + pick([-1, 1, 2, -2]); }, why: n => critere(n, k) }; },
     () => { const k = pick([24, 30, 36, 40, 60]), ds = diviseurs(k).filter(x => x > 1 && x < k); return { t: `un diviseur de ${k}`, ok: n => k % n === 0, bon: () => pick(ds), faux: () => pick([7, 9, 11, 14, 16, 18, 21, 22, 25, 26, 28, 32].filter(x => k % x)), why: n => expliqueIndice({ dv: k }, n) }; },
-    () => ({ t: 'un nombre premier', ok: estPremier, bon: () => pick(PREMIERS.filter(p => p < 60)), faux: () => pick([1, 9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 57, 4, 8, 14, 26, 38]), why: pourquoiPremier }),
+    () => ({ t: 'un nombre premier', ok: estPremier, bon: () => pick(PREMIERS.filter(p => p < 60)), faux: () => pick([1, 9, 15, 21, 25, 27, 33, 35, 39, 45, 51, 55, 57, 4, 8, 14, 26, 38]), why: pourquoiPremier }),
     () => { const d = pick([3, 9]); return { t: `un nombre divisible par ${d}`, ok: n => n % d === 0, bon: () => d * rand(d === 9 ? 12 : 35, d === 9 ? 60 : 150), faux: () => { let n; do { n = rand(101, 560); } while (n % d === 0); return n; }, why: n => critere(n, d) }; }
   ])();
 
@@ -160,17 +161,17 @@
     () => { const { d, q, r, n } = division(); return { q: `Le reste de ${n} ÷ ${d} ?`, why: `${n} = ${d} × ${q} + ${r}.`, choices: choix(r, [q, r + 1, r + d, r - 1, r + 2]) }; },
     () => { const { d, q, r, n } = division(); return { q: `Le quotient de ${n} ÷ ${d} ?<br><small>(division euclidienne)</small>`, why: `${n} = ${d} × ${q} + ${r}.`, choices: choix(q, [q + 1, q - 1, r, q + 2]) }; },
     () => { const { d, q, r, n } = division(); return { q: `${n} = ${d} × ${q} + … ?`, why: `${d} × ${q} = ${d * q} et ${n} − ${d * q} = ${r}.`, choices: choix(r, [r + 1, r + 2, r - 1, d]) }; },
-    () => { const k = pick([6, 7, 8, 9, 13]), m = k * rand(3, 9); return { q: `Un multiple de ${k} ?`, why: `${m} = ${k} × ${m / k}.`, choices: choix(m, [m + 1, m - 1, m + 2, m - 2]) }; },
+    () => { const k = pick([6, 7, 8, 9, 11]), m = k * rand(3, 9); return { q: `Un multiple de ${k} ?`, why: `${m} = ${k} × ${m / k}.`, choices: choix(m, [m + 1, m - 1, m + 2, m - 2]) }; },
     () => { const n = pick([18, 24, 30, 36, 40, 42, 45]); return { q: `Un diviseur de ${n} ?`, why: `Les diviseurs de ${n} : ${diviseurs(n).join(' ; ')}.`, choices: choix(pick(diviseurs(n).filter(x => x > 1 && x < n)), shuffle([4, 7, 8, 11, 13, 14, 16, 20, 25, 90, 48].filter(x => n % x))) }; },
     () => { const [d, n] = pick([[7, 63], [9, 72], [8, 56], [6, 54], [5, 45]]); return { q: `${n} = ${d} × ${n / d}<br><small>donc ${d} est un … de ${n}</small>`, why: `Le petit nombre est le diviseur, le grand est le multiple.`, choices: choix('diviseur', ['multiple', 'reste', 'quotient']) }; },
     () => { const d = pick([2, 5, 10]); let bon; do { bon = rand(12, 99) * d; } while (d === 5 && bon % 10 === 0); const f = [11, 21, 33, 47, 59, 73, 87, 91].map(x => x + 100 * rand(1, 8)); return { q: `Divisible par ${d} ?`, why: critere(bon, d), choices: choix(bon, f) }; },
     () => { const d = pick([3, 9]); let bon; do { bon = rand(101, 700); } while (bon % d || somme(bon) > 18); const f = []; while (f.length < 5) { const x = rand(101, 700); if (x % 3) f.push(x); } return { q: `Divisible par ${d} ?<br><small>pense à la somme des chiffres</small>`, why: critere(bon, d), choices: choix(bon, f) }; },
-    () => { const p = pick(PREMIERS.filter(x => x > 10 && x < 60)); return { q: 'Lequel est premier ?', why: pourquoiPremier(p), choices: choix(p, [1, 9, 15, 21, 27, 33, 35, 39, 49, 51, 57]) }; },
+    () => { const p = pick(PREMIERS.filter(x => x > 10 && x < 60)); return { q: 'Lequel est premier ?', why: pourquoiPremier(p), choices: choix(p, [1, 9, 15, 21, 27, 33, 35, 39, 45, 51, 57]) }; },
     () => ({ q: 'Le seul nombre premier pair ?', why: '2 n’a que deux diviseurs, 1 et 2. Les autres nombres pairs sont divisibles par 2.', choices: choix(2, [0, 1, 4]) }),
     () => ({ q: 'Un nombre premier a exactement…', why: 'Un nombre premier a exactement deux diviseurs : 1 et lui-même.', choices: choix('2 diviseurs', ['1 diviseur', '3 diviseurs', '0 diviseur']) }),
     () => { const n = pick([12, 18, 20, 28, 30, 42, 45, 50]); const f = facteurs(n); return { q: `${n} en facteurs premiers ?`, why: `${n} = ${dev(n)}.`, choices: choix(dev(n), [`${f[0] * f[1]} × ${n / (f[0] * f[1])}`, `${f[0]} × ${n / f[0]}`, dev(n * 2), dev(n + (n % 2 ? 3 : 4))].filter(x => x !== dev(n))) }; },
     () => { const n = pick([12, 18, 20, 30, 42, 50, 60, 70, 90]); return { q: `${dev(n)} = ?`, why: `${dev(n)} = ${n}.`, choices: choix(n, [n + 6, n + 10, n * 2, facteurs(n).reduce((x, y) => x + y, 0)]) }; },
-    () => { const n = pick([15, 21, 33, 35, 39, 49, 51, 57]); const p = facteurs(n)[0]; return { q: `${n} n’est pas premier :<br>il est divisible par… ?`, why: pourquoiPremier(n), choices: choix(p, [2, 4, 9, 6, 8].filter(x => n % x)) }; }
+    () => { const n = pick([15, 21, 33, 35, 39, 51, 55, 57]); const p = facteurs(n)[0]; return { q: `${n} n’est pas premier :<br>il est divisible par… ?`, why: pourquoiPremier(n), choices: choix(p, [2, 4, 9, 6, 8].filter(x => n % x)) }; }
   ];
   let sac = [];
   C.bubbleQuestion = function () { if (!sac.length) sac = shuffle(QB); return sac.pop()(); };

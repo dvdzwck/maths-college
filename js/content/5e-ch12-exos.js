@@ -29,13 +29,13 @@
         pourquoi: `${n} = ${d} × ${q} + ${r}.`, taille: 3 };
     },
     () => { // le voyage : arrondir au-dessus (exercice 2)
-      const [d, qui, quoi, q] = pick([[50, 'élèves partent en voyage. Un car a', 'places. Combien de cars faut-il réserver', rand(2, 4)], [4, 'élèves s’installent à des tables de', 'places. Combien de tables faut-il', rand(8, 13)], [5, 'policiers prennent des voitures de', 'places. Combien de voitures faut-il', rand(4, 9)]]);
+      const [d, qui, quoi, q] = pick([[50, 'élèves partent en voyage. Un car a', 'places. Combien de cars faut-il réserver', rand(2, 4)], [4, 'élèves s’installent à des tables de', 'places. Combien de tables faut-il', rand(5, 10)], [5, 'policiers prennent des voitures de', 'places. Combien de voitures faut-il', rand(4, 9)]]);
       const r = rand(1, d === 50 ? 9 : d - 1), n = d * q + r;
       return { consigne: 'Il faut de la place pour tout le monde.', html: `${n} ${qui} ${d} ${quoi} ? {0}`, trous: [ent(q + 1, { [q]: `Avec ${q}, il reste encore ${r} personne${r > 1 ? 's' : ''} sans place.` })],
         pourquoi: `${n} = ${d} × ${q} + ${r} : ${q} ne suffisent pas, il en faut ${q + 1}.`, taille: 3 };
     },
     () => { // vocabulaire
-      const [x, y] = pick([[7, 9], [8, 7], [6, 9], [9, 8], [13, 7], [12, 5]]), n = x * y;
+      const [x, y] = pick([[7, 9], [8, 7], [6, 9], [9, 8], [7, 6], [12, 5]]), n = x * y;
       return { consigne: 'Multiple ou diviseur ?', html: `${n} = ${x} × ${y}, donc ${n} est un {0} de ${x}, et ${x} est un {1} de ${n}.`,
         trous: [mot(['multiple'], { diviseur: 'Le plus grand nombre est le multiple.' }), mot(['diviseur'], { multiple: 'Le plus petit nombre est le diviseur.' })], etiquettes: ['multiple', 'diviseur'],
         pourquoi: `On dit aussi que ${n} est divisible par ${x}.`, taille: 9 };
@@ -52,17 +52,17 @@
       return { consigne: 'Vrai ou faux ?', html: `${t} : {0}`, trous: [vraiFaux(ok)], etiquettes: ['vrai', 'faux'], pourquoi: why, taille: 5 };
     },
     () => { // tous les diviseurs
-      const n = pick([12, 18, 24, 30, 40, 45, 49, 20, 28]);
+      const n = pick([12, 14, 15, 16, 18, 20, 24, 28, 30]);
       return { consigne: 'La liste complète.', html: `Tous les diviseurs de ${n} : {0}`, trous: [liste(diviseurs(n), { aide: 'Cherche-les par paires : 1 × …, 2 × …, 3 × …', trop: t => `${t.join(' ; ')} : pas un diviseur de ${n}.` })], aide: AIDE_LISTE,
         pourquoi: `Par paires : ${paires(n)}. Donc ${diviseurs(n).join(' ; ')}.`, taille: 22 };
     },
     () => { // multiple entre deux nombres (questions flash)
-      const k = pick([7, 8, 9, 13]), m = k * rand(4, 8), a = m - rand(1, k - 1);
+      const k = pick([6, 7, 8, 9]), m = k * rand(4, 8), a = m - rand(1, k - 1);
       return { consigne: 'Cherche le multiple.', html: `Le multiple de ${k} compris entre ${a} et ${a + k} est {0}.`, trous: [unNombre(x => x % k === 0 && x > a && x < a + k, m, x => (x % k ? `${x} n’est pas un multiple de ${k}.` : `${x} n’est pas entre ${a} et ${a + k}.`))],
         pourquoi: `${m} = ${k} × ${m / k}.`, taille: 4 };
     },
     () => { // quel jour ? (exercice 3)
-      const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], j = rand(0, 6), n = pick([15, 23, 30, 37, 50, 71, 100]);
+      const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], j = rand(0, 6), n = pick([15, 16, 22, 23, 30, 36, 50]);
       return { consigne: 'Quel jour ?', html: `Le vol a eu lieu un ${J[j]}. ${n} jours plus tard, c’est un {0}.`, trous: [mot([J[(j + n) % 7]], { [J[j]]: `${n} n’est pas un multiple de 7.` })], etiquettes: J,
         pourquoi: `${n} = 7 × ${Math.floor(n / 7)} + ${n % 7} : on avance de ${n % 7} jour${n % 7 > 1 ? 's' : ''} après ${J[j]}.`, taille: 9 };
     }
@@ -131,8 +131,8 @@
       return { consigne: 'Attention !', html: t, trous: [trou], etiquettes: etq || undefined, pourquoi: why, taille: 5 };
     },
     () => { // premier ou pas ?
-      const n = pick([21, 29, 51, 53, 87, 97, 39, 41, 57, 93, 49, 37]);
-      return { consigne: 'Premier ou pas ?', html: `${n} est-il un nombre premier ? {0}`, trous: [ouiNon(estPremier(n), estPremier(n) ? 'Cherche bien : 2, 3, 5, 7 ne le divisent pas.' : 'Essaie de diviser par 3 ou par 7.')], etiquettes: ['oui', 'non'], pourquoi: pourquoiPremier(n), taille: 5 };
+      const n = pick([21, 27, 33, 39, 51, 57, 87, 93, 29, 31, 37, 41, 43, 53]);
+      return { consigne: 'Premier ou pas ?', html: `${n} est-il un nombre premier ? {0}`, trous: [ouiNon(estPremier(n), estPremier(n) ? 'Cherche bien : 2, 3, 5, 7 ne le divisent pas.' : 'Additionne ses chiffres : quel critère peux-tu utiliser ?')], etiquettes: ['oui', 'non'], pourquoi: estPremier(n) || n % 2 === 0 ? pourquoiPremier(n) : `${critere(n, facteurs(n)[0])} ${pourquoiPremier(n)}`, taille: 5 };
     },
     () => { // repérer les premiers dans une liste
       const ps = shuffle([2, 3, 5, 7, 11, 13, 17, 19, 23, 29]).slice(0, 2), l = shuffle([...ps, ...shuffle([1, 9, 15, 21, 25, 27, 12, 14]).slice(0, 3)]);
@@ -148,7 +148,7 @@
       return { consigne: 'Décompose en produit de facteurs premiers.', html: `${n} = {0}`, trous: [produit(n)], aide: AIDE_PRODUIT, pourquoi: `${n} = ${dev(n)}.`, taille: 16 };
     }),
     () => { // divisions successives
-      const n = pick([60, 90, 84, 150, 72, 180]), f = facteurs(n), q1 = n / f[0], q2 = q1 / f[1];
+      const n = pick([24, 36, 40, 60, 90, 100]), f = facteurs(n), q1 = n / f[0], q2 = q1 / f[1];
       return { consigne: 'On divise par les plus petits nombres premiers.', html: `${n} = ${f[0]} × {0}<br>${n} = ${f[0]} × ${f[1]} × {1}`, trous: [ent(q1), ent(q2)], pourquoi: `On continue jusqu’au bout : ${n} = ${dev(n)}.`, taille: 4 };
     },
     () => { // retrouver le nombre

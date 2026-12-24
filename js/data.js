@@ -1079,7 +1079,30 @@
               { id: 'trace', type: 'mtg-trace', groupe: 'B', nom: 'Le plan de vol', genre: 'Partie III', resume: 'Une formule, un tableau de valeurs, des points à placer : la courbe du vol se trace sous tes yeux.' }
             ]
           }),
-          ch(7, 'Calcul littéral'),
+          ch(7, 'Calcul littéral', {
+            theme: 'ninja',
+            univers: 'Le Dojo des lettres masquées',
+            accroche: 'Derrière chaque x se cache un nombre. Développe, factorise et perce les secrets du dojo avec Kata le hibou ninja !',
+            cours: {
+              titre: 'Chapitre 7 · Calcul littéral',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1m5uG5L994QFnM5bOD1aDFPjzBn8unRwu/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Sommes et produits', genre: 'Partie I', resume: 'Somme ou produit ? Cherche la dernière opération, puis réduis des sommes et des produits.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Développer', genre: 'Partie II', resume: 'Le facteur se distribue à chaque terme, et le signe − change tous les signes de la parenthèse.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Factoriser', genre: 'Partie III', resume: 'Trouve le facteur commun, n’oublie pas le 1, et calcule 37 × 13 + 37 × 87 en un éclair.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Démontrer', genre: 'Partie IV', resume: 'Tour de magie, calendrier, programmes : prouve pour tous les nombres, ou trouve un contre-exemple.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du dojo', genre: 'Glisser-associer', resume: '3(x + 2), 3x + 6 ou 6 + 3x : accroche les dominos qui portent la même expression.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les deux portiques', genre: 'Glisser-déposer', resume: 'Somme ou produit ? Glisse chaque rouleau sous le bon portique.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les lanternes du dojo', genre: 'Jeu de tir', resume: 'Réduis, développe ou factorise de tête, puis lance ton shuriken sur la bonne lanterne.' },
+              { id: 'intrus', type: 'nj-intrus', groupe: 'B', nom: 'L’intrus masqué', genre: 'Partie I', resume: 'Trois ninjas portent la même expression, le quatrième ment : démasque-le, en 60 secondes.' },
+              { id: 'cibles', type: 'nj-shuriken', groupe: 'B', nom: 'Les deux cibles', genre: 'Partie II', resume: 'Un facteur, deux termes, donc deux cibles : lance les bons produits pour développer.' },
+              { id: 'tatamis', type: 'nj-tatamis', groupe: 'B', nom: 'Les tatamis du dojo', genre: 'Partie III', resume: 'Range les tatamis en rectangle sans trou : le nombre de rangées est le facteur commun.' },
+              { id: 'planche', type: 'nj-planche', groupe: 'B', nom: 'La planche à casser', genre: 'Partie III', resume: 'Frappe avec le plus grand facteur commun pour casser la planche, puis factorise.' },
+              { id: 'maitre', type: 'nj-sensei', groupe: 'B', nom: 'Le tour du maître', genre: 'Partie IV', resume: 'Perce le secret des tours de magie, et départage deux programmes de calcul.' }
+            ]
+          }),
           ch(8, 'Triangles égaux', {
             theme: 'vitraux',
             univers: 'L’Atelier des vitraux jumeaux',

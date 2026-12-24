@@ -1178,7 +1178,29 @@
           ch(13, 'Théorème de Thalès'),
           ch(14, 'Probabilités'),
           ch(15, 'Cosinus d’un angle aigu'),
-          ch(16, 'Vitesses, débits et grandeurs composées'),
+          ch(16, 'Vitesses, débits et grandeurs composées', {
+            theme: 'velo',
+            univers: 'La Ronde des cinq étapes',
+            accroche: 'Le départ est donné ! Règle ton allure, évite le piège de la moyenne et remplis les bidons à temps avec Braquet la girafe.',
+            cours: {
+              titre: 'Chapitre 16 · Vitesses, débits et grandeurs composées',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1woh8SNTMtE6f4fZ0a26R5StqJA-dAyVz/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Vitesse moyenne', genre: 'Partie I', resume: 'Vitesse, distance, durée : choisis le bon calcul et convertis les minutes en heures.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Convertir des vitesses', genre: 'Partie II', resume: 'Des km/h aux m/s et retour : convertis la distance et la durée, puis compare les coureurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Autres grandeurs composées', genre: 'Partie III', resume: 'Débits, masses volumiques et énergie : on divise ou on multiplie ? L’unité te le dit.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bidons', genre: 'Glisser-déposer', resume: 'Vitesse, distance ou durée : quelle grandeur manque ? Glisse chaque dossard vers le bon calcul.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons de l’arrivée', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la pompe à vélo le ballon qui porte la bonne réponse.' },
+              { id: 'derailleur', type: 'vl-derailleur', groupe: 'B', nom: 'Le dérailleur', genre: 'Partie I', resume: '1,4 h, ce n’est pas 1 h 40 min ! Fais sauter la chaîne sur le bon pignon. En 60 secondes.' },
+              { id: 'allure', type: 'vl-allure', groupe: 'B', nom: 'Pile à l’heure', genre: 'Partie I', resume: 'Règle la vitesse, la distance ou la durée, puis lance le cycliste : arrivera-t-il à temps ?' },
+              { id: 'col', type: 'vl-col', groupe: 'B', nom: 'La moyenne piège', genre: 'Partie I', resume: 'Lent dans la montée, rapide dans la descente : quelle est la vraie vitesse moyenne ?' },
+              { id: 'animaux', type: 'vl-animaux', groupe: 'B', nom: 'La course des animaux', genre: 'Partie II', resume: 'Guépard, autruche, lièvre ou tortue : convertis les vitesses et compose le podium.' },
+              { id: 'citerne', type: 'vl-citerne', groupe: 'B', nom: 'Le ravitaillement', genre: 'Partie III', resume: 'Ouvre les bons robinets pour remplir la citerne juste avant le passage du peloton.' },
+              { id: 'flotte', type: 'vl-flotte', groupe: 'B', nom: 'Flotte ou coule ?', genre: 'Partie III', resume: 'Un colis mystère tombe du pont : compare sa masse volumique à celle de l’eau. En 60 secondes.' }
+            ]
+          }),
           ch(17, 'Pyramides, cônes et volumes'),
           ch(18, 'Algorithmique et programmation')
         ]

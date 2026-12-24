@@ -16,6 +16,9 @@ body[data-theme="patinoire"] .btn { background: #c2255c; }
 body[data-theme="patinoire"] .btn:disabled { opacity: .45; cursor: default; }
 body[data-theme="patinoire"] .btn.ghost { background: #fffdf8; color: #1b2a4e; box-shadow: 0 5px 0 #1b2a4e33; }
 body[data-theme="patinoire"] .chap-hero { background: #25346b; }
+body[data-theme="patinoire"] .chap-hero .overlay { background: #1b2a4ee0; border-radius: 0 0 24px 0; max-width: 42%; padding-bottom: 14px; }
+@media (max-width: 700px) { body[data-theme="patinoire"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+@media (min-width: 701px) and (max-width: 1000px) { body[data-theme="patinoire"] .chap-hero .overlay { padding: 14px 18px 4px; } body[data-theme="patinoire"] .chap-hero .overlay h1 { font-size: 1.6rem; } body[data-theme="patinoire"] .chap-hero .overlay p { font-size: .85rem; margin-bottom: 8px; } }
 body[data-theme="patinoire"] .chap-hero .overlay h1, body[data-theme="patinoire"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1b2a4e, 0 0 10px #1b2a4e; }
 body[data-theme="patinoire"] .carnet-livre { background: #fffdf8; border-color: #1b2a4e; }
 body[data-theme="patinoire"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }

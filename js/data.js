@@ -1313,7 +1313,30 @@
               { id: 'flotte', type: 'vl-flotte', groupe: 'B', nom: 'Flotte ou coule ?', genre: 'Partie III', resume: 'Un colis mystère tombe du pont : compare sa masse volumique à celle de l’eau. En 60 secondes.' }
             ]
           }),
-          ch(17, 'Pyramides, cônes et volumes'),
+          ch(17, 'Pyramides, cônes et volumes', {
+            theme: 'volcan',
+            univers: 'L’Île du volcan mystérieux',
+            accroche: 'Avec Piton le toucan, explore l’île, remplis tes pelles de sable et perce le secret du « divisé par 3 » !',
+            cours: {
+              titre: 'Chapitre 17 · Pyramides, cônes et volumes',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1mjJrDslRw0yDtbRJMow2QwkBz8B5mMWv/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Décrire et représenter', genre: 'Partie I', resume: 'Faces, sommets, arêtes, hauteur, génératrice et patrons : apprends à lire ces solides.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer un volume', genre: 'Partie II', resume: 'Aire de la base × hauteur ÷ 3 : pyramides, cônes, silo et hauteurs à retrouver.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Se repérer dans un pavé droit', genre: 'Partie III', resume: 'Abscisse, ordonnée, altitude : trois nombres pour un point de l’espace.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Agrandir et réduire', genre: 'Partie IV', resume: 'Longueurs × k, aires × k², volumes × k³ : maquettes, pizzas et cornets géants.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois grottes', genre: 'Glisser-déposer', resume: 'Pyramide, cône ou autre solide ? Range les dessins, les patrons et les devinettes.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bombes de lave', genre: 'Jeu de tir', resume: 'Une question s’affiche : lance une noix de coco sur la bombe qui porte la bonne réponse.' },
+              { id: 'gardien', type: 'iv-gardien', groupe: 'B', nom: 'Le gardien du temple', genre: 'Partie I', resume: 'Combien de faces, de sommets, d’arêtes ? Réponds vite au gardien de pierre, en 60 secondes.' },
+              { id: 'patron', type: 'iv-patron', groupe: 'B', nom: 'Les tentes de la plage', genre: 'Partie I', resume: 'Quatre toiles à plat sur le sable : laquelle se replie exactement en la tente demandée ?' },
+              { id: 'sable', type: 'iv-sable', groupe: 'B', nom: 'L’expérience du sable', genre: 'Partie II', resume: 'Combien de fois verser la pyramide pour remplir le réservoir à ras bord ? Prévois, puis verse !' },
+              { id: 'rituel', type: 'iv-rituel', groupe: 'B', nom: 'Le rituel du volcan', genre: 'Partie II', resume: 'Choisis le bon calcul, fais fondre le « ÷ 3 » et trouve le volume de tête.' },
+              { id: 'vol', type: 'iv-fouilles', groupe: 'B', nom: 'Le vol de Piton', genre: 'Partie III', resume: 'Pilote le toucan jusqu’au point (3 ; 1 ; 2), ou lis les coordonnées du coffre.' },
+              { id: 'statue', type: 'iv-statue', groupe: 'B', nom: 'Les statues géantes', genre: 'Glisser-associer', resume: 'La statue grandit : trouve sa hauteur, son aire à peindre et son volume de pierre.' }
+            ]
+          }),
           ch(18, 'Algorithmique et programmation', {
             theme: 'mars',
             univers: 'Mission Mars : le rover Sillon',

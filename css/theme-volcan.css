@@ -1,0 +1,208 @@
+/* Univers « L'Île du volcan mystérieux » (4e · chapitre 17 Pyramides, cônes et volumes). Classes iv-*. */
+body[data-theme="volcan"] {
+  --t-bg: #ffeed6;
+  --t-bg2: #d8f1ec;
+  --t-accent: #b8330f;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc53d;
+  --t-card: #fffaf0;
+  --t-title: #3a1f1a;
+}
+body[data-theme="volcan"] .game-card,
+body[data-theme="volcan"] .stage { border: 3px solid #3a1f1a; }
+body[data-theme="volcan"] .btn { background: #b8330f; }
+body[data-theme="volcan"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="volcan"] .btn.ghost { background: #fffaf0; color: #3a1f1a; box-shadow: 0 5px 0 #3a1f1a33; }
+body[data-theme="volcan"] .chap-hero { background: #7a3b69; }
+body[data-theme="volcan"] .chap-hero .overlay h1, body[data-theme="volcan"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #3a1f1a, 0 0 10px #3a1f1a; }
+body[data-theme="volcan"] .carnet-livre { background: #fffaf0; border-color: #3a1f1a; }
+body[data-theme="volcan"] .carnet-tabs button[aria-selected="true"] { background: #fffaf0; }
+body[data-theme="volcan"] .carnet-tabs button:nth-child(1) { --tab: #9a5a1c; }
+body[data-theme="volcan"] .carnet-tabs button:nth-child(2) { --tab: #b8330f; }
+body[data-theme="volcan"] .carnet-tabs button:nth-child(3) { --tab: #0b6e6a; }
+body[data-theme="volcan"] .carnet-tabs button:nth-child(4) { --tab: #7a3b69; }
+body[data-theme="volcan"] .etiquette { background: #ffdf8f; color: #3a1f1a; }
+body[data-theme="volcan"] .etiquette:hover { transform: none; box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 0 0 3px #fff; }   /* sans décalage : elle tremblait quand le pointeur touchait son bord */
+body[data-theme="volcan"] .exo-board { background: linear-gradient(#ffd9a8, #bfe9e4); }
+/* Piton est déjà dans la scène */
+@media (min-width: 701px) { body[data-theme="volcan"] .chap-hero .overlay p { max-width: 30vw; } }
+@media (min-width: 701px) and (max-width: 1000px) { body[data-theme="volcan"] .chap-hero .overlay { padding: 14px 18px 4px; } body[data-theme="volcan"] .chap-hero .overlay h1 { font-size: 1.6rem; } body[data-theme="volcan"] .chap-hero .overlay p { font-size: .82rem; margin-bottom: 6px; } }
+@media (min-width: 1100px) { body[data-theme="volcan"] .chap-hero .overlay p { max-width: 350px; } }
+@media (min-width: 701px) { body[data-theme="volcan"] .hero-mascot { display: none; } }
+
+/* Animations */
+.iv-fumee { transform-box: fill-box; transform-origin: 50% 100%; animation: iv-fumee 4.5s ease-in-out infinite alternate; }
+@keyframes iv-fumee { to { transform: translateY(-8px) scale(1.09); } }
+.iv-balance { transform-box: fill-box; transform-origin: 50% 100%; animation: iv-balance 5s ease-in-out infinite alternate; }
+@keyframes iv-balance { from { transform: rotate(-1.6deg); } to { transform: rotate(2deg); } }
+.iv-hoche { transform-box: fill-box; transform-origin: 40% 100%; animation: iv-hoche 3.6s ease-in-out infinite; }
+@keyframes iv-hoche { 50% { transform: rotate(-3deg); } }
+.iv-plane { animation: iv-plane 8s ease-in-out infinite alternate; }
+@keyframes iv-plane { 50% { transform: translate(46px, -12px); } to { transform: translate(90px, 8px); } }
+
+/* Figures, carnet et exercices */
+.iv-fig { display: block; width: calc(var(--w) * 1.1); max-width: 100%; height: auto; margin: 6px auto; }
+.iv-cote { font-family: var(--font-title); font-weight: 800; stroke: #fffaf0; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+.iv-cote-a-cote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.iv-cote-a-cote > .iv-fig { flex: 0 1 auto; margin: 4px 0; }
+.iv-cote-a-cote > div { flex: 1 1 260px; min-width: 0; }
+.iv-duo { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0; }
+.iv-duo > .iv-fig { flex: 0 1 auto; margin: 0; min-width: 0; }
+.iv-fois { font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; white-space: nowrap; color: #b8330f; text-align: center; line-height: 1.2; }
+.iv-pile { width: max-content; max-width: 100%; margin: 0 auto; }
+.iv-pile .iv-fig { margin: 0; }
+.iv-pile .iv-fig + .iv-fig { margin-top: -30px; }
+.iv-phrase { display: block; line-height: 1.5; margin-bottom: 8px; }
+.iv-table { border-collapse: collapse; margin: 4px auto; }
+.iv-table th, .iv-table td { border: 2px solid var(--line); padding: 6px 12px; text-align: center; background: #fff; }
+.iv-table th { background: #ffeed6; }
+
+/* Mini-jeux : commun */
+.stage.iv-stage { background: linear-gradient(#ffcf9e, #bfe9e4); justify-items: center; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="volcan"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="volcan"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.iv-stage .fo-rep { border-color: #3a1f1a; color: #3a1f1a; box-shadow: 0 5px 0 #3a1f1a33; }
+.iv-stage .fo-rep:hover { transform: none; background: #fff3cf; }
+.iv-question { max-width: 820px; padding: 8px 20px; background: #fffaf0; border: 3px solid #3a1f1a; border-radius: 14px; color: #3a1f1a; font-family: var(--font-title); font-weight: 700; font-size: clamp(1.02rem, 2.6vw, 1.25rem); line-height: 1.4; text-align: center; }
+.iv-avec { display: flex; align-items: center; gap: 14px; text-align: left; }
+.iv-avec img { width: 60px; height: auto; flex: none; }
+.iv-chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 50px; }
+.iv-choisie { outline: 4px solid #0b6e6a; outline-offset: 2px; }
+.iv-non { animation: shake .35s; }
+
+/* L'expérience du sable */
+.iv-plage { display: flex; align-items: flex-end; justify-content: center; gap: 26px; min-height: 236px; width: 100%; max-width: 680px; padding: 12px 18px; background: #fffaf0; border: 3px solid #3a1f1a; border-radius: 16px; }
+.iv-plage .iv-fig { margin: 0; }
+.iv-plage .iv-fois { align-self: center; }
+.iv-pelle, .iv-bac { min-width: 0; flex: 0 1 auto; }
+.iv-verse { animation: iv-verse .55s ease-in-out; }
+@keyframes iv-verse { 45% { transform: translate(34px, -16px) rotate(38deg); } }
+.iv-compteur { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: #3a1f1a; }
+.iv-cmd { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.iv-val { min-width: 4.6em; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; color: #3a1f1a; }
+.iv-pm { font-size: 1.5rem; line-height: 1; min-width: 54px; padding: 10px; }
+
+/* Le gardien du temple */
+.iv-temple { display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; max-width: 760px; }
+.iv-statue { height: 250px; width: auto; flex: none; }
+.iv-parole { position: relative; flex: 1 1 0; min-width: 0; max-width: 470px; min-height: 268px; display: grid; align-content: center; padding: 12px 18px; background: #fffaf0; border: 3px solid #3a1f1a; border-radius: 18px; color: #3a1f1a; text-align: center; }
+.iv-parole p { margin: 0; font-family: var(--font-title); font-weight: 700; font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.35; }
+.iv-parole .iv-fig { width: auto; height: 190px; }
+.iv-parole .iv-enigme { margin-top: 14px; padding: 18px 8px; background: #ffeed6; border-radius: 12px; }
+.iv-quatre .fo-rep { min-width: 96px; }
+
+/* Les tentes de la plage */
+.iv-modele { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.iv-modele .iv-fig { width: auto; height: 118px; margin: 0; }
+.fo-choix.iv-patrons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 940px; }
+.iv-patrons .fo-rep { display: grid; place-items: center; min-width: 0; height: 214px; padding: 8px; background: #fdebc0; }
+.iv-patrons .iv-fig { width: 100%; height: 190px; margin: 0; }
+.iv-patrons .fo-rep:disabled { opacity: 1; }
+.iv-patrons .fo-rep.fo-mauvais { opacity: .55; }
+
+/* Le vol de Piton */
+.iv-x { color: #c22f37; } .iv-y { color: #1d6fa3; } .iv-z { color: #22774a; }
+.iv-salle { width: 100%; max-width: 560px; background: #fff; border: 3px solid #3a1f1a; border-radius: 16px; overflow: hidden; }
+.iv-salle svg { display: block; width: 100%; height: auto; max-height: 420px; margin: 0; }
+.iv-coord .fo-rep { font-size: clamp(1.05rem, 2.6vw, 1.3rem); min-height: 54px; }
+.iv-pilote { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; }
+.iv-fleches { display: grid; grid-template-columns: repeat(6, auto); gap: 8px; }
+.iv-fl { min-height: 48px; padding: 4px 12px; border: 3px solid currentColor; border-radius: 12px; background: #fff; font-family: var(--font-title); font-weight: 800; font-size: 1rem; cursor: pointer; touch-action: manipulation; }
+.iv-fl-x { color: #c22f37; } .iv-fl-y { color: #1d6fa3; } .iv-fl-z { color: #22774a; }
+.iv-fl:hover { background: #fff3cf; }
+
+/* Le rituel du volcan */
+.iv-autel { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; align-items: center; width: 100%; max-width: 900px; }
+.iv-carte { display: grid; place-items: center; min-height: 270px; padding: 10px; background: #fffaf0; border: 3px solid #3a1f1a; border-radius: 16px; }
+.iv-droite { position: relative; display: grid; gap: 14px; justify-items: center; min-height: 270px; align-content: center; padding: 14px 16px; background: #5f2f2c; border: 4px solid #3a1f1a; border-radius: 18px; }
+.iv-tiki { position: absolute; right: 10px; top: 8px; height: 62px; width: auto; pointer-events: none; }
+.iv-etape { margin: 0; color: #fff; font-family: var(--font-title); font-weight: 700; font-size: 1.12rem; line-height: 1.35; text-align: center; }
+.iv-num { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #ffc53d; color: #3a1f1a; font-weight: 800; }
+.iv-calcul { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: center; width: 100%; }
+.fo-choix.iv-formules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.iv-formules .fo-rep { min-width: 0; min-height: 54px; padding: 4px 8px; font-size: clamp(1rem, 2.2vw, 1.2rem); }
+.iv-calcul .iv-quatre .fo-rep { min-width: 0; min-height: 52px; font-size: 1.15rem; }
+.iv-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; color: #fff; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; }
+.iv-pierre { display: inline-grid; place-items: center; min-width: 58px; min-height: 58px; padding: 0 8px; border: 3px solid #3a1f1a; border-radius: 16px; background: #d9a066; color: #3a1f1a; font: inherit; }
+button.iv-pierre { cursor: pointer; }
+button.iv-pierre:hover:not(:disabled) { background: #ffdf8f; }
+.iv-pierre:disabled { opacity: .5; }
+.iv-fondue { background: #ff9a62; box-shadow: 0 0 0 4px #ffc53d; }
+.iv-lave { padding: 6px 16px; border-radius: 14px; background: #c93a14; box-shadow: 0 0 0 3px #ffc53d; animation: iv-lave 1.2s ease-in-out infinite alternate; }
+@keyframes iv-lave { to { box-shadow: 0 0 0 6px #ffc53d; } }
+
+/* Les statues géantes */
+.iv-statues { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; max-width: 820px; }
+.iv-socle { display: grid; justify-items: center; gap: 4px; color: #3a1f1a; }
+.iv-debout { display: flex; align-items: flex-end; height: 194px; }
+.iv-debout img { width: auto; }
+.iv-fiche { width: 100%; padding: 6px 14px; background: #fffaf0; border: 3px solid #3a1f1a; border-radius: 14px; }
+.iv-fiche p { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; min-height: 50px; margin: 0; font-weight: 700; }
+.iv-fiche p + p { border-top: 2px dashed #3a1f1a33; }
+.iv-mesure { font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+.iv-case { min-width: 84px; min-height: 42px; padding: 0 8px; border: 3px dashed #b8330f; border-radius: 10px; background: #fff; color: #b8330f; font: inherit; cursor: pointer; }
+.iv-case.drop-over { background: #ffdf8f; }
+.iv-case.iv-mise { border-style: solid; border-color: #2b8a3e; background: #d3f9d8; color: #3a1f1a; cursor: default; }
+.iv-partie { visibility: hidden; }
+
+/* Tri */
+body[data-theme="volcan"] .tri-board { background: linear-gradient(#ffcf9e, #bfe9e4); }
+body[data-theme="volcan"] .tri-coin { width: 172px; height: 118px; border-radius: 12px; background: #fffaf0; border: 3px solid #3a1f1a; box-shadow: 0 5px 0 #3a1f1a66; padding: 5px; display: grid; place-items: center; color: #3a1f1a; }
+body[data-theme="volcan"] .tri-coin:hover { transform: none; background: #fff3cf; }
+body[data-theme="volcan"] .tri-coin svg { pointer-events: none; }
+body[data-theme="volcan"] .tri-chest.over { background: #ffffff77 !important; border-radius: 18px; }
+.iv-fig-tri { width: 100%; height: 100%; max-height: 100px; margin: 0; }
+.iv-dit { font-weight: 700; font-size: .98rem; line-height: 1.2; text-align: center; }
+.iv-grotte { display: grid; justify-items: center; width: 100%; max-width: 210px; margin: 0 auto; }
+.iv-grotte svg { width: 100%; height: auto; }
+.iv-grotte-nom { font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; color: #3a1f1a; }
+
+/* Bulles */
+body[data-theme="volcan"] .bul-stage { height: min(78vh, 640px); }
+body[data-theme="volcan"] .bul-question { background: #fffaf0; border-color: #3a1f1a; color: #3a1f1a; padding: 4px 16px; font-size: clamp(.98rem, 2.4vw, 1.25rem); line-height: 1.35; width: max-content; max-width: calc(100% - 16px); white-space: normal; }
+body[data-theme="volcan"] .bul-bubble { background: radial-gradient(circle at 34% 28%, #fff7d6 0 12%, #ffd873 46%, #ff9447 82%, #e8551f); border: 3px solid #7a2a10; color: #3a1f1a; }
+body[data-theme="volcan"] .bul-ball { width: 18px; height: 18px; background: #7a4a24; border: 3px solid #3a1f1a; }
+.iv-bul { font-size: 1.22rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.iv-bul.iv-petit { font-size: .84rem; }
+.iv-bul-q { display: grid; justify-items: center; gap: 2px; }
+.bul-question .iv-fig-bul { width: auto; height: 150px; max-width: 78vw; margin: 0; }
+
+@media (max-width: 760px) {
+  .iv-autel { grid-template-columns: minmax(0, 1fr); }
+  .iv-carte { min-height: 0; padding: 4px; }
+  .iv-carte .iv-fig { width: auto; height: 190px; }
+  .iv-droite { min-height: 200px; }
+  .iv-tiki { display: none; }
+  .fo-choix.iv-patrons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iv-patrons .fo-rep { height: 158px; }
+  .iv-patrons .iv-fig { height: 138px; }
+}
+@media (max-width: 620px) {
+  .stage.iv-stage { min-height: 0; padding: 10px; }
+  .iv-question { padding: 6px 12px; }
+  .iv-avec img { width: 44px; }
+  .iv-modele .iv-fig { height: 90px; }
+  .iv-plage { gap: 8px; padding: 8px; min-height: 0; }
+  .iv-temple { gap: 8px; }
+  .iv-statue { height: 128px; }
+  .iv-parole { min-height: 226px; padding: 8px; }
+  .iv-parole .iv-fig { height: 138px; }
+  .fo-choix.iv-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 9px; }
+  .iv-quatre .fo-rep { min-width: 0; }
+  .fo-choix.iv-coord { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 9px; }
+  .iv-coord .fo-rep { min-width: 0; padding: 4px; }
+  .iv-fleches { grid-template-columns: repeat(2, minmax(118px, 1fr)); }
+  .iv-pilote { gap: 10px; }
+  .iv-statues { gap: 6px; }
+  .iv-debout { height: 120px; }
+  .iv-debout img { max-height: 118px; }
+  .iv-fiche { padding: 4px 7px; }
+  .iv-fiche p { display: grid; justify-items: center; gap: 0; font-size: .92rem; padding: 4px 0; }
+  .iv-mesure { font-size: 1.02rem; }
+  .iv-case { min-width: 62px; }
+  .iv-chips { gap: 9px; }
+  body[data-theme="volcan"] .tri-coin { width: 132px; height: 98px; padding: 3px; }
+  .iv-fig-tri { max-height: 84px; }
+  .iv-dit { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) { .iv-fumee, .iv-balance, .iv-hoche, .iv-plane, .iv-lave, .iv-verse, .iv-non { animation: none; } }

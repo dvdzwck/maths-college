@@ -95,24 +95,8 @@
     return () => { alive = false; stop(); };
   }
 
-  /* Petites notes de musique synthétisées */
-  let ctx = null;
-  function jouer(notes, type = 'triangle') {
-    if (MJ.U.muted) return;
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      const t0 = ctx.currentTime + .03;
-      notes.forEach(([freq, debut, duree]) => {
-        const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = type; osc.frequency.value = freq;
-        g.gain.setValueAtTime(.0001, t0 + debut);
-        g.gain.exponentialRampToValueAtTime(.16, t0 + debut + .02);
-        g.gain.exponentialRampToValueAtTime(.0001, t0 + debut + duree);
-        osc.connect(g).connect(ctx.destination);
-        osc.start(t0 + debut); osc.stop(t0 + debut + duree + .05);
-      });
-    } catch (e) { /* son indisponible : on ignore */ }
-  }
+  /* Petites notes de musique, avec le timbre doux du site */
+  const jouer = notes => MJ.U.notes(notes);
 
   MJ.Orch = { jeu, jouer, choix: (...a) => MJ.Foire.choix(...a) };
 })(window.MJ);

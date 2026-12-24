@@ -136,34 +136,47 @@ window.MJ = window.MJ || {};
     el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && toucher) { e.preventDefault(); toucher(); } });
   };
 
-  /* Sons synthétisés (aucun fichier à charger) */
-  let ctx = null;
+  /* ---------- Sons synthétisés, volontairement doux (aucun fichier à charger) ----------
+     U.notes([[fréquence, début, durée], …], { force, vers }) joue des notes rondes, proches d’un petit xylophone :
+     onde pure, une pointe d’octave, aigus filtrés, attaque progressive. force : volume ; vers : fréquence où glisse la note.
+     U.sound(type) joue un son du site : good, bad, pop (on pose, on choisit), flip (on glisse, on règle), win, boom. */
+  let ctx = null, sortie = null, dernierFlip = -1;
   try { U.muted = localStorage.getItem('mj.muted') === '1'; } catch { U.muted = false; }
-  U.sound = function (type) {
+  const SONS = {
+    good: [[[523, 0, .35], [659, .11, .45]], { force: .065 }],
+    bad: [[[330, 0, .32], [277, .14, .45]], { force: .075 }],
+    pop: [[[494, 0, .2]], { force: .055 }],
+    flip: [[[370, 0, .12]], { force: .03 }],
+    win: [[[392, 0, .4], [523, .15, .4], [659, .3, .45], [784, .45, .8]], { force: .055 }],
+    boom: [[[150, 0, .4]], { force: .13, vers: 85 }]
+  };
+  U.notes = function (notes, { force = .08, vers = 0 } = {}) {
     if (U.muted) return;
     try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      const now = ctx.currentTime;
-      const notes = {
-        good: [[660, 0], [880, .08]],
-        bad: [[220, 0], [160, .1]],
-        pop: [[500, 0]],
-        flip: [[420, 0]],
-        win: [[523, 0], [659, .12], [784, .24], [1046, .36]],
-        boom: [[90, 0]]
-      }[type] || [[440, 0]];
-      notes.forEach(([f, t]) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = type === 'boom' ? 'sawtooth' : type === 'bad' ? 'square' : 'triangle';
-        o.frequency.setValueAtTime(f, now + t);
-        if (type === 'pop') o.frequency.exponentialRampToValueAtTime(1200, now + t + .08);
-        g.gain.setValueAtTime(.0001, now + t);
-        g.gain.exponentialRampToValueAtTime(.18, now + t + .02);
-        g.gain.exponentialRampToValueAtTime(.0001, now + t + (type === 'boom' ? .3 : .18));
-        o.connect(g).connect(ctx.destination);
-        o.start(now + t); o.stop(now + t + .35);
-      });
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        sortie = ctx.createBiquadFilter(); sortie.type = 'lowpass'; sortie.frequency.value = 1800; sortie.Q.value = .5;
+        sortie.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      const t0 = ctx.currentTime + .01;
+      notes.forEach(([f, debut, duree]) => [[1, 1], [2, .12]].forEach(([rang, part]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + debut;
+        o.type = 'sine'; o.frequency.setValueAtTime(f * rang, t);
+        if (vers) o.frequency.exponentialRampToValueAtTime(vers * rang, t + duree);
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(force * part, t + .015);
+        g.gain.setTargetAtTime(0, t + .015, duree / 5);
+        o.connect(g).connect(sortie);
+        o.start(t); o.stop(t + duree * 1.3 + .05);
+      }));
     } catch (e) { /* son indisponible : on ignore */ }
+  };
+  U.sound = function (type) {
+    if (type === 'flip') { // un curseur que l’on fait glisser en envoie beaucoup : pas plus d’un petit son à la fois
+      const t = performance.now(); if (dernierFlip >= 0 && t - dernierFlip < 110) return; dernierFlip = t;
+    }
+    U.notes(...(SONS[type] || SONS.pop));
   };
 
   /* Fenêtre modale simple. content : Node ou HTML ; retourne une fonction de fermeture */

@@ -116,7 +116,7 @@
     },
     () => { // la nuit
       const a = pick([21, 22]) * 60, z = pick([6, 7]) * 60 + pick([0, 0, 30]);
-      return { consigne: 'Une nuit de sommeil.', html: `Léa s’endort à ${heure(a)} et se réveille à ${heure(z)} le lendemain. Elle a dormi {0}.`, trous: [dur(1440 - a + z)], pourquoi: `${duree(1440 - a)} jusqu’à minuit, puis ${duree(z)} : ${duree(1440 - a + z)}.`, taille: LONG, aide: 'Tape une durée avec son unité, par exemple 8 h 30 min.' };
+      return { consigne: 'Une nuit de sommeil.', html: `Léa s’endort à ${heure(a)} et se réveille à ${heure(z)} le lendemain. Elle a dormi {0}.`, trous: [dur(1440 - a + z)], pourquoi: `${duree(1440 - a)} jusqu’à minuit, puis ${duree(z)} : ${duree(1440 - a + z)}.`, taille: LONG, aide: 'Tape une durée avec son unité, par exemple 3 h 20 min.' };
     },
     () => { // transformer 1 h en 60 min
       const H = rand(9, 18), m = pick([5, 10, 15, 20, 22]);

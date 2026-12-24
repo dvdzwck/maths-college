@@ -139,7 +139,7 @@
     () => { // volume du petit cône
       const c = pick(CONES);
       return { consigne: 'Le petit cône.', html: `${figCone(c)}${leg(`SO = ${c.H} cm, SO′ = ${c.h} cm. Le grand cône a un volume de ${pi(c.V)} cm³.`)}${K} = ${frH(c.p, c.q)}. Les volumes sont multipliés par {0}. Volume du petit cône : {1} cm³ (avec π).`,
-        trous: [rapport((c.p / c.q) ** 3, { [(c.p / c.q) ** 2]: 'k², c’est pour les aires.', [c.p / c.q]: 'Pour les volumes, on multiplie par k³.', [3 * c.p / c.q]: 'k³ = k × k × k.' }, fr(c.p ** 3, c.q ** 3)), volPi(c.v, { [c.V * c.p / c.q]: 'Multiplie par k³, pas par k.', [c.V * (c.p / c.q) ** 2]: 'Multiplie par k³, pas par k².' })], pourquoi: `k³ = ${fr(c.p ** 3, c.q ** 3)} et ${pi(c.V)} × ${fr(c.p ** 3, c.q ** 3)} = ${pi(c.v)} cm³.`, aide: 'Le premier trou est une fraction (1/8) ou un décimal. Écris le volume avec π (12π ou 12 pi).', taille: 7 };
+        trous: [rapport((c.p / c.q) ** 3, { [(c.p / c.q) ** 2]: 'k², c’est pour les aires.', [c.p / c.q]: 'Pour les volumes, on multiplie par k³.', [3 * c.p / c.q]: 'k³ = k × k × k.' }, fr(c.p ** 3, c.q ** 3)), volPi(c.v, { [c.V * c.p / c.q]: 'Multiplie par k³, pas par k.', [c.V * (c.p / c.q) ** 2]: 'Multiplie par k³, pas par k².' })], pourquoi: `k³ = ${fr(c.p ** 3, c.q ** 3)} et ${pi(c.V)} × ${fr(c.p ** 3, c.q ** 3)} = ${pi(c.v)} cm³.`, aide: 'Le premier trou est une fraction (3/5) ou un décimal. Écris le volume avec π (12π ou 12 pi).', taille: 7 };
     },
     () => { // aire de la section
       const c = pick(PYR), B = c.c * c.c;

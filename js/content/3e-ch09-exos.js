@@ -63,7 +63,7 @@
     () => {
       const [txt, k] = pick([['augmenter de 20 %', 1.2], ['baisser de 15 %', 0.85], ['faire une remise de 30 %', 0.7], ['augmenter de 5 %', 1.05], ['baisser de 40 %', 0.6], ['augmenter de 100 %', 2]]);
       const t = Math.round(Math.abs(k - 1) * 100);
-      return { consigne: 'Complète avec le coefficient multiplicateur.', html: `${txt[0].toUpperCase() + txt.slice(1)} un prix, c’est appliquer la fonction linéaire x ↦ {0}`, trous: [fonction(k, 0)], pourquoi: `${k > 1 ? `100 % + ${t} %` : `100 % − ${t} %`} = ${nb(k * 100)} %, donc on multiplie par ${nb(k)}.`, aide: 'Tape par exemple 1,2x.', taille: 8 };
+      return { consigne: 'Complète avec le coefficient multiplicateur.', html: `${txt[0].toUpperCase() + txt.slice(1)} un prix, c’est appliquer la fonction linéaire x ↦ {0}`, trous: [fonction(k, 0)], pourquoi: `${k > 1 ? `100 % + ${t} %` : `100 % − ${t} %`} = ${nb(k * 100)} %, donc on multiplie par ${nb(k)}.`, aide: 'Tape un nombre suivi de x, par exemple 3,4x.', taille: 8 };
     },
     () => {
       const a = pick([2.5, 3, 1.5, -2, 4, 0.5]), x = pick([2, 4, 6, 10]);

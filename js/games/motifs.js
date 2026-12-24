@@ -25,7 +25,7 @@
         const questions = [
           { txt: `Combien de ${M.elt} à l’étape 4 ?`, check: num(M.f(4)), aide: 'Imagine l’étape 4 : ajoute ce qui change d’une étape à l’autre.' },
           { txt: `Combien de ${M.elt} à l’étape ${k} ?`, check: num(M.f(k)), aide: 'Trouve ce qui est fixe et ce qui grandit à chaque étape.' },
-          { txt: `Combien de ${M.elt} à l’étape n ? Écris une expression avec la lettre n.`, check: expr(M.expr.replace('−', '-')), aide: 'Par exemple 2n + 1, ou 2 × n + 1, ou 1 + 2n.' }
+          { txt: `Combien de ${M.elt} à l’étape n ? Écris une expression avec la lettre n.`, check: expr(M.expr.replace('−', '-')), aide: 'Par exemple 7n + 5, ou 7 × n + 5, ou 5 + 7n.' }
         ];
         const Q = questions[etape];
         const champ = h('input', { class: 'q-trou mot-champ', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Ta réponse', size: etape === 2 ? 10 : 5, inputmode: etape === 2 ? 'text' : 'decimal' });

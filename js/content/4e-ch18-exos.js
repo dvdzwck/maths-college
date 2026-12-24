@@ -147,7 +147,7 @@
     },
     () => { // la piscine (exercice de la leçon)
       const a = rand(3, 7), p = pick([3, 4, 5]);
-      return { consigne: `La piscine est gratuite pour les enfants de ${a} ans ou moins. Pour les autres, l’entrée coûte ${p} €. Complète.`, html: sc([dem('Quel âge as-tu ?'), { op: 'sinon', c: inf(rep, trou(0)), corps: [dire(trou(1))], autre: [dire(trou(2))] }]), trous: [num(a + 1, { [a]: `À ${a} ans, ${a} &lt; ${a} serait faux : l’enfant paierait.` }), num(0), num(p)], aide: 'Tape des nombres. Un prix gratuit, c’est 0.', pourquoi: `Pour un âge entier, « ${a} ans ou moins » équivaut à « moins de ${a + 1} ».`, taille: 3 };
+      return { consigne: `La piscine est gratuite pour les enfants de ${a} ans ou moins. Pour les autres, l’entrée coûte ${p} €. Complète.`, html: sc([dem('Quel âge as-tu ?'), { op: 'sinon', c: inf(rep, trou(0)), corps: [dire(trou(1))], autre: [dire(trou(2))] }]), trous: [num(a + 1, { [a]: `À ${a} ans, ${a} &lt; ${a} serait faux : l’enfant paierait.` }), num(0), num(p)], aide: 'Tape trois nombres.', pourquoi: `Pour un âge entier, « ${a} ans ou moins » équivaut à « moins de ${a + 1} ».`, taille: 3 };
     },
     () => { // vrai ou faux ?
       const s = rand(6, 15), L = shuffle([s - rand(1, 4), s, s + rand(1, 4)]);

@@ -31,7 +31,7 @@
     return out;
   };
   const eq = t => `<span class="fw-eq">${t}</span>`;
-  const AIDE1 = 'Tape un nombre, par exemple −3, 4,5 ou 9/2.';
+  const AIDE1 = 'Tape un nombre, par exemple −3, 4,5 ou 9/2. S’il n’y a pas de solution, tape « aucune ».';
   const AIDE2 = 'Tape les solutions séparées par « et », par exemple 3 et −5 (l’ordre ne compte pas). S’il n’y en a pas, tape « aucune ».';
   const AIDE_EQ = 'Tape l’équation avec la lettre x et sans unité, par exemple 2x + 3 = 15, puis la réponse au problème.';
 
@@ -105,7 +105,7 @@
       return { consigne: 'Développe d’abord, puis résous.', html: `${eq(`${k}(x + ${b}) = ${nb(d)}`)}<br>Forme développée du membre de gauche : {0}<br>x = {1}`, trous: [L(bin(k, k * b), { [bin(k, b)]: `${k} multiplie aussi ${b}.` }), sol(s)], aide: 'Tape une expression, puis un nombre.', taille: 8,
         pourquoi: `${bin(k, k * b)} = ${nb(d)}, donc ${k}x = ${nb(k * s)} et x = ${nb(s)}.` }; },
     () => { const a = rand(2, 9), b = rand(1, 5), d = rand(6, 9), moins = Math.random() < .5;
-      return { consigne: 'Attention, équation piège !', html: `${eq(`${a}x + ${b} = ${a}x ${moins ? '−' : '+'} ${d}`)}<br>Solution : {0}`, trous: [sols([], { aucune: `Retire ${a}x de chaque côté : reste-t-il une égalité vraie ? Sinon, tape « aucune ».` })], aide: 'Tape un nombre, ou « aucune » s’il n’y a pas de solution.', taille: 9,
+      return { consigne: 'Attention, équation piège !', html: `${eq(`${a}x + ${b} = ${a}x ${moins ? '−' : '+'} ${d}`)}<br>Solution : {0}`, trous: [sols([], { aucune: `Retire ${a}x de chaque côté : reste-t-il une égalité vraie ? Sinon, tape « aucune ».` })], aide: AIDE1, taille: 9,
         pourquoi: `En retirant ${a}x de chaque côté, on obtient ${b} = ${moins ? '−' : ''}${d} : c’est impossible, il n’y a aucune solution.` }; },
     () => { const [n, d, r] = pick([[3, 4, 9], [2, 3, 4], [2, 5, 6], [3, 2, 9], [3, 5, 6]]);
       return { consigne: 'Résous l’équation avec une fraction.', html: `${eq(`${frac(n, d)}x = ${r}`)}<br>x = ${r} × {0} = {1}`, trous: [num(d / n, { [n / d]: `Diviser par une fraction, c’est multiplier par son inverse.` }), sol(r * d / n)].map((t, i) => (i ? t : { ...t, rep: `${d}/${n}` })), aide: 'Tape une fraction comme 3/2, puis un nombre.',

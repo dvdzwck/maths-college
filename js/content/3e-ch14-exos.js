@@ -23,7 +23,7 @@
   const grand = (n, msgs) => ({ ...num(n, msgs), rep: dec(n) });
   const tirer = (gens, n) => shuffle(gens).slice(0, n).map(g => g());
 
-  const AIDE_DEV = 'Développe et réduis : tape par exemple x² + 6x + 9 (pour x², tape x² ou x^2).';
+  const AIDE_DEV = 'Développe et réduis : tape par exemple x² + 6x + 9 (pour un carré, tape ² ou ^2).';
   const AIDE_FAC = 'Factorise : tape un produit comme (x + 3)(x − 3).';
   const AIDE_SOL = 'Tape toutes les solutions, par exemple « 7 et −7 », ou « aucune ».';
 

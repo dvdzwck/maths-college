@@ -5,6 +5,32 @@
   const { h, sound, endScreen, glisser } = MJ.U;
   const PTS1 = 10, PTS2 = 5;
 
+  /* L'aide sous la question montre comment écrire (« Tape une fraction, par exemple 3/4 »).
+     Comme les nombres sont tirés au hasard, son exemple peut tomber sur la réponse : on retire alors l'exemple.
+     Les choix proposés (« oui ou non ») et les consignes sans exemple ne changent pas. */
+  const estExemple = m => /[\d²³√^/]|^[[(]?[A-Z]{2,4}[\])]?$/.test(m);
+  function exemples(texte) {
+    // Les parenthèses d'un calcul, comme 3(x + 2) ou (x + 3)(x − 3), ne séparent pas deux exemples
+    const t = texte.replace(/(\d+|\([^()]*\))\([^()]*\)/g, c => c.replace(/\(/g, '⟮').replace(/\)/g, '⟯'));
+    const morceaux = [...t.split(/[()«»…]|[:,.](?=\s|$)|\s(?:ou|puis|comme|devient)\s/), ...t.split(/[()«»…=]|[:,.](?=\s|$)|\s(?:ou|puis|et|comme)\s/)];
+    return [...new Set(morceaux.filter(m => !/\bque\b/.test(m)).map(m => {
+      const mots = m.trim().split(/\s+/), i = mots.findIndex(estExemple);
+      return i < 0 ? '' : mots.slice(i).join(' ').replace(/⟮/g, '(').replace(/⟯/g, ')');
+    }).filter(Boolean))];
+  }
+  const donneLaReponse = (texte, trous) => exemples(texte).some(e => trous.some(t => { try { return !!t.check && t.check(e).ok; } catch { return false; } }));
+  function aideSansReponse(texte, trous) {
+    if (!donneLaReponse(texte, trous)) return texte;
+    const FIN = '.*?(?=, puis\\b|, ou «|\\s\\(|\\.?$)';
+    const coupe = (p, debut) => p.replace(new RegExp(debut + FIN), '');
+    const phrases = texte.replace(/([.!?…])\s+/g, '$1\n').split('\n').map(p => {
+      const sans = p.replace(/\s+\([^()]*\)/g, g => (donneLaReponse(g, trous) ? '' : g)), nu = p.replace(/\s+\([^()]*\)/g, '');
+      const essais = [p, sans, ...[sans, nu].flatMap(x => [coupe(x, '[\\s,:]*(?:\\btape )?(?:\\bpar exemple\\b|\\bcomme\\b)'), coupe(x, ',(?: et)? \\[?[A-Z]{2,3}\\]? ='), coupe(x, '\\s:\\s')])];
+      return (essais.find(e => e.length > 9 && !donneLaReponse(e, trous)) || '').replace(/[\s:…]*\.?$/, '.').replace(/^\.$/, '');
+    });
+    return phrases.filter(Boolean).join(' ') || 'Tape ta réponse.';
+  }
+
   function mount(root, { content, scoreId, backHref, game, chapitre }) {
     function start() {
       const questions = content.exos[game.partie]();
@@ -71,7 +97,7 @@
           corps,
           banque,
           touches,
-          h('p', { class: 'q-aide' }, q.etiquettes ? 'Glisse une étiquette sur un trou, touche-la, ou tape ta réponse.' : (q.aide || content.aideSaisie || 'Tape ta réponse : fraction (3/4), décimal (0,75) ou pourcentage, selon ce qu’on demande.')),
+          h('p', { class: 'q-aide' }, q.etiquettes ? 'Glisse une étiquette sur un trou, touche-la, ou tape ta réponse.' : aideSansReponse(q.aide || content.aideSaisie || 'Tape ta réponse : fraction (3/4), décimal (0,75) ou pourcentage, selon ce qu’on demande.', q.trous)),
           retour,
           h('div', { class: 'row' }, btn)));
         setTimeout(() => {
@@ -137,6 +163,7 @@
     return () => {};
   }
 
+  mount.aideSansReponse = aideSansReponse;   // pour les vérifications automatiques
   MJ.GAMES = MJ.GAMES || {};
   MJ.GAMES.exo = mount;
 })(window.MJ);

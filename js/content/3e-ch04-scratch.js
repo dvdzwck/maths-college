@@ -25,7 +25,7 @@
 
   /* ================= Blocs façon Scratch (HTML) =================
      Un script est une liste de blocs :
-     { op: 'drapeau' } · { op: 'aller', x, y } · { op: 'orienter', d } · { op: 'avancer', n } · { op: 'droite', a } · { op: 'gauche', a }
+     { op: 'drapeau' } · { op: 'touche', t: 'espace' } · { op: 'recu', m: 'message' } (événements) · { op: 'aller', x, y } · { op: 'orienter', d } · { op: 'avancer', n } · { op: 'droite', a } · { op: 'gauche', a }
      { op: 'ajx', n } · { op: 'ajy', n } · { op: 'stylo' } · { op: 'lever' } · { op: 'effacer' }
      { op: 'repeter', n, corps: [...] } · { op: 'mettre', v, n } · { op: 'ajouter', v, n } · { op: 'dire', n, s? } · { op: 'demander', q }
      { op: 'si', c, corps } · { op: 'sinon', c, corps, autre } (si… alors… sinon) · { op: 'jusqua', c, corps } (répéter jusqu’à)
@@ -71,6 +71,8 @@
     const B = (cl, html) => `<div class="sb sb-${cl}">${html}</div>`;
     switch (b.op) {
       case 'drapeau': return `<div class="sb sb-evt sb-hat">quand ${DRAPEAU} est cliqué</div>`;
+      case 'touche': return `<div class="sb sb-evt sb-hat">quand la touche <span class="sb-menu sb-mevt">${b.t} ▾</span> est pressée</div>`;
+      case 'recu': return `<div class="sb sb-evt sb-hat">quand je reçois <span class="sb-menu sb-mevt">${b.m} ▾</span></div>`;
       case 'aller': return B('mvt', `aller à ${xi}: ${ovale(b.x)} ${yi}: ${ovale(b.y)}`);
       case 'orienter': return B('mvt', `s’orienter à ${ovale(b.d)}`);
       case 'avancer': return B('mvt', `avancer de ${ovale(b.n)} pas`);

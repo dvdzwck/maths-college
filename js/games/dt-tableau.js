@@ -3,7 +3,7 @@
    « premier ». Tous les chemins mènent à la même décomposition. Série de 6 nombres sans chrono. */
 (function (MJ) {
   const { h, pick, shuffle } = MJ.U;
-  const NIV = [[12, 18, 20, 28, 30, 42], [45, 50, 66, 70, 63, 44], [36, 40, 54, 60, 84, 90, 100, 56]];
+  const NIV = [[12, 18, 20, 28, 30, 42], [45, 50, 66, 70, 63, 44], [36, 40, 54, 60, 90, 100, 56]];
   const O = '#2a1f1a', LX = 96, LY = 88;
 
   function mount(root, { art, scoreId, backHref }) {

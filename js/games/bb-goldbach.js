@@ -9,7 +9,7 @@
     const { estPremier } = MJ.Arith;
     for (;;) {
       const n = 2 * (niveau < 3 ? rand(5, 10) : niveau < 6 ? rand(11, 20) : rand(20, 30)), P = [], F = [];
-      for (let i = 1; i < n / 2; i++) { const j = n - i; if (estPremier(i) && estPremier(j)) P.push([i, j]); else if (i % 2 && (estPremier(i) || estPremier(j) || i > 1)) F.push([i, j]); }
+      for (let i = 1; i < n / 2; i++) { const j = n - i; if (i === 49 || j === 49) continue; if (estPremier(i) && estPremier(j)) P.push([i, j]); else if (i % 2 && (estPremier(i) || estPremier(j) || i > 1)) F.push([i, j]); }
       if (!P.length || F.length < 2) continue;
       const bonne = pick(P), pieges = shuffle(F).slice(0, 2), S = new Set([...bonne, ...pieges.flat()]);
       const divers = shuffle([2, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 27, 4, 6, 10].filter(x => x < n)); while (S.size < 8 && divers.length) S.add(divers.pop());

@@ -35,11 +35,11 @@
         if (c > 0 && c < COL - 1 && Math.random() < .55) { const m = l + pick([-1, 1]); if (m >= 0 && m < LIG) { l = m; chemin.push([l, c]); } }
       }
       if (chemin.length < 6 || chemin.length > 8) continue;
-      const bons = shuffle(multiples(k, k < 5 ? 14 : 9, 2)), pris = new Set(bons);
+      const bons = shuffle(multiples(k, k < 3 ? 14 : 9, 2)), pris = new Set(bons);
       const g = Array.from({ length: LIG }, () => Array(COL).fill(0));
       chemin.forEach(([a, b], i) => { g[a][b] = bons[i]; });
       for (let a = 0; a < LIG; a++) for (let b = 0; b < COL; b++) if (!g[a][b]) {
-        let x; do { x = k * rand(2, k < 5 ? 24 : 12) + pick([-2, -1, 1, 2, 3]); } while (x % k === 0 || pris.has(x) || x < 2);
+        let x; do { x = k * rand(2, k < 3 ? 24 : 12) + pick([-2, -1, 1, 2, 3]); } while (x % k === 0 || pris.has(x) || x < 2);
         pris.add(x); g[a][b] = x;
       }
       return { k, grille: g, chemin };

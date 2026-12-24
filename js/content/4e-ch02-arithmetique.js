@@ -141,7 +141,7 @@
     return shuffle(out);
   };
   const PETITS = PREMIERS.filter(p => p > 10 && p < 80);
-  const COMPOSES = [1, 9, 15, 21, 25, 27, 33, 35, 39, 49, 51, 57, 63, 69, 81, 87, 93];
+  const COMPOSES = [1, 9, 15, 21, 25, 27, 33, 35, 39, 45, 51, 57, 63, 69, 81, 87, 93];
   const autres = n => shuffle([12, 18, 20, 28, 30, 42, 45, 50, 63, 70].filter(x => x !== n)).slice(0, 3).map(ecrDecomp);
   const FRACS = [[6, 9], [8, 12], [10, 15], [12, 18], [14, 21], [15, 25], [18, 24], [20, 30], [21, 28], [12, 20], [30, 50], [9, 15]];
   const QB = [
@@ -150,7 +150,7 @@
     () => { const d = pick([3, 9]); let bon; do { bon = rand(101, 700); } while (bon % d || MJ.Enq.somme(bon) > 18); const f = []; while (f.length < 4) { const x = rand(101, 700); if (x % 3) f.push(x); } return { q: `Divisible par ${d} ?`, why: critere(bon, d), choices: choix(bon, f) }; },
     () => { const p = pick(PETITS); return { q: 'Lequel est premier ?', why: pourquoiPremier(p), choices: choix(p, COMPOSES) }; },
     () => { const n = pick(COMPOSES.slice(1)); return { q: 'Lequel n’est pas premier ?', why: pourquoiPremier(n), choices: choix(n, shuffle(PETITS)) }; },
-    () => { const n = pick([15, 21, 33, 35, 39, 49, 51, 57, 87, 93]), p = facteurs(n)[0]; return { q: `${n} est divisible par… ?`, why: `${n} = ${p} × ${n / p}.`, choices: choix(p, [2, 4, 6, 8, 9, 10, 11].filter(x => n % x)) }; },
+    () => { const n = pick([15, 21, 33, 35, 39, 51, 55, 57, 87, 93]), p = facteurs(n)[0]; return { q: `${n} est divisible par… ?`, why: `${n} = ${p} × ${n / p}.`, choices: choix(p, [2, 4, 6, 8, 9, 10, 11].filter(x => n % x)) }; },
     () => { const n = pick([12, 18, 20, 28, 30, 42, 45, 50, 63, 70]); return { q: `${n} = … ?<br><small>en facteurs premiers</small>`, why: `${n} = ${deux(n)}.`, choices: choix(ecrDecomp(n), autres(n)) }; },
     () => { const n = pick([12, 18, 20, 28, 30, 42, 45, 50, 60, 70]); return { q: `${ecrDecomp(n)} = … ?`, why: `${deux(n)} = ${n}.`, choices: choix(n, [n + 2, n + 6, n * 2, n - 2, n + 10]) }; },
     () => { const [a, c] = pick(FRACS), g = gcd(a, c), N = a / g, D = c / g; return { q: `${fr(a, c)} simplifiée au maximum ?`, why: `On divise ${a} et ${c} par ${g}.`, choices: choix(fr(N, D), [fr(D, N), fr(N, D + 1), fr(N + 1, D + 2), fr(N, D + 2)].filter(x => x !== fr(N, D))) }; },

@@ -6,7 +6,7 @@
    majuscules et accents ignorés dans les mots. */
 (function (MJ) {
   const { rand, pick, shuffle } = MJ.U;
-  const { fmt, rap, egalite, fr, noms, seg, rapports, cas, fig, ombre, nomSeg, nb, mot, vraiFaux } = MJ.Th;
+  const { fmt, rap, egalite, fr, noms, seg, rapports, cas, casToit, fig, ombre, charpente, nomSeg, nb, mot, vraiFaux } = MJ.Th;
   const C = MJ.CONTENT['3e/ch02'];
   const L = 'L';
 
@@ -48,16 +48,17 @@
         },
         trous: [nomSeg(seg(n, 'MN')), nomSeg(seg(n, 'BC'))], pourquoi: `(${seg(n, 'MN')}) // (${seg(n, 'BC')}) : les côtés opposés au sommet ${n.S}.`, taille: 4 };
     },
-    () => { // exercice du cours : description en mots
+    () => { // exercice du cours : description en mots, avec sa figure (n : sommet, petit côté, grand côté)
       const E = pick([
-        { txt: 'A, M, B sont alignés, ainsi que A, N, C, avec M ∈ [AB], N ∈ [AC] et (MN) // (BC).', t: 'emb' },
-        { txt: 'Les droites (EF) et (GH) se coupent en O, avec O entre E et F, et (EG) // (FH).', t: 'pap' },
-        { txt: 'A, M, B sont alignés, ainsi que A, N, C, mais (MN) et (BC) se coupent.', t: 'non' },
-        { txt: 'Les droites (RS) et (TU) se coupent en K, avec K entre R et S et entre T et U, et (RT) // (SU).', t: 'pap' },
-        { txt: 'D ∈ [OE] et F ∈ [OG], et (DF) // (EG).', t: 'emb' },
-        { txt: 'Les points O, P, Q sont alignés, ainsi que O, R, S, mais (PR) n’est pas parallèle à (QS).', t: 'non' }
+        { txt: 'A, M, B sont alignés, ainsi que A, N, C, avec M ∈ [AB], N ∈ [AC] et (MN) // (BC).', t: 'emb', n: 'AMNBC' },
+        { txt: 'Les droites (EF) et (GH) se coupent en O, avec O entre E et F, et (EG) // (FH).', t: 'pap', n: 'OEGFH' },
+        { txt: 'A, M, B sont alignés, ainsi que A, N, C, mais (MN) et (BC) se coupent.', t: 'non', n: 'AMNBC' },
+        { txt: 'Les droites (RS) et (TU) se coupent en K, avec K entre R et S et entre T et U, et (RT) // (SU).', t: 'pap', n: 'KRTSU' },
+        { txt: 'D ∈ [OE] et F ∈ [OG], et (DF) // (EG).', t: 'emb', n: 'ODFEG' },
+        { txt: 'Les points O, P, Q sont alignés, ainsi que O, R, S, mais (PR) n’est pas parallèle à (QS).', t: 'non', n: 'OPRQS' }
       ]);
-      return { consigne: 'Configuration de Thalès ?', html: `${E.txt}<br>Configuration : {0}`, trous: [mot(TYPES[E.t])], etiquettes: ['emboîtée', 'papillon', 'aucune'],
+      const [S, M, N, B, C2] = E.n;
+      return { consigne: 'Configuration de Thalès ?', html: `${fig({ type: E.t, n: { S, M, N, B, C: C2 }, k: E.t === 'pap' ? .7 : .5, couleurs: false })}${E.txt}<br>Configuration : {0}`, trous: [mot(TYPES[E.t])], etiquettes: ['emboîtée', 'papillon', 'aucune'],
         pourquoi: E.t === 'emb' ? 'Les points sont sur les côtés du grand triangle : emboîtée.' : E.t === 'pap' ? 'Le point d’intersection est entre les points : les triangles sont de part et d’autre, configuration papillon.' : 'Les droites ne sont pas parallèles : pas de configuration de Thalès.', taille: 9 };
     },
     () => { // vrai / faux
@@ -76,7 +77,7 @@
       trous: [mot(['sommet commun']), mot(['alignés', 'alignes'], { 'parallèles': 'Des points sont alignés ; des droites sont parallèles.' })], etiquettes: ['sommet commun', 'milieu', 'alignés', 'parallèles'], pourquoi: 'A est le sommet commun, et M est sur la droite (AB).', taille: 14
     }),
     () => ({ // la charpente
-      consigne: 'La charpente du toit.', html: 'Les chevrons [AB] et [AC] partent du faîte A. La poutre [MN] et le plancher [BC] sont horizontaux, donc ({0}) // ({1}). Les triangles AMN et ABC forment une configuration {2}.',
+      consigne: 'La charpente du toit.', html: charpente() + 'Voici un toit vu de face : A est son sommet, [AB] et [AC] sont ses deux pentes. La poutre [MN] et le plancher [BC] sont horizontaux, donc ({0}) // ({1}). Les triangles AMN et ABC forment une configuration {2}.',
       trous: [nomSeg('MN'), nomSeg('BC'), mot(TYPES.emb)], etiquettes: ['MN', 'BC', 'AB', 'emboîtée', 'papillon'], pourquoi: 'Deux horizontales sont parallèles, et le petit triangle AMN est dans le grand : emboîtée.', taille: 9,
       verifier: ([a, b, c]) => { const x = nomSeg('MN').check(a).ok, y = nomSeg('BC').check(b).ok, x2 = nomSeg('BC').check(a).ok, y2 = nomSeg('MN').check(b).ok; const ok = (x && y) || (x2 && y2); return [{ ok }, { ok }, mot(TYPES.emb).check(c)]; }
     })
@@ -104,7 +105,7 @@
     },
     () => { // conjecturer : calculer les trois rapports
       const c = cas(), n = noms(true);
-      return { consigne: 'Calcule les rapports (fractions simplifiées ou décimaux).', html: `${donnees(n, c, ['SM', 'SB', 'MN', 'BC'])}.<br>${rap(seg(n, 'SM'), seg(n, 'SB'))} = {0} &nbsp; et &nbsp; ${rap(seg(n, 'MN'), seg(n, 'BC'))} = {1}`,
+      return { consigne: 'Calcule les rapports (fractions simplifiées ou décimaux).', html: `${fig({ type: 'emb', n, k: c.k, cotation: true, cotes: { SM: fmt(c.L.SM), SB: fmt(c.L.SB), MN: fmt(c.L.MN), BC: fmt(c.L.BC) } })}${donnees(n, c, ['SM', 'SB', 'MN', 'BC'])}.<br>${rap(seg(n, 'SM'), seg(n, 'SB'))} = {0} &nbsp; et &nbsp; ${rap(seg(n, 'MN'), seg(n, 'BC'))} = {1}`,
         trous: [0, 1].map(() => ({ ...nb(c.k, { [1 / c.k]: 'Le petit côté en haut, le grand en bas.' }), rep: fr(c.p, c.q) })), pourquoi: `Les deux rapports valent ${fr(c.p, c.q)} : le petit triangle est une réduction du grand.`, taille: 5 };
     },
     () => { // calculer un côté du grand triangle (emboîtée)
@@ -156,7 +157,7 @@
         trous: [nb(h * S / s, {}, { genre: L })], pourquoi: `La pyramide est ${S / s} fois plus haute que le bâton : ${fmt(h)} × ${fmt(S / s)} = ${fmt(h * S / s)} m.` };
     },
     () => { // pourquoi parallèles
-      return { consigne: 'Faire apparaître la configuration.', html: 'Le bâton et la pyramide sont tous les deux {0}, donc ils sont {1}.', trous: [mot(['verticaux']), mot(['parallèles', 'paralleles'])], etiquettes: ['verticaux', 'horizontaux', 'parallèles', 'perpendiculaires'], pourquoi: 'Deux verticales sont parallèles : c’est la paire de droites parallèles de Thalès.', taille: 13 };
+      return { consigne: 'Faire apparaître la configuration.', html: ombre({ grand: 'pyramide', petit: 'baton', dP: 3, dG: 12, hP: 1.2 }) + 'Le bâton et la hauteur de la pyramide (en pointillés) sont tous les deux {0}, donc ils sont {1}.', trous: [mot(['verticaux']), mot(['parallèles', 'paralleles'])], etiquettes: ['verticaux', 'horizontaux', 'parallèles', 'perpendiculaires'], pourquoi: 'Deux verticales sont parallèles : c’est la paire de droites parallèles de Thalès.', taille: 13 };
     },
     () => ({ // méthode face à un problème
       consigne: 'Complète la méthode.', html: 'Face à un problème concret : faire un {0}, repérer le sommet commun et les deux droites {1}, puis convertir toutes les longueurs dans la même {2}.',
@@ -173,9 +174,9 @@
         trous: [nb(s * H / h, { [h * H / s]: 'L’ombre est ' + fmt(H / h) + ' fois plus longue que celle du bâton.' }, { genre: L })], pourquoi: `L’obélisque est ${fmt(H / h)} fois plus haut que le bâton, son ombre aussi : ${fmt(s)} × ${fmt(H / h)} = ${fmt(s * H / h)} m.` };
     },
     () => { // charpente : la poutre
-      const c = cas({ k: pick([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5]]) });
-      return { consigne: 'La charpente.', html: `${fig({ type: 'emb', n: { S: 'A', M: 'M', N: 'N', B: 'B', C: 'C' }, k: c.k, rot: 0, sym: false, g1: -.75, g2: .75, cotation: true, cotes: { SM: fmt(c.L.SM / 10) + ' m', SB: fmt(c.L.SB / 10) + ' m', BC: fmt(c.L.BC / 10) + ' m', MN: '?' } })}Les chevrons partent du faîte A ; la poutre [MN] et le plancher [BC] sont horizontaux. La poutre mesure {0} m.`,
-        trous: [nb(c.L.MN / 10, { [c.L.BC / 10 / c.k]: 'La poutre est plus courte que le plancher.' }, { genre: L })], pourquoi: `AM/AB = MN/BC : MN = ${fmt(c.L.SM / 10)} × ${fmt(c.L.BC / 10)} ÷ ${fmt(c.L.SB / 10)} = ${fmt(c.L.MN / 10)} m.` };
+      const c = casToit(), m = x => fmt(x) + ' m';
+      return { consigne: 'La charpente.', html: `${charpente({ c, cotes: { SM: m(c.L.SM), SB: m(c.L.SB), BC: m(c.L.BC), MN: '?' } })}Un toit vu de face : AM = ${m(c.L.SM)} et AB = ${m(c.L.SB)}. La poutre [MN] et le plancher [BC] sont horizontaux, et BC = ${m(c.L.BC)}. La poutre mesure {0} m.`,
+        trous: [nb(c.L.MN, { [c.L.BC / c.k]: 'La poutre est plus courte que le plancher.' }, { genre: L })], pourquoi: `AM/AB = MN/BC : MN = ${fmt(c.L.SM)} × ${fmt(c.L.BC)} ÷ ${fmt(c.L.SB)} = ${m(c.L.MN)}.` };
     },
     () => { // rampe du chantier : hauteur d'un support
       const [d1, h1, d2] = pick([[4, 1, 12], [5, 2, 10], [3, 1.5, 9], [2, 0.5, 8], [6, 2, 15]]);

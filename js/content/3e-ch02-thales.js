@@ -51,6 +51,15 @@
     L.MB = L.SB - L.SM; L.NC = L.SC - L.SN;
     return { p, q, k: p / q, L };
   }
+  /* Longueurs d'un toit, en mètres : [BC] est le plus long côté (le sommet A est bien au-dessus du plancher),
+     tout est entier et le plancher ne dépasse pas 18 m, pour calculer de tête. pentes: true : [AB] et [AC] de longueurs différentes */
+  const TOITS = [[2, 3, 4], [3, 4, 5], [4, 5, 6], [3, 5, 6], [5, 6, 8], [3, 3, 4], [4, 4, 6]];
+  function casToit(o = {}) {
+    const [p, q] = pick([[1, 2], [1, 2], [1, 3], [2, 3], [3, 4]]);
+    const [x, y, c] = pick(TOITS.filter(t => t[2] * q <= 18 && !(o.pentes && t[0] === t[1])));
+    const [a, b] = shuffle([x, y]);
+    return { p, q, k: p / q, L: { SM: p * a, SN: p * b, MN: p * c, SB: q * a, SC: q * b, BC: q * c, MB: (q - p) * a, NC: (q - p) * b } };
+  }
 
   /* ================= Figures =================
      fig({ type: 'emb' | 'pap' | 'non' | 'nonpap', n: noms, k, cotes: { SM: '4', MN: '?' }, rot, sym, classe, fs })
@@ -143,7 +152,7 @@
     const xs = [...tous.map(p => p[0]), ...ext.map(p => p[0])], ys = [...tous.map(p => p[1]), ...ext.map(p => p[1])];
     const pad = fs * 1.1;
     const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - Math.min(...xs) + 2 * pad, hh = Math.max(...ys) - Math.min(...ys) + 2 * pad;
-    const aria = o.aria || `Configuration ${pap ? 'papillon' : 'emboîtée'} de sommet ${n.S}`;
+    const aria = o.aria || `Figure de sommet ${n.S}, avec les points ${n.M}, ${n.N}, ${n.B} et ${n.C}`;
     return `<svg class="eg-fig ${o.classe || ''}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${hh.toFixed(1)}" role="img" aria-label="${aria}">${o.cotation ? FLECHE : ''}${corps}${cotes}${lettres}</svg>`;
   }
 
@@ -184,6 +193,46 @@
     const top = Math.min(yG, yP) - 30;
     return `<svg class="eg-fig eg-ombre ${o.classe || ''}" viewBox="0 ${top.toFixed(0)} ${W} ${(G + 66 - top).toFixed(0)}" role="img" aria-label="${o.aria || 'Schéma : un petit objet et un grand objet verticaux, et la ligne qui passe par leurs sommets'}">${defs}<rect x="0" y="${top}" width="${W}" height="${G - top}" fill="#fff6e0"/>${s}</svg>`;
   }
+
+  /* ================= Schéma « charpente » (le toit d'une maison vu de face) =================
+     charpente({ c: casToit() à dessiner à l'échelle (sinon un toit simple), cotes: { SM: '4 m', MN: '?' }, classe })
+     A : sommet du toit ; [AB] et [AC] : ses deux pentes ; [MN] : la poutre ; [BC] : le plancher.
+     Aucune couleur ne signale les droites parallèles, et rien n'indique le type de configuration. */
+  function charpente(o = {}) {
+    const L = o.c ? o.c.L : { SB: 5, SC: 5, BC: 8 }, k = o.c ? o.c.k : .5, cotes = o.cotes || {}, W = 300;
+    const e = W / L.BC, bx = (L.SB ** 2 - L.SC ** 2 + L.BC ** 2) / (2 * L.BC), H = Math.sqrt(L.SB ** 2 - bx ** 2) * e;
+    const A = [bx * e, 0], B = [0, H], D = [W, H], sur = P => [A[0] + (P[0] - A[0]) * k, H * k], M = sur(B), N = sur(D);
+    const pt = P => P.map(x => x.toFixed(1)).join(' ');
+    const poutre = (P, Q) => `<path d="M${pt(P)} L${pt(Q)}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M${pt(P)} L${pt(Q)}" stroke="#d9a066" stroke-width="8" stroke-linecap="round"/>`;
+    const t = (x, y, s, cls = 'eg-cote', col = '#8a4b0f', a = 'middle') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${cls}" font-size="${cls === 'eg-pt' ? 20 : 17}" fill="${col}">${s}</text>`;
+    const col = s => (String(s).includes('?') ? INC : '#8a4b0f');
+    const nomme = (nom, s) => (s == null ? nom : `${nom} : ${s}`);
+    let s = `<rect x="14" y="${H}" width="${W - 28}" height="74" fill="#fbe9c8" stroke="${INK}" stroke-width="3"/><rect x="${W - 74}" y="${H + 34}" width="24" height="40" fill="#9c5a2b" stroke="${INK}" stroke-width="2.5"/><path d="M-30 ${H + 74} H${W + 30}" stroke="${INK}" stroke-width="3"/>`
+      + `<path d="M${pt(A)} L${pt(B)} L${pt(D)} Z" fill="#fff6e0"/>` + poutre(B, D) + poutre(M, N) + poutre(A, B) + poutre(A, D);
+    // points et lettres
+    [[A, 0, -14, 'A'], [B, -20, 8, 'B'], [D, 20, 8, 'C'], [M, -18, -5, 'M'], [N, 18, -5, 'N']].forEach(([P, dx, dy, l]) => { s += `<circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="4" fill="${INK}"/>` + t(P[0] + dx, P[1] + dy, l, 'eg-pt', INK); });
+    s += t((M[0] + N[0]) / 2, M[1] + (k > .6 ? -13 : 23), nomme('poutre', cotes.MN), 'eg-cote', col(cotes.MN)) + t(W / 2 - 20, H + 25, nomme('plancher', cotes.BC), 'eg-cote', col(cotes.BC));
+    // longueurs le long des pentes : [AM] contre le toit, [AB] entier avec une double flèche (de même à droite)
+    let g = 34, d = 34;
+    [['SB', 'SM', B, M, -1], ['SC', 'SN', D, N, 1]].forEach(([grand, petit, P, Q, cote]) => {
+      const lg = Math.hypot(P[0] - A[0], P[1] - A[1]), n = [cote * (P[1] - A[1]) / lg, -cote * (P[0] - A[0]) / lg], a = cote < 0 ? 'end' : 'start';
+      const bord = x => { if (cote < 0) g = Math.max(g, 8 - x); else d = Math.max(d, x + 8 - W); };
+      const ecrire = (T, dist, s0) => { const x = (A[0] + T[0]) / 2 + n[0] * dist, y = (A[1] + T[1]) / 2 + n[1] * dist; s += t(x, y + 2, s0, 'eg-cote', col(s0), a); bord(x + cote * String(s0).length * 9.5); };
+      if (cotes[petit] != null) ecrire(Q, 12, cotes[petit]);
+      if (cotes[grand] != null) {
+        const f = T => pt([T[0] + n[0] * 48, T[1] + n[1] * 48]);
+        s += `<path d="M${f(A)} L${f(P)}" stroke="#8a4b0f" stroke-width="1.8" marker-start="url(#egCote)" marker-end="url(#egCote)"/>`; ecrire(P, 56, cotes[grand]); bord(P[0] + n[0] * 48);
+      }
+    });
+    const haut = cotes.SB != null || cotes.SC != null ? 54 : 36;
+    return `<svg class="eg-fig eg-charpente ${o.classe || ''}" viewBox="${(-g).toFixed(1)} ${-haut} ${(W + g + d).toFixed(1)} ${(H + 78 + haut).toFixed(1)}" role="img" aria-label="Un toit de maison vu de face : A est au sommet, B et C sont en bas des deux pentes, la poutre va de M à N et le plancher de B à C">${FLECHE}${s}</svg>`;
+  }
+
+  /* Trois points alignés, avec les deux longueurs écrites : A —3— M —9— B */
+  const segment = (a, m, b0, l1, l2) => {
+    const x = 20 + 200 * Math.max(.25, Math.min(.75, l1 / (l1 + l2))), T = (X, y, s, c = INK) => `<text x="${X}" y="${y}" text-anchor="middle" class="eg-pt" font-size="17" fill="${c}">${s}</text>`;
+    return `<svg class="eg-fig eg-segment" viewBox="0 0 240 50" role="img" aria-label="${m} est sur le segment [${a}${b0}]"><path d="M20 24 H220" stroke="${INK}" stroke-width="3"/>${[[20, a], [x, m], [220, b0]].map(([X, l]) => `<path d="M${X} 18 V30" stroke="${INK}" stroke-width="3"/>` + T(X, 46, l)).join('')}${T((20 + x) / 2, 16, l1, '#8a4b0f')}${T((x + 220) / 2, 16, l2, '#8a4b0f')}</svg>`;
+  };
 
   /* ================= Trous de cours ================= */
   const { nb } = MJ.Aire, { mot, vraiFaux } = MJ.Dec;
@@ -286,8 +335,7 @@
     () => ({ q: 'Le petit triangle est dans le grand :<br><small>configuration…</small>', why: 'Un triangle dans l’autre : configuration emboîtée.', choices: choix(b('emboîtée'), [b('papillon'), b('croisée')]) }),
     () => ({ q: 'AM/AB = AN/AC = … ?', why: 'Le troisième rapport : côtés parallèles, MN/BC.', choices: choix(b('MN/BC'), [b('BC/MN'), b('MB/NC'), b('AM/MN')]) }),
     () => ({ q: 'Les longueurs des côtés<br><small>des deux triangles sont…</small>', why: 'Théorème de Thalès : elles sont proportionnelles.', choices: choix(b('proportionnelles'), [b('égales'), b('parallèles'), b('doublées')]) }),
-    () => { const x = pick([3, 4, 5, 6]), y = pick([2, 3, 4]); return { q: `AM = ${x}, MB = ${x * (y - 1)} :<br><small>AB = ?</small>`, why: `M est sur [AB] : AB = AM + MB = ${x * y}.`, choices: choix(b(x * y), [b(x * (y - 1)), b(x * (y - 1) - x), b(x)]) }; },
-    () => { const h = pick([1.5, 2, 1, 1.2]), s = pick([2, 3, 1]), m = pick([4, 5, 6, 10]); return { q: `Bâton ${fmt(h)} m, ombre ${s} m.<br><small>Ombre de l’arbre ${s * m} m : sa hauteur ?</small>`, why: `${s * m} ÷ ${s} = ${m} : l’arbre est ${m} fois plus haut, ${fmt(h * m)} m.`, choices: choix(b(fmt(h * m) + ' m'), [b(fmt(s * m * s / h) + ' m'), b(fmt(h + s * m - s) + ' m'), b(fmt(h * s * m) + ' m')]) }; },
+    () => { const x = pick([3, 4, 5, 6]), y = pick([2, 3, 4]); return { q: `${segment('A', 'M', 'B', x, x * (y - 1))}AB = ?`, why: `M est sur [AB] : AB = AM + MB = ${x * y}.`, choices: choix(b(x * y), [b(x * (y - 1)), b(x * (y - 1) - x), b(x)]) }; },
     () => ({ q: '40 cm = ? m', why: 'Même unité avant d’appliquer Thalès : 40 cm = 0,4 m.', choices: choix(b('0,4'), [b('4'), b('0,04'), b('400')]) }),
     () => { const { p, q } = cas(); return { q: `Rapport de réduction ${fr(p, q)} :<br><small>en décimal ?</small>`, why: `${fr(p, q)} = ${fmt(p / q)}.`, choices: choix(b(fmt(p / q)), [b(fmt(q / p)), b(fmt(p + q / 10)), b(fmt(p / 10))]) }; }
   ];
@@ -302,7 +350,7 @@
     feu: '💦 C’est parti !', perdu: 'L’oasis est à sec !', fini: 'Fin de la pause à l’oasis !'
   };
 
-  MJ.Th = { fmt, v, rap, egalite, fr, frH, noms, seg, rapports, cas, K, fig, ombre, legende, nomSeg, memeRapports, nb, mot, vraiFaux };
+  MJ.Th = { fmt, v, rap, egalite, fr, frH, noms, seg, rapports, cas, casToit, K, fig, ombre, charpente, legende, nomSeg, memeRapports, nb, mot, vraiFaux };
   MJ.CONTENT = MJ.CONTENT || {};
   MJ.CONTENT['3e/ch02'] = C;
 })(window.MJ);

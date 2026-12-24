@@ -5,7 +5,7 @@
    Types de blocs : def (définition), prop (propriété), meth (méthode), ex (exemple), att (attention), ret (à retenir). */
 (function (MJ) {
   const C = MJ.CONTENT['3e/ch02'];
-  const { fig, ombre, egalite, rap } = MJ.Th;
+  const { fig, ombre, charpente, egalite, rap } = MJ.Th;
   const AMNBC = { S: 'A', M: 'M', N: 'N', B: 'B', C: 'C' };
 
   C.carnet = [
@@ -17,7 +17,8 @@
            <p>Vers 600 avant J.-C., le savant grec Thalès de Milet aurait mesuré la hauteur de la grande pyramide de Khéops sans y monter : il a planté un bâton verticalement et comparé son ombre à celle de la pyramide, au même instant.</p>
            <p class="eg-q">→ Les rayons du soleil étant parallèles, le bâton et son ombre forment un « petit » triangle qui est une réduction du « grand » triangle formé par la pyramide et son ombre. C’est le cœur de ce chapitre.</p>` },
         { t: 'ex', titre: 'La charpente du toit', html:
-          `<p>Sur la charpente d’une maison, deux chevrons partent du faîte ${'A'} du toit. Une poutre horizontale [MN], appelée entrait retroussé, relie les deux chevrons ; le plancher [BC] est horizontal lui aussi.</p>
+          `${charpente({ classe: 'eg-fig-carnet' })}
+           <p>Voici le toit d’une maison vu de face. A est le sommet du toit, [AB] et [AC] sont ses deux pentes. Une poutre horizontale [MN] relie les deux pentes ; le plancher [BC] est horizontal lui aussi.</p>
            <p class="eg-q">→ On obtient deux triangles AMN et ABC de même sommet A, avec deux côtés parallèles : (MN) // (BC). Cette figure s’appelle une <strong>configuration de Thalès</strong>.</p>` },
         { t: 'def', titre: 'Configuration de Thalès', html:
           `<p>On dit que deux triangles AMN et ABC forment une <strong>configuration de Thalès</strong> lorsque :</p>

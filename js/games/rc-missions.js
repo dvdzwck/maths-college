@@ -15,7 +15,7 @@
       { type: 'pap', n: N('O', 'A', 'B', 'D', 'C'), u: 'dm', titre: 'Le pupitre', txt: 'Le plateau [AB] est posé sur deux pieds [AD] et [BC] qui se croisent en O. Est-il parallèle au sol (CD) ?', petit: 'le plateau', fig: { rot: 0, sym: false, g1: -.6, g2: .6 } },
       { type: 'emb', n: N('P', 'S', 'T', 'Q', 'R'), u: 'dm', titre: 'Le cerf-volant', txt: 'La baguette [ST] renforce la toile triangulaire PQR. Est-elle parallèle à [QR] ?', petit: 'la baguette', fig: { rot: 180, sym: false, g1: -.55, g2: .5 } },
       { type: 'pap', n: N('O', 'A', 'B', 'D', 'E'), u: 'm', titre: 'Le pont', txt: 'Deux câbles [AD] et [BE] se croisent en O. Les bords (AB) et (DE) du pont sont-ils parallèles ?', petit: 'un bord du pont', fig: { rot: 90, sym: false } },
-      { type: 'emb', n: N('A', 'E', 'F', 'B', 'C'), u: 'm', titre: 'La charpente', txt: 'La poutre [EF] relie les deux chevrons [AB] et [AC] du toit. Est-elle parallèle au plancher (BC) ?', petit: 'la poutre', fig: { rot: 0, sym: false, g1: -.8, g2: .8 } }
+      { type: 'emb', n: N('A', 'E', 'F', 'B', 'C'), u: 'm', titre: 'La charpente', txt: 'La poutre [EF] relie les deux pentes [AB] et [AC] du toit. Est-elle parallèle au plancher (BC) ?', petit: 'la poutre', fig: { rot: 0, sym: false, g1: -.8, g2: .8 } }
     ];
     let sac = [];
 

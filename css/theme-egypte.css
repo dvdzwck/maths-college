@@ -120,3 +120,7 @@ body[data-theme="egypte"] .fo-rep:hover { background: #fff1c9; }
 .eg-mesure .eg-ombre { outline: 4px solid #1b8a4c; }
 .eg-fig:not(.eg-ombre) { max-height: 300px; }
 .eg-fig-tri:not(.eg-ombre) { max-height: 150px; }
+/* Le toit vu de face, et le petit segment des bulles */
+.q-corps .eg-charpente, .eg-figzone .eg-charpente { max-width: 380px; }
+.eg-charpente.eg-fig-carnet { max-width: 340px; }
+.bul-question .eg-segment { max-width: 230px; margin: 0 auto; }

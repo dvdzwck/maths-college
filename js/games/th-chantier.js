@@ -6,38 +6,37 @@
   const { h, pick, shuffle } = MJ.U;
 
   function mount(root, { art, scoreId, backHref }) {
-    const { fig, ombre, fmt, cas } = MJ.Th;
+    const { fig, ombre, charpente, casToit, fmt, cas } = MJ.Th;
     const m = x => fmt(x) + ' m';
-    const AMNBC = { S: 'A', M: 'M', N: 'N', B: 'B', C: 'C' };
 
     const EPREUVES = [
       () => { // la charpente : longueur de la poutre MN
-        const c = cas({ k: pick([[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [1, 3]]) }), L = c.L;
-        return { html: fig({ type: 'emb', n: AMNBC, k: c.k, rot: 0, sym: false, g1: -.8, g2: .8, cotation: true, cotes: { SM: m(L.SM), SB: m(L.SB), BC: m(L.BC), MN: '?' }, fs: 19 }),
-          q: 'Longueur de la poutre [MN] ?', txt: 'Les chevrons partent du faîte A. La poutre [MN] et le plancher [BC] sont horizontaux.',
-          bon: L.MN, faux: [L.BC / c.k, L.BC - (L.SB - L.SM), L.BC / 2], why: `(MN) // (BC) : AM/AB = MN/BC, donc MN = ${fmt(L.SM)} × ${fmt(L.BC)} ÷ ${fmt(L.SB)} = ${m(L.MN)}.` };
+        const c = casToit(), L = c.L;
+        return { html: charpente({ c, cotes: { SM: m(L.SM), SB: m(L.SB), BC: m(L.BC), MN: '?' } }),
+          q: 'Longueur de la poutre [MN] ?', txt: 'Un toit vu de face, de sommet A. La poutre [MN] et le plancher [BC] sont horizontaux.',
+          bon: L.MN, faux: [Math.round(L.BC / c.k), L.BC - (L.SB - L.SM), L.BC / 2], why: `(MN) // (BC) : AM/AB = MN/BC, donc MN = ${fmt(L.SM)} × ${fmt(L.BC)} ÷ ${fmt(L.SB)} = ${m(L.MN)}.` };
       },
-      () => { // la charpente : longueur du chevron AC
-        const c = cas({ k: pick([[1, 2], [2, 3], [3, 4], [1, 3]]) }), L = c.L;
-        return { html: fig({ type: 'emb', n: AMNBC, k: c.k, rot: 0, sym: false, g1: -.8, g2: .8, cotation: true, cotes: { SM: m(L.SM), SB: m(L.SB), SN: m(L.SN), SC: '?' }, fs: 19 }),
-          q: 'Longueur du chevron [AC] ?', txt: 'La poutre [MN] et le plancher [BC] sont horizontaux, donc parallèles.',
-          bon: L.SC, faux: [L.SN * c.k, L.SN + L.SB - L.SM, L.SC + L.SN], why: `AM/AB = AN/AC : AC = ${fmt(L.SN)} × ${fmt(L.SB)} ÷ ${fmt(L.SM)} = ${m(L.SC)}.` };
+      () => { // la charpente : longueur de la pente AC
+        const c = casToit({ pentes: true }), L = c.L;
+        return { html: charpente({ c, cotes: { SM: m(L.SM), SB: m(L.SB), SN: m(L.SN), SC: '?' } }),
+          q: 'Longueur de la pente [AC] ?', txt: 'Un toit vu de face, de sommet A. La poutre [MN] et le plancher [BC] sont horizontaux, donc parallèles.',
+          bon: L.SC, faux: [Math.round(L.SN * c.k), L.SN + L.SB - L.SM, L.SC + L.SN], why: `AM/AB = AN/AC : AC = ${fmt(L.SN)} × ${fmt(L.SB)} ÷ ${fmt(L.SM)} = ${m(L.SC)}.` };
       },
       () => { // la rampe et ses poteaux
         const [d1, h1, d2] = pick([[4, 1, 12], [5, 2, 10], [3, 1.5, 9], [2, .5, 8], [6, 2, 15], [4, 1.5, 10]]);
-        return { html: ombre({ grand: 'poteau', petit: 'poteau', dP: d1, dG: d2, hP: h1, labels: { hP: m(h1), dP: m(d1), dG: m(d2), hG: '?' }, aria: 'Une rampe droite qui part du sol, soutenue par deux poteaux verticaux' }),
+        return { html: ombre({ noms: { O: 'O' }, grand: 'poteau', petit: 'poteau', dP: d1, dG: d2, hP: h1, labels: { hP: m(h1), dP: m(d1), dG: m(d2), hG: '?' }, aria: 'Une rampe droite qui part du sol, soutenue par deux poteaux verticaux' }),
           q: 'Hauteur du grand poteau ?', txt: 'La rampe part du sol en O. Les poteaux sont verticaux, donc parallèles. Distances mesurées depuis O.',
           bon: h1 * d2 / d1, faux: [h1 + d2 - d1, d2 * d1 / h1 / 10, h1 * d2], why: `${fmt(d2)} ÷ ${fmt(d1)} = ${fmt(d2 / d1)} : le poteau mesure ${fmt(h1)} × ${fmt(d2 / d1)} = ${m(h1 * d2 / d1)}.` };
       },
       () => { // la rampe : où placer le poteau ?
         const [d1, h1, k] = pick([[2, .5, 4], [3, 1, 3], [4, 1, 2.5], [2, .4, 5], [5, 1.5, 2]]);
-        return { html: ombre({ grand: 'poteau', petit: 'poteau', dP: d1, dG: d1 * k, hP: h1, labels: { hP: m(h1), dP: m(d1), hG: m(h1 * k), dG: '?' }, aria: 'Une rampe droite soutenue par deux poteaux verticaux' }),
+        return { html: ombre({ noms: { O: 'O' }, grand: 'poteau', petit: 'poteau', dP: d1, dG: d1 * k, hP: h1, labels: { hP: m(h1), dP: m(d1), hG: m(h1 * k), dG: '?' }, aria: 'Une rampe droite soutenue par deux poteaux verticaux' }),
           q: `À quelle distance de O placer le poteau de ${m(h1 * k)} ?`, txt: 'Les poteaux sont verticaux, donc parallèles. La rampe part du sol en O.',
           bon: d1 * k, faux: [d1 + h1 * k - h1, h1 * k * h1 / d1, d1 * k * 2], why: `Le grand poteau est ${fmt(k)} fois plus haut : ${fmt(d1)} × ${fmt(k)} = ${m(d1 * k)}.` };
       },
       () => { // unités : poteau en cm
         const [cm, d1, k] = pick([[50, 2, 4], [40, 1.5, 5], [80, 2, 3], [60, 3, 4], [25, 1, 8]]);
-        return { html: ombre({ grand: 'poteau', petit: 'poteau', dP: d1, dG: d1 * k, hP: cm / 100, labels: { hP: cm + ' cm', dP: m(d1), dG: m(d1 * k), hG: '?' }, aria: 'Une rampe et deux poteaux' }),
+        return { html: ombre({ noms: { O: 'O' }, grand: 'poteau', petit: 'poteau', dP: d1, dG: d1 * k, hP: cm / 100, labels: { hP: cm + ' cm', dP: m(d1), dG: m(d1 * k), hG: '?' }, aria: 'Une rampe et deux poteaux' }),
           q: 'Hauteur du grand poteau (en m) ?', txt: 'Attention aux unités ! Les poteaux sont verticaux.',
           bon: cm / 100 * k, faux: [cm * k, cm / 10 * k, cm / 100 + d1 * k], why: `${cm} cm = ${m(cm / 100)}, puis ${fmt(cm / 100)} × ${fmt(k)} = ${m(cm / 100 * k)}.` };
       },

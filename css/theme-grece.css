@@ -1,0 +1,137 @@
+/* Univers « Les Bâtisseurs de Samos » (4e · chapitre 4 Théorème de Pythagore). Classes gr-*.
+   Les figures et les notations (ob-*) viennent de theme-observatoire.css, celles du carnet (kt-cote, kt-c-fig, kt-etapes) de theme-cerfvolant.css. */
+body[data-theme="grece"] {
+  --t-bg: #dff1fc;
+  --t-bg2: #fdf0d5;
+  --t-accent: #b5442c;
+  --t-accent-ink: #fff;
+  --t-accent2: #f6c445;
+  --t-card: #fffdf6;
+  --t-title: #1f2f56;
+}
+body[data-theme="grece"] .game-card,
+body[data-theme="grece"] .stage { border: 3px solid #1f2f56; }
+body[data-theme="grece"] .btn { background: #b5442c; }
+body[data-theme="grece"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="grece"] .btn.ghost { background: #fffdf6; color: #1f2f56; box-shadow: 0 5px 0 #1f2f5633; }
+body[data-theme="grece"] .chap-hero { background: #2f7fc4; }
+body[data-theme="grece"] .chap-hero .overlay h1, body[data-theme="grece"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1f2f56, 0 0 10px #1f2f56; }
+body[data-theme="grece"] .carnet-livre { background: #fffdf6; border-color: #1f2f56; }
+body[data-theme="grece"] .carnet-tabs button[aria-selected="true"] { background: #fffdf6; }
+body[data-theme="grece"] .carnet-tabs button:nth-child(1) { --tab: #b5442c; }
+body[data-theme="grece"] .carnet-tabs button:nth-child(2) { --tab: #1f6cb0; }
+body[data-theme="grece"] .carnet-tabs button:nth-child(3) { --tab: #55772b; }
+body[data-theme="grece"] .etiquette { background: #ffdf7e; }
+body[data-theme="grece"] .exo-board { background: linear-gradient(#cfeaff, #fdf0d5); }
+
+/* Hypo est déjà dans la scène. */
+@media (min-width: 701px) { body[data-theme="grece"] .hero-mascot { display: none; } }
+
+/* Animations */
+.gr-vogue { animation: gr-vogue 9s ease-in-out infinite alternate; }
+@keyframes gr-vogue { from { transform: translate(-30px, 0); } 50% { transform: translate(0, -5px); } to { transform: translate(30px, 0); } }
+.gr-soleil { transform-box: fill-box; transform-origin: center; animation: gr-soleil 40s linear infinite; }
+@keyframes gr-soleil { to { transform: rotate(360deg); } }
+.gr-hoche { transform-box: fill-box; transform-origin: 50% 100%; animation: gr-hoche 3.6s ease-in-out infinite; }
+@keyframes gr-hoche { 50% { transform: rotate(3deg); } }
+.gr-pierre { animation: gr-pierre .3s ease-out; }
+@keyframes gr-pierre { from { transform: translate(var(--dx), var(--dy)); } }
+.gr-pose { animation: gr-pose .5s ease-out; }
+@keyframes gr-pose { from { opacity: 0; } }
+.gr-pousse { animation: gr-pousse .6s ease-out; }
+@keyframes gr-pousse { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gr-vogue, .gr-soleil, .gr-hoche, .gr-pierre, .gr-pose, .gr-pousse, .gr-non { animation: none; } }
+
+/* Écriture, carnet et exercices */
+.gr-rac { white-space: nowrap; }
+.gr-rac > span { display: inline-block; line-height: .95; border-top: .09em solid currentColor; padding: 0 .1em; margin-left: -.04em; }
+.gr-formule { font-size: 1.35rem; text-align: center; font-weight: 800; }
+.gr-puzzle { max-width: 480px; margin: 6px auto; border: 2px solid var(--line); border-radius: 12px; }
+.gr-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 6px; }
+.gr-table span { background: #eaf4fc; border-radius: 8px; padding: 4px 8px; text-align: center; white-space: nowrap; }
+.q-corps .gr-fig { max-width: 340px; border: 2px solid var(--line); border-radius: 12px; margin-bottom: 6px; }
+.q-corps .gr-carres { max-width: 360px; }
+.q-corps .gr-puzzle { max-width: 420px; }
+.gr-phrase { display: block; line-height: 1.5; margin-bottom: 8px; }
+
+/* Mini-jeux : commun */
+.stage.gr-stage { background: linear-gradient(#8ccbef, #f3dfb0); justify-items: center; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="grece"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="grece"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.gr-stage .fo-rep { border-color: #1f2f56; color: #1f2f56; box-shadow: 0 5px 0 #1f2f5688; }
+.gr-stage .fo-rep:hover { background: #fff3cf; }
+.gr-stage .fo-bon, .gr-stage .fo-bon:hover { background: #b2f2bb; }
+.gr-stage .fo-mauvais, .gr-stage .fo-mauvais:hover { background: #ffc9c9; }
+body[data-theme="grece"] .gr-stage .btn { justify-self: center; }
+.gr-question { max-width: 780px; padding: 8px 20px; background: #fffdf6; border: 3px solid #1f2f56; border-radius: 14px; color: #1f2f56; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.4; text-align: center; }
+.gr-etape { margin: 0; padding: 2px 14px; background: #1f2f56; color: #fff; border-radius: 12px; font-weight: 800; font-size: 1.1rem; line-height: 1.5; text-align: center; }
+.gr-zone { width: 100%; max-width: 640px; background: #fff; border: 3px solid #1f2f56; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.gr-zone svg { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.gr-zone-carres { max-width: 520px; }
+.gr-quatre .fo-rep { min-width: 124px; }
+.gr-egalites .fo-rep { min-width: 170px; font-size: 1.2rem; }
+
+/* La fronde de l'hypoténuse */
+.gr-cote { cursor: pointer; }
+.gr-cote:focus { outline: none; }
+.gr-cote:focus-visible .gr-trait { stroke: #1c7ed6; stroke-width: 13; }
+@media (hover: hover) { .gr-cote:hover .gr-trait { stroke: #1c7ed6; stroke-width: 13; } }
+
+/* La corde des bâtisseurs */
+.gr-reglage { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 12px; align-items: center; width: 100%; max-width: 560px; }
+.gr-pas { width: 52px; height: 52px; border: 3px solid #1f2f56; border-radius: 12px; background: #f6c445; color: #1f2f56; font-weight: 800; font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.gr-curseur { width: 100%; height: 40px; accent-color: #b5442c; cursor: pointer; }
+
+/* Le parchemin de la preuve */
+.gr-atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px; align-items: center; width: 100%; max-width: 940px; }
+.gr-parchemin { position: relative; min-height: 330px; padding: 16px 20px; background: #fbf0d3; border: 3px solid #1f2f56; border-width: 12px 3px; border-image: linear-gradient(#c79a55, #c79a55) 1; }
+.gr-olivier { position: absolute; right: 8px; bottom: 4px; width: 92px; opacity: .55; pointer-events: none; }
+.gr-lignes { position: relative; display: grid; gap: 6px; }
+.gr-ligne { margin: 0; color: #1f2f56; font-weight: 700; font-size: 1.08rem; line-height: 1.9; }
+.gr-case { display: inline-block; min-width: 74px; min-height: 1.8em; padding: 0 10px; border: 3px dashed #b5442c; border-radius: 10px; background: #fff; font-weight: 800; line-height: 1.7; text-align: center; }
+.gr-plein { min-width: 0; border-style: solid; border-color: #2b8a3e; background: #d3f9d8; }
+.gr-case.drop-over { background: #ffdf7e; }
+.gr-non { animation: shake .35s; }
+.gr-chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 50px; }
+.gr-raye { opacity: .4; text-decoration: line-through; pointer-events: none; }
+
+/* Tri : les tablettes vont dans les jarres */
+body[data-theme="grece"] .tri-board { background: linear-gradient(#8ccbef, #f3dfb0); }
+body[data-theme="grece"] .tri-coin { width: 176px; height: 122px; border-radius: 10px; background: #fffdf6; border: 3px solid #1f2f56; box-shadow: 0 5px 0 #1f2f5677; padding: 2px 6px; display: grid; place-items: center; color: #1f2f56; }
+body[data-theme="grece"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="grece"] .tri-coin svg { pointer-events: none; }
+.gr-mini { max-height: 112px; }
+.gr-dit { font-weight: 800; font-size: .88rem; line-height: 1.2; text-align: center; }
+.gr-jarre { position: relative; width: 100%; max-width: 190px; margin: 0 auto; }
+.gr-jarre svg { display: block; width: 100%; height: auto; }
+.gr-jarre-nom { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); padding: 0 10px; background: #fffdf6; border: 3px solid #1f2f56; border-radius: 10px; color: #1f2f56; font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 2vw, 1.12rem); white-space: nowrap; }
+body[data-theme="grece"] .tri-chest.over { background: #ffffff66 !important; }
+
+/* Bulles */
+body[data-theme="grece"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="grece"] .bul-question { background: #fffdf6; border-color: #1f2f56; color: #1f2f56; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.25; width: max-content; max-width: calc(100% - 16px); white-space: normal; }
+body[data-theme="grece"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #f0faff 10%, #c5e9fb 62%, #8ccbef); border: 3px solid #1f2f56; color: #1f2f56; }
+body[data-theme="grece"] .bul-ball { width: 18px; height: 18px; background: #fff; border: 3px solid #2f7fc4; }
+.gr-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.gr-bul.gr-petit { font-size: .84rem; }
+.gr-bul-q { display: grid; justify-items: center; gap: 2px; }
+.bul-question .gr-fig-bul { width: auto; height: 136px; max-width: 74vw; margin: 0; }
+
+@media (max-width: 760px) {
+  .gr-atelier { grid-template-columns: minmax(0, 1fr); }
+  .gr-atelier .gr-zone { max-width: 320px; justify-self: center; }
+  .gr-parchemin { min-height: 0; padding: 10px 12px; }
+}
+@media (max-width: 620px) {
+  .gr-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 10px; }
+  .gr-quatre .fo-rep { min-width: 0; min-height: 54px; }
+  .gr-egalites { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 10px; }
+  .gr-egalites .fo-rep { min-width: 0; min-height: 50px; }
+  .stage.gr-stage { min-height: 0; }
+  .gr-question { padding: 6px 12px; }
+  .gr-ligne { font-size: 1rem; }
+  .gr-olivier { width: 60px; }
+  body[data-theme="grece"] .tri-coin { width: 132px; height: 104px; padding: 2px 4px; }
+  .gr-jarre-nom { font-size: .72rem; padding: 0 4px; border-width: 2px; }
+  .gr-dit { font-size: .78rem; }
+}

@@ -932,7 +932,145 @@
           })
         ]
       },
-      { id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: false, chapitres: [] },
+      {
+        /* Progression de 4e : dossiers « Chapitre N - … » du Drive « Mes cours de collège / 4e » */
+        id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: true,
+        chapitres: [
+          ch(1, 'Nombres relatifs', {
+            theme: 'abysses',
+            univers: 'Le Sous-marin des abysses',
+            accroche: 'Moins par moins donne plus ? Embarque avec Lumo la baudroie : multiplie, divise et enchaîne les calculs jusqu’au fond de l’océan.',
+            cours: {
+              titre: 'Chapitre 1 · Nombres relatifs',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1l128Qe9y-CHCKJg69CVD1tOWWtTbgdrM/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Additionner et soustraire', genre: 'Partie I', resume: 'Les rappels de 5e : jetons, dette effacée et sommes à regrouper.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Multiplier', genre: 'Partie II', resume: 'Applique la règle des signes, même avec trois, quatre ou trente facteurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Diviser', genre: 'Partie III', resume: 'Quotients, fractions et facteurs manquants : la règle des signes est la même.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Enchaîner les opérations', genre: 'Partie IV', resume: 'Parenthèses, × et ÷, puis + et − : respecte les priorités et méfie-toi des carrés.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois bathyscaphes', genre: 'Glisser-déposer', resume: 'Même signe ou signes contraires ? Glisse chaque produit ou quotient vers son résultat.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du scaphandrier', genre: 'Jeu de tir', resume: 'Un calcul s’affiche : vise avec le projecteur la bulle qui porte la bonne réponse.' },
+              { id: 'plongee', type: 'aby-plongee', groupe: 'B', nom: 'Le sous-marin volant', genre: 'Partie II', resume: 'Il descend de 15 m par minute : où était-il il y a 4 minutes ? Surprise au-dessus de l’eau !' },
+              { id: 'lanterne', type: 'aby-lanterne', groupe: 'B', nom: 'La lanterne de Lumo', genre: 'Partie II', resume: 'Chaque facteur négatif allume ou éteint la lanterne : trouve vite le signe du produit, en 60 secondes.' },
+              { id: 'pyramide', type: 'aby-pyramide', groupe: 'B', nom: 'La pyramide engloutie', genre: 'Parties II et III', resume: 'Chaque brique est le produit des deux du dessous : retrouve celles que l’océan a emportées.' },
+              { id: 'coffre', type: 'aby-coffre', groupe: 'B', nom: 'Le coffre de l’épave', genre: 'Partie III', resume: '(−8) × ? = 40 : règle le signe et le nombre manquant pour ouvrir le coffre.' },
+              { id: 'machines', type: 'aby-machines', groupe: 'B', nom: 'La salle des machines', genre: 'Partie IV', resume: 'Touche l’opération à faire en premier et réduis le calcul, étape par étape.' },
+              { id: 'journal', type: 'aby-journal', groupe: 'B', nom: 'Le journal de bord', genre: 'Partie IV', resume: 'Le capitaine Poulpe s’est trompé quelque part : trouve la première ligne fausse.' }
+            ]
+          }),
+          ch(2, 'Arithmétique et nombres premiers', {
+            theme: 'bonbons',
+            univers: 'La Fabrique de bonbons',
+            accroche: 'Tapis roulant, moules et brochettes : avec Praline le hamster, casse les nombres en facteurs premiers et partage tout sans reste.',
+            cours: {
+              titre: 'Chapitre 2 · Arithmétique et nombres premiers',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1ElT7XU01-KpVhoOSDgoFVvtkBm2DLihk/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Multiples et diviseurs', genre: 'Partie I', resume: 'Rangées complètes, liste des diviseurs et critères de divisibilité.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Nombres premiers', genre: 'Partie II', resume: 'Exactement deux diviseurs : démasque les nombres premiers, leurs jumeaux et les faux amis.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Décomposer', genre: 'Partie III', resume: 'Casse les nombres en facteurs premiers et lis une décomposition sans rien calculer.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Utiliser les décompositions', genre: 'Partie IV', resume: 'Fractions irréductibles, sachets identiques et phares : cherche les facteurs communs.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le contrôle des étiquettes', genre: 'Glisser-déposer', resume: 'Bien emballé, à recasser ou recette ratée ? Vérifie chaque décomposition.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de chewing-gum', genre: 'Jeu de tir', resume: 'Une question s’affiche : éclate la bulle qui porte la bonne réponse.' },
+              { id: 'tapis', type: 'bb-tapis', groupe: 'B', nom: 'Le tapis d’emballage', genre: 'Partie I', resume: 'Boîtes de 3, de 5 ou de 9 ? Emballe chaque lot sans reste avant le bout du tapis.' },
+              { id: 'moule', type: 'bb-moule', groupe: 'B', nom: 'Le moule à chocolat', genre: 'Parties I et II', resume: 'Moule toutes les tablettes possibles : s’il n’y en a qu’une, le nombre est premier.' },
+              { id: 'goldbach', type: 'bb-goldbach', groupe: 'B', nom: 'Le distributeur de Goldbach', genre: 'Partie II', resume: 'Trouve deux nombres premiers qui donnent la somme affichée. Gare aux intrus !' },
+              { id: 'brochette', type: 'bb-brochette', groupe: 'B', nom: 'La brochette de bonbons', genre: 'Partie III', resume: 'Décroche les facteurs qui donnent 14, 15 ou 28… ou annonce que c’est impossible.' },
+              { id: 'presse', type: 'bb-presse', groupe: 'B', nom: 'La presse à fractions', genre: 'Partie IV', resume: 'Divise en haut et en bas jusqu’à obtenir une fraction irréductible.' },
+              { id: 'nougat', type: 'bb-nougat', groupe: 'B', nom: 'Le nougat sans chute', genre: 'Partie IV', resume: 'Découpe la plaque en carrés identiques, les plus grands possibles.' }
+            ]
+          }),
+          ch(3, 'Racine carrée', {
+            theme: 'foret',
+            univers: 'La Forêt des racines magiques',
+            accroche: 'Sous la mousse, chaque racine cache un nombre. Avec Radix le gnome, plante des carrés parfaits et fais pousser les racines au bon endroit !',
+            cours: {
+              titre: 'Chapitre 3 · Racine carrée',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1eVXcNhYgIsXo8n10uK1TXO41xxi3g8ny/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Carrés parfaits', genre: 'Partie I', resume: '7², 0,3², (−9)² : calcule des carrés et reconnais les carrés parfaits.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'La racine carrée', genre: 'Partie II', resume: 'Calcule, encadre entre deux entiers, choisis entre valeur exacte et valeur approchée.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Racine carrée et géométrie', genre: 'Partie III', resume: 'De l’aire au côté ou au rayon : clairières, clôtures et agrandissements.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois souches', genre: 'Glisser-déposer', resume: 'Un nombre entier, pas un entier, ou une racine qui n’existe pas ? Range chaque feuille.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos de mousse', genre: 'Glisser-associer', resume: '√25, 5 ou 10 ÷ 2 : accroche les écritures d’un même nombre.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles des lucioles', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec ton lance-glands la bulle qui porte la bonne réponse.' },
+              { id: 'tapis', type: 'rm-tapis', groupe: 'B', nom: 'Le tapis de champignons', genre: 'Partie I', resume: '27 champignons : quel est le plus grand carré à planter, et combien en reste-t-il ?' },
+              { id: 'pousse', type: 'rm-pousse', groupe: 'B', nom: 'La racine qui pousse', genre: 'Partie II', resume: '√30 pousse sous la terre : dans quel terrier, entre quels entiers, va-t-elle arriver ?' },
+              { id: 'lanternes', type: 'rm-lanternes', groupe: 'B', nom: 'Les lanternes des lucioles', genre: 'Partie II', resume: 'Trop petit ou trop grand ? Allume 4 lanternes au plus pour coincer √2 entre deux dixièmes.' },
+              { id: 'hibou', type: 'rm-hibou', groupe: 'B', nom: 'Les énigmes du hibou', genre: 'Vrai ou faux', resume: '√16 = 8 ? √9 + √16 = √25 ? Déjoue les pièges du hibou en 60 secondes.' },
+              { id: 'clairiere', type: 'rm-clairiere', groupe: 'B', nom: 'La clairière des gnomes', genre: 'Partie III', resume: 'Côté, barrière, agrandissement : trouve la bonne longueur à partir de l’aire.' }
+            ]
+          }),
+          ch(4, 'Théorème de Pythagore', {
+            calculatrice: true,   // cachée dans les jeux chronométrés
+            theme: 'grece',
+            univers: 'Les Bâtisseurs de Samos',
+            accroche: 'Sur l’île de Pythagore, un temple sort de terre. Corde à nœuds, échelles et mosaïques : avec Hypo la chèvre, trouve l’hypoténuse et trace des angles parfaitement droits !',
+            cours: {
+              titre: 'Chapitre 4 · Théorème de Pythagore',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1kj-3WIDCvUJGKi3S_oFGpzWQtn3Ufgu1/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le théorème', genre: 'Partie I', resume: 'Repère l’hypoténuse, écris l’égalité de Pythagore et comprends le puzzle des carrés.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une longueur', genre: 'Partie II', resume: 'Ajouter ou soustraire les carrés ? Échelle, raccourci, ficelle : calcule la longueur qui manque.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Rectangle ou non ?', genre: 'Partie III', resume: 'Réciproque ou contraposée : prouve qu’un triangle est rectangle, ou qu’il ne l’est pas.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois jarres', genre: 'Glisser-déposer', resume: 'Théorème, réciproque ou contraposée ? Glisse chaque tablette dans la bonne jarre.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de la mer Égée', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec la corne la bulle qui porte la bonne réponse.' },
+              { id: 'fronde', type: 'gr-fronde', groupe: 'B', nom: 'La fronde de l’hypoténuse', genre: 'Partie I', resume: 'Touche l’hypoténuse de chaque triangle rectangle avec ta pierre, en 60 secondes chrono.' },
+              { id: 'mosaique', type: 'gr-mosaique', groupe: 'B', nom: 'La mosaïque des trois carrés', genre: 'Parties I et II', resume: 'Un carré sur chaque côté du triangle : trouve l’aire qui manque, puis la longueur du côté.' },
+              { id: 'echelle', type: 'gr-echelle', groupe: 'B', nom: 'Les défis du chantier', genre: 'Partie II', resume: 'Échelle, mât, rampe, raccourci : choisis la bonne égalité, puis calcule la longueur.' },
+              { id: 'escargot', type: 'gr-escargot', groupe: 'B', nom: 'L’escargot de Pythagore', genre: 'Partie II', resume: '√2, √3, 2, √5… : fais grandir la coquille, un triangle rectangle à la fois.' },
+              { id: 'corde', type: 'gr-corde', groupe: 'B', nom: 'La corde des bâtisseurs', genre: 'Partie III', resume: 'Partage les nœuds de la corde entre les côtés pour obtenir un angle droit, sans équerre.' },
+              { id: 'parchemin', type: 'gr-parchemin', groupe: 'B', nom: 'Le parchemin de la preuve', genre: 'Glisser-associer', resume: 'Rédige la démonstration ligne par ligne : ce triangle est-il vraiment rectangle ?' }
+            ]
+          }),
+          ch(5, 'Fractions', {
+            theme: 'pizzeria',
+            univers: 'La Pizzeria de Calzone',
+            accroche: 'Couper, partager, retourner, livrer : dans la pizzeria de Calzone le chat, les fractions se dégustent. Enfile ton tablier et passe en cuisine !',
+            cours: {
+              titre: 'Chapitre 5 · Fractions',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1CAOHku2jXPTJ2QRSN8_c2wWeodZg5SRr/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Nombres rationnels', genre: 'Partie I', resume: 'Le signe d’un quotient, les quotients égaux, et la comparaison de deux nombres, même négatifs.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Additionner, soustraire', genre: 'Partie II', resume: 'Même dénominateur d’abord ! Puis on ajoute ou on soustrait les numérateurs.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Multiplier', genre: 'Partie III', resume: 'La part de la part, la fraction d’une quantité, et l’art de simplifier avant de calculer.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Diviser', genre: 'Partie IV', resume: 'Inverse ou opposé ? Diviser, c’est multiplier par l’inverse.' },
+              { id: 'partie5', type: 'exo', partie: 'p5', groupe: 'A', nom: 'Enchaîner les opérations', genre: 'Partie V', resume: 'Priorités, « reste du reste », bouteilles et robinets : résous des problèmes.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos du menu', genre: 'Glisser-associer', resume: '−3/4, 3/(−4), −6/8 ou −0,75 : un même nombre a plusieurs écritures. Attention aux signes !' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Du congélateur au four', genre: 'Glisser-déposer', resume: 'Compare chaque nombre à −1, à 0 et à 1, puis range-le au bon endroit de la cuisine.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de sauce tomate', genre: 'Jeu de tir', resume: 'La sauce bout ! Lance une olive sur la bulle qui porte la bonne réponse.' },
+              { id: 'scooter', type: 'pz-scooter', groupe: 'B', nom: 'La livraison à scooter', genre: 'Partie II', resume: 'Avance ou recule sur l’avenue graduée : à quelle adresse arrive la pizza ?' },
+              { id: 'taglio', type: 'pz-taglio', groupe: 'B', nom: 'La pizza al taglio', genre: 'Partie III', resume: 'Les 2/3 des 4/5 d’une pizza ? Coupe, sers et trouve la fraction de la pizza entière.' },
+              { id: 'lancer', type: 'pz-lancer', groupe: 'B', nom: 'Le lancer de pizza', genre: 'Partie IV', resume: 'Hop ! La pizza se retourne et la fraction devient son inverse : change la division en multiplication.' },
+              { id: 'tickets', type: 'pz-tickets', groupe: 'B', nom: 'Les tickets jumeaux', genre: 'Partie IV', resume: 'Inverses, opposés, ou ni l’un ni l’autre ? Tamponne le plus de paires possible en 60 secondes.' },
+              { id: 'commande', type: 'pz-commande', groupe: 'B', nom: 'Le bon de commande', genre: 'Partie V', resume: 'Deux opérations, une seule à faire en premier : touche-la et déroule le calcul.' }
+            ]
+          }),
+          ch(6, 'Proportionnalité et fonctions'),
+          ch(7, 'Calcul littéral'),
+          ch(8, 'Triangles égaux'),
+          ch(9, 'Statistiques'),
+          ch(10, 'Équations du premier degré'),
+          ch(11, 'Translations et parallélogrammes'),
+          ch(12, 'Puissances'),
+          ch(13, 'Théorème de Thalès'),
+          ch(14, 'Probabilités'),
+          ch(15, 'Cosinus d’un angle aigu'),
+          ch(16, 'Vitesses, débits et grandeurs composées'),
+          ch(17, 'Pyramides, cônes et volumes'),
+          ch(18, 'Algorithmique et programmation')
+        ]
+      },
       {
         /* Progression de 3e : dossiers « Chapitre N - … » du Drive « Mes cours de collège » */
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,

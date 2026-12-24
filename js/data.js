@@ -1197,7 +1197,29 @@
               { id: 'echelle', type: 'mn-echelle', groupe: 'B', nom: 'L’échelle des tailles', genre: 'Glisser-associer', resume: 'De l’atome au Soleil, place chaque objet sur le barreau de sa puissance de 10.' }
             ]
           }),
-          ch(13, 'Théorème de Thalès'),
+          ch(13, 'Théorème de Thalès', {
+            theme: 'theatre',
+            univers: 'Le Théâtre des ombres',
+            accroche: 'Une lampe, une marionnette, et l’ombre devient géante ! Avec Pénombre le raton laveur, règle les lumières, redresse les tringles et calcule tout avec Thalès.',
+            cours: {
+              titre: 'Chapitre 13 · Théorème de Thalès',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1agvqKtujkRd1eSIH-UFOcKvqdKaG7LEu/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le théorème de Thalès', genre: 'Partie I', resume: 'Écris les trois quotients égaux, puis calcule une longueur, ou la hauteur d’un arbre.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Parallèles ou non ?', genre: 'Partie II', resume: 'Compare deux quotients pour prouver que des droites sont parallèles, ou qu’elles ne le sont pas.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Agrandir et réduire', genre: 'Partie III', resume: 'Rapport, longueurs, angles et aires : que devient une figure agrandie ou réduite ?' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les malles des coulisses', genre: 'Glisser-déposer', resume: 'Théorème, réciproque ou conséquence ? Glisse chaque plan dans la bonne malle.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles du spectacle', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le projecteur la bulle qui porte la bonne réponse.' },
+              { id: 'taille', type: 'om-taille', groupe: 'B', nom: 'L’ombre à la bonne taille', genre: 'Partie I', resume: 'Glisse la marionnette entre la lampe et l’écran : son ombre doit remplir le contour.' },
+              { id: 'quotients', type: 'om-quotients', groupe: 'B', nom: 'Les quotients en lumière', genre: 'Partie I', resume: 'Touche sur la figure les segments qui manquent dans l’égalité de Thalès.' },
+              { id: 'decors', type: 'om-spectacle', groupe: 'B', nom: 'Les grands décors', genre: 'Partie I', resume: 'Arbre, tyrolienne, étang, échelle : choisis la bonne égalité, puis calcule la longueur.' },
+              { id: 'tringle', type: 'om-droite', groupe: 'B', nom: 'La tringle penchée', genre: 'Partie II', resume: 'Parallèle, ou ça penche ? Compare vite les deux quotients, en 60 secondes.' },
+              { id: 'atelier', type: 'om-atelier', groupe: 'B', nom: 'L’atelier des marionnettes', genre: 'Glisser-associer', resume: 'Accroche les mesures de la copie agrandie ou réduite. Attention à l’angle et à l’aire !' },
+              { id: 'rideau', type: 'om-rideau', groupe: 'B', nom: 'Le rideau partagé', genre: 'Parties I et III', resume: 'Place un anneau aux 2/5 de la tringle sans la mesurer, avec des repères et une parallèle.' }
+            ]
+          }),
           ch(14, 'Probabilités', {
             theme: 'manoir',
             univers: 'Le Manoir des mille portes',

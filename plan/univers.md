@@ -53,6 +53,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 4e | 6 · Proportionnalité et fonctions | Le Grand Envol des montgolfières (festival de ballons, collines, Montauciel le mouton) | `montgolfieres` | `img/montgolfieres/` |
 | 4e | 9 · Statistiques | Le FC Médiane (club de football, stade, tableau d'affichage, Rebond le kangourou) | `football` | `img/football/` |
 | 4e | 10 · Équations du premier degré | La Caravane des sables (caravane du désert, oasis, tentes, Babouche le chameau) | `caravane` | `img/caravane/` |
+| 4e | 7 · Calcul littéral | Le Dojo des lettres masquées (dojo de ninjas au clair de lune, portiques, lanternes, Kata le hibou ninja) | `ninja` | `img/ninja/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |

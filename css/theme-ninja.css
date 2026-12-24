@@ -1,0 +1,159 @@
+/* Univers « Le Dojo des lettres masquées » (4e · chapitre 7 Calcul littéral). Classes préfixées « nj- ». */
+body[data-theme="ninja"] {
+  --t-bg: #f6ecd9;
+  --t-bg2: #e6dbea;
+  --t-accent: #b3202c;
+  --t-accent-ink: #fff;
+  --t-accent2: #f2c75c;
+  --t-card: #fffdf6;
+  --t-title: #20264a;
+}
+body[data-theme="ninja"] .game-card,
+body[data-theme="ninja"] .stage { border: 3px solid #20264a; }
+body[data-theme="ninja"] .btn { background: #b3202c; }
+body[data-theme="ninja"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="ninja"] .btn.ghost { background: #fffdf6; color: #20264a; box-shadow: 0 5px 0 #20264a33; }
+body[data-theme="ninja"] .chap-hero { background: #262d5c; }
+body[data-theme="ninja"] .chap-hero .overlay { background: #20264add; border-radius: 0 0 24px 0; max-width: 40%; }
+body[data-theme="ninja"] .chap-hero .overlay h1 { color: #f2c75c; text-shadow: 0 3px 0 #10142c; }
+body[data-theme="ninja"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #10142c; }
+body[data-theme="ninja"] .carnet-livre { background: #fffdf6; border-color: #20264a; }
+body[data-theme="ninja"] .carnet-tabs button[aria-selected="true"] { background: #fffdf6; }
+body[data-theme="ninja"] .carnet-tabs button:nth-child(1) { --tab: #b3202c; }
+body[data-theme="ninja"] .carnet-tabs button:nth-child(2) { --tab: #4b4a86; }
+body[data-theme="ninja"] .carnet-tabs button:nth-child(3) { --tab: #4c7a2c; }
+body[data-theme="ninja"] .carnet-tabs button:nth-child(4) { --tab: #a85a00; }
+body[data-theme="ninja"] .etiquette { background: #f2c75c; }
+body[data-theme="ninja"] .exo-board { background: linear-gradient(#e6dbea, #f3e2c2); }
+@media (max-width: 700px) { body[data-theme="ninja"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations */
+.nj-lampion { animation: nj-lampion 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes nj-lampion { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.nj-tremble { animation: shake .35s; }
+
+/* Écritures : x en italique, dans la police du texte qui l'entoure */
+body[data-theme="ninja"] .m-expr { font: inherit; color: inherit; line-height: inherit; }
+.nj-var, .carnet-page .nj-cote-a-cote em { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; }
+body[data-theme="ninja"] .carnet-page em { font-family: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; }
+.nj-tat, .nj-cote { font-family: var(--font-title); font-weight: 800; font-size: 19px; fill: #20264a; }
+.nj-cote { font-size: 21px; fill: #b3202c; }
+body[data-theme="ninja"] .oc-aire-txt { fill: #20264a; }
+body[data-theme="ninja"] .oc-aire-lab { fill: #b3202c; }
+.nj-cote-a-cote { display: flex; align-items: center; gap: 18px; }
+.nj-cote-a-cote > svg { flex: 0 1 260px; min-width: 170px; }
+@media (max-width: 600px) { .nj-cote-a-cote { display: block; } }
+.nj-figure { display: block; width: 100%; max-width: 330px; height: auto; margin: 0 auto 8px; }
+.nj-cal { margin: 0 auto 8px; border-collapse: collapse; }
+.nj-cal td { padding: 6px 18px; border: 3px solid #20264a; background: #fffdf6; text-align: center; font-weight: 800; }
+body[data-theme="ninja"] .hz-info { line-height: 1.45; min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="ninja"] .hz-info { flex: 1 1 0; min-width: 0; } }
+
+/* Dominos */
+body[data-theme="ninja"] .dom-board { background: linear-gradient(#e6dbea, #f3e2c2); }
+body[data-theme="ninja"] .dom-half { color: #20264a; }
+.nj-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 1.5vw, 1.08rem); line-height: 1.15; }
+
+/* Tri : les rouleaux vont sous les portiques */
+body[data-theme="ninja"] .tri-board { background: linear-gradient(#e6dbea 0 58%, #b9cf94 58%); }
+body[data-theme="ninja"] .tri-chests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+body[data-theme="ninja"] .tri-coin { width: 158px; height: 62px; border-radius: 8px; background: linear-gradient(90deg, #b3202c 0 10px, #fdf4e0 10px calc(100% - 10px), #b3202c calc(100% - 10px)); border: 3px solid #20264a; box-shadow: 0 5px 0 #20264a44; display: grid; place-items: center; color: #20264a; }
+body[data-theme="ninja"] .tri-coin:hover { transform: rotate(-2deg) scale(1.05); }
+.nj-piece { font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+.nj-portique { display: grid; justify-items: center; transition: transform .2s; }
+.nj-portique svg { width: 100%; max-width: 210px; height: auto; }
+.nj-portique span { margin-top: -6px; padding: 0 16px; background: #fffdf6; border: 3px solid #20264a; border-radius: 10px; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; color: #20264a; }
+body[data-theme="ninja"] .tri-chest.over .nj-portique { transform: translateY(-6px) scale(1.04); }
+body[data-theme="ninja"] .tri-chest .count, body[data-theme="ninja"] .tri-chest .hint { color: #20264a; }
+
+/* Bulles : les lanternes */
+body[data-theme="ninja"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="ninja"] .bul-question { background: #fffdf6; border-color: #20264a; color: #20264a; padding: 6px 20px; font-size: clamp(1.1rem, 2.8vw, 1.45rem); line-height: 1.25; text-align: center; }
+body[data-theme="ninja"] .bul-bubble { width: 118px; height: 104px; margin-left: -11px; border-radius: 46% / 40%; background: linear-gradient(#20264a 0 9px, transparent 9px calc(100% - 9px), #20264a calc(100% - 9px)), repeating-linear-gradient(#ffd9a0 0 15px, #f7b765 15px 17px); border: 3px solid #20264a; color: #20264a; font-size: 1.1rem; }
+@media (max-width: 620px) {
+  body[data-theme="ninja"] .bul-stage { height: clamp(380px, calc(100svh - 318px), 620px); }
+  body[data-theme="ninja"] .bul-bubble { width: 78px; height: 80px; margin: 8px 0 0 9px; font-size: .95rem; border-width: 2px; }
+}
+body[data-theme="ninja"] .bul-bubble .m-expr { white-space: nowrap; }
+body[data-theme="ninja"] .bul-ball { width: 26px; height: 26px; background: url(../img/ninja/shuriken.png) center / contain no-repeat; border: 0; border-radius: 0; }
+
+/* Mini-jeux : commun */
+.stage.nj-stage { background: linear-gradient(#e6dbea, #f3e2c2); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; min-height: 460px; color: #20264a; }
+.nj-stage .fo-choix { width: 100%; }
+.nj-stage .fo-rep { border-color: #20264a; color: #20264a; box-shadow: 0 5px 0 #20264a44; }
+.nj-stage .fo-rep:hover:enabled { background: #fff3c4; }
+.nj-stage button:focus-visible { outline: 4px solid #2f62c9; outline-offset: 2px; }
+.nj-ligne { display: flex; align-items: center; justify-content: center; gap: 18px; max-width: 100%; }
+.nj-perso { width: clamp(62px, 11vw, 104px); height: auto; flex: none; }
+.nj-perso.nj-grand { width: clamp(84px, 14vw, 130px); }
+.nj-expr { padding: 6px 26px 8px; background: #fffdf6; border: 3px solid #20264a; border-radius: 14px; box-shadow: 0 5px 0 #20264a33; text-align: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 4.4vw, 2.1rem); line-height: 1.25; color: #b3202c; }
+.nj-expr small { display: block; font-size: 1rem; color: #20264a; }
+.nj-aide { margin: 0; font-weight: 800; font-size: 1.08rem; text-align: center; }
+.nj-boutons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; }
+.nj-nb { min-width: 6.2em; text-align: center; font-family: var(--font-title); font-size: 1.3rem; }
+.nj-rond { width: 52px; height: 52px; padding: 0; border: 3px solid #20264a; border-radius: 50%; background: #f2c75c; color: #20264a; font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 0 #20264a44; touch-action: manipulation; }
+.nj-rond:disabled { background: #e8dfcc; box-shadow: none; cursor: default; }
+
+/* L'intrus masqué */
+.nj-clones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 860px; padding-top: 24px; }
+.nj-clone { display: grid; justify-items: center; align-content: end; padding: 0; border: 0; background: none; color: #20264a; cursor: pointer; touch-action: manipulation; transition: transform .2s, opacity .2s; }
+.nj-clone img { height: clamp(96px, 17vw, 170px); width: auto; }
+.nj-pancarte { width: 100%; margin-top: -8px; padding: 10px 4px; background: #fffdf6; border: 3px solid #20264a; border-radius: 12px; box-shadow: 0 5px 0 #20264a44; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 2.6vw, 1.4rem); text-align: center; white-space: nowrap; }
+.nj-clone:disabled { cursor: default; }
+.nj-egal .nj-pancarte { background: #dff3cf; } .nj-demasque .nj-pancarte { background: #ffd0cf; border-color: #b3202c; }
+.nj-demasque { transform: translateY(-14px) rotate(-3deg); } .nj-rate img { opacity: .45; }
+@media (hover: hover) { .nj-clone:hover:enabled { transform: translateY(-6px); } }
+
+/* Les deux cibles */
+.nj-cibles { display: flex; justify-content: center; gap: clamp(14px, 6vw, 60px); }
+.nj-cible { display: grid; justify-items: center; gap: 8px; }
+.nj-cible > b { padding: 2px 14px; background: #fffdf6; border: 3px solid #20264a; border-radius: 10px; font-family: var(--font-title); font-size: clamp(1.1rem, 3.4vw, 1.4rem); white-space: nowrap; }
+.nj-touche { display: grid; place-items: center; width: clamp(104px, 22vw, 134px); aspect-ratio: 1; border: 4px solid #20264a; border-radius: 50%; background: radial-gradient(circle, #b3202c 0 24%, #fffdf6 25% 47%, #b3202c 48% 60%, #fffdf6 61%); opacity: .55; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; }
+.nj-allumee .nj-touche { opacity: 1; box-shadow: 0 0 0 6px #f2c75c; } .nj-allumee > b { background: #f2c75c; }
+.nj-atteinte .nj-touche { opacity: 1; } .nj-touche > span { padding: 0 12px; background: #dff3cf; border: 3px solid #20264a; border-radius: 10px; white-space: nowrap; }
+.nj-ratelier { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.nj-shuriken { display: grid; place-items: center; width: 106px; height: 106px; padding: 0; border: 0; background: url(../img/ninja/shuriken.png) center / contain no-repeat; color: #20264a; cursor: pointer; touch-action: manipulation; transition: transform .25s; }
+.nj-shuriken > span { min-width: 56px; padding: 1px 8px; background: #fffdf6; border: 3px solid #20264a; border-radius: 20px; font-family: var(--font-title); font-weight: 800; font-size: 1.15rem; line-height: 1.35; white-space: nowrap; }
+.nj-shuriken.nj-lance { opacity: .15; transform: rotate(200deg) scale(.7); cursor: default; }
+@media (hover: hover) { .nj-shuriken:hover:enabled { transform: rotate(12deg); } }
+
+/* Les tatamis du dojo */
+.nj-sol { display: grid; place-items: center; width: 100%; min-height: 236px; }
+.nj-salle { display: block; width: 100%; height: auto; max-height: 330px; }
+
+/* La planche à casser */
+.nj-planche { display: flex; justify-content: center; min-width: 0; }
+.nj-bois { padding: 20px clamp(14px, 4vw, 40px); background: repeating-linear-gradient(3deg, #dba866 0 9px, #cf9a57 9px 12px); border: 4px solid #20264a; border-radius: 6px; box-shadow: 0 6px 0 #20264a44; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.35rem, 4.4vw, 2.1rem); white-space: nowrap; }
+.nj-gauche { transform: rotate(-4deg); clip-path: polygon(0 0, 100% 0, 95% 22%, 100% 44%, 94% 66%, 99% 84%, 95% 100%, 0 100%); padding-right: 26px; animation: nj-casse .3s; }
+.nj-droite { transform: rotate(4deg); clip-path: polygon(6% 0, 100% 0, 100% 100%, 5% 100%, 0 82%, 6% 62%, 1% 42%, 7% 20%); padding-left: 26px; animation: nj-casse .3s; }
+@keyframes nj-casse { from { transform: none; } }
+.nj-coups { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.nj-coup { width: 92px; height: 92px; padding: 0; border: 4px solid #20264a; border-radius: 50%; background: #b3202c; color: #fff; font-family: var(--font-title); font-weight: 800; font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 0 #20264a55; touch-action: manipulation; }
+.nj-coup:disabled { opacity: .4; cursor: default; }
+@media (hover: hover) { .nj-coup:hover:enabled { filter: brightness(1.15); } }
+
+/* Le tour du maître */
+.nj-haut { align-items: flex-start; width: 100%; }
+.nj-rouleau { flex: 0 1 560px; min-width: 0; padding: 12px 18px; background: #fbecc8; border: 3px solid #20264a; border-width: 10px 3px; border-radius: 10px; }
+.nj-lignes p { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 5px 8px; font-weight: 700; line-height: 1.25; border-bottom: 2px dashed #20264a33; }
+.nj-lignes b { flex: none; font-family: var(--font-title); font-size: 1.25rem; color: #b3202c; white-space: nowrap; }
+.nj-lignes .nj-encours { background: #f2c75c88; border-radius: 8px; }
+.nj-bas { width: 100%; }
+.nj-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 660px; }
+.nj-prog { padding: 8px 14px; background: #fbecc8; border: 3px solid #20264a; border-radius: 12px; }
+.nj-prog h3 { margin: 0 0 2px; color: #b3202c; font-size: 1.1rem; } .nj-prog ol { margin: 0; padding-left: 1.3em; font-weight: 700; line-height: 1.35; }
+.nj-tableau { border-collapse: collapse; min-width: 260px; background: #fffdf6; }
+.nj-tableau th, .nj-tableau td { padding: 3px 18px; border: 2px solid #20264a; text-align: center; font-weight: 800; }
+.nj-tableau thead { background: #4b4a86; color: #fff; } .nj-pareil td { background: #dff3cf; } .nj-different td { background: #ffd0cf; }
+
+@media (max-width: 620px) {
+  body[data-theme="ninja"] .tri-coin { width: 132px; height: 52px; } .nj-piece { font-size: 1rem; }
+  .nj-sol { min-height: 160px; } .nj-rond { width: 46px; height: 46px; } .nj-boutons { gap: 10px 8px; } .nj-touche { width: 92px; }
+  .nj-clones { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 6px; } .nj-clone img { height: 96px; }
+  .nj-ligne { gap: 8px; } .nj-haut .nj-perso { display: none; }
+  .nj-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .nj-trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .nj-deux .fo-rep, .nj-trois .fo-rep { min-width: 0; padding: 6px 4px; font-size: 1.12rem; }
+  .nj-ratelier { gap: 6px; } .nj-shuriken { width: 94px; height: 94px; } .nj-coups { gap: 8px; } .nj-coup { width: 62px; height: 62px; font-size: 1.4rem; }
+  .nj-bois { padding: 16px 12px; } .nj-rouleau { padding: 8px; } .nj-prog { padding: 6px 8px; } .nj-prog ol { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nj-lampion, .nj-gauche, .nj-droite { animation: none; } }

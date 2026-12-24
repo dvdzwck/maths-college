@@ -75,6 +75,11 @@ body[data-theme="himalaya"] .hm-stage .btn { justify-self: center; }
 .hm-zone { width: 100%; max-width: 640px; background: #fff; border: 3px solid #1b2a4e; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
 .hm-zone > svg { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; border: 0; }
 .hm-reglage { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 12px; align-items: center; width: 100%; max-width: 560px; }
+/* La tyrolienne : dessin plus haut que large (l'angle est vrai), réglage et bouton côte à côte sur grand écran */
+.hm-haute { max-width: 450px; }
+.hm-commandes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; width: 100%; }
+.hm-commandes:empty { display: none; }
+.hm-commandes .hm-reglage { flex: 0 1 420px; }
 .hm-pas { width: 52px; height: 52px; border: 3px solid #1b2a4e; border-radius: 12px; background: #ffc93c; color: #1b2a4e; font-weight: 800; font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
 .hm-curseur { width: 100%; height: 40px; accent-color: #c2410c; cursor: pointer; }
 

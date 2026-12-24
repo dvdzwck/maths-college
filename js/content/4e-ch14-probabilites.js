@@ -30,7 +30,7 @@
       const r = Math.floor(i / col), dans = r === rangs - 1 ? n - r * col : col, x = 100 + ((i % col) - (dans - 1) / 2) * t, y = 172 - (r + .5) * t, a = t * .36;
       return `<path d="M${(x - a * 1.35).toFixed(1)} ${(y - a * .7).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(x - a * 1.35).toFixed(1)} ${(y + a * .7).toFixed(1)}ZM${(x + a * 1.35).toFixed(1)} ${(y - a * .7).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(x + a * 1.35).toFixed(1)} ${(y + a * .7).toFixed(1)}Z" fill="${COUL[c].c}" stroke="${O}" stroke-width="1.6"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${a.toFixed(1)}" fill="${COUL[c].c}" stroke="${O}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + a * .5).toFixed(1)}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="${(a * 1.4).toFixed(1)}" fill="${O}">${COUL[c].l}</text>`;
     }).join('');
-    return `<svg class="mn-bocal ${classe}" viewBox="0 0 200 190" role="img" aria-label="${ferme ? 'Un bocal opaque' : `Un bocal : ${contenu(S)}`}">
+    return `<svg class="mah-bocal ${classe}" viewBox="0 0 200 190" role="img" aria-label="${ferme ? 'Un bocal opaque' : `Un bocal : ${contenu(S)}`}">
       <path d="M48 34Q14 48 14 78V156Q14 184 42 184H158Q186 184 186 156V78Q186 48 152 34Z" fill="${ferme ? '#6a4fb0' : '#eaf6ff'}" stroke="${O}" stroke-width="5"/>
       <rect x="42" y="10" width="116" height="26" rx="8" fill="#ff9f40" stroke="${O}" stroke-width="5"/>
       ${ferme ? `<text x="100" y="142" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="84" fill="#ffd166" stroke="${O}" stroke-width="6" paint-order="stroke">?</text>` : `${bonbons}<path d="M28 82V130" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`}</svg>`;
@@ -44,12 +44,12 @@
     let a = 0;
     const S = parts.filter(p => p.deg > 0).map(p => { const s = { ...p, a, m: a + p.deg / 2 }; a += p.deg; return s; });
     const nom = S.map(p => `${COUL[p.c].un} ${p.t === '?' ? 'angle inconnu' : `${p.deg}°`}`).join(', ');
-    return `<svg class="mn-horloge ${classe}" viewBox="0 0 240 240" role="img" aria-label="Une horloge partagée en secteurs : ${nom}">
+    return `<svg class="mah-horloge ${classe}" viewBox="0 0 240 240" role="img" aria-label="Une horloge partagée en secteurs : ${nom}">
       <circle cx="120" cy="120" r="116" fill="#5b3b1e" stroke="${O}" stroke-width="5"/>
       ${S.map(p => (p.deg >= 360 ? `<circle cx="120" cy="120" r="98" fill="${COUL[p.c].c}" stroke="${O}" stroke-width="3"/>` : `<path d="M120 120L${pt(p.a, 98)}A98 98 0 ${p.deg > 180 ? 1 : 0} 1 ${pt(p.a + p.deg, 98)}Z" fill="${COUL[p.c].c}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`)).join('')}
       ${minutes ? Array.from({ length: 60 }, (_, i) => `<path d="M${pt(i * 6, 101)}L${pt(i * 6, i % 5 ? 106 : 112)}" stroke="#ffd166" stroke-width="${i % 5 ? 2 : 4}"/>`).join('') : ''}
       ${S.map(p => { const t = p.t == null ? `${p.deg}°` : p.t; if (!t) return ''; const r = p.deg < 40 ? 78 : 62, [x, y] = pt(p.m, r).split(' ').map(Number); return `<text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="${p.deg < 40 ? 18 : 23}" fill="${O}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`; }).join('')}
-      ${aiguille == null ? '' : `<g class="mn-aiguille" style="transform:rotate(${aiguille}deg)"><path d="M114 132L118 34L120 26L122 34L126 132Z" fill="${O}" stroke="#fff" stroke-width="1.5"/></g>`}
+      ${aiguille == null ? '' : `<g class="mah-aiguille" style="transform:rotate(${aiguille}deg)"><path d="M114 132L118 34L120 26L122 34L126 132Z" fill="${O}" stroke="#fff" stroke-width="1.5"/></g>`}
       <circle cx="120" cy="120" r="10" fill="#ffd166" stroke="${O}" stroke-width="4"/></svg>`;
   };
   /* 90° sur 360° : 90/360 = 1/4 = 0,25 */
@@ -61,10 +61,10 @@
   const parquet = (l, H, { chutes = [], classe = '' } = {}) => {
     let s = '';
     for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) s += `<rect x="${4 + i * 30}" y="${4 + j * 30}" width="30" height="30" fill="${(i + j) % 2 ? '#c98f55' : '#dba869'}"/>`;
-    return `<svg class="mn-parquet ${classe}" viewBox="0 0 308 308" role="img" aria-label="Un parquet de 10 dalles sur 10, avec un tapis de ${l} dalles sur ${H}">${s}
+    return `<svg class="mah-parquet ${classe}" viewBox="0 0 308 308" role="img" aria-label="Un parquet de 10 dalles sur 10, avec un tapis de ${l} dalles sur ${H}">${s}
       ${l && H ? `<rect x="4" y="4" width="${l * 30}" height="${H * 30}" fill="#7a3fc4" fill-opacity=".88"/><rect x="10" y="10" width="${l * 30 - 12}" height="${H * 30 - 12}" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="9 5"/>` : ''}
       <path d="${Array.from({ length: 11 }, (_, k) => `M${4 + k * 30} 4V304M4 ${4 + k * 30}H304`).join('')}" stroke="${O}" stroke-width="1.4" opacity=".55"/><rect x="4" y="4" width="300" height="300" fill="none" stroke="${O}" stroke-width="5"/>
-      ${chutes.map(([i, j]) => { const sur = i < l && j < H; return `<g class="mn-chute"><path d="M${11 + i * 30} ${29 + j * 30}V${18 + j * 30}a8 8 0 0 1 16 0V${29 + j * 30}l-4 -4l-4 4l-4 -4z" fill="${sur ? '#b8f59a' : '#fff'}" stroke="${O}" stroke-width="2"/></g>`; }).join('')}</svg>`;
+      ${chutes.map(([i, j]) => { const sur = i < l && j < H; return `<g class="mah-chute"><path d="M${11 + i * 30} ${29 + j * 30}V${18 + j * 30}a8 8 0 0 1 16 0V${29 + j * 30}l-4 -4l-4 4l-4 -4z" fill="${sur ? '#b8f59a' : '#fff'}" stroke="${O}" stroke-width="2"/></g>`; }).join('')}</svg>`;
   };
 
   /* ================= Réponses proposées : jamais deux fois la même valeur ================= */
@@ -78,9 +78,9 @@
   };
   const pc = (k, n) => `${nb(100 * k / n)} %`, dc = (k, n) => nb(k / n);
 
-  /* Sur téléphone, la ligne d'explications est au-dessus du jeu, souvent hors de l'écran : on la répète sous les réponses (style .mn-echo) */
+  /* Sur téléphone, la ligne d'explications est au-dessus du jeu, souvent hors de l'écran : on la répète sous les réponses (style .mah-echo) */
   const echo = api => {
-    const el = h('p', { class: 'mn-echo', 'aria-hidden': 'true' }), debut = api.info.innerHTML;
+    const el = h('p', { class: 'mah-echo', 'aria-hidden': 'true' }), debut = api.info.innerHTML;
     const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); return; } el.innerHTML = api.info.innerHTML === debut ? '' : api.info.innerHTML; });
     ob.observe(api.info, { childList: true, characterData: true, subtree: true });
     return el;
@@ -104,7 +104,7 @@
     e: [['Obtenir un nombre pair avec un dé', '3 issues sur 6'], ['Un secteur de 180°', '180/360 = 1/2'], ['6 bonbons verts sur 12', '6 est la moitié de 12'], ['P = 50 %', '50 % = 1/2'], ['Une carte rouge parmi 32 cartes', '16/32 = 1/2'], ['Pile, après cinq piles de suite', 'la pièce n’a pas de mémoire'], ['P = 9/18', '9 est la moitié de 18']],
     p: [['P = 5/8', 'la moitié de 8 est 4, et 5 > 4'], ['P = 0,6', '0,6 > 0,5'], ['Ne pas obtenir 6 avec un dé', 'P = 5/6'], ['Un secteur de 270°', '270/360 = 3/4'], ['7 bonbons verts sur 10', '7/10 = 0,7'], ['Le contraire de A, si P(A) = 0,2', '1 − 0,2 = 0,8'], ['Obtenir moins de 5 avec un dé', '4 issues sur 6'], ['Une consonne du mot MANOIRS', '4 consonnes sur 7 lettres']]
   };
-  C.triItems = (count = 12) => shuffle(Object.keys(ITEMS_TRI).flatMap(cat => shuffle(ITEMS_TRI[cat]).slice(0, Math.ceil(count / 3)).map(([t, why]) => ({ cat, t, why, html: `<span class="mn-fiche">${t}</span>` })))).slice(0, count);
+  C.triItems = (count = 12) => shuffle(Object.keys(ITEMS_TRI).flatMap(cat => shuffle(ITEMS_TRI[cat]).slice(0, Math.ceil(count / 3)).map(([t, why]) => ({ cat, t, why, html: `<span class="mah-fiche">${t}</span>` })))).slice(0, count);
   C.triExplain = it => `${it.t} : ${it.why}.`;
   C.triTextes = {
     titre: 'Les armoires sont rangées !', parfait: 'Sans aucune erreur : même les fantômes applaudissent !', reste: 'Étiquettes', unite: 'étiquette',
@@ -112,7 +112,7 @@
   };
 
   /* ================= Jeu de bulles ================= */
-  const b = t => `<span class="mn-bul${String(t).replace(/<[^>]*>/g, '').length > 7 ? ' mn-petit' : ''}">${t}</span>`;
+  const b = t => `<span class="mah-bul${String(t).replace(/<[^>]*>/g, '').length > 7 ? ' mah-petit' : ''}">${t}</span>`;
   const choix = (bon, faux) => shuffle([{ html: b(bon), good: true }, ...shuffle([...new Set(faux.map(String))].filter(x => x !== String(bon))).slice(0, 3).map(x => ({ html: b(x), good: false }))]);
   const choixF = (k, n, faux, ecrire) => propose(k, n, faux, ecrire).map(r => ({ html: b(r.html), good: r.bon }));
   const petit = () => { const [c, d] = shuffle(Object.keys(COUL)), n = rand(5, 10), k = rand(1, n - 1); return { c, d, n, k, S: { [c]: k, [d]: n - k } }; };

@@ -17,10 +17,10 @@
   const fond = c => `<rect x="4" y="4" width="92" height="92" rx="16" fill="${c}" stroke="${O}" stroke-width="4"/>`;
   const img = (n, x, y, w, hh, c = '') => `<image href="${ART.img[n]}" x="${x}" y="${y}" width="${w}" height="${hh}"${c ? ` class="${c}"` : ''}/>`;
 
-  /* Une porte en ogive, dans un cadre 120 × 170 ; dedans : image cachée derrière le battant (class mn-battant, qui s'ouvre) */
+  /* Une porte en ogive, dans un cadre 120 × 170 ; dedans : image cachée derrière le battant (class mah-battant, qui s'ouvre) */
   const porteG = (c, t = '', dedans = '') => `<path d="M8 166V62Q8 8 60 8T112 62V166Z" fill="#c9b8ea" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M20 166V64Q20 20 60 20T100 64V166Z" fill="${O}"/>
-    ${dedans ? img(dedans, 28, 78, 64, 70) : ''}<g class="mn-battant"><path d="M20 166V64Q20 20 60 20T100 64V166Z" fill="${c}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M40 27V164M60 21V164M80 27V164" stroke="${O}" stroke-width="2" opacity=".45"/><path d="M22 74H98M22 140H98" stroke="${O}" stroke-width="6" opacity=".7"/><circle cx="88" cy="112" r="6" fill="${OR}" stroke="${O}" stroke-width="3"/>${t ? txt(60, 118, t, t.length > 2 ? 26 : 36, OR, `stroke="${O}" stroke-width="6" paint-order="stroke"`) : ''}</g>`;
-  ART.porte = (c = MAUVE, t = '', dedans = '') => `<svg class="mn-porte" viewBox="0 0 120 170" aria-hidden="true">${porteG(c, t, dedans)}</svg>`;
+    ${dedans ? img(dedans, 28, 78, 64, 70) : ''}<g class="mah-battant"><path d="M20 166V64Q20 20 60 20T100 64V166Z" fill="${c}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M40 27V164M60 21V164M80 27V164" stroke="${O}" stroke-width="2" opacity=".45"/><path d="M22 74H98M22 140H98" stroke="${O}" stroke-width="6" opacity=".7"/><circle cx="88" cy="112" r="6" fill="${OR}" stroke="${O}" stroke-width="3"/>${t ? txt(60, 118, t, t.length > 2 ? 26 : 36, OR, `stroke="${O}" stroke-width="6" paint-order="stroke"`) : ''}</g>`;
+  ART.porte = (c = MAUVE, t = '', dedans = '') => `<svg class="mah-porte" viewBox="0 0 120 170" aria-hidden="true">${porteG(c, t, dedans)}</svg>`;
   ART.COULPORTES = ['#7a4fd0', '#c2571a', '#2f7d4f'];
 
   /* Bulle de prix accrochée à une porte de la scène */
@@ -31,16 +31,16 @@
     const arbre = (x, s) => `<path transform="translate(${x} 330) scale(${s} 1)" d="M0 0Q8 -70 -6 -120M2 -60Q34 -90 40 -134M-2 -84Q-34 -104 -44 -146M22 -92Q46 -96 60 -118" fill="none" stroke="#1b1033" stroke-width="10" stroke-linecap="round"/>`;
     return `
   <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un manoir hanté sous la lune, avec des fantômes rigolos, un chat et trois portes. Sur les portes, on lit 3 chances sur 8, 1 chance sur 4 et 50 pour cent">
-    <defs><linearGradient id="mn-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1240"/><stop offset=".6" stop-color="#5a3a9e"/><stop offset="1" stop-color="#c06bb0"/></linearGradient></defs>
-    <rect width="1200" height="420" fill="url(#mn-ciel)"/><circle cx="640" cy="112" r="96" fill="#fff3c4" opacity=".18"/><circle cx="640" cy="112" r="74" fill="#fff3c4"/><circle cx="616" cy="94" r="12" fill="#f1dd9c"/><circle cx="664" cy="134" r="17" fill="#f1dd9c"/>
+    <defs><linearGradient id="mah-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1240"/><stop offset=".6" stop-color="#5a3a9e"/><stop offset="1" stop-color="#c06bb0"/></linearGradient></defs>
+    <rect width="1200" height="420" fill="url(#mah-ciel)"/><circle cx="640" cy="112" r="96" fill="#fff3c4" opacity=".18"/><circle cx="640" cy="112" r="74" fill="#fff3c4"/><circle cx="616" cy="94" r="12" fill="#f1dd9c"/><circle cx="664" cy="134" r="17" fill="#f1dd9c"/>
     ${[[480, 50], [540, 170], [760, 40], [840, 90], [1010, 36], [1150, 80], [1100, 150], [900, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`).join('')}
     ${arbre(476, 1)}${arbre(1168, -1)}
     <path d="M0 330Q240 270 560 316T1200 300V420H0Z" fill="#33205f"/>${img('manoir', 520, 92, 210, 238)}
     <path d="M0 372Q300 336 640 362T1200 350V420H0Z" fill="#24163f"/>
     ${[[756, MAUVE], [896, '#c2571a'], [1036, '#2f7d4f']].map(([x, c], i) => `<g transform="translate(${x} 212) scale(1.1)">${porteG(c, 'ABC'[i])}</g>`).join('')}
     ${pancarte(822, 204, '3 sur 8', 92)}${pancarte(962, 204, '1/4')}${pancarte(1102, 204, '50 %')}
-    ${img('chauvesouris', 812, 66, 92, 66, 'mn-vole')}${img('chauvesouris', 1016, 94, 64, 46, 'mn-vole mn-v2')}
-    ${img('farceur', 478, 214, 78, 81, 'mn-flotte')}${img('citrouillon', 700, 272, 62, 80, 'mn-flotte mn-f2')}${img('chat', 624, 336, 58, 70)}
+    ${img('chauvesouris', 812, 66, 92, 66, 'mah-vole')}${img('chauvesouris', 1016, 94, 64, 46, 'mah-vole mah-v2')}
+    ${img('farceur', 478, 214, 78, 81, 'mah-flotte')}${img('citrouillon', 700, 272, 62, 80, 'mah-flotte mah-f2')}${img('chat', 624, 336, 58, 70)}
   </svg>`;
   };
 
@@ -53,20 +53,20 @@
     exo: num => `<svg viewBox="0 0 100 100"><path d="M10 92Q50 80 90 92" stroke="#5d9e45" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M20 88V44Q20 12 50 12T80 44V88Z" fill="#cfc6e0" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>${txt(50, 60, num, String(num).length > 2 ? 32 : 38, MAUVE)}<path d="M34 72H66" stroke="${O}" stroke-width="4" stroke-linecap="round"/></svg>`,
     tri: () => `<svg viewBox="0 0 100 100">${fond('#d9c8ff')}${[[MAUVE, 10], [CITR, 38], [GELEE, 66]].map(([c, x]) => `<rect x="${x}" y="52" width="24" height="36" rx="3" fill="${c}" stroke="${O}" stroke-width="3"/><path d="M${x + 12} 52V88" stroke="${O}" stroke-width="2"/>`).join('')}<rect x="20" y="14" width="60" height="28" rx="8" fill="#fff" stroke="${O}" stroke-width="3"/>${txt(50, 35, '38 %', 21)}</svg>`,
     bulles: () => `<svg viewBox="0 0 100 100">${fond(NUIT)}${[[30, 30, 17, '1/4'], [70, 26, 16, '0,3'], [64, 64, 18, '½']].map(([x, y, r, t]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#dcffc9" stroke="${GELEE}" stroke-width="3"/>${txt(x, y + 6, t, 16)}`).join('')}${img('farceur', 10, 54, 36, 37)}</svg>`,
-    'mn-portes': () => `<svg viewBox="0 0 100 100">${fond('#5a3a9e')}<g transform="translate(9 24) scale(.38)">${porteG(MAUVE, 'A')}</g><g transform="translate(47 24) scale(.38)">${porteG('#c2571a', 'B')}</g>${txt(50, 22, '?', 24, OR)}</svg>`,
-    'mn-miroir': () => `<svg viewBox="0 0 100 100">${fond('#ffe3c2')}${img('drapo', 8, 34, 34, 37)}<ellipse cx="68" cy="52" rx="23" ry="34" fill="#d6f0ff" stroke="${BOIS}" stroke-width="7"/><g transform="translate(136 0) scale(-1 1)" opacity=".65">${img('drapo', 51, 34, 34, 37)}</g></svg>`,
-    'mn-horloge': () => `<svg viewBox="0 0 100 100">${fond('#d9c8ff')}<circle cx="50" cy="50" r="40" fill="${BOIS}" stroke="${O}" stroke-width="3"/>${part(0, 90, GELEE)}${part(90, 360, '#fff')}<path d="M50 50L68 30" stroke="${O}" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="${OR}" stroke="${O}" stroke-width="2"/></svg>`,
-    'mn-tapis': () => `<svg viewBox="0 0 100 100">${fond('#dba869')}<path d="M4 34H96M4 64H96M34 4V96M64 4V96" stroke="${O}" stroke-width="2" opacity=".5"/><rect x="10" y="10" width="54" height="54" fill="${MAUVE}" stroke="${O}" stroke-width="3"/><rect x="16" y="16" width="42" height="42" fill="none" stroke="${OR}" stroke-width="3" stroke-dasharray="6 4"/>${img('drapo', 54, 50, 36, 39)}</svg>`,
-    'mn-course': () => `<svg viewBox="0 0 100 100">${fond('#cdeeb8')}<path d="M8 36H92M8 64H92" stroke="${O}" stroke-width="2" stroke-dasharray="6 4"/>${img('citrouillon', 14, 9, 20, 26)}${img('drapo', 56, 36, 26, 28)}${img('porcelaine', 28, 66, 20, 26)}${txt(82, 30, '4', 20)}${txt(24, 58, '7', 20)}${txt(68, 88, '11', 20)}</svg>`,
-    'mn-tricheur': () => `<svg viewBox="0 0 100 100">${fond(CITR)}${img('chat', 34, 8, 54, 60)}<g transform="rotate(-12 32 70)"><rect x="12" y="50" width="40" height="40" rx="8" fill="#fff" stroke="${O}" stroke-width="4"/>${[[23, 60], [23, 70], [23, 80], [41, 60], [41, 70], [41, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${O}"/>`).join('')}</g></svg>`
+    'mah-portes': () => `<svg viewBox="0 0 100 100">${fond('#5a3a9e')}<g transform="translate(9 24) scale(.38)">${porteG(MAUVE, 'A')}</g><g transform="translate(47 24) scale(.38)">${porteG('#c2571a', 'B')}</g>${txt(50, 22, '?', 24, OR)}</svg>`,
+    'mah-miroir': () => `<svg viewBox="0 0 100 100">${fond('#ffe3c2')}${img('drapo', 8, 34, 34, 37)}<ellipse cx="68" cy="52" rx="23" ry="34" fill="#d6f0ff" stroke="${BOIS}" stroke-width="7"/><g transform="translate(136 0) scale(-1 1)" opacity=".65">${img('drapo', 51, 34, 34, 37)}</g></svg>`,
+    'mah-horloge': () => `<svg viewBox="0 0 100 100">${fond('#d9c8ff')}<circle cx="50" cy="50" r="40" fill="${BOIS}" stroke="${O}" stroke-width="3"/>${part(0, 90, GELEE)}${part(90, 360, '#fff')}<path d="M50 50L68 30" stroke="${O}" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="${OR}" stroke="${O}" stroke-width="2"/></svg>`,
+    'mah-tapis': () => `<svg viewBox="0 0 100 100">${fond('#dba869')}<path d="M4 34H96M4 64H96M34 4V96M64 4V96" stroke="${O}" stroke-width="2" opacity=".5"/><rect x="10" y="10" width="54" height="54" fill="${MAUVE}" stroke="${O}" stroke-width="3"/><rect x="16" y="16" width="42" height="42" fill="none" stroke="${OR}" stroke-width="3" stroke-dasharray="6 4"/>${img('drapo', 54, 50, 36, 39)}</svg>`,
+    'mah-course': () => `<svg viewBox="0 0 100 100">${fond('#cdeeb8')}<path d="M8 36H92M8 64H92" stroke="${O}" stroke-width="2" stroke-dasharray="6 4"/>${img('citrouillon', 14, 9, 20, 26)}${img('drapo', 56, 36, 26, 28)}${img('porcelaine', 28, 66, 20, 26)}${txt(82, 30, '4', 20)}${txt(24, 58, '7', 20)}${txt(68, 88, '11', 20)}</svg>`,
+    'mah-tricheur': () => `<svg viewBox="0 0 100 100">${fond(CITR)}${img('chat', 34, 8, 54, 60)}<g transform="rotate(-12 32 70)"><rect x="12" y="50" width="40" height="40" rx="8" fill="#fff" stroke="${O}" stroke-width="4"/>${[[23, 60], [23, 70], [23, 80], [41, 60], [41, 70], [41, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${O}"/>`).join('')}</g></svg>`
   };
 
   /* Armoires du jeu de tri : une couleur et un habitant par place */
   const HOTES = [[MAUVE, 'araignee'], [CITR, 'chat'], [GELEE, 'porcelaine']];
   ART.chest = label => {
     const i = Math.max(0, MJ.CONTENT['4e/ch14'].triCategories.findIndex(c => c.label === label)), [c, n] = HOTES[i];
-    return `<div class="mn-armoire" aria-hidden="true"><svg viewBox="0 0 150 150"><path d="M10 26Q75 -8 140 26V140H10Z" fill="${c}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><rect x="22" y="36" width="106" height="92" fill="${O}"/>${img(n, 45, i ? 44 : 60, 60, i ? 80 : 50)}
-      <path d="M22 36L4 46V136L22 128ZM128 36L146 46V136L128 128Z" fill="${c}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M20 140V148M130 140V148" stroke="${O}" stroke-width="8"/></svg><span class="mn-panneau">${label}</span></div>`;
+    return `<div class="mah-armoire" aria-hidden="true"><svg viewBox="0 0 150 150"><path d="M10 26Q75 -8 140 26V140H10Z" fill="${c}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><rect x="22" y="36" width="106" height="92" fill="${O}"/>${img(n, 45, i ? 44 : 60, 60, i ? 80 : 50)}
+      <path d="M22 36L4 46V136L22 128ZM128 36L146 46V136L128 128Z" fill="${c}" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M20 140V148M130 140V148" stroke="${O}" stroke-width="8"/></svg><span class="mah-panneau">${label}</span></div>`;
   };
 
   /* Décor du jeu de bulles : le grand salon la nuit */

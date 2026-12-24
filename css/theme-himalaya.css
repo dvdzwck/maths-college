@@ -1,0 +1,162 @@
+/* Univers « L'Expédition du mont Cosinus » (4e · chapitre 15 Cosinus d'un angle aigu). Classes hm-*.
+   Les triangles (tr-*) viennent de theme-montagne.css, les notations (ob-*) de theme-observatoire.css,
+   celles du carnet (kt-cote, kt-c-fig, kt-etapes) de theme-cerfvolant.css. */
+body[data-theme="himalaya"] {
+  --t-bg: #dcedfa;
+  --t-bg2: #f7fbff;
+  --t-accent: #c2410c;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc93c;
+  --t-card: #fdfeff;
+  --t-title: #1b2a4e;
+}
+body[data-theme="himalaya"] .game-card,
+body[data-theme="himalaya"] .stage { border: 3px solid #1b2a4e; }
+body[data-theme="himalaya"] .btn { background: #c2410c; }
+body[data-theme="himalaya"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="himalaya"] .btn.ghost { background: #fff; color: #1b2a4e; box-shadow: 0 5px 0 #1b2a4e33; }
+body[data-theme="himalaya"] .chap-hero { background: #2f6fc0; }
+body[data-theme="himalaya"] .chap-hero .overlay h1, body[data-theme="himalaya"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #1b2a4e, 0 0 10px #1b2a4e; }
+body[data-theme="himalaya"] .carnet-livre { background: #fbfdff; border-color: #1b2a4e; }
+body[data-theme="himalaya"] .carnet-tabs button[aria-selected="true"] { background: #fbfdff; }
+body[data-theme="himalaya"] .carnet-tabs button:nth-child(1) { --tab: #c2410c; }
+body[data-theme="himalaya"] .carnet-tabs button:nth-child(2) { --tab: #1c6fb8; }
+body[data-theme="himalaya"] .carnet-tabs button:nth-child(3) { --tab: #b02a5b; }
+body[data-theme="himalaya"] .etiquette { background: #ffe08a; }
+body[data-theme="himalaya"] .etiquette:hover { transform: none; }
+body[data-theme="himalaya"] .exo-board { background: linear-gradient(#a9d3ef, #f7fbff); }
+/* Cosmo est déjà dans la scène. */
+@media (min-width: 701px) { body[data-theme="himalaya"] .hero-mascot { display: none; } }
+
+/* Animations */
+.hm-vole { animation: hm-vole 11s ease-in-out infinite alternate; }
+@keyframes hm-vole { from { transform: translate(-60px, 10px); } 50% { transform: translate(0, -6px); } to { transform: translate(40px, 8px); } }
+.hm-flotte { animation: hm-flotte 3s ease-in-out infinite; }
+@keyframes hm-flotte { 50% { transform: translateY(3px); } }
+.hm-hoche { transform-box: fill-box; transform-origin: 50% 100%; animation: hm-hoche 3.6s ease-in-out infinite; }
+@keyframes hm-hoche { 50% { transform: rotate(3deg); } }
+.hm-coup { animation: hm-coup .25s ease-in; }
+@keyframes hm-coup { from { transform: translate(50px, -20px) rotate(50deg); } }
+.hm-glisse { animation: hm-glisse 1.1s ease-in forwards; }
+@keyframes hm-glisse { to { transform: translate(var(--dx), var(--dy)); } }
+.hm-tendue { stroke-dasharray: 600; animation: hm-tendue .7s ease-out; }
+@keyframes hm-tendue { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+.hm-dresse { animation: hm-dresse .7s ease-out; }
+@keyframes hm-dresse { from { transform: rotate(var(--r)); } }
+.hm-lache { animation: shake .35s; }
+@media (prefers-reduced-motion: reduce) {
+  .hm-vole, .hm-flotte, .hm-hoche, .hm-coup, .hm-tendue, .hm-dresse, .hm-lache { animation: none; }
+  .hm-glisse { animation: none; transform: translate(var(--dx), var(--dy)); }
+}
+
+/* Figures, carnet et exercices */
+.hm-fig { max-width: 340px; border: 2px solid var(--line); border-radius: 12px; }
+.q-corps .hm-fig { margin-bottom: 6px; }
+.hm-carnet { max-width: 290px; }
+.hm-formule { font-size: 1.15rem; font-weight: 800; text-align: center; }
+.hm-table { display: grid; grid-template-columns: auto repeat(9, minmax(0, 1fr)); max-width: 560px; margin: 8px auto; border: 2px solid #1b2a4e; border-radius: 10px; overflow: hidden; background: #fff; color: #1b2a4e; font-size: 1rem; line-height: 1.7; font-weight: 700; text-align: center; }
+.hm-col { display: grid; border-left: 1px solid #1b2a4e44; }
+.hm-col span:first-child { background: #ffe9b0; border-bottom: 1px solid #1b2a4e44; }
+.hm-tete { border-left: 0; padding: 0; }
+.hm-tete span { padding: 0 8px; }
+
+/* Mini-jeux : commun */
+.stage.hm-stage { background: linear-gradient(#7db4e2, #eaf5fd); justify-items: center; grid-template-columns: minmax(0, 1fr); }
+body[data-theme="himalaya"] .hz-info { min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="himalaya"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.hm-stage .fo-rep { border-color: #1b2a4e; color: #1b2a4e; box-shadow: 0 5px 0 #1b2a4e88; }
+.hm-stage .fo-rep:hover:enabled { background: #fff3cf; }
+.hm-stage .fo-bon, .hm-stage .fo-bon:hover { background: #b2f2bb; }
+.hm-stage .fo-mauvais, .hm-stage .fo-mauvais:hover { background: #ffc9c9; }
+body[data-theme="himalaya"] .hm-stage .btn { justify-self: center; }
+.hm-question { max-width: 780px; padding: 8px 20px; background: #fff; border: 3px solid #1b2a4e; border-radius: 14px; color: #1b2a4e; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.4; text-align: center; }
+.hm-donne { color: #b02a5b; }
+.hm-etape { margin: 0; padding: 2px 14px; background: #1b2a4e; color: #fff; border-radius: 12px; font-weight: 800; font-size: 1.05rem; line-height: 1.5; text-align: center; }
+.hm-zone { width: 100%; max-width: 640px; background: #fff; border: 3px solid #1b2a4e; border-radius: 16px; overflow: hidden; touch-action: manipulation; user-select: none; }
+.hm-zone > svg { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; border: 0; }
+.hm-reglage { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 12px; align-items: center; width: 100%; max-width: 560px; }
+/* La tyrolienne : dessin plus haut que large (l'angle est vrai), réglage et bouton côte à côte sur grand écran */
+.hm-haute { max-width: 450px; }
+.hm-commandes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; width: 100%; }
+.hm-commandes:empty { display: none; }
+.hm-commandes .hm-reglage { flex: 0 1 420px; }
+.hm-pas { width: 52px; height: 52px; border: 3px solid #1b2a4e; border-radius: 12px; background: #ffc93c; color: #1b2a4e; font-weight: 800; font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.hm-curseur { width: 100%; height: 40px; accent-color: #c2410c; cursor: pointer; }
+
+/* Plante ton piolet */
+.hm-glace { background: linear-gradient(135deg, #bfe0f5, #e8f5fd 45%, #a9d3ef); }
+.hm-zone > svg.hm-cible { width: 100%; height: min(52vh, 380px); }
+.hm-cible .tr-cote:focus { outline: none; }
+.hm-cible .tr-cote:focus-visible .tr-seg { stroke: #1c6fb8; stroke-width: 7; }
+
+/* Les deux mousquetons */
+.hm-duo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: center; width: 100%; max-width: 820px; }
+.hm-duo .hm-zone > svg { max-height: 300px; }
+.hm-quotient { display: flex; align-items: center; justify-content: center; gap: 12px; color: #1b2a4e; font-weight: 800; font-size: 1.4rem; white-space: nowrap; }
+.hm-frac { display: grid; gap: 8px; justify-items: center; }
+.hm-barre { width: 100%; height: 5px; border-radius: 3px; background: #1b2a4e; }
+.hm-place { position: relative; display: grid; place-items: center; width: 178px; height: 84px; padding: 0; border: 3px dashed #1b2a4e88; border-radius: 16px; background: #ffffffaa; color: #1b2a4e; font: inherit; cursor: pointer; }
+.hm-place img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; pointer-events: none; }
+.hm-place span { position: relative; min-width: 46px; padding: 0 8px; border-radius: 9px; background: #fff; }
+.hm-pris { border-style: solid; border-color: #c2410c; }
+.hm-place.hm-ok { border-color: #2b8a3e; background: #d3f9d8; cursor: default; }
+.hm-place.drop-over { background: #ffe08a; }
+.hm-chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 50px; }
+
+/* La corde sur mesure, l'échelle de glace, les deux versants */
+.hm-egalites .fo-rep { min-width: 190px; font-size: 1.15rem; }
+.hm-calculs .fo-rep { min-width: 220px; font-size: 1.1rem; }
+.hm-angles { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 760px; }
+.hm-angles .fo-rep { display: grid; min-width: 0; padding: 4px 0; font-size: 1.25rem; line-height: 1.25; }
+.hm-angles small { font-size: .85em; color: #b02a5b; }
+.hm-ligne { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.hm-panthere { width: 56px; height: auto; }
+.hm-versants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 660px; }
+.hm-versants .fo-rep { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 8px; }
+.hm-versants svg { display: block; width: 100%; height: auto; }
+.hm-nombres .fo-rep { min-height: 150px; place-content: center; }
+.hm-gros { font-size: 1.5em; }
+
+/* Tri : les cartes vont dans les sacs à dos */
+body[data-theme="himalaya"] .tri-board { background: linear-gradient(#7db4e2, #eaf5fd); }
+body[data-theme="himalaya"] .tri-coin { width: 164px; height: 122px; border-radius: 10px; background: #fff; border: 3px solid #1b2a4e; box-shadow: 0 5px 0 #1b2a4e77; padding: 2px 6px; display: grid; place-items: center; color: #1b2a4e; }
+body[data-theme="himalaya"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+body[data-theme="himalaya"] .tri-coin svg { pointer-events: none; }
+.hm-mini { width: 100%; max-height: 110px; margin: 0; }
+.hm-dit { font-weight: 800; font-size: .86rem; line-height: 1.2; text-align: center; }
+.hm-sac { position: relative; width: 100%; max-width: 170px; margin: 0 auto; }
+.hm-sac svg { display: block; width: 100%; height: auto; }
+.hm-sac-nom { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); padding: 0 8px; background: #fff; border: 3px solid #1b2a4e; border-radius: 10px; color: #1b2a4e; font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 2vw, 1.08rem); white-space: nowrap; }
+body[data-theme="himalaya"] .tri-chest.over { background: #ffffff66 !important; }
+
+/* Bulles */
+body[data-theme="himalaya"] .bul-stage { height: min(76vh, 620px); }
+body[data-theme="himalaya"] .bul-question { background: #fff; border-color: #1b2a4e; color: #1b2a4e; padding: 4px 16px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.25; width: max-content; max-width: calc(100% - 16px); white-space: normal; }
+body[data-theme="himalaya"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #f0fbff 10%, #c3ecf5 62%, #86d5e6); border: 3px solid #1b2a4e; color: #1b2a4e; }
+body[data-theme="himalaya"] .bul-ball { width: 18px; height: 18px; background: #fff; border: 3px solid #1c6fb8; }
+.hm-bul { font-size: 1.25rem; line-height: 1.05; font-weight: 800; text-align: center; }
+.hm-bul.hm-petit { font-size: .84rem; }
+.hm-bul-q { display: grid; justify-items: center; gap: 2px; }
+.hm-bul-q small { display: inline-block; color: #b02a5b; }
+.bul-question .hm-fig-bul { width: auto; height: 140px; max-width: 74vw; margin: 0; }
+
+@media (max-width: 620px) {
+  .stage.hm-stage { min-height: 0; padding: 12px 10px; }
+  .hm-question { padding: 6px 12px; }
+  .hm-duo { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hm-duo .hm-zone { max-width: 300px; justify-self: center; }
+  .hm-place { width: 150px; height: 70px; }
+  .hm-egalites, .hm-calculs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%; }
+  .hm-egalites .fo-rep, .hm-calculs .fo-rep { min-width: 0; min-height: 50px; }
+  .hm-angles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .hm-table { grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: .95rem; }
+  .hm-tete span { padding: 0 2px; font-size: .78rem; }
+  .hm-panthere { width: 40px; }
+  .hm-versants { gap: 10px; }
+  body[data-theme="himalaya"] .tri-coin { width: 132px; height: 106px; padding: 2px 4px; }
+  .hm-mini { max-height: 94px; }
+  .hm-sac-nom { font-size: .72rem; padding: 0 4px; border-width: 2px; }
+  .hm-dit { font-size: .78rem; }
+}
+/* Fraction à compléter avec des mots */
+.q-corps .hm-large .frac .q-trou { width: 9.5em; }

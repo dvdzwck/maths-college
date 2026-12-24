@@ -1235,12 +1235,12 @@
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie III', resume: 'Prévois un résultat, calcule une fréquence et décide si un dé est truqué.' },
               { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois armoires', genre: 'Glisser-déposer', resume: 'Moins d’une chance sur deux, exactement une sur deux, ou plus ? Range chaque étiquette.' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles d’ectoplasme', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le lance-gelée la bulle qui porte la bonne réponse.' },
-              { id: 'portes', type: 'mn-portes', groupe: 'B', nom: 'Les portes mystères', genre: 'Partie II', resume: 'Quelle porte donne le plus de chances d’avoir un bonbon ? Choisis vite, en 60 secondes.' },
-              { id: 'miroir', type: 'mn-miroir', groupe: 'B', nom: 'Le miroir des contraires', genre: 'Glisser-associer', resume: 'Ces miroirs hantés montrent le contraire : glisse le bon événement dans chaque reflet.' },
-              { id: 'horloge', type: 'mn-horloge', groupe: 'B', nom: 'L’horloge de minuit', genre: 'Partie II', resume: 'Règle l’angle du secteur vert pour obtenir la probabilité demandée, puis lance l’aiguille folle.' },
-              { id: 'tapis', type: 'mn-tapis', groupe: 'B', nom: 'Le tapis du salon', genre: 'Partie II', resume: 'Déroule un tapis sur le parquet de 100 dalles : quelle probabilité que le fantôme tombe dessus ?' },
-              { id: 'course', type: 'mn-course', groupe: 'B', nom: 'La course des fantômes', genre: 'Parties II et III', resume: 'Deux dés font avancer les fantômes : compte les cases du tableau et parie sur le favori.' },
-              { id: 'tricheur', type: 'mn-tricheur', groupe: 'B', nom: 'Le chat tricheur', genre: 'Partie III', resume: 'Dé, pièce ou roue : fais des centaines d’essais et décide si le chat a truqué ses jeux.' }
+              { id: 'portes', type: 'mah-portes', groupe: 'B', nom: 'Les portes mystères', genre: 'Partie II', resume: 'Quelle porte donne le plus de chances d’avoir un bonbon ? Choisis vite, en 60 secondes.' },
+              { id: 'miroir', type: 'mah-miroir', groupe: 'B', nom: 'Le miroir des contraires', genre: 'Glisser-associer', resume: 'Ces miroirs hantés montrent le contraire : glisse le bon événement dans chaque reflet.' },
+              { id: 'horloge', type: 'mah-horloge', groupe: 'B', nom: 'L’horloge de minuit', genre: 'Partie II', resume: 'Règle l’angle du secteur vert pour obtenir la probabilité demandée, puis lance l’aiguille folle.' },
+              { id: 'tapis', type: 'mah-tapis', groupe: 'B', nom: 'Le tapis du salon', genre: 'Partie II', resume: 'Déroule un tapis sur le parquet de 100 dalles : quelle probabilité que le fantôme tombe dessus ?' },
+              { id: 'course', type: 'mah-course', groupe: 'B', nom: 'La course des fantômes', genre: 'Parties II et III', resume: 'Deux dés font avancer les fantômes : compte les cases du tableau et parie sur le favori.' },
+              { id: 'tricheur', type: 'mah-tricheur', groupe: 'B', nom: 'Le chat tricheur', genre: 'Partie III', resume: 'Dé, pièce ou roue : fais des centaines d’essais et décide si le chat a truqué ses jeux.' }
             ]
           }),
           ch(15, 'Cosinus d’un angle aigu', {

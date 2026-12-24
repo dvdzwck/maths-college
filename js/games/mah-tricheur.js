@@ -17,7 +17,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let file = [];
     return MJ.Explo.jeu(root, {
-      serie: 6, scoreId, backHref, classe: 'mn-stage', titre: 'Le chat tricheur', bouton: '🔎 Surveiller le chat', unite: ['enquête réussie', 'enquêtes réussies'], titreFin: 'Le chat est démasqué\u00a0!',
+      serie: 6, scoreId, backHref, classe: 'mah-stage', titre: 'Le chat tricheur', bouton: '🔎 Surveiller le chat', unite: ['enquête réussie', 'enquêtes réussies'], titreFin: 'Le chat est démasqué\u00a0!',
       consigne: 'Prévois, fais beaucoup d’essais, puis décide.',
       regles: ['Le chat du manoir truque parfois ses jeux. Commence par <strong>prévoir</strong> ce qu’on attend si l’objet est équilibré.', 'Fais ensuite des essais : sur un <strong>grand nombre</strong> d’essais, la fréquence se rapproche de la probabilité. Équilibré ou truqué ?'],
       tour(api) {
@@ -25,7 +25,7 @@
         if (!file.length) { const V = shuffle([true, true, true, false, false, false]), Q = [...shuffle(OBJETS), pick(OBJETS.slice(0, 2))]; file = V.map((v, i) => ({ T: Q[i], v })); }
         const { T, v } = file.pop(), p = v ? pick(T.truque) : 1 / T.d, attendu = 600 / T.d, pTxt = T.d === 6 ? '≈ 0,167' : `= ${nb(1 / T.d)}`;
         let N = 0, S = 0, essais = 0, fait = false; const points = [];
-        const zone = h('div', { class: 'mn-enquete' });
+        const zone = h('div', { class: 'mah-enquete' });
         const rep = shuffle([attendu, 600 - attendu === attendu ? 200 : 600 - attendu, T.d * 10 === attendu ? 30 : T.d * 10, attendu * 2 === 600 ? 100 : attendu / 2]);
         const bts = rep.map((x, j) => h('button', { type: 'button', class: 'fo-rep', onclick: () => {
           if (fait || api.fini() || bts[j].disabled) return;
@@ -35,18 +35,18 @@
           if (!essais++) return api.essai(`Il y a 1 chance sur ${T.d} : calcule 600 ÷ ${T.d}.`);
           api.info.innerHTML = `600 ÷ ${T.d} = ${attendu}. Maintenant, fais des essais.`; enquete();
         } }, nb(x)));
-        zone.append(h('p', { class: 'mn-question', html: `Si l’objet est équilibré, P(${T.ev}) = ${frac(1, T.d)}.<br>Sur 600 ${T.des}, combien de fois environ ?` }), h('div', { class: 'fo-choix mn-quatre' }, bts));
+        zone.append(h('p', { class: 'mah-question', html: `Si l’objet est équilibré, P(${T.ev}) = ${frac(1, T.d)}.<br>Sur 600 ${T.des}, combien de fois environ ?` }), h('div', { class: 'fo-choix mah-quatre' }, bts));
         function enquete() {
-          const graphe = h('div', { class: 'mn-graphe' }), etat = h('p', { class: 'mn-sortie', 'aria-live': 'polite' }, 'Combien d’essais veux-tu faire ?');
+          const graphe = h('div', { class: 'mah-graphe' }), etat = h('p', { class: 'mah-sortie', 'aria-live': 'polite' }, 'Combien d’essais veux-tu faire ?');
           const tracer = () => { graphe.innerHTML = courbe(points, { droites: [[1 / T.d, `1/${T.d}`, '#b35300']], max: MAX, quoi: `de ${T.des}` }); };
-          const lots = LOTS.map(k => h('button', { type: 'button', class: 'fo-rep mn-lot', onclick: () => {
+          const lots = LOTS.map(k => h('button', { type: 'button', class: 'fo-rep mah-lot', onclick: () => {
             if (fait || api.fini()) return;
             if (N + k > MAX) { api.info.textContent = 'Le chat est fatigué : à toi de décider maintenant.'; return; }
             for (let i = 1; i <= k; i++) { N++; if (Math.random() < p) S++; if (i % Math.ceil(k / 25) === 0 || i === k) points.push([N, S / N]); }
             sound('pop'); tracer(); verdicts.forEach(b => { b.disabled = false; });
             etat.innerHTML = `${nb(S)} fois ${T.ev} sur ${nb(N)} ${T.des} : fréquence ≈ <b>${arr(S / N)}</b>. On attend ${frac(1, T.d)} ${pTxt}.`;
           } }, `${k} ${T.des}`));
-          const verdicts = [[false, '😇 Équilibré'], [true, '😼 Truqué']].map(([x, t]) => { const b = h('button', { type: 'button', class: 'fo-rep mn-verdict', disabled: true, onclick: () => juger(x, b) }, t); return b; });
+          const verdicts = [[false, '😇 Équilibré'], [true, '😼 Truqué']].map(([x, t]) => { const b = h('button', { type: 'button', class: 'fo-rep mah-verdict', disabled: true, onclick: () => juger(x, b) }, t); return b; });
           function juger(x, b) {
             if (fait || api.fini()) return;
             if (N < MIN) { api.info.innerHTML = `<strong>Pas si vite !</strong> ${N} ${T.des} ne suffisent pas pour conclure : fais-en au moins ${MIN}.`; return; }
@@ -56,13 +56,13 @@
             api.continuer();
           }
           tracer();
-          zone.replaceChildren(h('div', { class: 'mn-duo' }, graphe, h('div', { class: 'mn-cote' }, h('div', { class: 'mn-ligne mn-lots' }, lots), etat, h('div', { class: 'mn-ligne' }, verdicts), MJ.Manoir.echo(api))));
+          zone.replaceChildren(h('div', { class: 'mah-duo' }, graphe, h('div', { class: 'mah-cote' }, h('div', { class: 'mah-ligne mah-lots' }, lots), etat, h('div', { class: 'mah-ligne' }, verdicts), MJ.Manoir.echo(api))));
         }
-        api.stage.replaceChildren(h('div', { class: 'mn-ligne' }, h('img', { class: 'mn-perso', src: art.img.chat, alt: 'Le chat du manoir' }), h('p', { class: 'mn-parole' }, h('span', { class: 'mn-emoji', 'aria-hidden': 'true' }, T.emoji), ` « Essaie ${T.nom} ! On regarde si on obtient ${T.ev}. »`)), zone);
+        api.stage.replaceChildren(h('div', { class: 'mah-ligne' }, h('img', { class: 'mah-perso', src: art.img.chat, alt: 'Le chat du manoir' }), h('p', { class: 'mah-parole' }, h('span', { class: 'mah-emoji', 'aria-hidden': 'true' }, T.emoji), ` « Essaie ${T.nom} ! On regarde si on obtient ${T.ev}. »`)), zone);
       }
     });
   }
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES['mn-tricheur'] = mount;
+  MJ.GAMES['mah-tricheur'] = mount;
   Object.assign(mount, { OBJETS });   // pour les vérifications
 })(window.MJ);

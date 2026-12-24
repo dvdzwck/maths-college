@@ -45,8 +45,11 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 5e | 16 · Additionner et soustraire les nombres relatifs | L’Arcade Plus ou Moins (salle d’arcade au coucher du soleil, jetons + et −, animaux en carrés) | `jetons` | `img/jetons/` |
 | 5e | 17 · Connaître le parallélogramme | La Station Parallélia (station spatiale, panneaux solaires, Orbi l’astronaute) | `station` | `img/station/` |
 | 5e | 18 · S'initier aux probabilités | Le Parc des œufs mystères (parc de dinosaures, couveuse, Coquille le bébé tricératops) | `oeufs` | `img/oeufs/` |
+| 4e | 1 · Nombres relatifs | Le Sous-marin des abysses (océan profond, échelle des altitudes, épave, Lumo la baudroie) | `abysses` | `img/abysses/` |
 | 4e | 2 · Arithmétique et nombres premiers | La Fabrique de bonbons (usine de bonbons, tapis roulant, Praline le hamster) | `bonbons` | `img/bonbons/` |
 | 4e | 3 · Racine carrée | La Forêt des racines magiques (forêt enchantée, arbre aux longues racines, Radix le gnome) | `foret` | `img/foret/` |
+| 4e | 4 · Théorème de Pythagore | Les Bâtisseurs de Samos (Grèce antique, chantier de temple, corde à nœuds, Hypo la chèvre) | `grece` | `img/grece/` |
+| 4e | 5 · Fractions | La Pizzeria de Calzone (pizzeria, four à bois, scooter, Calzone le chat pizzaïolo) | `pizzeria` | `img/pizzeria/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |
 | 3e | 3 · Fonctions : image et antécédent | L’Atelier des Inventeurs | `inventeurs` | `img/inventeurs/` |
@@ -67,8 +70,6 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 3e | 18 · Puissances et écriture scientifique | La Fourmilière des puissances (fourmilière, monde des insectes) | `insectes` | `img/insectes/` |
 | 3e | 19 · Problèmes ouverts : trigonométrie, Thalès et calcul littéral | Le Village viking des énigmes (fjord, drakkars, runes) | `vikings` | `img/vikings/` |
 | 3e | 20 · Algorithmique : sujets DNB Scratch | L’Atelier des lutins de Noël (atelier de jouets, sapin, traîneau) | `lutins` | `img/lutins/` |
-| 4e | 1 · Nombres relatifs | Le Sous-marin des abysses (océan profond, échelle des altitudes, épave, Lumo la baudroie) | `abysses` | `img/abysses/` |
-| 4e | 4 · Théorème de Pythagore | Les Bâtisseurs de Samos (Grèce antique, chantier de temple, corde à nœuds, Hypo la chèvre) | `grece` | `img/grece/` |
 
 Thèmes déjà proches entre eux, à ne pas reprendre dans un même niveau : mer de surface et bateaux (pirates), sous la mer (océan), robots et machines (robots, inventeurs), montagne et neige (ski), fête foraine et cirque, voyage autour du monde (globe), cuisine et desserts (pâtisserie).
 

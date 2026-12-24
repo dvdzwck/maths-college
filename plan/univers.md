@@ -50,6 +50,7 @@ Quand un chapitre est créé, ajouter sa ligne au premier tableau et retirer l'i
 | 4e | 3 · Racine carrée | La Forêt des racines magiques (forêt enchantée, arbre aux longues racines, Radix le gnome) | `foret` | `img/foret/` |
 | 4e | 4 · Théorème de Pythagore | Les Bâtisseurs de Samos (Grèce antique, chantier de temple, corde à nœuds, Hypo la chèvre) | `grece` | `img/grece/` |
 | 4e | 5 · Fractions | La Pizzeria de Calzone (pizzeria, four à bois, scooter, Calzone le chat pizzaïolo) | `pizzeria` | `img/pizzeria/` |
+| 4e | 6 · Proportionnalité et fonctions | Le Grand Envol des montgolfières (festival de ballons, collines, Montauciel le mouton) | `montgolfieres` | `img/montgolfieres/` |
 | 4e | 8 · Triangles égaux | L’Atelier des vitraux jumeaux (atelier de vitraux, verrière, four de verrier, Iris le caméléon) | `vitraux` | `img/vitraux/` |
 | 3e | 1 · Arithmétique et nombres premiers | L’Agence des codes secrets (espions) | `agents` | `img/agents/` |
 | 3e | 2 · Théorème de Thalès | L’Expédition de Thalès (Égypte, pyramides) | `egypte` | `img/egypte/` |

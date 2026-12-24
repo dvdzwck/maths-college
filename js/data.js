@@ -1056,7 +1056,29 @@
               { id: 'commande', type: 'pz-commande', groupe: 'B', nom: 'Le bon de commande', genre: 'Partie V', resume: 'Deux opérations, une seule à faire en premier : touche-la et déroule le calcul.' }
             ]
           }),
-          ch(6, 'Proportionnalité et fonctions'),
+          ch(6, 'Proportionnalité et fonctions', {
+            theme: 'montgolfieres',
+            univers: 'Le Grand Envol des montgolfières',
+            accroche: 'Montauciel le mouton, le canard et le coq préparent leur vol. Règle le brûleur, lis les altitudes et trace les plans de vol : le festival commence !',
+            cours: {
+              titre: 'Chapitre 6 · Proportionnalité et fonctions',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1CSovn5a_tR8HJ8pKkJQfN7g0RqJmMQQW/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Calculer', genre: 'Partie I', resume: 'Coefficient, quatrième proportionnelle, pourcentages et échelles : dix calculs à faire de tête.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Proportionnalité et graphiques', genre: 'Partie II', resume: 'Des points alignés avec l’origine ? Reconnais la proportionnalité et lis le coefficient.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'En fonction de', genre: 'Partie III', resume: 'Écris une formule, calcule avec elle, et lis la température d’un four sur un graphique.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois pilotes', genre: 'Glisser-déposer', resume: 'Phrase, tableau, graphique : glisse chaque fiche vers le pilote dont elle décrit la formule.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons de la fête', genre: 'Jeu de tir', resume: 'Une question s’affiche : lance un bouchon sur le ballon qui porte la bonne réponse.' },
+              { id: 'bruleur', type: 'mtg-bruleur', groupe: 'B', nom: 'Le brûleur', genre: 'Partie I', resume: 'Combien de minutes de flamme pour atteindre l’anneau ? Trop, et tu passes au-dessus !' },
+              { id: 'cible', type: 'mtg-cible', groupe: 'B', nom: 'La cible d’atterrissage', genre: 'Partie I', resume: '12 réussites sur 20 ou 13 sur 25 ? Ramène tout à 100 pour trouver le meilleur équipage.' },
+              { id: 'decollage', type: 'mtg-decollage', groupe: 'B', nom: 'Au décollage !', genre: 'Partie II', resume: 'Proportionnel ? Le ballon s’envole. Sinon, il reste au sol. Tu as 60 secondes !' },
+              { id: 'formule', type: 'mtg-formule', groupe: 'B', nom: 'L’atelier de couture', genre: 'Partie III', resume: 'Lis l’histoire et couds la bonne formule sur la toile du ballon, étiquette par étiquette.' },
+              { id: 'profil', type: 'mtg-profil', groupe: 'B', nom: 'Le carnet de vol', genre: 'Partie III', resume: 'Fais glisser le ballon le long de la courbe : à quel instant est-il à 110 m d’altitude ?' },
+              { id: 'trace', type: 'mtg-trace', groupe: 'B', nom: 'Le plan de vol', genre: 'Partie III', resume: 'Une formule, un tableau de valeurs, des points à placer : la courbe du vol se trace sous tes yeux.' }
+            ]
+          }),
           ch(7, 'Calcul littéral'),
           ch(8, 'Triangles égaux', {
             theme: 'vitraux',

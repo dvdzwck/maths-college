@@ -178,7 +178,7 @@
       { q: 'Somme de toutes les fréquences ?', why: 'La somme des fréquences vaut toujours 1 (100 %).', choices: choix('1', ['0', '10', '360']) },
       { q: 'Le disque entier mesure…', why: 'Un tour complet : 360°.', choices: choix('360°', ['100°', '180°', '90°']) },
       { q: `Une star très chère arrive${petit('qui change beaucoup ?')}`, why: 'La moyenne est tirée par les valeurs extrêmes, pas la médiane.', choices: choix('moyenne', ['médiane']) },
-      { q: 'Avant de chercher la médiane, il faut…', why: 'On range toujours les valeurs d’abord.', choices: choix('ranger', ['multiplier', 'additionner']) },
+      { q: 'Avant de chercher la médiane, il faut…', why: 'On range toujours les valeurs d’abord.', choices: choix('ranger', ['multiplier', 'diviser']) },
       { q: `Somme des valeurs ÷ effectif total`, why: 'C’est la définition de la moyenne.', choices: choix('moyenne', ['médiane', 'fréquence', 'angle']) },
       { q: 'Nombre de fois où une valeur apparaît', why: 'C’est la définition de l’effectif.', choices: choix('effectif', ['fréquence', 'moyenne', 'médiane']) }
     ])

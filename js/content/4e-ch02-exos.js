@@ -83,7 +83,7 @@
       return { consigne: 'Attention !', html: t, trous: [trou], etiquettes: etq || undefined, pourquoi: why, taille: 5 };
     },
     ...[0, 1].map(k => () => { // premier ou pas ? (exercice de la leçon)
-      const n = pick(k ? [39, 87, 91, 51, 57, 49] : [53, 29, 37, 41, 59, 1235, 372]);
+      const n = pick(k ? [39, 87, 93, 51, 57, 49] : [53, 29, 37, 41, 59, 1235, 372]);
       return { consigne: 'Premier ou pas ?', html: `${fmt(n)} est-il un nombre premier ? {0}`, trous: [ouiNon(estPremier(n), estPremier(n) ? 'Cherche bien : 2, 3, 5 et 7 ne le divisent pas.' : 'Essaie de le diviser par 2, 3, 5 ou 7.')], etiquettes: ['oui', 'non'],
         pourquoi: n > 100 ? `${critere(n, facteurs(n)[0])} Il est divisible par ${facteurs(n)[0]}, donc il n’est pas premier.` : pourquoiPremier(n), taille: 5 };
     }),

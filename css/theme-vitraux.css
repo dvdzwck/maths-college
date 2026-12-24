@@ -23,6 +23,7 @@ body[data-theme="vitraux"] .carnet-tabs button:nth-child(1) { --tab: #1864ab; }
 body[data-theme="vitraux"] .carnet-tabs button:nth-child(2) { --tab: #5f3dc4; }
 body[data-theme="vitraux"] .carnet-tabs button:nth-child(3) { --tab: #c2255c; }
 body[data-theme="vitraux"] .etiquette { background: #ffe08a; }
+body[data-theme="vitraux"] .etiquette:hover { transform: none; box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 0 0 3px #fff; }   /* sans décalage : elle tremblait quand le pointeur touchait son bord */
 body[data-theme="vitraux"] .exo-board { background: linear-gradient(#d9cdf5, #fff1d6); }
 
 /* Iris est déjà dans la scène. */

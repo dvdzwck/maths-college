@@ -157,6 +157,8 @@ body[data-theme="football"] .hz-info { min-height: 3em; }
   .fb-tab th, .fb-tab td { padding: 3px 5px; } .fb-donnees .fb-tab { font-size: .84rem; }
   body[data-theme="football"] .tri-board { background: linear-gradient(#dfeaf9, #9fb6d6); }
   body[data-theme="football"] .tri-coin { width: 148px; min-height: 70px; padding: 4px 6px; } .fb-fiche { font-size: .82rem; }
+  .carnet .fb-tab { font-size: .75em; } .carnet .fb-tab th, .carnet .fb-tab td { padding: 3px 2px; }
+  body[data-theme="football"] .bul-question { max-width: calc(100% - 16px); white-space: normal; font-size: 1.08rem; line-height: 1.25; }
   .fb-etiq { padding: 0 5px; border-width: 2px; }
   .fb-joueurs { gap: 8px; } .fb-joueur { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 6px 4px 8px; } .fb-joueur img { grid-row: auto; height: 78px; } .fb-stat b { font-size: 1.12rem; }
   .fb-ecran { border-width: 6px; padding: 4px; } .fb-ecran .fb-disque { flex-wrap: nowrap; gap: 6px; } .fb-ecran .fb-disque svg { width: 62%; min-width: 0; } .fb-ecran .fb-legende { font-size: .84rem; }

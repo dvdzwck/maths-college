@@ -68,6 +68,7 @@ body[data-theme="robots"] .exo-board { background: linear-gradient(#eef4ff, #dbe
 .sb-proto { display: inline-flex; align-items: center; gap: .3em; padding: .12em .6em; border-radius: 4px; background: #ff4d6a; border: 1px solid #ff3355; }
 .sb-trou { padding: .05em .2em; }
 .sb-menu { display: inline-block; padding: .05em .5em; border-radius: 4px; background: #db6e00; color: #fff; }
+.sb-mevt { background: #cc9900; }
 /* Conditions : blocs hexagonaux (opérateurs en vert, capteurs en bleu) */
 .sb-h { display: inline-flex; align-items: center; justify-content: center; gap: .3em; min-width: 2.6em; min-height: 1.7em; padding: .16em 1em; color: #fff; white-space: nowrap; clip-path: polygon(.75em 0, calc(100% - .75em) 0, 100% 50%, calc(100% - .75em) 100%, .75em 100%, 0 50%); }
 .sb-hop { background: #3f9142; }

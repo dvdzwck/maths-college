@@ -1,0 +1,172 @@
+/* Univers « L'Élevage des petits monstres » (4e · chapitre 12 Puissances). Classes préfixées « mn- ».
+   Les puissances en HTML (.fm-pw) et l'écran de calculatrice (.fm-ecran) viennent de theme-insectes.css. */
+body[data-theme="monstres"] {
+  --t-bg: #efe8ff;
+  --t-bg2: #e0f7e4;
+  --t-accent: #6b3fb5;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc629;
+  --t-card: #fff;
+  --t-title: #2c2350;
+}
+body[data-theme="monstres"] .game-card,
+body[data-theme="monstres"] .stage { border: 3px solid #2c2350; }
+body[data-theme="monstres"] .btn { background: #6b3fb5; }
+body[data-theme="monstres"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="monstres"] .btn.ghost { background: #fff; color: #2c2350; box-shadow: 0 5px 0 #2c235033; }
+body[data-theme="monstres"] .chap-hero { background: #6b3fb5; }
+body[data-theme="monstres"] .chap-hero .overlay { background: #2c2350e0; border-radius: 0 0 24px 0; max-width: 42%; }
+body[data-theme="monstres"] .chap-hero .overlay h1 { color: #ffc629; text-shadow: 0 3px 0 #15102b; }
+body[data-theme="monstres"] .chap-hero .overlay p { color: #fff; }
+body[data-theme="monstres"] .carnet-livre { background: #fffdf8; border-color: #2c2350; }
+body[data-theme="monstres"] .carnet-tabs button[aria-selected="true"] { background: #fffdf8; }
+body[data-theme="monstres"] .carnet-tabs button:nth-child(1) { --tab: #6b3fb5; }
+body[data-theme="monstres"] .carnet-tabs button:nth-child(2) { --tab: #1b7a42; }
+body[data-theme="monstres"] .carnet-tabs button:nth-child(3) { --tab: #c2283f; }
+body[data-theme="monstres"] .carnet-card-img { width: auto; max-height: 110px; }
+body[data-theme="monstres"] .course-pirate { width: auto; height: 120px; }
+body[data-theme="monstres"] .exo-board { background: linear-gradient(#efe8ff, #d6f5d9); }
+body[data-theme="monstres"] .etiquette { background: #ffc629; }
+body[data-theme="monstres"] .etiquette:hover { transform: none; }
+/* Exposants tapés : une seule police pour ¹²³ et ⁴⁵⁻, sinon ils n'ont pas la même taille */
+body[data-theme="monstres"] .q-trou,
+body[data-theme="monstres"] .etiquette { font-family: 'Segoe UI', 'Helvetica Neue', 'DejaVu Sans', 'Noto Sans', Arial, sans-serif; font-weight: 700; }
+body[data-theme="monstres"] .fm-ecran { border-color: #2c2350; white-space: nowrap; }
+@media (max-width: 700px) { body[data-theme="monstres"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Scène : les petits sautillent */
+.mn-saute { animation: mn-saute 1.5s ease-in-out infinite; }
+.mn-s2 { animation-delay: -.5s; animation-duration: 1.1s; } .mn-s3 { animation-delay: -.9s; animation-duration: 1.2s; }
+@keyframes mn-saute { 0%, 55%, 100% { transform: none; } 78% { transform: translateY(-14px); } }
+
+/* Carnet */
+.mn-enclos { display: block; width: 100%; height: auto; }
+.mn-nuits { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; margin: 8px 0; }
+.mn-nuits figure { margin: 0; text-align: center; font-weight: 800; font-size: .9rem; }
+.mn-rangs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 8px 0; border: 2px solid #2c2350; border-radius: 10px; overflow: hidden; text-align: center; }
+.mn-rangs > div { padding: 6px 1px; background: #e9defc; border-left: 1px solid #2c235055; display: grid; gap: 2px; font-size: clamp(.78rem, 2.4vw, 1.05rem); }
+.mn-rangs > div:first-child { border-left: 0; } .mn-rangs .mn-moins { background: #d6f5d9; }
+.mn-prefixes { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); margin: 8px 0; }
+.mn-prefixes > div { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border: 2px solid #2c2350; border-radius: 12px; background: #fff; }
+.mn-prefixes b { color: #c2283f; } .mn-prefixes > div > span { font-size: 1.15rem; font-weight: 700; }
+
+/* Dominos */
+body[data-theme="monstres"] .dom-board { background: linear-gradient(#efe8ff, #d6f5d9); }
+.mn-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(.86rem, 1.7vw, 1.1rem); line-height: 1.2; color: #55309a; text-align: center; }
+
+/* Tri : le pèse-monstre */
+body[data-theme="monstres"] .tri-board { background: linear-gradient(#efe8ff 0 56%, #a9e3b0 56%); }
+body[data-theme="monstres"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-theme="monstres"] .tri-coin { width: 146px; height: 58px; border-radius: 12px; background: #fff; border: 3px solid #2c2350; box-shadow: 0 5px 0 #2c235044; display: grid; place-items: center; }
+.mn-piece { font-family: var(--font-title); font-weight: 800; font-size: 1.22rem; color: #2c2350; white-space: nowrap; }
+.mn-plateau { display: grid; justify-items: center; transition: transform .2s; }
+.mn-plateau svg { width: 100%; max-width: 190px; height: auto; }
+.mn-plateau span { margin-top: -4px; padding: 0 clamp(4px, 1.4vw, 14px); background: #ffc629; border: 3px solid #2c2350; border-radius: 10px; font-family: var(--font-title); font-weight: 800; font-size: clamp(.88rem, 2.5vw, 1.2rem); color: #2c2350; white-space: nowrap; }
+body[data-theme="monstres"] .tri-chest.over .mn-plateau { transform: translateY(-6px) scale(1.04); }
+body[data-theme="monstres"] .tri-chest .count, body[data-theme="monstres"] .tri-chest .hint { color: #2c2350; }
+
+/* Bulles de chewing-gum */
+body[data-theme="monstres"] .bul-question { background: #2c2350; border-color: #2c2350; color: #ffdc7a; line-height: 1.25; font-size: clamp(1.1rem, 2.7vw, 1.55rem); text-align: center; }
+body[data-theme="monstres"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 10%, #ffd9e8 11%, #ffc0d8 70%, #f59abd); border: 3px solid #2c2350; color: #2c2350; font-size: 1.1rem; line-height: 1.15; text-align: center; }
+body[data-theme="monstres"] .bul-ball { width: 18px; height: 18px; background: #ffc629; border: 3px solid #2c2350; }
+
+/* Mini-jeux : commun */
+.stage.mn-stage { background: linear-gradient(#efe8ff, #d6f5d9); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 18px 14px 22px; min-height: 460px; color: #2c2350; }
+body[data-theme="monstres"] .hz-info { line-height: 1.45; min-height: 3em; }
+@media (min-width: 701px) { body[data-theme="monstres"] .hz-info { flex: 1 1 0; min-width: 0; } }
+.mn-stage .fo-choix { width: 100%; }
+.mn-stage .fo-rep { border-color: #2c2350; color: #2c2350; box-shadow: 0 5px 0 #2c235044; }
+.mn-stage .fo-rep:hover:enabled { background: #fff3c4; }
+.mn-stage button:focus-visible, .mn-stage [role="button"]:focus-visible { outline: 4px solid #1f6fd6; outline-offset: 2px; }
+.mn-panneau { display: grid; justify-items: center; gap: 0; max-width: 100%; padding: 6px 26px 8px; background: #2c2350; border-radius: 14px; box-shadow: 0 6px 0 #2c235033; text-align: center; color: #fff; }
+.mn-panneau small { font-weight: 700; font-size: .95rem; color: #e0d3ff; }
+.mn-panneau strong { font-family: var(--font-title); font-size: clamp(1.5rem, 4.6vw, 2.2rem); line-height: 1.25; color: #ffc629; white-space: nowrap; }
+.mn-ligne { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 100%; }
+.mn-perso { height: clamp(96px, 17vw, 170px); width: auto; flex: none; }
+.mn-aide { margin: 0; font-weight: 800; font-size: 1.12rem; text-align: center; }
+.mn-bas { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.mn-boutons { display: flex; align-items: center; justify-content: center; gap: 14px; }
+
+/* La nurserie */
+.mn-duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: center; width: 100%; max-width: 960px; }
+.mn-nuit { margin: 6px 0 0; text-align: center; font-weight: 700; font-size: 1.12rem; }
+.mn-droite { display: grid; justify-items: center; gap: 14px; min-width: 0; }
+.mn-reglages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.mn-reglage { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 4px; background: #fff; border: 3px solid #2c2350; border-radius: 14px; text-align: center; font-weight: 800; line-height: 1.2; }
+.mn-reglage > span { min-height: 2.4em; display: grid; place-items: center; }
+.mn-reglage > div { display: flex; align-items: center; gap: 6px; }
+.mn-reglage small { font-weight: 700; font-size: .85rem; }
+.mn-nb { min-width: 1.5em; text-align: center; font-family: var(--font-title); font-size: 1.9rem; line-height: 1; color: #6b3fb5; }
+.mn-rond { width: 48px; height: 48px; padding: 0; border: 3px solid #2c2350; border-radius: 50%; background: #ffc629; color: #2c2350; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.mn-rond:disabled { opacity: .35; cursor: default; }
+.mn-formule { min-height: 2.6em; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.3; text-align: center; white-space: pre-wrap; }
+
+/* Le goûter de Glouton */
+.mn-lignes { display: grid; gap: 6px; min-width: 0; padding: 12px 20px; background: #fff; border: 3px solid #2c2350; border-radius: 16px; }
+.mn-calcul { display: flex; align-items: center; gap: 7px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.3rem, 5vw, 2.1rem); line-height: 1.2; white-space: nowrap; min-height: 50px; }
+.mn-egal { color: #6b3fb5; }
+.mn-op { min-width: 46px; height: 46px; padding: 0 6px; border: 3px solid #2c2350; border-radius: 12px; background: #ffc629; color: #2c2350; font: inherit; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.mn-expo { min-width: 40px; height: 40px; margin: -20px 0 0 -4px; font-size: .72em; background: #c6f0d0; }
+.mn-fige { min-height: 0; opacity: .75; } .mn-fige .mn-op { border-color: transparent; background: none; min-width: 0; height: auto; padding: 0; cursor: default; }
+.mn-fige .mn-expo { margin: -.9em 0 0 -4px; }
+.mn-fige .mn-oui { background: #ffc629; border-radius: 6px; padding: 0 6px; }
+.mn-fige:last-child { opacity: 1; }
+.mn-non { background: #ffc9cb; animation: shake .35s; }
+.mn-final { padding: 0 14px; background: #bff0cf; border-radius: 10px; }
+
+/* Câlin ou grognon ? */
+.mn-grand { height: clamp(150px, 26vw, 220px); margin-bottom: -8px; }
+.mn-pancarte { padding: 8px 40px 10px; } .mn-pancarte strong { font-size: clamp(2rem, 7vw, 3rem); }
+.mn-signes { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: 16px; width: 100%; }
+.mn-signe { display: grid; justify-items: center; padding: 4px 8px 10px; border: 4px solid #2c2350; border-radius: 18px; color: #2c2350; font-family: var(--font-title); font-weight: 800; font-size: 1.25rem; line-height: 1.1; cursor: pointer; box-shadow: 0 6px 0 #2c235044; touch-action: manipulation; }
+.mn-signe b { font-size: 3rem; line-height: 1; } .mn-pos { background: #c6f0d0; } .mn-neg { background: #ffd0d6; }
+.mn-signe:disabled { opacity: .5; cursor: default; } .mn-signe.mn-juste { opacity: 1; box-shadow: 0 0 0 6px #1b8a4c; } .mn-signe.mn-faux { opacity: 1; animation: shake .35s; }
+
+/* Le rayon à grandir */
+.mn-tir { width: 100%; }
+.mn-pistolet { width: clamp(76px, 15vw, 150px); height: auto; transform: scaleX(-1); }
+.mn-cage { display: grid; place-items: center; width: clamp(80px, 16vw, 150px); height: 118px; flex: none; }
+.mn-cobaye { height: 62px; width: auto; transition: transform .9s cubic-bezier(.3, 1.6, .5, 1); }
+.mn-cobaye.mn-geant { transform: scale(1.85); } .mn-cobaye.mn-mini { transform: scale(.35); }
+.mn-table { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); width: 100%; max-width: 760px; border: 3px solid #2c2350; border-radius: 12px; overflow: hidden; background: #fff; }
+.mn-table > div { display: grid; justify-items: center; border-left: 1px solid #2c235055; }
+.mn-table > div:first-child { border-left: 0; }
+.mn-table small { width: 100%; padding: 5px 0 3px; background: #e9defc; text-align: center; font-weight: 800; font-size: clamp(.74rem, 2.5vw, 1.05rem); }
+.mn-table .mn-dec small { background: #d6f5d9; }
+.mn-table b { display: grid; place-items: center; width: 100%; height: 64px; font-family: var(--font-title); font-size: clamp(1.35rem, 5.6vw, 2.3rem); line-height: 1; }
+.mn-chiffre { color: #2c2350; background: #ffe39a; } .mn-zero { color: #a99fc9; }
+.mn-table .mn-unite { position: relative; }
+.mn-table .mn-unite::after { content: ','; position: absolute; right: -.17em; bottom: 9px; font-family: var(--font-title); font-weight: 800; font-size: 2.9rem; line-height: 1; color: #c2283f; z-index: 1; }
+.mn-lu { margin: 0; font-size: 1.15rem; font-weight: 700; } .mn-lu strong { font-family: var(--font-title); font-size: 1.5rem; }
+.mn-fleche { width: 62px; height: 54px; border: 3px solid #2c2350; border-radius: 14px; background: #ffc629; color: #2c2350; font-size: 1.4rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.mn-fleche:disabled { opacity: .35; cursor: default; }
+
+/* L'échelle des tailles */
+.mn-echelle { display: grid; gap: 10px; width: 100%; max-width: 620px; padding: 0 12px; background: linear-gradient(90deg, #9a6a3c 0 12px, transparent 12px calc(100% - 12px), #9a6a3c calc(100% - 12px)); }
+.mn-barreau { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 66px; padding: 4px 10px; background: #fff4d8; border: 3px solid #2c2350; border-radius: 12px; cursor: pointer; }
+.mn-val { font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; color: #6b3fb5; white-space: nowrap; }
+.mn-place { min-height: 52px; min-width: 0; grid-template-columns: minmax(0, 1fr); border: 2px dashed #2c235066; border-radius: 10px; display: grid; align-items: center; }
+.mn-barreau.drop-over { background: #fff; box-shadow: 0 0 0 4px #ffc629; }
+.mn-reserve { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 620px; min-height: 52px; }
+.mn-carte { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 52px; padding: 4px 10px; background: #fff; border: 3px solid #2c2350; border-radius: 10px; font-weight: 700; line-height: 1.15; cursor: grab; touch-action: none; user-select: none; }
+.mn-carte i { font-style: normal; font-size: 1.5rem; } .mn-carte img { height: 36px; width: auto; justify-self: center; pointer-events: none; }
+.mn-carte strong { font-family: var(--font-title); font-size: 1.12rem; color: #c2283f; white-space: nowrap; }
+.mn-place .mn-carte { border-color: transparent; min-height: 48px; }
+.mn-choisie { box-shadow: 0 0 0 5px #ffc629; } .mn-carte.mn-juste { background: #bff0cf; cursor: default; } .mn-carte.mn-rate { background: #ffd9dc; }
+
+@media (max-width: 700px) {
+  body[data-theme="monstres"] .tri-coin { width: 122px; height: 50px; } .mn-piece { font-size: 1.05rem; }
+  .mn-duo { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mn-duo .mn-enclos { max-width: 270px; margin: 0 auto; }
+  .mn-reglages { gap: 8px; } .mn-reglage { padding: 8px 2px; } .mn-reglage > div { gap: 2px; } .mn-nb { font-size: 1.6rem; }
+  .mn-rond { width: 42px; height: 42px; } .mn-formule { min-height: 2em; }
+  .mn-ligne { gap: 8px; } .mn-glouton { display: none; } .mn-lignes { padding: 10px 12px; } .mn-calcul { gap: 5px; } .mn-op { min-width: 42px; height: 42px; }
+  .mn-quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .mn-quatre .fo-rep { min-width: 0; }
+  .mn-pistolet, .mn-tir .mn-cage { width: 62px; } .mn-tir .mn-cage { height: 92px; } .mn-cobaye { height: 44px; } .mn-panneau { padding: 6px 14px 8px; }
+  .mn-tir .mn-panneau strong { font-size: 1.35rem; }
+  .mn-table b { height: 52px; }
+  .mn-barreau { grid-template-columns: 82px minmax(0, 1fr); min-height: 58px; padding: 3px 6px; gap: 6px; } .mn-val { font-size: 1.15rem; }
+  .mn-place .mn-carte { grid-template-columns: 30px minmax(0, 1fr); gap: 0 6px; padding: 2px 6px; } .mn-place .mn-carte > :first-child { grid-row: span 2; }
+  .mn-reserve { grid-template-columns: minmax(0, 1fr); gap: 7px; } .mn-carte { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .mn-saute, .mn-non, .mn-signe.mn-faux { animation: none; } .mn-cobaye { transition: none; } }

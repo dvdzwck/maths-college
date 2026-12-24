@@ -1174,9 +1174,53 @@
             ]
           }),
           ch(11, 'Translations et parallélogrammes'),
-          ch(12, 'Puissances'),
+          ch(12, 'Puissances', {
+            theme: 'monstres',
+            univers: 'L’Élevage des petits monstres',
+            accroche: 'Un monstre, puis 2, puis 4, puis 8… Dans la ferme de Doublon, tout se multiplie ! Dompte les très grands nombres et les tout petits avec les puissances.',
+            cours: {
+              titre: 'Chapitre 12 · Puissances',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1NaIJI39b4fnNAmNksPF09dtKK5d2tnXg/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Puissances d’un nombre', genre: 'Partie I', resume: 'Exposant, carré, cube, signes et priorités : 3⁴ n’est pas 3 × 4 !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Puissances de 10', genre: 'Partie II', resume: 'Exposants positifs ou négatifs, virgule qui se déplace, et préfixes du nano au giga.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Notation scientifique', genre: 'Partie III', resume: 'Un seul chiffre non nul avant la virgule : écris, compare et range des planètes et des atomes.' },
+              { id: 'dominos', type: 'dominos', groupe: 'B', nom: 'Les dominos des monstres', genre: 'Glisser-associer', resume: '10⁻³, 0,001 ou milli : accroche les dominos qui portent le même nombre.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Le pèse-monstre', genre: 'Glisser-déposer', resume: 'Trop gros, trop petit ou parfait ? Trouve les vraies notations scientifiques.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de chewing-gum', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise la bulle qui porte la bonne réponse.' },
+              { id: 'clones', type: 'mn-clones', groupe: 'B', nom: 'La nurserie', genre: 'Partie I', resume: 'Combien de petits par monstre, et combien de nuits, pour obtenir exactement 81 monstres ?' },
+              { id: 'repas', type: 'mn-repas', groupe: 'B', nom: 'Le goûter de Glouton', genre: 'Partie I', resume: 'Glouton dévore 7 + 2 × 3² bouchée par bouchée : par quelle opération commence-t-il ?' },
+              { id: 'humeur', type: 'mn-humeur', groupe: 'B', nom: 'Câlin ou grognon ?', genre: 'Parties I et II', resume: 'Positif, il veut un câlin. Négatif, il grogne ! Trouve vite le signe, en 60 secondes.' },
+              { id: 'rayon', type: 'mn-rayon', groupe: 'B', nom: 'Le rayon à grandir', genre: 'Parties II et III', resume: '× 10⁴ ou × 10⁻² ? Fais glisser les chiffres du bon nombre de rangs, et le monstre change de taille.' },
+              { id: 'echelle', type: 'mn-echelle', groupe: 'B', nom: 'L’échelle des tailles', genre: 'Glisser-associer', resume: 'De l’atome au Soleil, place chaque objet sur le barreau de sa puissance de 10.' }
+            ]
+          }),
           ch(13, 'Théorème de Thalès'),
-          ch(14, 'Probabilités'),
+          ch(14, 'Probabilités', {
+            theme: 'manoir',
+            univers: 'Le Manoir des mille portes',
+            accroche: 'Bonbon ou araignée ? Suis Drapo le fantôme dans son manoir pas très effrayant, mesure tes chances et démasque le chat tricheur !',
+            cours: {
+              titre: 'Chapitre 14 · Probabilités',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1Uua6qwF__Jro3Aq3COsI9L6rlDGmAW8A/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Le vocabulaire du hasard', genre: 'Partie I', resume: 'Issue, événement, contraire, certain, impossible : trouve les bons mots et les bonnes issues.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Calculer une probabilité', genre: 'Partie II', resume: 'Bocaux, cartes, roues, parquet et dés : fraction, décimal ou pourcentage, à toi de calculer.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Fréquence et probabilité', genre: 'Partie III', resume: 'Prévois un résultat, calcule une fréquence et décide si un dé est truqué.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois armoires', genre: 'Glisser-déposer', resume: 'Moins d’une chance sur deux, exactement une sur deux, ou plus ? Range chaque étiquette.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles d’ectoplasme', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le lance-gelée la bulle qui porte la bonne réponse.' },
+              { id: 'portes', type: 'mn-portes', groupe: 'B', nom: 'Les portes mystères', genre: 'Partie II', resume: 'Quelle porte donne le plus de chances d’avoir un bonbon ? Choisis vite, en 60 secondes.' },
+              { id: 'miroir', type: 'mn-miroir', groupe: 'B', nom: 'Le miroir des contraires', genre: 'Glisser-associer', resume: 'Ces miroirs hantés montrent le contraire : glisse le bon événement dans chaque reflet.' },
+              { id: 'horloge', type: 'mn-horloge', groupe: 'B', nom: 'L’horloge de minuit', genre: 'Partie II', resume: 'Règle l’angle du secteur vert pour obtenir la probabilité demandée, puis lance l’aiguille folle.' },
+              { id: 'tapis', type: 'mn-tapis', groupe: 'B', nom: 'Le tapis du salon', genre: 'Partie II', resume: 'Déroule un tapis sur le parquet de 100 dalles : quelle probabilité que le fantôme tombe dessus ?' },
+              { id: 'course', type: 'mn-course', groupe: 'B', nom: 'La course des fantômes', genre: 'Parties II et III', resume: 'Deux dés font avancer les fantômes : compte les cases du tableau et parie sur le favori.' },
+              { id: 'tricheur', type: 'mn-tricheur', groupe: 'B', nom: 'Le chat tricheur', genre: 'Partie III', resume: 'Dé, pièce ou roue : fais des centaines d’essais et décide si le chat a truqué ses jeux.' }
+            ]
+          }),
           ch(15, 'Cosinus d’un angle aigu'),
           ch(16, 'Vitesses, débits et grandeurs composées', {
             theme: 'velo',

@@ -1,0 +1,161 @@
+/* Univers « Le Grand Envol des montgolfières » (4e · chapitre 6 Proportionnalité et fonctions). Classes préfixées « mtg- ». */
+body[data-theme="montgolfieres"] {
+  --t-bg: #eaf6ff;
+  --t-bg2: #ffeecb;
+  --t-accent: #b8291f;
+  --t-accent-ink: #fff;
+  --t-accent2: #ffc93c;
+  --t-card: #ffffff;
+  --t-title: #1f3354;
+}
+body[data-theme="montgolfieres"] .game-card,
+body[data-theme="montgolfieres"] .stage { border: 3px solid #1f3354; }
+body[data-theme="montgolfieres"] .btn { background: #b8291f; }
+body[data-theme="montgolfieres"] .btn:disabled { opacity: .45; cursor: default; }
+body[data-theme="montgolfieres"] .btn.ghost { background: #fff; color: #1f3354; box-shadow: 0 5px 0 #1f335433; }
+body[data-theme="montgolfieres"] .chap-hero { background: #6fb9ee; }
+body[data-theme="montgolfieres"] .chap-hero .overlay { background: #1f3354dd; border-radius: 0 0 24px 0; max-width: 40%; }
+body[data-theme="montgolfieres"] .chap-hero .overlay h1 { color: #ffc93c; text-shadow: 0 3px 0 #0f1c31; }
+body[data-theme="montgolfieres"] .chap-hero .overlay p { color: #fff; text-shadow: 0 2px 0 #0f1c31; }
+body[data-theme="montgolfieres"] .carnet-livre { background: #fffdf6; border-color: #1f3354; }
+body[data-theme="montgolfieres"] .carnet-tabs button[aria-selected="true"] { background: #fffdf6; }
+body[data-theme="montgolfieres"] .carnet-tabs button:nth-child(1) { --tab: #b8291f; }
+body[data-theme="montgolfieres"] .carnet-tabs button:nth-child(2) { --tab: #1d6fb8; }
+body[data-theme="montgolfieres"] .carnet-tabs button:nth-child(3) { --tab: #2a7f45; }
+body[data-theme="montgolfieres"] .etiquette { background: #ffc93c; }
+body[data-theme="montgolfieres"] .exo-board { background: linear-gradient(#d8f0ff, #ffeecb); }
+@media (max-width: 700px) { body[data-theme="montgolfieres"] .chap-hero .overlay { max-width: 100%; border-radius: 0; } }
+
+/* Animations */
+.mtg-flotte { animation: mtg-flotte 5s ease-in-out infinite alternate; }
+.mtg-lent { animation-duration: 7s; }
+@keyframes mtg-flotte { from { transform: translateY(7px); } to { transform: translateY(-9px); } }
+.mtg-derive { animation: mtg-derive 9s ease-in-out infinite alternate; }
+@keyframes mtg-derive { from { transform: translateX(-12px); } to { transform: translateX(16px); } }
+
+/* Écritures */
+body[data-theme="montgolfieres"] .m-expr { font: inherit; color: inherit; line-height: inherit; }
+.mtg-f { white-space: nowrap; }
+.q-corps .mtg-f, .q-retour .mtg-f, .hz-info .mtg-f { white-space: normal; }
+.mtg-f .m-var { padding: 0 .06em; }
+.mtg-liste li { line-height: 2.3; }
+body[data-theme="montgolfieres"] .hz-info { line-height: 1.7; min-height: 3.5em; }
+@media (min-width: 701px) { body[data-theme="montgolfieres"] .hz-info { flex: 1 1 0; min-width: 0; } }
+body[data-theme="montgolfieres"] .q-retour { line-height: 1.9; }
+
+/* Tableaux */
+.mtg-tab { border-collapse: collapse; margin: 8px auto; background: #fff; color: #1f3354; font-weight: 800; font-size: 1.08rem; line-height: 1.4; }
+.mtg-tab :is(th, td) { border: 2px solid #1f3354; padding: 5px 13px; text-align: center; min-width: 2.7em; }
+.mtg-tab th { text-align: left; } .mtg-croix :is(th, td) { text-align: center; }
+.mtg-tab tr:first-child :is(th, td) { background: #d8f0ff; }
+.mtg-tab tr + tr :is(th, td) { background: #fff4d6; }
+.mtg-tab-coef { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.mtg-tab-coef .mtg-tab { margin: 8px 0; }
+.mtg-coef { font-family: var(--font-title); font-weight: 800; color: #b8291f; background: #fff; border: 2px solid #b8291f; border-radius: 99px; padding: 0 12px; white-space: nowrap; }
+.mtg-coef::before { content: '↓ '; }
+.q-corps .mtg-tab { font-size: .8em; margin: 2px auto 10px; }
+.q-corps .mtg-tab .q-trou { font-size: 1em; margin: 0; width: 4.2em; min-width: 0; padding: 0 2px; }
+.mtg-tab.mtg-mini { margin: 0; font-size: .95rem; line-height: 1.2; } .mtg-tab.mtg-mini :is(th, td) { padding: 2px 7px; min-width: 0; text-align: center; }
+.mtg-non { color: #b8291f; text-decoration: line-through; }
+
+/* Graphiques */
+.mtg-graphe { display: block; width: 100%; max-width: 420px; height: auto; margin: 4px auto; }
+.mtg-graphe.mtg-petit { max-width: 280px; }
+.mtg-grad, .mtg-axe { font-family: var(--font-title); font-weight: 700; font-size: 15px; }
+.mtg-axe { font-weight: 800; font-size: 16px; }
+.mtg-gros { font-weight: 800; font-size: 20px; }
+.mtg-grad:not([fill]) { fill: #1f3354; } .mtg-axe:not([fill]) { fill: #1d5c99; }
+.mtg-duo { justify-content: center; flex-wrap: wrap; } .mtg-duo figure { flex: 1 1 220px; max-width: 280px; margin: 0; text-align: center; font-weight: 800; }
+.mtg-boite { flex: 0 1 250px; min-width: 190px; height: auto; } .mtg-svgx { font-family: 'STIX Two Text', Cambria, serif; font-style: italic; font-size: 20px; }
+@media (max-width: 560px) { .mtg-fig { flex-direction: column; } .mtg-boite { flex: none; width: 240px; } }
+
+/* Tri : les fiches vont vers les trois pilotes */
+body[data-theme="montgolfieres"] .tri-board { background: linear-gradient(#bfe6ff 0 78%, #8fcf7a 78%); }
+body[data-theme="montgolfieres"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+body[data-theme="montgolfieres"] .tri-coin { width: 156px; height: 104px; padding: 6px; border-radius: 12px; background: #fffdf6; border: 3px solid #1f3354; box-shadow: 0 5px 0 #1f335444; display: grid; place-items: center; color: #1f3354; }
+body[data-theme="montgolfieres"] .tri-coin:hover { transform: rotate(-2deg) scale(1.04); }
+.mtg-txt { font-weight: 800; font-size: .95rem; line-height: 1.22; text-align: center; } .mtg-txt b { color: #b8291f; white-space: nowrap; }
+body[data-theme="montgolfieres"] .tri-coin .mtg-graphe { width: auto; height: 90px; margin: 0; }
+.mtg-pilote { display: grid; justify-items: center; transition: transform .2s; }
+.mtg-pilote svg { width: 100%; max-width: 128px; height: auto; }
+.mtg-pilote > span { margin-top: -2px; background: #fff; border: 3px solid #1f3354; border-radius: 10px; padding: 0 12px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.4rem); color: #1f3354; white-space: nowrap; }
+body[data-theme="montgolfieres"] .tri-chest { min-width: 0; padding-left: 2px; padding-right: 2px; }
+body[data-theme="montgolfieres"] .tri-chest.over .mtg-pilote { transform: translateY(-8px) scale(1.04); }
+body[data-theme="montgolfieres"] .tri-chest :is(.count, .hint) { color: #1f3354; font-weight: 800; }
+
+/* Bulles : ballons de baudruche */
+body[data-theme="montgolfieres"] .bul-stage { height: min(76vh, 620px); }
+@media (max-width: 620px) { body[data-theme="montgolfieres"] .bul-stage { height: clamp(380px, calc(100svh - 318px), 620px); } }
+body[data-theme="montgolfieres"] .bul-question { background: #fff; border-color: #1f3354; color: #1f3354; padding: 8px 18px; font-size: clamp(1.1rem, 2.8vw, 1.45rem); line-height: 1.3; width: max-content; max-width: calc(100% - 16px); white-space: normal; text-align: center; }
+body[data-theme="montgolfieres"] .bul-bubble { background: radial-gradient(circle at 32% 26%, #fff 0 9%, #ffe9a8 10%, #ffd56b 65%, #f0a92e); border: 3px solid #1f3354; color: #1f3354; border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%; }
+body[data-theme="montgolfieres"] .bul-ball { width: 18px; height: 18px; border-radius: 5px; background: #d9a066; border: 3px solid #1f3354; }
+.mtg-bul { font-size: 1.24rem; font-weight: 800; white-space: nowrap; }
+
+/* Mini-jeux : commun */
+.stage.mtg-stage { background: linear-gradient(#d8f0ff, #ffeecb); display: grid; gap: 14px; justify-items: center; align-content: start; grid-template-columns: minmax(0, 1fr); padding: 16px 14px 22px; min-height: 460px; color: #1f3354; }
+.mtg-stage .fo-rep { border-color: #1f3354; color: #1f3354; box-shadow: 0 5px 0 #1f335444; }
+.mtg-stage .fo-rep:hover:enabled { background: #fff4c9; }
+.mtg-stage .fo-rep small { display: block; font-size: .68em; line-height: 1.1; }
+.mtg-stage button:focus-visible { outline: 4px solid #1d6fb8; outline-offset: 2px; }
+.mtg-ligne { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 100%; }
+.mtg-perso { width: clamp(56px, 11vw, 96px); height: auto; flex: none; }
+.mtg-panneau, .mtg-histoire { min-width: 0; padding: 8px 18px; background: #fff; border: 3px solid #1f3354; border-radius: 14px; box-shadow: 0 5px 0 #1f335433; text-align: center; }
+.mtg-histoire { margin: 0; max-width: 620px; padding: 12px 20px; font-size: clamp(1.08rem, 2.6vw, 1.3rem); font-weight: 700; line-height: 1.45; }
+.mtg-grandeformule { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.5rem, 4.4vw, 2.1rem); line-height: 1.3; color: #b8291f; }
+.mtg-boutons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; }
+.mtg-duree { min-width: 4.4em; text-align: center; font-family: var(--font-title); font-size: 1.6rem; background: #fff; border: 3px solid #1f3354; border-radius: 12px; }
+.mtg-rond { width: 52px; height: 52px; padding: 0; border: 3px solid #1f3354; border-radius: 50%; background: #ffc93c; color: #1f3354; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 0 #1f335444; touch-action: manipulation; }
+.mtg-scene { width: 100%; max-width: 640px; border: 3px solid #1f3354; border-radius: 16px; overflow: hidden; background: #bfe6ff; }
+.mtg-scene svg { display: block; width: 100%; height: auto; }
+.mtg-ecran { width: 100%; max-width: 640px; padding: 6px; background: #f7fbff; border: 3px solid #1f3354; border-radius: 16px; user-select: none; }
+.mtg-ecran.mtg-etroit { max-width: 440px; }
+.mtg-ecran .mtg-graphe { max-width: none; margin: 0; }
+.mtg-actif { cursor: pointer; touch-action: manipulation; }
+
+/* Explications répétées sous les réponses, sur téléphone seulement */
+.mtg-echo { display: none; }
+.mtg-stage .hz-suite { order: 2; }
+
+/* La cible d'atterrissage */
+.mtg-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 270px)); gap: 18px; justify-content: center; width: 100%; }
+.mtg-equipage { display: grid; justify-items: center; gap: 8px; align-content: start; padding: 14px 10px; background: #fff; border: 3px solid #1f3354; border-radius: 16px; text-align: center; font-size: 1.12rem; }
+.mtg-equipage p { margin: 0; font-weight: 700; } .mtg-equipage p b { font-family: var(--font-title); font-size: 1.2em; }
+.mtg-tete { display: flex; align-items: center; justify-content: center; gap: 10px; } .mtg-tete img { height: 104px; width: auto; max-width: 45%; object-fit: contain; }
+.mtg-rondcible { display: block; width: 118px; height: auto; }
+.mtg-champ { font-family: var(--font-title); font-weight: 800; font-size: 1.4rem; white-space: nowrap; }
+.mtg-saisie { font: inherit; text-align: center; padding: 4px 6px; width: 3.8em; border: 3px dashed #b8291f; border-radius: 12px; background: #fff; color: #1f3354; }
+.mtg-saisie.ko { border: 3px solid var(--bad); background: #ffe9ea; } .mtg-saisie.ok { border: 3px solid var(--good); background: #e3f8e9; } .mtg-saisie.corrige { border: 3px solid #c79a00; background: #fff8da; }
+.mtg-medaille { min-height: 1.6em; font-weight: 800; color: #1f6e3a; } .mtg-gagne { background: #fff4c9; }
+
+/* Au décollage ! */
+.mtg-piste { background: linear-gradient(#bfe6ff 0 82%, #8fcf7a 82%) !important; }
+.mtg-pistevue { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 44px); width: 100%; min-height: 236px; }
+.mtg-vol { flex: 0 1 180px; min-width: 96px; transition: transform .8s ease-in; } .mtg-vol svg { display: block; width: 100%; height: auto; }
+.mtg-monte { transform: translateY(-420px); } .mtg-reste { animation: shake .35s; }
+.mtg-fiche { min-width: 0; padding: 10px 14px; background: #fff; border: 3px solid #1f3354; border-radius: 14px; box-shadow: 0 5px 0 #1f335433; }
+.mtg-fiche .mtg-graphe { width: clamp(170px, 34vw, 226px); margin: 0; }
+
+/* L'atelier de couture */
+.mtg-toile { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 560px; min-height: 132px; padding: 22px 28px; position: relative; margin-bottom: 58px; background: repeating-linear-gradient(90deg, #ffc93c 0 70px, #ffdb7a 70px 140px); border: 4px solid #1f3354; border-radius: 90px 90px 60px 60px / 80px 80px 50px 50px; }
+.mtg-toile::before { content: ''; position: absolute; inset: 8px; border: 3px dashed #fff; border-radius: inherit; pointer-events: none; }
+.mtg-toile::after { content: ''; position: absolute; left: 50%; top: 100%; width: 74px; height: 52px; margin-left: -37px; background: linear-gradient(#1f3354, #1f3354) 6px 0 / 3px 20px no-repeat, linear-gradient(#1f3354, #1f3354) 65px 0 / 3px 20px no-repeat, linear-gradient(#1f3354, #1f3354) 0 20px / 100% 4px no-repeat, repeating-linear-gradient(#b9772f 0 8px, #1f3354 8px 10px) 0 24px / 100% 28px no-repeat; }
+.mtg-toile.drop-over { background: #fff0b8; } .mtg-toile.mtg-ko { animation: shake .35s; border-color: #b8291f; } .mtg-toile.mtg-cousu { border-color: #1b7a43; } .mtg-toile.mtg-cousu, .mtg-toile.mtg-corrige { min-height: 104px; }
+.mtg-vide { font-weight: 800; font-size: 1.1rem; }
+.mtg-banque { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.mtg-piece { min-width: 54px; min-height: 54px; padding: 0 12px; background: #fff; color: #1f3354; border: 3px solid #1f3354; border-radius: 12px; box-shadow: 0 4px 0 #1f335444; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; line-height: 1; cursor: grab; touch-action: none; }
+.mtg-toile .mtg-piece { cursor: pointer; } .mtg-toile .mtg-piece:disabled { cursor: default; } .mtg-pris { opacity: .25; box-shadow: none; }
+
+@media (max-width: 620px) {
+  .mtg-echo:not(:empty) { display: block; order: 1; margin: 0; padding: 6px 12px; background: #fff; border: 3px solid #1f3354; border-radius: 12px; font-weight: 700; line-height: 1.8; text-align: center; }
+  .stage.mtg-stage { padding: 12px 8px 18px; gap: 10px; }
+  .mtg-ligne { gap: 8px; } .mtg-perso { width: 48px; } .mtg-histoire { padding: 8px 10px; }
+  .mtg-panneau { padding: 6px 8px; } .mtg-tab :is(th, td) { padding: 3px 8px; min-width: 2.1em; } .mtg-panneau .mtg-tab { margin: 4px auto; font-size: 1rem; }
+  .q-corps .mtg-tab :is(th, td) { padding: 3px 6px; min-width: 0; } .q-corps .mtg-tab .q-trou { width: 3.4em; }
+  body[data-theme="montgolfieres"] .tri-coin { width: 126px; height: 78px; padding: 3px; } .mtg-txt { font-size: .82rem; } body[data-theme="montgolfieres"] .tri-coin .mtg-graphe { height: 68px; } .mtg-tab.mtg-mini { font-size: .84rem; } .mtg-tab.mtg-mini :is(th, td) { padding: 2px 5px; }
+  body[data-theme="montgolfieres"] .tri-chests { gap: 3px; } .mtg-pilote > span { padding: 0 5px; border-width: 2px; font-size: .92rem; } .mtg-pilote svg { max-width: 92px; } body[data-theme="montgolfieres"] .tri-chest .hint { font-size: .8rem; }
+  .mtg-duel { gap: 8px; } .mtg-equipage { padding: 10px 4px; font-size: 1rem; } .mtg-tete { flex-direction: column; gap: 4px; } .mtg-tete img { height: 70px; } .mtg-rondcible { width: 92px; }
+  .mtg-quatre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; } .mtg-quatre .fo-rep { min-width: 0; padding: 4px 2px; font-size: 1.05rem; }
+  .mtg-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; } .mtg-deux .fo-rep { min-width: 0; padding: 6px 4px; font-size: 1.1rem; }
+  .mtg-vol { flex: 0 1 96px; min-width: 76px; } .mtg-fiche { padding: 6px; } .mtg-fiche .mtg-graphe { width: min(172px, 46vw); } .mtg-fiche .mtg-tab { font-size: .95rem; } .mtg-fiche .mtg-tab :is(th, td) { padding: 3px 6px; min-width: 0; } .mtg-toile { padding: 18px 20px; } .mtg-piece { min-width: 46px; min-height: 48px; padding: 0 8px; font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .mtg-flotte, .mtg-derive { animation: none; } .mtg-vol { transition: none; } }

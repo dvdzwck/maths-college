@@ -1059,7 +1059,30 @@
           ch(6, 'Proportionnalité et fonctions'),
           ch(7, 'Calcul littéral'),
           ch(8, 'Triangles égaux'),
-          ch(9, 'Statistiques'),
+          ch(9, 'Statistiques', {
+            theme: 'football',
+            univers: 'Le FC Médiane',
+            accroche: 'Qui doit tirer le penalty ? Qui est pile au milieu ? Rejoins le club de Rebond le kangourou : avec les bonnes statistiques, on gagne des matchs !',
+            calculatrice: true,
+            cours: {
+              titre: 'Chapitre 9 · Statistiques',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1l9j_FPbxcVBN90Nfgh30rQ0aaF6Q6q0o/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Effectifs et fréquences', genre: 'Partie I', resume: 'Buts, tirs, victoires : calcule des fréquences en fraction, en décimal et en pourcentage.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Diagrammes circulaires', genre: 'Partie II', resume: 'De l’angle au pourcentage, et de l’effectif à l’angle : lis et prépare des diagrammes.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Moyenne et médiane', genre: 'Partie III', resume: 'Moyenne pondérée, note manquante, valeur du milieu et stars trop chères.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois vestiaires', genre: 'Glisser-déposer', resume: 'Fréquence, moyenne ou médiane ? Glisse chaque fiche dans le bon vestiaire.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les ballons volants', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec le lance-ballons la bulle qui porte la bonne réponse.' },
+              { id: 'penalty', type: 'fb-penalty', groupe: 'B', nom: 'Le tireur de penalty', genre: 'Partie I', resume: '3 buts sur 4 tirs ou 8 buts sur 20 ? Envoie vite le joueur le plus efficace, en 60 secondes.' },
+              { id: 'var', type: 'fb-var', groupe: 'B', nom: 'L’arbitrage vidéo', genre: 'Partie II', resume: 'Le commentateur dit-il vrai ? Regarde le diagramme, puis valide ou refuse, en 60 secondes.' },
+              { id: 'rond', type: 'fb-rond', groupe: 'B', nom: 'Le rond central', genre: 'Partie II', resume: 'Calcule les angles et construis un diagramme circulaire au milieu du terrain.' },
+              { id: 'passe', type: 'fb-passe', groupe: 'B', nom: 'L’action collective', genre: 'Partie III', resume: 'Quatre passes pour calculer une moyenne pondérée : la dernière est un tir au but !' },
+              { id: 'milieu', type: 'fb-milieu', groupe: 'B', nom: 'Le ballon du milieu', genre: 'Partie III', resume: 'Un ballon par match : compte-les et touche la médiane, dans une colonne ou entre deux.' },
+              { id: 'mercato', type: 'fb-mercato', groupe: 'B', nom: 'Le mercato', genre: 'Partie III', resume: 'Compose une équipe dont les prix ont la moyenne et la médiane demandées. Attention aux stars !' }
+            ]
+          }),
           ch(10, 'Équations du premier degré'),
           ch(11, 'Translations et parallélogrammes'),
           ch(12, 'Puissances'),

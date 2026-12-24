@@ -18,7 +18,7 @@
   function mount(root, { art, scoreId, backHref }) {
     let sac = [];
     return MJ.Explo.jeu(root, {
-      serie: 8, scoreId, backHref, classe: 'mn-stage', titre: 'L’horloge de minuit', bouton: '🕛 Remonter l’horloge', unite: ['horloge réussie', 'horloges réussies'], titreFin: 'Dong ! Toutes les horloges sont réglées\u00a0!',
+      serie: 8, scoreId, backHref, classe: 'mah-stage', titre: 'L’horloge de minuit', bouton: '🕛 Remonter l’horloge', unite: ['horloge réussie', 'horloges réussies'], titreFin: 'Dong ! Toutes les horloges sont réglées\u00a0!',
       consigne: 'La probabilité est proportionnelle à l’angle : le tour complet fait 360°.',
       regles: ['L’aiguille folle s’arrête <strong>au hasard</strong>. Si elle s’arrête sur le secteur vert, un fantôme sort de l’horloge !', 'Règle l’<strong>angle</strong> du secteur vert pour obtenir la probabilité demandée. Un tour complet mesure 360°, et chaque minute mesure 6°.'],
       tour(api) {
@@ -26,21 +26,21 @@
         if (!sac.length) sac = [...shuffle(['decimal', 'contraire', 'lire', 'cache', 'decimal', 'contraire']), 'lire', 'simple'];
         const E = tirer(sac.pop()), R = E.type === 'regle'; let essais = 0, fait = false, deg = R ? 36 * pick([2, 4, 6]) + 12 : 0;
         const parts = () => (R ? [{ deg, c: 'v', t: '' }, { deg: 360 - deg, c: 'b', t: '' }] : E.parts);
-        const zone = h('div', { class: 'mn-cadran' }), sortie = h('p', { class: 'mn-sortie', 'aria-live': 'polite' });
-        const dessiner = (aiguille = null) => { zone.innerHTML = horloge(parts(), { minutes: true, aiguille: aiguille == null && !R ? 0 : aiguille, classe: R && !fait ? 'mn-reglable' : '' }); };
+        const zone = h('div', { class: 'mah-cadran' }), sortie = h('p', { class: 'mah-sortie', 'aria-live': 'polite' });
+        const dessiner = (aiguille = null) => { zone.innerHTML = horloge(parts(), { minutes: true, aiguille: aiguille == null && !R ? 0 : aiguille, classe: R && !fait ? 'mah-reglable' : '' }); };
         /* L'aiguille tourne pour de vrai : un angle au hasard */
         const tourner = () => {
           const L = parts().filter(p => p.deg), a = Math.random() * 360; let s = 0, k = 0;
           while (k < L.length - 1 && a >= s + L[k].deg) s += L[k++].deg;
           const fin = 1080 + a; dessiner(fin);
-          const g = zone.querySelector('.mn-aiguille');
+          const g = zone.querySelector('.mah-aiguille');
           if (g.animate) g.animate([{ transform: 'rotate(0deg)' }, { transform: `rotate(${fin}deg)` }], { duration: 1500, easing: 'cubic-bezier(.15, .7, .2, 1)' });
           api.plus(1500, () => { sortie.innerHTML = R ? (L[k].c === 'v' ? `<img src="${art.img.farceur}" alt=""> Bouh ! Un fantôme sort de l’horloge.` : 'Pas de fantôme cette fois.') : `L’aiguille s’arrête sur le <b>${COUL[L[k].c].un}</b>.`; });
         };
         const finir = juste => { fait = true; (juste ? api.bon : api.faux)(E.why); if (reglage) reglage.remove(); tourner(); api.continuer(); };
         let reglage = null, bas;
         if (R) {
-          const valeur = h('strong', { class: 'mn-angle' }), curseur = h('input', { type: 'range', min: 0, max: 360, step: 6, value: deg, 'aria-label': 'Angle du secteur vert, en degrés' });
+          const valeur = h('strong', { class: 'mah-angle' }), curseur = h('input', { type: 'range', min: 0, max: 360, step: 6, value: deg, 'aria-label': 'Angle du secteur vert, en degrés' });
           const regler = v => { if (fait || api.fini()) return; deg = Math.max(0, Math.min(360, Math.round(v / 6) * 6)); curseur.value = deg; valeur.textContent = `${deg}°`; dessiner(); };
           curseur.addEventListener('input', () => regler(+curseur.value));
           /* On peut aussi tirer le bord du secteur directement sur l'horloge */
@@ -56,7 +56,7 @@
             if (!ok) deg = E.deg;
             finir(ok);
           } }, 'Lancer l’aiguille');
-          bas = reglage = h('div', { class: 'mn-reglage' }, h('div', { class: 'mn-ligne' }, h('button', { type: 'button', class: 'fo-rep mn-pas', 'aria-label': 'Moins 6 degrés', onclick: () => regler(deg - 6) }, '−'), valeur, h('button', { type: 'button', class: 'fo-rep mn-pas', 'aria-label': 'Plus 6 degrés', onclick: () => regler(deg + 6) }, '+')), curseur, valider);
+          bas = reglage = h('div', { class: 'mah-reglage' }, h('div', { class: 'mah-ligne' }, h('button', { type: 'button', class: 'fo-rep mah-pas', 'aria-label': 'Moins 6 degrés', onclick: () => regler(deg - 6) }, '−'), valeur, h('button', { type: 'button', class: 'fo-rep mah-pas', 'aria-label': 'Plus 6 degrés', onclick: () => regler(deg + 6) }, '+')), curseur, valider);
           regler(deg);
         } else {
           const rep = propose(E.k, 360, [...E.autres, [360 - E.k, 360], [E.k, 540]]);
@@ -67,13 +67,13 @@
             bts.forEach((b, x) => { b.disabled = true; if (rep[x].bon) b.classList.add('fo-bon'); });
             finir(r.bon);
           } }));
-          bas = h('div', { class: 'fo-choix mn-quatre' }, bts); dessiner();
+          bas = h('div', { class: 'fo-choix mah-quatre' }, bts); dessiner();
         }
-        api.stage.replaceChildren(h('p', { class: 'mn-question', html: E.but }), h('div', { class: 'mn-duo' }, zone, h('div', { class: 'mn-cote' }, bas, sortie, echo(api))));
+        api.stage.replaceChildren(h('p', { class: 'mah-question', html: E.but }), h('div', { class: 'mah-duo' }, zone, h('div', { class: 'mah-cote' }, bas, sortie, echo(api))));
       }
     });
   }
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES['mn-horloge'] = mount;
+  MJ.GAMES['mah-horloge'] = mount;
   Object.assign(mount, { tirer });   // pour les vérifications
 })(window.MJ);

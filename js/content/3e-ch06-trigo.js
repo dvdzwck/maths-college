@@ -114,7 +114,7 @@
 
   /* ================= Figure : un triangle rectangle =================
      fig({ t: triangle(), a, b (longueurs [DE] et [DF], pour la forme), rot (degrés), flip,
-           angle: sommet marqué (E ou F), angleTxt: '35°' | '?' | '',
+           angle: sommet marqué (E ou F), angleTxt: '35°' | '?' | '', angleLoin: distance du texte au sommet (52 par défaut, plus pour un petit angle),
            cotes: { e: texte sur [DE], f: texte sur [DF], h: texte sur [EF] },
            couleurs: { e: '#c00', … }, clic: true (côtés cliquables, data-cote = e | f | h), fs, classe }) */
   const INK = '#1d3557', ARC = '#e63946';
@@ -152,7 +152,7 @@
       s += `<path d="M${P[X][0] + u1[0] * R} ${P[X][1] + u1[1] * R} A${R} ${R} 0 0 ${cr > 0 ? 1 : 0} ${P[X][0] + u2[0] * R} ${P[X][1] + u2[1] * R} L${P[X][0]} ${P[X][1]} Z" fill="${ARC}33" stroke="${ARC}" stroke-width="3"/>`;
       if (o.angleTxt) {
         const bx = u1[0] + u2[0], by = u1[1] + u2[1], L = Math.hypot(bx, by) || 1;
-        s += `<text x="${P[X][0] + bx / L * 52}" y="${P[X][1] + by / L * 52 + fs * .35}" text-anchor="middle" class="tr-lab" font-size="${fs}" fill="${ARC}">${o.angleTxt}</text>`;
+        s += `<text x="${P[X][0] + bx / L * (o.angleLoin || 52)}" y="${P[X][1] + by / L * (o.angleLoin || 52) + fs * .35}" text-anchor="middle" class="tr-lab" font-size="${fs}" fill="${ARC}">${o.angleTxt}</text>`;
       }
     }
     // noms des sommets

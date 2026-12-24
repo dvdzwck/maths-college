@@ -34,20 +34,20 @@
     let file = [];
     const HOTES = ['drapo', 'citrouillon', 'porcelaine', 'farceur'];
     return MJ.Explo.jeu(root, {
-      serie: 6, scoreId, backHref, classe: 'mn-stage', titre: 'Le miroir des contraires', bouton: '🪞 Se regarder', unite: ['salle réussie', 'salles réussies'], titreFin: 'Tous les reflets sont en place\u00a0!',
+      serie: 6, scoreId, backHref, classe: 'mah-stage', titre: 'Le miroir des contraires', bouton: '🪞 Se regarder', unite: ['salle réussie', 'salles réussies'], titreFin: 'Tous les reflets sont en place\u00a0!',
       consigne: 'Glisse chaque contraire dans le bon miroir. Une étiquette est en trop.',
       regles: ['Ces miroirs hantés montrent toujours le <strong>contraire</strong>. Glisse dans chaque miroir l’événement contraire de celui du fantôme.', 'Tu peux aussi toucher une étiquette, puis un miroir. Il reste toujours une étiquette en trop.'],
       tour(api) {
         if (!file.length) file = ['num', ...shuffle(['de', 'num', 'vie', 'de']), 'de'];
         const S = salle(file.pop()), pose = Array(4).fill(null); let essais = 0, fait = false, choisie = null;
-        const tas = h('div', { class: 'mn-tas' });
-        const miroirs = S.L.map((x, i) => h('button', { type: 'button', class: 'mn-miroir', 'aria-label': `Miroir de : ${x.a.replace(/<[^>]*>/g, ' ')}`, onclick: () => {
+        const tas = h('div', { class: 'mah-tas' });
+        const miroirs = S.L.map((x, i) => h('button', { type: 'button', class: 'mah-miroir', 'aria-label': `Miroir de : ${x.a.replace(/<[^>]*>/g, ' ')}`, onclick: () => {
           if (fait || api.fini()) return;
           if (choisie) return poser(choisie, i);
-          if (pose[i]) { const e = pose[i]; pose[i] = null; tas.append(e); miroirs[i].classList.remove('mn-ko'); maj(); sound('flip'); }
+          if (pose[i]) { const e = pose[i]; pose[i] = null; tas.append(e); miroirs[i].classList.remove('mah-ko'); maj(); sound('flip'); }
         } }));
         const etiq = shuffle([...S.L.map(x => x.r), S.intrus]).map(r => {
-          const e = h('span', { class: 'etiquette mn-etiq', tabindex: 0, role: 'button', html: r }); e._r = r;
+          const e = h('span', { class: 'etiquette mah-etiq', tabindex: 0, role: 'button', html: r }); e._r = r;
           MJ.U.glisser(e, { cibles: () => miroirs, poser: c => poser(e, miroirs.indexOf(c)), toucher: () => {
             if (fait) return;
             if (pose.includes(e)) return miroirs[pose.indexOf(e)].click();
@@ -57,34 +57,34 @@
           return e;
         });
         tas.append(...etiq);
-        const choisir = e => { choisie = e; etiq.forEach(x => x.classList.toggle('mn-choisie', x === e)); };
+        const choisir = e => { choisie = e; etiq.forEach(x => x.classList.toggle('mah-choisie', x === e)); };
         const poser = (e, i) => {
           if (fait || api.fini()) return;
           const avant = pose.indexOf(e); if (avant >= 0) pose[avant] = null;
           if (pose[i] && pose[i] !== e) tas.append(pose[i]);
-          pose[i] = e; choisir(null); miroirs[i].classList.remove('mn-ko'); sound('pop'); maj();
+          pose[i] = e; choisir(null); miroirs[i].classList.remove('mah-ko'); sound('pop'); maj();
         };
-        const maj = () => { miroirs.forEach((m, i) => { m.replaceChildren(pose[i] || h('span', { class: 'mn-vide' }, '?')); }); valider.disabled = pose.some(x => !x); };
+        const maj = () => { miroirs.forEach((m, i) => { m.replaceChildren(pose[i] || h('span', { class: 'mah-vide' }, '?')); }); valider.disabled = pose.some(x => !x); };
         const valider = h('button', { class: 'btn', type: 'button', onclick: () => {
           if (fait || api.fini()) return;
           const faux = pose.map((e, i) => e._r !== S.L[i].r);
-          miroirs.forEach((m, i) => { m.classList.toggle('mn-ko', faux[i]); m.classList.toggle('mn-ok', !faux[i]); });
+          miroirs.forEach((m, i) => { m.classList.toggle('mah-ko', faux[i]); m.classList.toggle('mah-ok', !faux[i]); });
           if (faux.some(Boolean) && !essais++) { api.essai('Les miroirs rouges ne montrent pas le contraire. Un événement et son contraire se partagent toutes les issues.'); return; }
           fait = true; valider.remove();
           const rate = faux.some(Boolean);
           if (rate) S.L.forEach((x, i) => { pose[i] = etiq.find(e => e._r === x.r); });
-          miroirs.forEach((m, i) => { m.replaceChildren(pose[i]); m.classList.remove('mn-ko'); m.classList.add('mn-ok'); });
+          miroirs.forEach((m, i) => { m.replaceChildren(pose[i]); m.classList.remove('mah-ko'); m.classList.add('mah-ok'); });
           (rate ? api.faux : api.bon)(S.L[0].a.startsWith('P(') ? 'La somme des deux probabilités est toujours égale à 1.' : 'Quand l’un ne se réalise pas, l’autre se réalise.');
           api.continuer();
         } }, 'Valider les reflets');
         maj();
-        api.stage.replaceChildren(h('p', { class: 'mn-question', html: S.titre }),
-          h('div', { class: 'mn-reflets' }, S.L.map((x, i) => h('div', { class: 'mn-paire' }, h('div', { class: 'mn-hote' }, h('img', { src: art.img[HOTES[i]], alt: '' }), h('strong', { html: x.a })), miroirs[i]))),
+        api.stage.replaceChildren(h('p', { class: 'mah-question', html: S.titre }),
+          h('div', { class: 'mah-reflets' }, S.L.map((x, i) => h('div', { class: 'mah-paire' }, h('div', { class: 'mah-hote' }, h('img', { src: art.img[HOTES[i]], alt: '' }), h('strong', { html: x.a })), miroirs[i]))),
           tas, MJ.Manoir.echo(api), valider);
       }
     });
   }
   MJ.GAMES = MJ.GAMES || {};
-  MJ.GAMES['mn-miroir'] = mount;
+  MJ.GAMES['mah-miroir'] = mount;
   Object.assign(mount, { salle, DE });   // pour les vérifications
 })(window.MJ);

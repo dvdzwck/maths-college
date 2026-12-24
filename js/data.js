@@ -1173,7 +1173,30 @@
               { id: 'message', type: 'sah-message', groupe: 'B', nom: 'Le message dans le sable', genre: 'Partie III', resume: 'Écris l’équation du problème avec des pierres gravées, puis résous-la.' }
             ]
           }),
-          ch(11, 'Translations et parallélogrammes'),
+          ch(11, 'Translations et parallélogrammes', {
+            theme: 'patinoire',
+            univers: 'La Patinoire d’Axel',
+            accroche: 'Sur la glace, tout glisse sans tourner ! Avec Axel le gorfou patineur, trouve où s’arrête le palet, règle un ballet synchronisé et pave la patinoire.',
+            cours: {
+              titre: 'Chapitre 11 · Translations et parallélogrammes',
+              /* PDF du cours, partagé « Tous les utilisateurs disposant du lien ». */
+              url: 'https://drive.google.com/file/d/1AxQEN93tH11jg5NsRIlDb96hZV-R-WA9/view'
+            },
+            games: [
+              { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Translation', genre: 'Partie I', resume: 'Direction, sens, longueur : lis une translation sur un quadrillage et trouve des images.' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Translation et parallélogramme', genre: 'Partie II', resume: 'Sans quadrillage : parallélogramme, hexagone et compas pour trouver l’image d’un point.' },
+              { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Propriétés de la translation', genre: 'Partie III', resume: 'Longueurs, angles, aires : tout est conservé. Donne les mesures de l’image.' },
+              { id: 'partie4', type: 'exo', partie: 'p4', groupe: 'A', nom: 'Frises et pavages', genre: 'Partie IV', resume: 'Repère le motif, compte les répétitions et les décalages, découpe à la manière d’Escher.' },
+              { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les casiers du vestiaire', genre: 'Glisser-déposer', resume: 'Glissée, tournée, retournée ou déformée ? Range chaque figure dans le bon casier.' },
+              { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de givre', genre: 'Jeu de tir', resume: 'Une question s’affiche : vise avec une boule de neige la bulle qui porte la bonne réponse.' },
+              { id: 'palet', type: 'pat-palet', groupe: 'B', nom: 'Le tir au palet', genre: 'Partie I', resume: 'Le palet glisse comme la flèche : touche vite l’endroit où il s’arrête, en 60 secondes.' },
+              { id: 'figure', type: 'pat-figure', groupe: 'B', nom: 'La figure imposée', genre: 'Partie I', resume: 'Fais glisser le calque, sans le tourner, jusqu’à l’image de la figure.' },
+              { id: 'choregraphie', type: 'pat-choregraphie', groupe: 'B', nom: 'La chorégraphie', genre: 'Partie I', resume: 'Trois glissades d’affilée : quelle translation les remplace d’un seul coup ?' },
+              { id: 'ballet', type: 'pat-ballet', groupe: 'B', nom: 'Le ballet synchronisé', genre: 'Partie II', resume: 'Deux patineurs, la même glissade : trouve le point d’arrivée grâce aux parallélogrammes.' },
+              { id: 'frise', type: 'pat-frise', groupe: 'B', nom: 'La frise de la balustrade', genre: 'Partie IV', resume: 'Règle le rouleau sur le plus petit motif et déroule la même frise que le modèle.' },
+              { id: 'plaques', type: 'pat-plaques', groupe: 'B', nom: 'Les plaques de glace', genre: 'Partie IV', resume: 'Une seule plaque peut paver la patinoire, sans trou ni superposition. Laquelle ?' }
+            ]
+          }),
           ch(12, 'Puissances', {
             theme: 'monstres',
             univers: 'L’Élevage des petits monstres',

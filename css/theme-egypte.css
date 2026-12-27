@@ -60,12 +60,6 @@ body[data-theme="egypte"] .exo-board { background: linear-gradient(#fff4d6, #ffe
 .eg-tab th, .eg-tab td { border: 2px solid #3b2a14; padding: 4px 12px; }
 .eg-tab th { background: #ffe9bf; text-align: left; }
 
-/* Dominos */
-body[data-theme="egypte"] .dom-board { background: linear-gradient(#fff4d6, #ffe9bf 70%); }
-body[data-theme="egypte"] .dom-half { color: #3b2a14; }
-.eg-dom { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.05rem, 2.2vw, 1.35rem); line-height: 1.05; color: #c2410c; text-align: center; }
-.eg-dom-seg { font-family: var(--font-title); font-size: clamp(.8rem, 1.7vw, 1rem); line-height: 1.2; color: #1d5fbf; font-weight: 800; text-align: center; }
-
 /* Tri : les figures vont dans les temples */
 body[data-theme="egypte"] .tri-board { background: linear-gradient(#fff4d6 0 55%, #ffe9bf 55%); }
 body[data-theme="egypte"] .tri-chests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -124,3 +118,12 @@ body[data-theme="egypte"] .fo-rep:hover { background: #fff1c9; }
 .q-corps .eg-charpente, .eg-figzone .eg-charpente { max-width: 380px; }
 .eg-charpente.eg-fig-carnet { max-width: 340px; }
 .bul-question .eg-segment { max-width: 230px; margin: 0 auto; }
+/* Bulles : la petite figure de la question */
+.bul-question .eg-fig-bulle { width: 210px; max-width: 100%; max-height: 118px; margin: 0 auto 2px; }
+body[data-theme="egypte"] .bul-stage { height: min(76vh, 620px); }
+/* Le scribe : l'égalité à compléter ; les cordes : l'étape « combien de fois » */
+.eg-egalite { margin: 0 auto; background: #fff4d6; border: 4px solid #3b2a14; border-radius: 8px; padding: 8px 26px; font-family: var(--font-title); font-weight: 800; font-size: clamp(1.4rem, 4vw, 1.9rem); color: #3b2a14; }
+.eg-egalite .frac { vertical-align: middle; }
+.eg-manque { display: inline-block; min-width: 2em; padding: 0 .15em; text-align: center; border: 3px dashed #d6336c; border-radius: 8px; color: #d6336c; background: #fff; line-height: 1.15; margin: 2px 0; }
+.eg-trouve { border-style: solid; border-color: #1b8a4c; color: #1b8a4c; }
+.eg-zone-rep { width: 100%; }

@@ -1406,15 +1406,14 @@
             },
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
-              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le théorème', genre: 'Partie II', resume: 'Écris l’égalité des trois rapports, puis calcule une longueur avec le produit en croix. Gare au piège de MB !' },
+              { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le théorème', genre: 'Partie II', resume: 'Écris l’égalité des trois rapports, puis calcule une longueur étape par étape. Gare au piège de MB !' },
               { id: 'partie3', type: 'exo', partie: 'p3', groupe: 'A', nom: 'Résoudre des problèmes', genre: 'Partie III', resume: 'Ombres, arbre, pyramide, panneau de basket, charpente : fais apparaître la configuration et convertis les unités.' },
-              { id: 'poutre', type: 'th-poutre', groupe: 'B', nom: 'La poutre du sphinx', genre: 'Partie II', resume: 'Fais glisser la poutre parallèle à la base jusqu’à la longueur que demande le sphinx.' },
-              { id: 'dominos', type: 'dominos', groupe: 'off', nom: 'Les dominos du scribe', genre: 'Glisser-associer', resume: 'AM = 4 et AB = 10 ; 2/5 ; 0,4 ; 6/15 : accroche les dominos qui donnent le même rapport.' },
+              { id: 'poutre', type: 'th-poutre', groupe: 'B', nom: 'La poutre du sphinx', genre: 'Partie II', resume: 'Une pyramide à étages, une base connue : à quel étage poser la poutre que demande le sphinx ?' },
               { id: 'tri', type: 'tri', groupe: 'B', nom: 'Les trois temples', genre: 'Glisser-déposer', resume: 'Glisse chaque figure dans son temple : configuration emboîtée, papillon, ou pas de Thalès.' },
               { id: 'bulles', type: 'bulles', groupe: 'B', nom: 'Les bulles de l’oasis', genre: 'Jeu de tir', resume: 'Une question sur le chapitre s’affiche : vise la bulle qui porte la bonne réponse avant qu’elle s’envole.' },
               { id: 'sphinx', type: 'thsphinx', groupe: 'B', nom: 'L’énigme du sphinx', genre: 'Jeu de rapidité', resume: 'Le sphinx affirme une égalité de rapports ou un type de configuration : vrai ou faux ? Réponds vite !' },
-              { id: 'scribe', type: 'thscribe', groupe: 'B', nom: 'Le scribe des rapports', genre: 'Partie II', resume: 'Quatre papyrus, une seule égalité des trois rapports juste : aide le scribe à recopier le théorème.' },
-              { id: 'cordes', type: 'thcordes', groupe: 'B', nom: 'Les cordes de l’arpenteur', genre: 'Partie II', resume: 'Les arpenteurs tendent leurs cordes en emboîté ou en papillon : quelle longueur manque ?' },
+              { id: 'scribe', type: 'thscribe', groupe: 'B', nom: 'Le scribe des rapports', genre: 'Partie II', resume: 'Le scribe a laissé un trou dans son égalité de rapports : quel côté du triangle doit-il écrire ?' },
+              { id: 'cordes', type: 'thcordes', groupe: 'B', nom: 'Les cordes de l’arpenteur', genre: 'Partie II', resume: 'Combien de fois le grand triangle est-il plus grand ? Trouve-le, puis calcule la corde qui manque.' },
               { id: 'ombre', type: 'thombre', groupe: 'B', nom: 'L’ombre de la pyramide', genre: 'Partie III', resume: 'Comme Thalès : un bâton, deux ombres, et la hauteur de la pyramide, de l’obélisque ou du palmier.' },
               { id: 'chantier', type: 'thchantier', groupe: 'B', nom: 'Le chantier du temple', genre: 'Partie III', resume: 'Charpente, rampe et poteaux, passerelle en papillon : résous les problèmes du maître d’œuvre.' }
             ]

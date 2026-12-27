@@ -269,6 +269,25 @@ main > h2 { margin-top: 26px; }
 .q-etiquettes.off { opacity: .4; pointer-events: none; }
 .etiquette { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 12px; background: var(--t-accent2); border: 3px solid var(--ink); font-weight: 800; font-size: 1.15rem; cursor: grab; user-select: none; touch-action: none; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
 .etiquette:hover { transform: translateY(-2px); }
+/* Question guidée : les étapes s'empilent ; phrases à remettre dans l'ordre */
+.q-etape { border-top: 3px dashed var(--line); margin-top: 12px; padding-top: 10px; }
+.q-etape-titre { margin: 0 0 2px; font-weight: 800; color: var(--ink); }
+.q-etape-titre span { color: var(--ink-soft); font-size: .85em; margin-right: 6px; }
+.q-etape .q-corps { line-height: 2; }
+.q-enonce { line-height: 1.5; font-size: clamp(1.05rem, 2.3vw, 1.3rem); }
+.q-etape-faite { opacity: .8; }
+.q-etape .frac .q-trou { width: 2.8em; }
+.q-etape-faite .q-corps { font-size: clamp(1.05rem, 2.3vw, 1.3rem); }
+.q-ordre { list-style: decimal; margin: 0; padding-left: 1.5em; font-size: clamp(1rem, 2.3vw, 1.15rem); line-height: 1.4; }
+.q-ordre li { margin: 6px 0; }
+.q-case { min-height: 2.9em; padding: 6px 12px; text-align: left; cursor: pointer; font-size: 1em; }
+.q-phrases { flex-direction: column; }
+.q-phrases .frac, .q-case .frac { white-space: nowrap; }
+.q-phrases .etiquette { display: block; text-align: left; line-height: 1.5; font-size: 1rem; }
+.q-phrases .etiquette[hidden] { display: none; }
+.q-carte .row .q-calc { margin-right: auto; }
+/* Sur téléphone, le bouton de la carte suffit : le bouton flottant cacherait « Valider » */
+@media (max-width: 720px) { body:has(.q-calc, .q-phrases) .calc-fab { display: none; } }
 .q-aide { font-size: .9rem; color: var(--ink-soft); margin: 10px 0 0; }
 .q-retour { min-height: 1.4em; margin: 12px 0 4px; padding: 0; border-radius: 12px; font-weight: 600; line-height: 1.6; }
 .q-retour.bien, .q-retour.mal, .q-retour.info { padding: 10px 14px; }

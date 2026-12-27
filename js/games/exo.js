@@ -1,6 +1,9 @@
 /* Exercice de cours (type A) : une série de questions à trous sur une grande partie du cours.
    On complète en tapant ou avec des étiquettes (glisser ou toucher). Toutes les écritures correctes sont acceptées.
-   Données attendues : content.exos[game.partie]() -> [{ consigne, html, trous, etiquettes?, verifier?, pourquoi }]. */
+   Données attendues : content.exos[game.partie]() -> [{ consigne, html, trous, etiquettes?, verifier?, corrigerTout?, pourquoi }].
+   Question guidée : { consigne, html (la figure), etapes: [{ titre, html, trous, etiquettes?, verifier?, pourquoi }] } ;
+   les étapes s'affichent l'une après l'autre et rapportent les points d'une seule question.
+   Phrases à remettre dans l'ordre : { consigne, html: '', phrases: [phrases mélangées], trous: [mot attendu à chaque place], pourquoi }. */
 (function (MJ) {
   const { h, sound, endScreen, glisser } = MJ.U;
   const PTS1 = 10, PTS2 = 5;
@@ -46,101 +49,140 @@
 
       function poser() {
         const q = questions[i];
-        let essai = 1, fini = false, actif = null;
+        const etapes = q.etapes || [q];
+        let sansFaute = true;
         hudQ.textContent = `Question ${i + 1} / ${questions.length}`;
+        const carte = h('div', { class: 'q-carte' },
+          /<[a-z]/i.test(q.consigne) ? h('p', { class: 'q-consigne', html: q.consigne }) : h('p', { class: 'q-consigne' }, q.consigne),
+          q.etapes ? h('div', { class: 'q-corps q-enonce', html: q.html }) : null);
+        zone.innerHTML = '';
+        zone.append(carte);
+        etape(0);
 
-        // Le texte de la question, dont les {n} deviennent des champs de saisie
-        const longueur = q.taille || (q.etiquettes ? Math.max(...q.etiquettes.map(e => e.length)) + 2 : 5);
-        const corps = h('div', { class: 'q-corps', html: q.html.replace(/\{(\d)\}/g, (_, n) => `<input class="q-trou" data-i="${n}" size="${longueur}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${+n + 1}">`) });
-        const champs = [...corps.querySelectorAll('.q-trou')].sort((a, b) => a.dataset.i - b.dataset.i);
-        champs.forEach(c => {
-          c.addEventListener('focus', () => { actif = c; });
-          c.addEventListener('input', () => c.classList.remove('ok', 'ko'));
-          c.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fini ? suivant() : valider(); } });
-        });
-        const remplir = (champ, texte) => { if (fini) return; champ.value = texte; champ.classList.remove('ok', 'ko'); const vide = champs.find(c => !c.value); actif = vide || champ; sound('pop'); };
+        /* Une étape : ses trous, ses étiquettes, sa correction. Une question ordinaire n'en a qu'une ;
+           avec q.etapes, l'étape réussie (ou corrigée) reste affichée et la suivante apparaît dessous. */
+        function etape(n) {
+          const E = etapes[n], derniere = n === etapes.length - 1;
+          let essai = 1, faite = false, actif = null;
 
-        let banque = null;
-        if (q.etiquettes) {
-          banque = h('div', { class: 'q-etiquettes' }, q.etiquettes.map(e => {
-            const b = h('span', { class: 'etiquette', tabindex: 0, role: 'button' }, e);
-            glisser(b, {
-              cibles: () => champs,
-              poser: c => remplir(c, e),
-              toucher: () => remplir(actif && !actif.disabled ? actif : (champs.find(c => !c.value) || champs[0]), e)
+          // Le texte de la question, dont les {n} deviennent des champs de saisie
+          const longueur = E.taille || (E.etiquettes ? Math.max(...E.etiquettes.map(e => e.length)) + 2 : 5);
+          const corps = E.phrases
+            ? h('ol', { class: 'q-corps q-ordre' }, E.trous.map((_, k) => h('li', {}, caseOrdre(k))))
+            : h('div', { class: 'q-corps', html: E.html.replace(/\{(\d)\}/g, (_, k) => `<input class="q-trou" data-i="${k}" size="${longueur}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${+k + 1}">`) });
+          const champs = [...corps.querySelectorAll('.q-trou')].sort((a, b) => a.dataset.i - b.dataset.i);
+          champs.forEach(c => {
+            c.addEventListener('focus', () => { actif = c; });
+            c.addEventListener('input', () => c.classList.remove('ok', 'ko'));
+            c.addEventListener('keydown', e => { if (e.key === 'Enter' && !E.phrases) { e.preventDefault(); avancer(); } });
+          });
+          const remplir = (champ, texte) => { if (faite) return; champ.value = texte; champ.classList.remove('ok', 'ko'); const vide = champs.find(c => !c.value); actif = vide || champ; sound('pop'); ranger(); };
+
+          let banque = null;
+          if (E.phrases || E.etiquettes) {
+            banque = h('div', { class: 'q-etiquettes' + (E.phrases ? ' q-phrases' : '') }, (E.phrases || E.etiquettes).map(e => {
+              const b = h('span', { class: 'etiquette', tabindex: 0, role: 'button', html: E.phrases ? e : MJ.U.esc(e) });
+              b.dataset.texte = e;
+              glisser(b, {
+                cibles: () => champs,
+                poser: c => remplir(c, e),
+                toucher: () => remplir(actif && !actif.disabled && !(E.phrases && actif.value) ? actif : (champs.find(c => !c.value) || champs[0]), e)
+              });
+              return b;
+            }));
+          }
+          /* Phrases à remettre dans l'ordre : chacune ne sert qu'une fois. Toucher une phrase posée la retire. */
+          function ranger() { if (E.phrases) banque.querySelectorAll('.etiquette').forEach(b => { b.hidden = champs.some(c => c.value === b.dataset.texte); }); }
+          function caseOrdre(k) {
+            const c = h('div', { class: 'q-trou q-case', 'data-i': k, tabindex: 0, role: 'button', 'aria-label': `Phrase ${k + 1}` });
+            let v = '';
+            Object.defineProperty(c, 'value', { get: () => v, set: x => { v = x; c.innerHTML = x; } });
+            const retirer = () => { if (faite || !v) return; c.value = ''; c.classList.remove('ok', 'ko'); actif = c; ranger(); };
+            c.addEventListener('click', retirer);
+            c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); retirer(); } });
+            return c;
+          }
+
+          /* Touches d'aide (facultatif) : content.touches (ou q.touches pour une seule question) = [{ texte, ajoute }], pour les signes difficiles à trouver sur un téléphone */
+          const aides = E.touches || content.touches;
+          const touches = !banque && aides ? h('div', { class: 'q-touches' }, aides.map(t => {
+            const b = h('button', { class: 'q-touche', type: 'button' }, t.texte);
+            b.addEventListener('pointerdown', e => e.preventDefault());   // le champ garde le curseur
+            b.addEventListener('click', () => {
+              const c = actif || champs[0];
+              if (faite) return;
+              c.setRangeText(t.ajoute, c.selectionStart, c.selectionEnd, 'end');
+              c.focus({ preventScroll: true });
+              c.dispatchEvent(new Event('input', { bubbles: true }));
             });
             return b;
-          }));
-        }
+          })) : null;
 
-        /* Touches d'aide (facultatif) : content.touches (ou q.touches pour une seule question) = [{ texte, ajoute }], pour les signes difficiles à trouver sur un téléphone */
-        const aides = q.touches || content.touches;
-        const touches = !q.etiquettes && aides ? h('div', { class: 'q-touches' }, aides.map(t => {
-          const b = h('button', { class: 'q-touche', type: 'button' }, t.texte);
-          b.addEventListener('pointerdown', e => e.preventDefault());   // le champ garde le curseur
-          b.addEventListener('click', () => {
-            const c = actif || champs[0];
-            if (fini) return;
-            c.setRangeText(t.ajoute, c.selectionStart, c.selectionEnd, 'end');
-            c.focus({ preventScroll: true });
-            c.dispatchEvent(new Event('input', { bubbles: true }));
-          });
-          return b;
-        })) : null;
+          const aide = h('p', { class: 'q-aide' }, E.phrases ? 'Touche les phrases dans l’ordre, ou glisse-les à leur place. Touche une phrase posée pour la retirer.'
+            : E.etiquettes ? 'Glisse une étiquette sur un trou, touche-la, ou tape ta réponse.'
+              : aideSansReponse(E.aide || q.aide || content.aideSaisie || 'Tape ta réponse : fraction (3/4), décimal (0,75) ou pourcentage, selon ce qu’on demande.', E.trous));
+          const retour = h('div', { class: 'q-retour', 'aria-live': 'polite' });
+          const btn = h('button', { class: 'btn', onclick: avancer }, 'Valider');
+          const btnCalc = MJ.Calc && MJ.Calc.disponible && MJ.Calc.disponible() && !E.phrases
+            ? h('button', { class: 'btn ghost small q-calc', type: 'button', onclick: () => MJ.Calc.ouvrir() }, '🧮 Calculatrice') : null;
+          const pied = h('div', { class: 'row' }, btnCalc, btn);
 
-        const retour = h('div', { class: 'q-retour', 'aria-live': 'polite' });
-        const btn = h('button', { class: 'btn', onclick: () => (fini ? suivant() : valider()) }, 'Valider');
+          const bloc = h('div', { class: q.etapes ? 'q-etape' : '' },
+            q.etapes ? h('p', { class: 'q-etape-titre', html: `<span>Étape ${n + 1} sur ${etapes.length}</span> ${E.titre || ''}` }) : null,
+            corps, banque, touches, aide, retour, pied);
+          carte.append(bloc);
+          setTimeout(() => {
+            /* La figure doit rester visible : on donne le curseur au premier trou sans faire défiler la page,
+               et si la carte dépasse de l'écran, on la cale en haut (sa figure est au début). */
+            if (!banque) champs[0].focus({ preventScroll: true });
+            if (n > 0) { bloc.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+            if (carte.querySelector('.q-corps svg') && carte.getBoundingClientRect().bottom > window.innerHeight) {
+              const entete = document.querySelector('header');
+              carte.style.scrollMarginTop = `${(entete ? entete.offsetHeight : 0) + 8}px`;
+              carte.scrollIntoView({ block: 'start' });
+            }
+          }, 30);
 
-        zone.innerHTML = '';
-        zone.append(h('div', { class: 'q-carte' },
-          /<[a-z]/i.test(q.consigne) ? h('p', { class: 'q-consigne', html: q.consigne }) : h('p', { class: 'q-consigne' }, q.consigne),
-          corps,
-          banque,
-          touches,
-          h('p', { class: 'q-aide' }, q.etiquettes ? 'Glisse une étiquette sur un trou, touche-la, ou tape ta réponse.' : aideSansReponse(q.aide || content.aideSaisie || 'Tape ta réponse : fraction (3/4), décimal (0,75) ou pourcentage, selon ce qu’on demande.', q.trous)),
-          retour,
-          h('div', { class: 'row' }, btn)));
-        setTimeout(() => {
-          /* La figure doit rester visible : on donne le curseur au premier trou sans faire défiler la page,
-             et si la carte dépasse de l'écran, on la cale en haut (sa figure est au début). */
-          if (!q.etiquettes) champs[0].focus({ preventScroll: true });
-          const carte = zone.querySelector('.q-carte');
-          if (carte && carte.querySelector('.q-corps svg') && carte.getBoundingClientRect().bottom > window.innerHeight) {
-            const entete = document.querySelector('header');
-            carte.style.scrollMarginTop = `${(entete ? entete.offsetHeight : 0) + 8}px`;
-            carte.scrollIntoView({ block: 'start' });
+          function avancer() { if (!faite) return valider(); if (derniere) return suivant(); figer(true); etape(n + 1); }
+          /* L'étape terminée ne garde que ses réponses (et sa correction s'il y en a une) */
+          function figer(corrigee) { [banque, touches, aide, pied, corrigee ? null : retour].forEach(x => x && x.remove()); bloc.classList.add('q-etape-faite'); }
+
+          function valider() {
+            const vals = champs.map(c => c.value.trim());
+            if (vals.some(v => !v)) { retour.className = 'q-retour info'; retour.textContent = E.phrases ? 'Place toutes les phrases avant de valider.' : 'Complète tous les trous avant de valider.'; return; }
+            const res = E.verifier ? E.verifier(vals) : E.trous.map((t, k) => t.check(vals[k]));
+            res.forEach((r, k) => { champs[k].classList.toggle('ok', r.ok); champs[k].classList.toggle('ko', !r.ok); });
+            if (res.every(r => r.ok)) {
+              faite = true;
+              if (essai > 1) sansFaute = false;
+              sound('good');
+              if (!derniere) { champs.forEach(c => { c.readOnly = true; }); figer(); etape(n + 1); return; }
+              const gain = sansFaute ? PTS1 : PTS2;
+              score += gain; if (sansFaute) parfaits++;
+              hudS.textContent = `Score : ${score}`;
+              terminer(`<strong>Bravo ! +${gain}</strong> ${E.pourquoi || ''}`, 'bien');
+            } else if (essai === 1) {
+              essai = 2; sound('bad');
+              const msgs = [...new Set(res.filter(r => !r.ok && r.msg).map(r => r.msg))];
+              retour.className = 'q-retour mal';
+              retour.innerHTML = `Pas tout à fait. ${msgs.join(' ')} Corrige les cases en rouge et réessaie.`;
+            } else {
+              sound('bad'); sansFaute = false;
+              // E.corrigerTout : plusieurs réponses justes sont possibles, on affiche alors une correction complète et cohérente
+              champs.forEach((c, k) => { if (E.corrigerTout || !res[k].ok) { c.value = E.trous[k].rep; c.classList.remove('ko', 'ok'); c.classList.add('corrige'); } });
+              ranger();
+              terminer(`<strong>Voici la correction.</strong> ${E.pourquoi || ''}`, 'mal');
+            }
           }
-        }, 30);
-
-        function valider() {
-          const vals = champs.map(c => c.value.trim());
-          if (vals.some(v => !v)) { retour.className = 'q-retour info'; retour.textContent = 'Complète tous les trous avant de valider.'; return; }
-          const res = q.verifier ? q.verifier(vals) : q.trous.map((t, k) => t.check(vals[k]));
-          res.forEach((r, k) => { champs[k].classList.toggle('ok', r.ok); champs[k].classList.toggle('ko', !r.ok); });
-          if (res.every(r => r.ok)) {
-            const gain = essai === 1 ? PTS1 : PTS2;
-            score += gain; if (essai === 1) parfaits++;
-            hudS.textContent = `Score : ${score}`;
-            sound('good');
-            terminer(`<strong>Bravo ! +${gain}</strong> ${q.pourquoi || ''}`, 'bien');
-          } else if (essai === 1) {
-            essai = 2; sound('bad');
-            const msgs = [...new Set(res.filter(r => !r.ok && r.msg).map(r => r.msg))];
-            retour.className = 'q-retour mal';
-            retour.innerHTML = `Pas tout à fait. ${msgs.join(' ')} Corrige les cases en rouge et réessaie.`;
-          } else {
-            sound('bad');
-            champs.forEach((c, k) => { if (!res[k].ok) { c.value = q.trous[k].rep; c.classList.remove('ko'); c.classList.add('corrige'); } });
-            terminer(`<strong>Voici la correction.</strong> ${q.pourquoi || ''}`, 'mal');
+          function terminer(html, ton) {
+            faite = true;
+            champs.forEach(c => { c.readOnly = true; });
+            banque && banque.classList.add('off');
+            retour.className = 'q-retour ' + ton; retour.innerHTML = html;
+            btnCalc && btnCalc.remove();
+            btn.textContent = !derniere ? 'Étape suivante' : i + 1 < questions.length ? 'Question suivante' : 'Voir mon score';
+            btn.focus();
           }
-        }
-        function terminer(html, ton) {
-          fini = true;
-          champs.forEach(c => { c.readOnly = true; });
-          banque && banque.classList.add('off');
-          retour.className = 'q-retour ' + ton; retour.innerHTML = html;
-          btn.textContent = i + 1 < questions.length ? 'Question suivante' : 'Voir mon score';
-          btn.focus();
         }
       }
 

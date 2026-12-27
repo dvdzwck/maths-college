@@ -3,7 +3,7 @@
    - MJ.Th : noms des points tirés au hasard, configurations avec des longueurs simples (calculables de tête),
      figures en SVG (configuration emboîtée, papillon, ou fausse configuration), écriture des rapports,
      trous de cours (nom de segment AM = MA, nombre, mot) ;
-   - le jeu de tri, les dominos et les questions du jeu de bulles.
+   - le jeu de tri et les questions du jeu de bulles.
    Les nombres tapés sont lus par MJ.Aire.nb (js/content/5e-ch08-aires.js) : 7,5 = 7.5 = 15/2 = 7,5 cm.
    Les mots utilisent MJ.Dec.mot (js/content/6e-ch08-decimaux.js).
    Source : la leçon de David « [cours]Theoreme de Thales.tex » (Drive, Mes cours de collège, 3e, chapitre 2). */
@@ -51,11 +51,18 @@
     L.MB = L.SB - L.SM; L.NC = L.SC - L.SN;
     return { p, q, k: p / q, L };
   }
+  /* Cas du chapitre 2 (demande de David) : le grand triangle est 2, 3, 4 ou 5 fois plus grand que le petit,
+     toutes les longueurs sont entières et chaque division se fait de tête. */
+  const SIMPLES = [[2, 3, 4], [3, 4, 5], [2, 4, 5], [4, 5, 6], [3, 5, 6], [3, 4, 6]];
+  function casSimple(o = {}) {
+    const q = o.q || pick([2, 3, 4, 5]), [a, b, c] = shuffle(pick(SIMPLES));
+    return { p: 1, q, k: 1 / q, L: { SM: a, SN: b, MN: c, SB: q * a, SC: q * b, BC: q * c, MB: (q - 1) * a, NC: (q - 1) * b } };
+  }
   /* Longueurs d'un toit, en mètres : [BC] est le plus long côté (le sommet A est bien au-dessus du plancher),
-     tout est entier et le plancher ne dépasse pas 18 m, pour calculer de tête. pentes: true : [AB] et [AC] de longueurs différentes */
+     le toit est 2, 3 ou 4 fois plus grand que le triangle du haut, tout est entier, le plancher ne dépasse pas 18 m. pentes: true : [AB] et [AC] de longueurs différentes */
   const TOITS = [[2, 3, 4], [3, 4, 5], [4, 5, 6], [3, 5, 6], [5, 6, 8], [3, 3, 4], [4, 4, 6]];
   function casToit(o = {}) {
-    const [p, q] = pick([[1, 2], [1, 2], [1, 3], [2, 3], [3, 4]]);
+    const [p, q] = pick([[1, 2], [1, 3], [1, 4]]);
     const [x, y, c] = pick(TOITS.filter(t => t[2] * q <= 18 && !(o.pentes && t[0] === t[1])));
     const [a, b] = shuffle([x, y]);
     return { p, q, k: p / q, L: { SM: p * a, SN: p * b, MN: p * c, SB: q * a, SC: q * b, BC: q * c, MB: (q - p) * a, NC: (q - p) * b } };
@@ -170,7 +177,8 @@
     const t = (x, y, s, col = INK, a = 'middle', cls = 'eg-cote') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${cls}" font-size="17" fill="${col}">${s}</text>`;
     let s = `<rect x="0" y="${G}" width="${W}" height="40" fill="#f2d79b"/><path d="M0 ${G} H${W}" stroke="${INK}" stroke-width="3"/>`;
     // le grand objet
-    if (o.grand === 'pyramide') s += `<path d="M${xG - hG * sy * .9} ${G} L${xG} ${yG} L${xG + hG * sy * .9} ${G} Z" fill="#f4c96b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M${xG} ${yG} L${xG + hG * sy * .2} ${G}" stroke="#d9a441" stroke-width="2"/><path d="M${xG} ${yG} V${G}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    const demi = Math.min(hG * sy * .9, xG - 4);   // la pyramide reste dans le dessin
+    if (o.grand === 'pyramide') s += `<path d="M${xG - demi} ${G} L${xG} ${yG} L${xG + demi} ${G} Z" fill="#f4c96b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M${xG} ${yG} L${xG + hG * sy * .2} ${G}" stroke="#d9a441" stroke-width="2"/><path d="M${xG} ${yG} V${G}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`;
     else if (o.grand === 'arbre') s += `<path d="M${xG} ${G} V${yG + 30}" stroke="#7a4a1d" stroke-width="9"/><circle cx="${xG}" cy="${yG + 22}" r="26" fill="#58b368" stroke="${INK}" stroke-width="3"/><path d="M${xG} ${G} V${yG}" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/>`;
     else if (o.grand === 'panneau') s += `<path d="M${xG} ${G} V${yG}" stroke="#6b6b6b" stroke-width="6"/><rect x="${xG - 26}" y="${yG - 4}" width="30" height="24" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${xG + 10}" cy="${yG + 22}" r="8" fill="none" stroke="#e8590c" stroke-width="3"/>`;
     else if (o.grand === 'poteau') s += `<rect x="${xG - 5}" y="${yG}" width="10" height="${G - yG}" fill="#c98b4a" stroke="${INK}" stroke-width="2.5"/>`;
@@ -248,16 +256,21 @@
       return { ok: false, msg: k ? msgs[k] : '' };
     }
   });
-  /* Égalité de rapports écrite en entier : « AM/AB = AN/AC = MN/BC » (toutes les égalités équivalentes) */
-  const memeRapports = (n, s) => {
-    const R = rapports(n), t = String(s || '').toUpperCase().replace(/\s+/g, '').replace(/÷|:/g, '/');
-    const parts = t.split('=').filter(Boolean).map(x => x.split('/'));
-    if (parts.length < 2 || parts.some(x => x.length !== 2)) return null;
-    const norme = x => lettres(x).split('').sort().join('');
-    const cle = ([a, b]) => norme(a) + '/' + norme(b);
-    const bons = new Set(R.map(cle)), inv = new Set(R.map(([a, b]) => cle([b, a])));
-    const ks = parts.map(cle);
-    return ks.every(k => bons.has(k)) || ks.every(k => inv.has(k));
+  /* Les trois rapports écrits dans six cases [haut, bas, haut, bas, haut, bas] : tout ordre des rapports et les rapports inverses sont acceptés,
+     à condition de garder le même triangle en haut partout. Renvoie le résultat de chaque case. */
+  const verifierRapports = n => vals => {
+    const R = rapports(n), norme = x => lettres(x).split('').sort().join('');
+    const cle = (a, b) => norme(a) + '/' + norme(b), bons = R.map(([a, b]) => cle(a, b)), inv = R.map(([a, b]) => cle(b, a));
+    const ks = [0, 2, 4].map(i => cle(vals[i], vals[i + 1]));
+    const enHaut = ks.filter(k => bons.includes(k)).length >= ks.filter(k => inv.includes(k)).length ? bons : inv;
+    const res = [];
+    ks.forEach((k, i) => {
+      const connu = bons.includes(k) || inv.includes(k), r = !enHaut.includes(k)
+        ? { ok: false, msg: connu ? 'Garde le même triangle en haut dans les trois rapports.' : `Pars du sommet commun ${n.S}, et mets l’un sur l’autre deux côtés qui se correspondent.` }
+        : ks.indexOf(k) < i ? { ok: false, msg: 'Tu as écrit deux fois le même rapport.' } : { ok: true };
+      res.push(r, r);
+    });
+    return res;
   };
 
   /* ================= Jeu de tri : emboîtée, papillon ou pas de Thalès ================= */
@@ -289,34 +302,6 @@
     choisir: 'Choisis maintenant un temple.', rate: 'Pas ce temple !', nomCible: 'Temple'
   };
 
-  /* ================= Dominos : un même rapport, plusieurs écritures ================= */
-  const VALS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [3, 10], [7, 10], [3, 2], [5, 2], [5, 4]];
-  const decimal = (p, q) => { const x = p / q; return Number.isInteger(x * 100) ? fmt(x) : null; };
-  function ecrituresDom([p, q]) {
-    const n = noms(), m = pick([2, 3, 4, 5].filter(m => p * m <= 30 && q * m <= 40));
-    const w = [
-      { html: `<span class="eg-dom-seg">${n.S}${n.M} = ${fmt(p * m)}<br>${n.S}${n.B} = ${fmt(q * m)}</span>` },
-      { html: `<span class="eg-dom">${frac(p, q)}</span>` },
-      { html: `<span class="eg-dom">${frac(p * (m + 1), q * (m + 1))}</span>` }
-    ];
-    const d = decimal(p, q);
-    if (d) w.push({ html: `<span class="eg-dom">${d}</span>` });
-    return [w[0], ...shuffle(w.slice(1)).slice(0, 2)];
-  }
-  C.dominos = function (nbD = 8, intrus = 2) {
-    const vals = shuffle(VALS).slice(0, nbD + 2 + intrus);
-    const chaine = vals.slice(0, nbD + 2), autres = vals.slice(nbD + 2);
-    const W = chaine.map(ecrituresDom), cle = ([p, q]) => fr(p, q);
-    const dominos = [];
-    for (let i = 0; i <= nbD; i++) dominos.push({ g: i === 0 ? W[0][1] : W[i][1 + (i % 2)], d: W[i + 1][0], vg: cle(chaine[i]), vd: cle(chaine[i + 1]) });
-    const pieges = autres.map(k => { const cible = pick(chaine.slice(2)); return { g: ecrituresDom(k)[1], d: ecrituresDom(cible)[0], vg: cle(k), vd: cle(cible), intrus: true }; });
-    return { depart: dominos[0], main: shuffle([...dominos.slice(1), ...pieges]), aPoser: nbD };
-  };
-  C.dominosTextes = {
-    consigne: 'Accroche au bout le domino dont la moitié gauche donne le même rapport que la moitié qui l’attend : les longueurs SM et SB, une fraction ou un nombre décimal.',
-    faux: 'Ces deux moitiés ne donnent pas le même rapport : simplifie les fractions (8/20 = 2/5 = 0,4).'
-  };
-
   /* ================= Bulles : questions de tout le chapitre ================= */
   const b = t => `<span class="eg-bul">${t}</span>`;
   const choix = (bon, faux) => {
@@ -324,21 +309,25 @@
     for (const f of shuffle(faux)) { if (out.length >= 4) break; if (!vus.has(f)) { vus.add(f); out.push({ html: f, good: false }); } }
     return shuffle(out);
   };
+  /* Toute question qui parle de points montre sa figure, avec des lettres tirées au hasard */
+  const mini = (t, n, o = {}) => fig({ type: t, n, k: t === 'pap' ? .7 : .5, rot: t === 'pap' ? pick([75, 90, 105]) : rand(-15, 15), fs: 38, classe: 'eg-fig-bulle', ...o });
+  const confBulle = () => { const n = noms(), t = pick(['emb', 'pap']); return { n, t }; };
   const QB = [
-    () => { const { p, q } = cas(); const m = rand(2, 4); return { q: `AM = ${p * m} et AB = ${q * m}<br><small>AM/AB = ?</small>`, why: `${p * m}/${q * m} = ${fr(p, q)}.`, choices: choix(b(fr(p, q)), [b(fr(q, p)), b(fr(p, q - p)), b(fr(p * m, q * m + 1))]) }; },
-    () => { const { p, q } = cas(); const x = q * rand(2, 4); return { q: `Rapport ${fr(p, q)}, grand côté ${x} cm :<br><small>le petit côté ?</small>`, why: `${x} × ${fr(p, q)} = ${fmt(x * p / q)} cm.`, choices: choix(b(fmt(x * p / q)), [b(fmt(x * q / p)), b(fmt(x - p)), b(fmt(x / q))]) }; },
-    () => { const { p, q } = cas(); const x = p * rand(2, 5); return { q: `Rapport ${fr(p, q)}, petit côté ${x} cm :<br><small>le grand côté ?</small>`, why: `${x} ÷ ${fr(p, q)} = ${x} × ${fr(q, p)} = ${fmt(x * q / p)} cm.`, choices: choix(b(fmt(x * q / p)), [b(fmt(x * p / q)), b(fmt(x + q - p)), b(fmt(x * q))]) }; },
-    () => { const a = pick([2, 3, 4, 5, 6]), c = pick([2, 3, 4]), d = pick([2, 3, 5]); return { q: `${a}/${a * c} = ${d}/? `, why: `Produit en croix : ${a * c} × ${d} ÷ ${a} = ${c * d}.`, choices: choix(b(c * d), [b(d + a * c - a), b(c + d), b(a * d)]) }; },
-    () => ({ q: 'Configuration de Thalès :<br><small>(MN) et (BC) sont…</small>', why: 'Il faut (MN) // (BC).', choices: choix(b('parallèles'), [b('perpendiculaires'), b('sécantes'), b('égales')]) }),
-    () => ({ q: 'Configuration de Thalès :<br><small>(BM) et (CN) sont…</small>', why: 'Les droites (BM) et (CN) sont sécantes au sommet commun A.', choices: choix(b('sécantes'), [b('parallèles'), b('perpendiculaires')]) }),
-    () => ({ q: 'Les triangles sont de part et<br><small>d’autre du sommet : configuration…</small>', why: 'Triangles opposés par le sommet : configuration papillon.', choices: choix(b('papillon'), [b('emboîtée'), b('étoilée')]) }),
-    () => ({ q: 'Le petit triangle est dans le grand :<br><small>configuration…</small>', why: 'Un triangle dans l’autre : configuration emboîtée.', choices: choix(b('emboîtée'), [b('papillon'), b('croisée')]) }),
-    () => ({ q: 'AM/AB = AN/AC = … ?', why: 'Le troisième rapport : côtés parallèles, MN/BC.', choices: choix(b('MN/BC'), [b('BC/MN'), b('MB/NC'), b('AM/MN')]) }),
-    () => ({ q: 'Les longueurs des côtés<br><small>des deux triangles sont…</small>', why: 'Théorème de Thalès : elles sont proportionnelles.', choices: choix(b('proportionnelles'), [b('égales'), b('parallèles'), b('doublées')]) }),
-    () => { const x = pick([3, 4, 5, 6]), y = pick([2, 3, 4]); return { q: `${segment('A', 'M', 'B', x, x * (y - 1))}AB = ?`, why: `M est sur [AB] : AB = AM + MB = ${x * y}.`, choices: choix(b(x * y), [b(x * (y - 1)), b(x * (y - 1) - x), b(x)]) }; },
-    () => ({ q: '40 cm = ? m', why: 'Même unité avant d’appliquer Thalès : 40 cm = 0,4 m.', choices: choix(b('0,4'), [b('4'), b('0,04'), b('400')]) }),
-    () => { const { p, q } = cas(); return { q: `Rapport de réduction ${fr(p, q)} :<br><small>en décimal ?</small>`, why: `${fr(p, q)} = ${fmt(p / q)}.`, choices: choix(b(fmt(p / q)), [b(fmt(q / p)), b(fmt(p + q / 10)), b(fmt(p / 10))]) }; }
+    () => { const { q, L } = casSimple(); return { q: `Le petit côté mesure ${L.SM} cm,<br><small>le grand ${L.SB} cm : combien de fois plus grand ?</small>`, why: `${L.SB} ÷ ${L.SM} = ${q}.`, choices: choix(b(q + ' fois'), [2, 3, 4, 5, 6].filter(x => x !== q).map(x => b(x + ' fois'))) }; },
+    () => { const { q, L } = casSimple(); return { q: `Grand triangle ${q} fois plus grand :<br><small>petit côté ${L.SM} cm, grand côté ?</small>`, why: `${L.SM} × ${q} = ${L.SB} cm.`, choices: choix(b(L.SB), [b(L.SM + q), b(L.SB + q), b(L.SB - L.SM)]) }; },
+    () => { const { q, L } = casSimple(); return { q: `Petit triangle ${q} fois plus petit :<br><small>grand côté ${L.SB} cm, petit côté ?</small>`, why: `${L.SB} ÷ ${q} = ${L.SM} cm.`, choices: choix(b(L.SM), [b(L.SB - q), b(L.SM + 1), b(L.SM + q)]) }; },
+    () => { const a = pick([2, 3, 4, 5]), c = pick([2, 3, 4, 5]), d = pick([2, 3, 4, 5]); return { q: `${frac(a, a * c)} = ${frac(d, '?')}`, why: `${a * c} = ${a} × ${c}, donc on cherche ${d} × ${c} = ${c * d}.`, choices: choix(b(c * d), [b(d + a * c - a), b(c + d), b(c * d + d)]) }; },
+    () => { const { n, t } = confBulle(); return { q: `${mini(t, n)}<small>Thalès : (${seg(n, 'MN')}) et (${seg(n, 'BC')}) sont…</small>`, why: `Il faut (${seg(n, 'MN')}) // (${seg(n, 'BC')}).`, choices: choix(b('parallèles'), [b('sécantes'), b('égales')]) }; },
+    () => { const { n, t } = confBulle(); return { q: `${mini(t, n)}<small>(${seg(n, 'BM')}) et (${seg(n, 'CN')}) sont…</small>`, why: `Les droites (${seg(n, 'BM')}) et (${seg(n, 'CN')}) se coupent en ${n.S}.`, choices: choix(b('sécantes'), [b('parallèles'), b('égales')]) }; },
+    ...[0, 1].map(() => () => { const { n, t } = confBulle(); return { q: `${mini(t, n)}<small>(${seg(n, 'MN')}) // (${seg(n, 'BC')}) : configuration…</small>`, why: t === 'pap' ? 'Triangles de part et d’autre du sommet : papillon.' : 'Le petit triangle est dans le grand : emboîtée.', choices: choix(b(t === 'pap' ? 'papillon' : 'emboîtée'), [b(t === 'pap' ? 'emboîtée' : 'papillon'), b('aucune')]) }; }),
+    () => { const { n, t } = confBulle(); return { q: `${mini(t, n)}<small>Le sommet commun ?</small>`, why: `Les deux droites se coupent en ${n.S}.`, choices: choix(b(n.S), [b(n.M), b(n.B), b(n.C)]) }; },
+    () => { const { n, t } = confBulle(); return { q: `${mini(t, n)}<small>${rap(seg(n, 'SM'), seg(n, 'SB'))} = ${rap(seg(n, 'SN'), '?')}</small>`, why: `Petit côté ${seg(n, 'SN')}, grand côté ${seg(n, 'SC')}.`, choices: choix(b(seg(n, 'SC')), [b(seg(n, 'NC')), b(seg(n, 'BC')), b(seg(n, 'MN'))]) }; },
+    () => { const { n, t } = confBulle(); return { q: `${mini(t, n)}<small>${rap(seg(n, 'SM'), seg(n, 'SB'))} = ${rap(seg(n, 'MN'), '?')}</small>`, why: `[${seg(n, 'MN')}] et [${seg(n, 'BC')}] sont les côtés parallèles.`, choices: choix(b(seg(n, 'BC')), [b(seg(n, 'SC')), b(seg(n, 'NC')), b(seg(n, 'MB'))]) }; },
+    () => ({ q: 'Les longueurs des côtés<br><small>des deux triangles sont…</small>', why: 'Théorème de Thalès : elles sont proportionnelles.', choices: choix(b('<span style="font-size:.78em">proportionnelles</span>'), [b('égales'), b('parallèles')]) }),
+    () => { const n = noms(), x = pick([2, 3, 4, 5]), y = pick([2, 3, 4]); return { q: `${segment(n.S, n.M, n.B, x, x * (y - 1))}${seg(n, 'SB')} = ?`, why: `${seg(n, 'SB')} = ${x} + ${x * (y - 1)} = ${x * y}.`, choices: choix(b(x * y), [b(x * (y - 1)), b(x * y + 1), b(x)]) }; },
+    () => { const c = pick([20, 40, 50, 80]); return { q: `${c} cm = ? m`, why: `Même unité avant d’appliquer Thalès : ${c} cm = ${fmt(c / 100)} m.`, choices: choix(b(fmt(c / 100)), [b(fmt(c / 10)), b(fmt(c / 1000)), b(fmt(c * 10))]) }; }
   ];
+  C.QB = QB;   // pour les vérifications
   let sacQB = [];
   C.bubbleQuestion = function () {
     if (!sacQB.length) sacQB = shuffle(QB);
@@ -350,7 +339,7 @@
     feu: '💦 C’est parti !', perdu: 'L’oasis est à sec !', fini: 'Fin de la pause à l’oasis !'
   };
 
-  MJ.Th = { fmt, v, rap, egalite, fr, frH, noms, seg, rapports, cas, casToit, K, fig, ombre, charpente, legende, nomSeg, memeRapports, nb, mot, vraiFaux };
+  MJ.Th = { fmt, v, rap, egalite, fr, frH, noms, seg, rapports, cas, casSimple, casToit, K, fig, ombre, charpente, legende, nomSeg, verifierRapports, nb, mot, vraiFaux };
   MJ.CONTENT = MJ.CONTENT || {};
   MJ.CONTENT['3e/ch02'] = C;
 })(window.MJ);

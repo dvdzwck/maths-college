@@ -321,6 +321,8 @@
       }
       majVisibilite();
     },
+    disponible: () => !bouton.hidden,   // le bouton est affiché sur cette page
+    ouvrir: () => ouvrir(true),
     evaluer, htmlNombre, decomposer
   };
 })(window.MJ);

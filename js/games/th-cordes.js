@@ -1,55 +1,61 @@
 /* Mini-jeu « Les cordes de l’arpenteur » (3e · théorème de Thalès, partie II). Jeu de réflexion : 8 questions sans chrono.
-   Les arpenteurs égyptiens tendent des cordes en configuration emboîtée ou papillon : quelle longueur de corde manque ?
-   Les longueurs sont choisies pour que le produit en croix se fasse de tête.
-   Les mauvaises réponses viennent des erreurs classiques : rapport à l'envers, addition au lieu du rapport, MB au lieu de SB. */
+   Deux petites étapes, sans brouillon : combien de fois le grand triangle est-il plus grand (2, 3, 4 ou 5) ?
+   Puis la longueur qui manque, en multipliant ou en divisant par ce nombre. Une erreur à la première étape donne un indice, sans pénalité. */
 (function (MJ) {
-  const { h, pick, shuffle } = MJ.U;
+  const { h, pick, shuffle, sound } = MJ.U;
 
   function mount(root, { art, scoreId, backHref }) {
-    const { noms, seg, cas, fig, fmt, rap } = MJ.Th;
+    const { noms, seg, casSimple, fig } = MJ.Th;
 
     function epreuve() {
-      const t = pick(['emb', 'emb', 'pap']), n = noms(), c = cas({ demi: Math.random() < .3 }), L = c.L;
-      const quoi = pick(t === 'emb' ? ['SC', 'MN', 'BC', 'SN', 'NC'] : ['SC', 'MN', 'BC', 'SN']);
-      let cotes, bon = L[quoi], faux;
-      if (quoi === 'SC') { cotes = { SM: L.SM, SB: L.SB, SN: L.SN }; faux = [L.SN * c.k, L.SN + L.SB - L.SM, L.SN * 2]; }
-      else if (quoi === 'SN') { cotes = { SM: L.SM, SB: L.SB, SC: L.SC }; faux = [L.SC / c.k, L.SC - (L.SB - L.SM), L.SC / 2]; }
-      else if (quoi === 'MN') { cotes = { SM: L.SM, SB: L.SB, BC: L.BC }; faux = [L.BC / c.k, L.BC - (L.SB - L.SM), L.BC / 2]; }
-      else if (quoi === 'BC') {
-        if (t === 'emb' && Math.random() < .5) { cotes = { SM: L.SM, MB: L.MB, MN: L.MN }; faux = [L.MN * L.MB / L.SM, L.MN * c.k, L.MN + L.MB]; }
-        else { cotes = { SM: L.SM, SB: L.SB, MN: L.MN }; faux = [L.MN * c.k, L.MN + L.SB - L.SM, L.MN * 2]; }
-      } else { cotes = { SM: L.SM, SB: L.SB, SN: L.SN }; faux = [L.SC, L.SN / c.k, L.NC + 1]; }
-      const lab = {}; Object.entries(cotes).forEach(([k, x]) => { lab[k] = fmt(x); });
-      if (quoi !== 'NC') lab[quoi] = '?';
-      const donnees = Object.entries(cotes).map(([k, x]) => `${seg(n, k)} = ${fmt(x)}`).join(' ; ');
-      const sb = cotes.MB != null ? `${seg(n, 'SB')} = ${fmt(L.SM)} + ${fmt(L.MB)} = ${fmt(L.SB)}, puis ` : '';
-      const why = quoi === 'NC'
-        ? `${seg(n, 'SC')} = ${fmt(L.SN)} × ${fmt(L.SB)} ÷ ${fmt(L.SM)} = ${fmt(L.SC)}, donc ${seg(n, 'NC')} = ${fmt(L.SC)} − ${fmt(L.SN)} = ${fmt(L.NC)}.`
-        : `${sb}${rap(seg(n, 'SM'), seg(n, 'SB'))} = ${rap(seg(n, quoi === 'SC' || quoi === 'SN' ? 'SN' : 'MN'), seg(n, quoi === 'SC' || quoi === 'SN' ? 'SC' : 'BC'))} (rapport ${MJ.Th.fr(c.p, c.q)}) : ${seg(n, quoi)} = ${fmt(bon)}.`;
-      return { t, n, c, lab, bon, faux, quoi, donnees, why };
+      const t = pick(['emb', 'emb', 'pap']), n = noms(), c = casSimple(), L = c.L, q = c.q;
+      const quoi = pick(['SC', 'MN', 'BC', 'SN']), autre = { SC: 'SN', SN: 'SC', MN: 'BC', BC: 'MN' }[quoi], grand = quoi === 'SC' || quoi === 'BC';
+      const bon = L[quoi], x = L[autre];
+      return { t, n, c, q, L, quoi, grand, bon, lab: { SM: L.SM, SB: L.SB, [autre]: x, [quoi]: '?' },
+        faux: grand ? [x + q, x + L.SB - L.SM, bon + q, bon - x] : [x - q, x - (L.SB - L.SM), bon + 1, bon + q, x * q],
+        why: `${seg(n, quoi)} = ${x} ${grand ? '×' : '÷'} ${q} = ${bon} m.` };
     }
 
     return MJ.Egy.jeu(root, {
       serie: 8,
       scoreId, backHref, classe: 'eg-cordes', titre: 'Les cordes de l’arpenteur', bouton: '🪢 Tendre les cordes',
-      consigne: 'Quelle longueur de corde manque ? Les cordes bleues sont parallèles.', unite: ['corde juste', 'cordes justes'],
+      consigne: 'Compare d’abord les deux triangles. Les cordes bleues sont parallèles.', unite: ['corde juste', 'cordes justes'],
       regles: ['Les arpenteurs du pharaon tendent des cordes : les deux cordes bleues sont <strong>parallèles</strong>.',
-        'Écris dans ta tête l’égalité des rapports, puis fais le <strong>produit en croix</strong>. Gare au piège : le rapport part toujours du sommet commun.'],
+        'Trouve d’abord <strong>combien de fois</strong> le grand triangle est plus grand que le petit. Avec Thalès, ce nombre est le même pour les trois côtés : sers-t’en pour la corde qui manque.'],
       tour(api) {
-        const E = epreuve();
-        const titre = E.quoi === 'NC' ? `Longueur ${seg(E.n, 'NC')} ?` : `Longueur ${seg(E.n, E.quoi)} ?`;
-        const panneau = h('div', { class: 'eg-cartel' }, h('strong', {}, titre), h('small', {}, `${E.donnees} (en m) · (${seg(E.n, 'MN')}) // (${seg(E.n, 'BC')})`));
+        const E = epreuve(), { n, L, q } = E;
+        const titre = h('strong', {}), rappel = h('small', {});
         const terrain = h('div', { class: 'eg-terrain' },
-          h('div', { class: 'eg-figzone', html: fig({ type: E.t, n: E.n, k: E.t === 'pap' ? Math.min(1.1, E.c.k + .2) : E.c.k, cotes: E.lab, cotation: true, fs: 20 }) }),
+          h('div', { class: 'eg-figzone', html: fig({ type: E.t, n, k: E.t === 'pap' ? Math.min(1.1, E.c.k + .2) : E.c.k, cotes: E.lab, cotation: true, fs: 20 }) }),
           h('img', { src: art.img.pyramides, alt: '', class: 'eg-deco-pyr' }));
-        const reps = [{ html: fmt(E.bon) + ' m', bon: true }, ...shuffle([...new Set(E.faux.filter(x => x > 0 && Math.abs(x - E.bon) > 1e-9).map(x => Math.round(x * 100) / 100))]).slice(0, 3).map(x => ({ html: fmt(x) + ' m', bon: false }))];
-        const zone = MJ.Egy.choix(reps, ok => {
-          if (api.fini()) return;
-          if (ok) { terrain.classList.add('eg-tendu'); api.bon(E.why); api.plus(1500, () => this.tour(api)); }
-          else { api.faux(E.why); api.plus(3200, () => this.tour(api)); }
-        });
-        api.stage.innerHTML = '';
-        api.stage.append(panneau, terrain, zone);
+        const zone = h('div', { class: 'eg-zone-rep' });
+        api.stage.replaceChildren(h('div', { class: 'eg-cartel' }, titre, rappel), terrain, zone);
+        etape1();
+
+        function etape1() {
+          titre.textContent = 'Le grand triangle est combien de fois plus grand ?';
+          rappel.textContent = `${seg(n, 'SM')} = ${L.SM} m et ${seg(n, 'SB')} = ${L.SB} m`;
+          zone.replaceChildren(h('div', { class: 'fo-choix eg-fois' }, [2, 3, 4, 5].map(k => {
+            const bt = h('button', { class: 'fo-rep', type: 'button', onclick: () => {
+              if (api.fini()) return;
+              if (k === q) { sound('pop'); api.info.innerHTML = `Oui : ${L.SM} × ${q} = ${L.SB}.`; return etape2(); }
+              sound('bad'); bt.disabled = true; bt.classList.add('fo-mauvais');
+              api.info.innerHTML = `${L.SM} × ${k} = ${L.SM * k}. Cherche le nombre qui donne ${L.SB}.`;
+            } }, `${k} fois`);
+            return bt;
+          })));
+        }
+        const suite = () => this.tour(api);
+        function etape2() {
+          titre.textContent = `Longueur ${seg(n, E.quoi)} ?`;
+          rappel.textContent = `Le grand triangle est ${q} fois plus grand que le petit.`;
+          const faux = shuffle([...new Set(E.faux.filter(x => x > 0 && x !== E.bon))]).slice(0, 3);
+          zone.replaceChildren(MJ.Egy.choix([{ html: E.bon + ' m', bon: true }, ...faux.map(x => ({ html: x + ' m', bon: false }))], ok => {
+            if (api.fini()) return;
+            if (ok) { terrain.classList.add('eg-tendu'); api.bon(E.why); api.plus(1500, suite); }
+            else { api.faux(E.why); api.plus(3200, suite); }
+          }));
+        }
       }
     });
   }

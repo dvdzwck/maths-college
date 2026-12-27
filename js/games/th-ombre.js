@@ -1,6 +1,7 @@
 /* Mini-jeu « L’ombre de la pyramide » (3e · théorème de Thalès, partie III). Jeu de réflexion : 8 questions sans chrono.
    Comme Thalès de Milet : un bâton, son ombre, l'ombre de la pyramide (ou d'un obélisque, d'un palmier, d'un panneau)…
-   Quelle hauteur ? Quelle ombre ? Avec parfois des unités à convertir (cm et m). Les calculs se font de tête. */
+   Quelle hauteur ? Quelle ombre ? Avec parfois des unités à convertir (cm et m). Le grand objet est 2, 3, 4 ou 5 fois plus grand
+   que le petit (10 fois pour la pyramide) et les longueurs sont entières : les calculs se font de tête. */
 (function (MJ) {
   const { h, pick, shuffle } = MJ.U;
 
@@ -8,36 +9,25 @@
     const { ombre, fmt } = MJ.Th;
     const m = x => fmt(x) + ' m';
 
+    const FOIS = [2, 3, 4, 5], OBJETS = [[2, 3], [2, 1], [3, 2], [2, 5], [3, 4], [4, 3]];   // [hauteur, ombre] du petit objet
+    /* On connaît les deux ombres : hauteur du grand objet */
+    const hauteur = (grand, petit, nom, h0, s, k) => ({ grand, petit, dP: s, dG: s * k, hP: h0, labels: { hP: m(h0), dP: m(s), dG: m(s * k), hG: '?' },
+      q: `Hauteur ${nom} ?`, bon: h0 * k, faux: [h0 + s * k - s, h0 * k + h0, s * k, h0 + k], why: `${s * k} ÷ ${s} = ${k} : ${k} fois plus grand, donc ${fmt(h0)} × ${k} = ${m(h0 * k)}.` });
     const EPREUVES = [
-      () => { // la pyramide (cours, activité d'accroche)
-        const [hb, s, S] = pick([[1, 2, 140], [2, 3, 210], [1.5, 2, 180], [1, 1.5, 210], [2, 4, 280], [1, 2, 160]]);
-        const H = hb * S / s;
-        return { grand: 'pyramide', petit: 'baton', dP: s, dG: S / 20, hP: hb, labels: { hP: m(hb), dP: m(s), dG: m(S), hG: '?' },
-          q: 'Hauteur de la pyramide ?', bon: H, faux: [S * s / hb, hb + S - s, S / s], why: `L’ombre de la pyramide est ${fmt(S / s)} fois celle du bâton : ${fmt(hb)} × ${fmt(S / s)} = ${m(H)}.` };
-      },
-      () => { // l'obélisque
-        const [hb, s, k] = pick([[1, 2, 10], [1.5, 2, 8], [2, 3, 6], [1.2, 1, 15], [1, 1.5, 12]]);
-        return { grand: 'obelisque', petit: 'baton', dP: s, dG: s * k, hP: hb, labels: { hP: m(hb), dP: m(s), dG: m(s * k), hG: '?' },
-          q: 'Hauteur de l’obélisque ?', bon: hb * k, faux: [s * k * s / hb, hb + s * k - s, hb * k / 10], why: `${fmt(s * k)} ÷ ${fmt(s)} = ${k} : l’obélisque mesure ${k} × ${fmt(hb)} = ${m(hb * k)}.` };
-      },
+      () => { const [h0, s] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 3]]); return hauteur('pyramide', 'baton', 'de la pyramide', h0, s, 10); },
+      () => hauteur('obelisque', 'baton', 'de l’obélisque', ...pick(OBJETS), pick(FOIS)),
+      () => hauteur('arbre', 'baton', 'du palmier', ...pick(OBJETS), pick([2, 3])),
       () => { // retrouver l'ombre
-        const [hb, s, k] = pick([[1, 2, 6], [1.5, 2, 4], [2, 3, 5], [1, 1.5, 8], [1.5, 1, 6]]);
-        return { grand: 'obelisque', petit: 'baton', dP: s, dG: s * k, hP: hb, labels: { hP: m(hb), dP: m(s), hG: m(hb * k), dG: '?' },
-          q: 'Longueur de l’ombre de l’obélisque ?', bon: s * k, faux: [hb * k * hb / s, s + hb * k - hb, hb * k], why: `L’obélisque est ${k} fois plus haut que le bâton, son ombre aussi : ${k} × ${fmt(s)} = ${m(s * k)}.` };
-      },
-      () => { // le palmier et l'exploratrice
-        const [hp, s, k] = pick([[1.6, 2, 4], [1.5, 2, 5], [1.5, 3, 3], [1.8, 2, 4], [1.2, 1, 6]]);
-        return { grand: 'arbre', petit: 'perso', dP: s, dG: s * k, hP: hp, labels: { hP: m(hp), dP: m(s), dG: m(s * k), hG: '?' },
-          q: 'Hauteur du palmier ?', bon: hp * k, faux: [s * k * s / hp, hp + s * k - s, hp * s * k], why: `${rapTxt(s, s * k)} : le palmier mesure ${k} × ${fmt(hp)} = ${m(hp * k)}.` };
+        const [h0, s] = pick(OBJETS), k = pick(FOIS);
+        return { grand: 'obelisque', petit: 'baton', dP: s, dG: s * k, hP: h0, labels: { hP: m(h0), dP: m(s), hG: m(h0 * k), dG: '?' },
+          q: 'Longueur de l’ombre de l’obélisque ?', bon: s * k, faux: [s + h0 * k - h0, h0 * k, s * k + s, s + k], why: `${h0 * k} ÷ ${h0} = ${k} : ${k} fois plus grand, son ombre aussi : ${s} × ${k} = ${m(s * k)}.` };
       },
       () => { // unités : le plot en cm
-        const [cm, dp, k] = pick([[40, 1.5, 5], [50, 2, 4], [40, 2, 5], [60, 1.5, 5], [50, 1, 6], [80, 2, 3]]);
-        const H = cm / 100 * k;
+        const [cm, dp, k] = pick([[50, 2, 4], [50, 1, 2], [40, 2, 5], [60, 1, 5], [80, 2, 5], [20, 3, 5]]), H = cm / 100 * k;
         return { grand: 'panneau', petit: 'plot', visee: true, dP: dp, dG: dp * k, hP: cm / 100, labels: { hP: cm + ' cm', dP: m(dp), dG: m(dp * k), hG: '?' },
-          q: 'Hauteur du panneau (en m) ?', bon: H, faux: [cm * k, cm / 10 * k, cm / 100 + dp * k], why: `${cm} cm = ${m(cm / 100)}, puis ${fmt(cm / 100)} × ${k} = ${m(H)} (même unité partout !).` };
+          q: 'Hauteur du panneau (en m) ?', bon: H, faux: [cm * k, cm / 10 * k, H + 1], why: `${dp * k} ÷ ${dp} = ${k} : ${cm} cm × ${k} = ${cm * k} cm = ${m(H)}.` };
       }
     ];
-    const rapTxt = (a, b) => `${fmt(b)} ÷ ${fmt(a)} = ${fmt(b / a)}`;
 
     return MJ.Egy.jeu(root, {
       serie: 8,

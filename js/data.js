@@ -720,7 +720,7 @@
             cours: {
               titre: 'Chapitre 10 · Calculer avec des fractions',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1iV2s6zP4SII2A5jpA7T8vyBI_hOGTyiv/view'
+              url: 'https://drive.google.com/file/d/12sylPyJqRBPaD68Yk0F3aH_iQjarx6-k/view'
             },
             /* Vidéos de la chaîne « Maths en Jeux » : le pictogramme vient de img/videos/<niveau>.png */
             videos: [{ titre: 'Additionner des fractions', resume: 'La méthode expliquée pas à pas en moins de 2 minutes.', url: 'https://youtu.be/4YvAlKH_yVo' }],

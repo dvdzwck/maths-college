@@ -89,6 +89,10 @@
         h('div', { class: 'carnet-card-tabs' }, contenu.carnet.map(p =>
           h('button', { class: 'btn ghost small', onclick: () => MJ.Carnet.open(c, p.id) }, h('b', {}, p.num), ' ', p.court)))),
       art.img && (art.img.guide || art.img.pirate) ? h('img', { class: 'course-pirate', src: art.img.guide || art.img.pirate, alt: '' }) : null) : null;
+    const videos = (c.videos || []).map(v => h('a', { class: 'video-card', href: v.url, target: '_blank', rel: 'noopener' },
+      h('img', { src: `img/videos/${nid}.png`, alt: '' }),
+      h('span', { class: 'video-card-txt' }, h('b', {}, v.titre), h('span', {}, v.resume)),
+      h('span', { class: 'btn' }, 'Voir la vidéo')));
     const bloc = (titre, sous, cartes, classe = '') => cartes.length ? [h('h2', {}, titre), h('p', { class: 'sous' }, sous), h('div', { class: 'games' + classe }, cartes)] : [];
     const B = groupe('B');
     MJ.Calc.set({ actif: c.calculatrice });
@@ -100,6 +104,7 @@
           h('p', {}, `${n.nom} · Chapitre ${c.num} · ${c.titre}`),
           h('h1', {}, c.univers),
           h('p', {}, c.accroche))),
+      ...videos,
       carnet,
       ...bloc('S’entraîner sur le cours', 'Un exercice par grande partie du cours : complète avec les étiquettes ou tape ta réponse.', groupe('A')),
       ...bloc('Mini-jeux', n.ecole === 'primaire' ? 'Quatre jeux pour apprendre en s’amusant.' : 'Associer, ranger, viser, piloter : huit jeux pour réviser en s’amusant.', B, ' mini')

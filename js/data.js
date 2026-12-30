@@ -722,6 +722,8 @@
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
               url: 'https://drive.google.com/file/d/1iV2s6zP4SII2A5jpA7T8vyBI_hOGTyiv/view'
             },
+            /* Vidéos de la chaîne « Maths en Jeux » : le pictogramme vient de img/videos/<niveau>.png */
+            videos: [{ titre: 'Additionner des fractions', resume: 'La méthode expliquée pas à pas en moins de 2 minutes.', url: 'https://youtu.be/4YvAlKH_yVo' }],
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Même dénominateur', genre: 'Partie I', resume: 'Additionner et soustraire les numérateurs, garder le dénominateur, puis simplifier quand c’est possible.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Dénominateurs différents', genre: 'Partie II', resume: 'Chercher un dénominateur commun, transformer les fractions, puis calculer : 1/2 + 1/3, 2 − 5/7…' },

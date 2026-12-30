@@ -207,8 +207,8 @@ main > h2 { margin-top: 26px; }
 .game-card.soon { opacity: .7; border-style: dashed !important; box-shadow: none; }
 .game-card.exo .icon svg { filter: drop-shadow(0 3px 0 rgba(0,0,0,.12)); }
 
-/* Lien vers une vidéo de la chaîne, en haut du chapitre */
-.video-card { display: flex; align-items: center; gap: 18px; padding: 14px 20px; margin-bottom: 18px; border-radius: var(--radius); background: var(--t-card); color: var(--ink); box-shadow: var(--shadow); border: 3px solid var(--t-title); text-decoration: none; }
+/* Lien vers une vidéo de la chaîne, sous le carnet de cours */
+.video-card { display: flex; align-items: center; gap: 18px; padding: 14px 20px; margin-top: 18px; border-radius: var(--radius); background: var(--t-card); color: var(--ink); box-shadow: var(--shadow); border: 3px solid var(--t-title); text-decoration: none; }
 .video-card img { width: clamp(72px, 12vw, 104px); flex: none; transition: transform .15s; }
 .video-card:hover img { transform: scale(1.06) rotate(-3deg); }
 .video-card:focus-visible { outline: 4px solid var(--t-accent); outline-offset: 3px; }

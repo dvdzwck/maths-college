@@ -104,8 +104,8 @@
           h('p', {}, `${n.nom} · Chapitre ${c.num} · ${c.titre}`),
           h('h1', {}, c.univers),
           h('p', {}, c.accroche))),
-      ...videos,
       carnet,
+      ...videos,
       ...bloc('S’entraîner sur le cours', 'Un exercice par grande partie du cours : complète avec les étiquettes ou tape ta réponse.', groupe('A')),
       ...bloc('Mini-jeux', n.ecole === 'primaire' ? 'Quatre jeux pour apprendre en s’amusant.' : 'Associer, ranger, viser, piloter : huit jeux pour réviser en s’amusant.', B, ' mini')
     );

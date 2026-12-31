@@ -37,12 +37,12 @@
 
   /* ---------- Les voyageurs et les preuves ---------- */
   const QUI = {
-    diva: { nom: 'Ryoko la rockeuse', lieu: 'salon', mot: 'Mon diamant ! On m’a volé mon Étoile des Neiges ! Je devais le porter demain, sur scène. Retrouvez-le, et vite, sinon je casse une guitare.' },
-    chef: { nom: 'La cheffe Mika', lieu: 'restaurant', mot: 'Un voleur ? Dans MON restaurant ? Posez vos questions en marchant : j’ai une pizza au four et trente clients.' },
-    comtesse: { nom: 'La comtesse Corvina', lieu: 'couloir', mot: 'Vous osez me soupçonner ? Mon corbeau adore ce qui brille, pas moi. Et il n’a pas quitté mon bras.' },
-    professeur: { nom: 'La professeure Astra', lieu: 'panorama', mot: 'Je n’ai rien vu : j’observais Saturne avec mes nouvelles lunettes. Les étoiles, je les regarde, je ne les vole pas.' },
-    magicien: { nom: 'Mirage le justicier', lieu: 'fourgon', mot: 'Oui, je porte un masque. Non, je ne dirai pas qui je suis. Mais cette nuit, je ne suis pas ton ennemi.' },
-    colonel: { nom: 'Capitaine Titan', lieu: 'loco', mot: 'J’ai déjà arrêté un train à mains nues. Celui-là, je le protège. Tout ce que je te dis est exact au centimètre près.' }
+    diva: { nom: 'Mademoiselle Rubis', lieu: 'salon', mot: 'Mon diamant ! On m’a volé mon Étoile des Neiges ! Je devais le porter demain soir, sur scène. Et ne me regardez pas ainsi : je ne vais pas me voler moi-même.' },
+    chef: { nom: 'La cheffe Topaze', lieu: 'restaurant', mot: 'Un voleur ? Dans MON restaurant ? Posez vos questions en marchant : j’ai un plat au four et trente clients.' },
+    comtesse: { nom: 'La comtesse Saphir', lieu: 'couloir', mot: 'Vous osez me soupçonner ? J’ai déjà trois diamants. Un quatrième n’irait plus avec rien.' },
+    professeur: { nom: 'Le docteur Jade', lieu: 'panorama', mot: 'Je n’ai rien vu : j’observais Saturne. Entre deux patients, je regarde les étoiles. Je ne les vole pas.' },
+    magicien: { nom: 'Le baron Améthyste', lieu: 'fourgon', mot: 'Ce que je fais dans le fourgon à bagages ? Je surveille ma malle. Avec un voleur à bord, vous feriez pareil.' },
+    colonel: { nom: 'Le capitaine Ambre', lieu: 'loco', mot: 'Je conduis ce train depuis vingt ans, et il n’a jamais eu une minute de retard. Un voleur à bord ? Jamais vu ça.' }
   };
   const IDS = Object.keys(QUI);
   /* Les cinq preuves : épreuve qui la donne → caractéristique du voyageur, texte de la preuve, raison qui innocente */
@@ -114,7 +114,7 @@
     {
       id: 'menu', ch: 1, titre: 'Les assiettes de la cheffe', partie: 'Diviseurs communs',
       tirage(R) { const g = R.un([6, 8, 9, 12]); let a, b; do { a = R.ent(2, 5); b = R.ent(2, 5); } while (a === b || pgcd(a, b) > 1); return { g, a, b, A: g * a, B: g * b }; },
-      consigne: d => `La cheffe a ${d.A} macarons et ${d.B} truffes. Il veut le plus grand nombre d’assiettes, toutes identiques, sans aucun reste. Aide-la et elle ouvrira sa cuisine.`,
+      consigne: d => `La cheffe a ${d.A} macarons et ${d.B} truffes. Elle veut le plus grand nombre d’assiettes, toutes identiques, sans aucun reste. Aide-la et elle ouvrira sa cuisine.`,
       rendu({ d, zone, ok, non }) {
         const cs = [nb('Nombre d’assiettes', { large: 3 }), nb('Macarons par assiette', { large: 2 }), nb('Truffes par assiette', { large: 2 })];
         const v = () => { const r = verifier(cs, [d.g, d.a, d.b]); if (!r) return; if (r.every(Boolean)) return ok('Service ! Les assiettes sont parfaites.'); const n = E.lire(cs[0].v); non(n && n < d.g && d.A % n === 0 && d.B % n === 0 ? `${n} assiette${s_(n)}, c’est possible, mais on peut en faire plus.` : r[0] ? 'Le nombre d’assiettes est bon. Vérifie le contenu.' : `Le nombre d’assiettes doit diviser ${d.A} et ${d.B}.`); };
@@ -340,7 +340,7 @@
   const fiche = id => { const q = affaire().q[id], v = interroge(id), f = (n, x) => `<div><dt>${n}</dt><dd>${v ? x : '?'}</dd></div>`; return `<dl>${f('Billet n°', q.billet)}${f('Taille', q.taille + ' cm')}${f('Pointure', q.pointure)}${f('Cabine', q.cabine)}${f('Vu à', heure(q.heure))}</dl>`; };
   const interroger = id => () => {
     U.sound('pop'); const neuf = !interroge(id), q = QUI[id]; if (neuf) { E.marquer('s-' + id); E.dessiner(); }
-    const c = h('div', { class: 'corps temoin' }, h('div', { class: 'temoin-img', html: E.portrait(id) }), h('div', {}, h('p', { class: 'consigne' }, `« ${innocent(id) ? 'Je vous l’avais bien dit : je suis hors de cause ! ' : ''}${q.mot} »`), div(fiche(id), 'fiche'), h('p', { class: 'petit' }, neuf ? 'C’est noté sur le tableau d’enquête.' : 'Ces informations sont sur le tableau d’enquête.'), h('div', { class: 'ligne gauche' }, bouton('Continuer', E.fermer), bouton('Voir le tableau', () => tableau(), 'clair'))));
+    const c = h('div', { class: 'corps temoin' }, h('div', { class: 'temoin-img', html: E.portrait(id) }), h('div', {}, h('p', { class: 'consigne' }, `« ${innocent(id) ? 'Je vous l’avais bien dit : je suis hors de cause ! ' : ''}${q.mot} »`), div(fiche(id), 'fiche'), h('p', { class: 'petit' }, neuf ? 'C’est noté sur le tableau d’enquête.' : 'Ces informations sont sur le tableau d’enquête.'), h('div', { class: 'ligne gauche' }, bouton('Continuer', E.fermer), bouton('Voir le tableau', () => tableau(), 'clair'))));
     E.fenetre(q.nom, 'Interrogatoire', c, 'e-temoin'); E.dire(neuf ? `${q.nom} a répondu à toutes tes questions.` : 'Rien de nouveau de ce côté.');
   };
   const tableau = (tampon) => {
@@ -364,7 +364,7 @@
   };
   const accuser = async () => { E.fermer(); E.marquer('accuse'); E.dire('Les cinq autres sont innocents : voici le coupable !'); await E.cine({ id: 'accuse' }); E.passe = null; E.aller('toit', true); E.dire(`${QUI[E.coupable()].nom} s’enfuit sur le toit avec la mallette ! Touche Valise : il faut le programmer.`); };
 
-  /* Conseils de Kaï : le premier qui convient à la situation */
+  /* Conseils de l’inspecteur : le premier qui convient à la situation */
   const conseil = () => {
     const l = E.etat().lieu, r = (E.RESTE[l] || []).filter(e => !FAIT(e)), hote = E.HOTE[l], pr = Object.keys(PREUVES).filter(p => FAIT(p) && !innocent(affaire().clair[p]));
     const AIDE = { vitrine: 'La vitrine a une serrure à trois chiffres. Regarde le nombre affiché.', grue: 'Cette grosse caisse bouche tout. La grue peut la lever, si on complète son script.', billet: FAIT('vitrine') ? 'Le registre est là : compare-le au morceau de billet.' : 'Le registre servira quand on aura trouvé un billet. Va fouiller la vitrine du salon.', cles: 'Ce placard à quatre serrures fait un drôle de bruit : bip, bip…', robot: 'Valise enregistre tous ses trajets. Demande-lui !', menu: 'La cheffe est débordée : aide-la pour ses assiettes.', farine: 'Regarde ces traces de pas dans la farine !', papillon: 'Le projecteur est déréglé, et on n’y voit rien près de la lucarne.', ombre: 'Il y a une marque près de la lucarne. Mesurons-la.', chaudiere: 'La pression est trop basse : il faut régler les vannes.', vitesse: 'L’enregistreur garde la vitesse du train, minute par minute.' };
@@ -378,7 +378,7 @@
   const O = id => () => E.ouvrir(id), dit = t => () => { U.sound('pop'); E.dire(typeof t === 'function' ? t() : t); }, Z = o => ({ basile: () => { U.sound('pop'); E.dire(conseil()); }, ...o });
   const hors = f => () => { if (E.etat().lieu === 'toit') { U.sound('bad'); return E.dire('Pas le temps : le voleur est juste devant nous !'); } f(); };
   const LIEUX = {
-    train: ['Le train', () => Object.keys(E.etat().vus).length < 2 ? (E.bruitage('depart'), 0) || 'Je suis Kaï, détective. Six voyageurs, six wagons, et un voleur à bord. Par quel wagon veux-tu commencer ?' : 'Choisis un wagon. Point orange : il reste quelque chose à faire. Coche verte : tout est fait.'],
+    train: ['Le train', () => Object.keys(E.etat().vus).length < 2 ? (E.bruitage('depart'), 0) || 'Je suis l’inspecteur Granit. Six voyageurs, six wagons, et un voleur à bord. Par quel wagon veux-tu commencer ?' : 'Choisis un wagon. Point orange : il reste quelque chose à faire. Coche verte : tout est fait.'],
     salon: ['Le salon', () => FAIT('vitrine') ? 'Le salon. La vitrine est ouverte.' : 'C’est ici que le diamant a disparu. La vitrine est restée verrouillée : curieux.'],
     restaurant: ['Le restaurant', () => FAIT('menu') ? FAIT('farine') ? 'Ça sent bon, ici.' : 'La cuisine est ouverte, et il y a de la farine partout !' : 'La cuisine est fermée, et la cheffe a l’air débordée.'],
     couloir: ['Les cabines', () => FAIT('cles') ? 'Six cabines, et un robot bavard.' : 'Le couloir des cabines. Tu entends ce bip dans le placard ?'],
@@ -392,19 +392,19 @@
   E.demarrer({
     id: '3e-p1', titre: 'Le Diamant de l’Express de nuit', sur: 'Escape game de maths · 3e, période 1', minutes: 30, depart: 'train', retour: '../../index.html#/3e',
     mots: { equipe: 'Nom d’équipe', exemple: 'Les Fins Limiers', numero: 'Numéro de l’affaire', partie: 'Affaire', commencer: 'Monter dans le train', reprendre: 'Reprendre l’enquête', nouvelle: 'Nouvelle affaire', fin: 'résolue', jauge: 'Gare', reserve: 'Temps avant l’arrivée', secours: 'Retard', apres: 'train retenu en gare', carnet: 'Carnet', but: 'Mission', bientot: 'Le train arrive dans 5 minutes ! Les rappels de cours sont gratuits.', vide: 'Nous arrivons en gare ! Je garde les portes fermées encore un peu : dépêche-toi.' },
-    histoire: ['21 h passées, en pleine montagne. L’Étoile des Neiges, le diamant de la rockeuse Ryoko, vient de disparaître. Dans 30 minutes, l’Express de nuit entre en gare et le voleur descendra avec.', 'Interroge les six voyageurs, trouve cinq preuves et innocente cinq personnes. Attention : le coupable change à chaque affaire !'],
-    affiche: E.affiche, guide: { nom: 'Kaï, le détective', img: E.IMG.basile }, pieces: [], enigmes: ENIGMES, outils: [{ nom: 'Train', f: hors(() => { if (E.etat().lieu !== 'train') entrer('train'); else E.dire('Choisis un wagon.'); }) }, { nom: 'Tableau', f: hors(() => { U.sound('pop'); tableau(); }) }],
+    histoire: ['21 h passées, en pleine montagne. L’Étoile des Neiges, le diamant de Mademoiselle Rubis, vient de disparaître. Dans 30 minutes, l’Express de nuit entre en gare et le voleur descendra avec.', 'Interroge les six voyageurs, trouve cinq preuves et innocente cinq personnes. Attention : le coupable change à chaque affaire !'],
+    affiche: E.affiche, guide: { nom: 'L’inspecteur Granit', img: E.IMG.basile }, pieces: [], enigmes: ENIGMES, outils: [{ nom: 'Train', f: hors(() => { if (E.etat().lieu !== 'train') entrer('train'); else E.dire('Choisis un wagon.'); }) }, { nom: 'Tableau', f: hors(() => { U.sound('pop'); tableau(); }) }],
     objectif: () => FAIT('accuse') ? 'Rattraper le voleur sur le toit et récupérer le diamant.' : `Trouver qui a volé le diamant avant l’arrivée du train. Voyageurs innocentés : ${nbInno()} sur 5.`,
     lignes: () => [['Coupable', QUI[E.coupable()].nom]],
     lieux: Object.fromEntries(Object.entries(LIEUX).map(([k, [nom, parole]]) => [k, { nom, parole, decor: E.DECORS[k] }])),
     zones: {
       train: Object.fromEntries(E.ORDRE.map(n => ['w-' + n, () => entrer(n, true)])),
-      salon: Z({ vitrine: O('vitrine'), 's-diva': interroger('diva'), piano: dit('Une partition ouverte : « Thalès, valse en trois quotients ».'), gramophone: dit('Le disque tourne encore. Personne n’a pensé à l’arrêter.'), tableau: dit('Ryoko a fait accrocher son propre portrait. Très grand.'), 'v-couloir': passage('couloir'), 'v-restaurant': passage('restaurant') }),
-      restaurant: Z({ menu: O('menu'), farine: O('farine'), hublot: dit(() => FAIT('menu') ? 'La cuisine sent le caramel.' : 'Fermé ! Mika n’ouvrira que si on l’aide à dresser ses assiettes de desserts.'), 's-chef': interroger('chef'), 'v-salon': passage('salon'), 'v-panorama': passage('panorama') }),
+      salon: Z({ vitrine: O('vitrine'), 's-diva': interroger('diva'), piano: dit('Une partition ouverte : « Thalès, valse en trois quotients ».'), gramophone: dit('Le disque tourne encore. Personne n’a pensé à l’arrêter.'), tableau: dit('Mademoiselle Rubis a fait accrocher son propre portrait. Très grand.'), 'v-couloir': passage('couloir'), 'v-restaurant': passage('restaurant') }),
+      restaurant: Z({ menu: O('menu'), farine: O('farine'), hublot: dit(() => FAIT('menu') ? 'La cuisine sent le caramel.' : 'Fermé ! La cheffe Topaze n’ouvrira que si on l’aide à dresser ses assiettes de desserts.'), 's-chef': interroger('chef'), 'v-salon': passage('salon'), 'v-panorama': passage('panorama') }),
       couloir: Z({ cles: O('cles'), robot: O('robot'), bagages: dit('Des valises de luxe. Et un violon, mais pas de diamant.'), 's-comtesse': interroger('comtesse'), 'v-fourgon': passage('fourgon'), 'v-salon': passage('salon') }),
       panorama: Z({ papillon: O('papillon'), ombre: O('ombre'), telescope: dit('Saturne est superbe ce soir. Mais ce n’est pas elle qu’on cherche.'), 's-professeur': interroger('professeur'), 'v-restaurant': passage('restaurant'), 'v-loco': passage('loco') }),
       loco: Z({ chaudiere: O('chaudiere'), vitesse: O('vitesse'), foyer: dit('Attention, ça brûle !'), 's-colonel': interroger('colonel'), 'v-panorama': passage('panorama') }),
-      fourgon: Z({ grue: O('grue'), billet: O('billet'), cage: dit('La malle de Mirage. Vide, à part une cape de rechange.'), 's-magicien': interroger('magicien'), 'v-couloir': passage('couloir') }),
+      fourgon: Z({ grue: O('grue'), billet: O('billet'), cage: dit('La malle du baron Améthyste. Douze costumes, tous violets.'), 's-magicien': interroger('magicien'), 'v-couloir': passage('couloir') }),
       toit: Z({ robot: O('poursuite'), voleur: dit(() => FAIT('poursuite') ? '« D’accord, d’accord, je me rends ! »' : '« Vous ne m’attraperez jamais ! »'), mallette: O('mallette') })
     },
     parcours: '<p><b>Parcours.</b> L’élève visite les six wagons dans l’ordre qu’il veut et interroge un voyageur dans chacun.</p><ul><li>Salon : la vitrine donne un morceau de billet. Fourgon : la grue libère le registre, puis le registre donne la preuve « billet ».</li><li>Restaurant : les assiettes ouvrent la cuisine, puis la farine donne la preuve « pointure ».</li><li>Cabines : le placard libère le robot, qui donne la preuve « cabine ».</li><li>Vigie : le projecteur éclaire la marque, qui donne la preuve « taille ».</li><li>Locomotive : les vannes rallument l’enregistreur, qui donne la preuve « heure ».</li></ul><p>Sur le tableau d’enquête, chaque preuve innocente un seul voyageur. L’élève accuse le dernier, puis le rattrape sur le toit (script Scratch) et ouvre la mallette (Thalès). La solution complète de l’affaire est à la fin de la liste.</p>',

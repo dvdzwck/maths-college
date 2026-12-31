@@ -18,17 +18,18 @@
     moteurs: S + 'astro/moteurs.mp3',
     saut: S + 'astro/saut.mp3'
   };
-  const prets = {}; let C = null;
+  const prets = {}, decodes = {}; let C = null;
   /* La version en un seul fichier contient les sons en base64 : on les décode sans passer par le réseau */
   const lire = async u => u.startsWith('data:') ? Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)).buffer : (await fetch(u)).arrayBuffer();
-  const charger = n => prets[n] || (prets[n] = lire(BRUITS[n]).then(b => C.decodeAudioData(b)).catch(() => null));
+  const charger = n => prets[n] || (prets[n] = lire(BRUITS[n]).then(b => C.decodeAudioData(b)).then(b => decodes[n] = b).catch(() => null));
+  E.preparer = () => { if (C) return; try { C = new (window.AudioContext || window.webkitAudioContext)(); Object.keys(BRUITS).forEach(charger); } catch (e) { /* pas de son */ } };
 
   E.bruitage = async function (nom) {
-    if (MJ.U.muted) return;
+    dernier = performance.now(); if (MJ.U.muted) return;
     if (nom === 'cristal') { MJ.U.sound('win'); return; }
     if (!BRUITS[nom]) return;
     try {
-      if (!C) { C = new (window.AudioContext || window.webkitAudioContext)(); Object.keys(BRUITS).forEach(charger); }
+      E.preparer(); if (!C) return;
       if (C.state === 'suspended') C.resume();
       const demande = Date.now(), b = await charger(nom); if (!b || Date.now() - demande > 600 || MJ.U.muted) return;
       E.silence(); const s = C.createBufferSource(), g = C.createGain(); s.buffer = b; g.gain.value = .9; s.connect(g).connect(C.destination); s.start(); E.enCours = { s, g };
@@ -36,4 +37,30 @@
   };
   /* Coupe en douceur le bruitage en cours (bouton « Passer », son coupé) */
   E.silence = () => { if (!E.enCours) return; const { s, g } = E.enCours, t = C.currentTime; g.gain.setTargetAtTime(0, t, .06); s.stop(t + .4); E.enCours = null; };
+
+  /* ---------- Clics et bonnes réponses : un son tiré au hasard, jamais deux fois de suite le même ----------
+     Un fichier par famille : 5 clics (toutes les 0,6 s), puis 5 bonnes réponses (toutes les 1,6 s). Pour écarter une famille,
+     l’enlever de cette liste. */
+  const FAMILLES = E.FAMILLES = {
+    kalimba: S + 'reponses/kalimba.mp3',
+    xylophone: S + 'reponses/xylophone.mp3',
+    carillon: S + 'reponses/carillon.mp3',
+    bulles: S + 'reponses/bulles.mp3',
+    vaisseau: S + 'reponses/vaisseau.mp3',
+    manettes: S + 'reponses/manettes.mp3'
+  };
+  const U = MJ.U, duSite = U.sound, avant = {}; let dernier = -1;
+  Object.assign(BRUITS, FAMILLES);
+  const tirer = type => {
+    dernier = performance.now(); if (U.muted) return;
+    // pas encore chargés (tout premier clic) : le son du site prend le relais
+    const L = Object.keys(FAMILLES).filter(f => decodes[f]).flatMap(f => [0, 1, 2, 3, 4].map(i => [f, i])).filter(x => x.join() !== avant[type]);
+    if (!C) { E.preparer(); } if (!L.length) { duSite(type === 'bien' ? 'good' : 'pop'); return; }
+    const [f, i] = L[Math.floor(Math.random() * L.length)], s = C.createBufferSource(); avant[type] = f + ',' + i;
+    if (C.state === 'suspended') C.resume();
+    s.buffer = decodes[f]; s.connect(C.destination); if (type === 'bien') s.start(0, 3 + i * 1.6, 1.55); else s.start(0, i * .6, .55);
+  };
+  U.sound = type => { if (type === 'good') tirer('bien'); else if (type === 'pop') tirer('clic'); else { dernier = performance.now(); duSite(type); } };
+  // tout bouton ou objet touché fait un clic, sauf si l’action vient déjà de jouer un son
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('button, [data-z]'); if (t && performance.now() - dernier > 60) tirer('clic'); });
 })(window.MJ);

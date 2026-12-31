@@ -1,6 +1,6 @@
 /* Moteur des escape games (un dossier par période : 5e-p1, 5e-p2…).
    MJ.Escape.demarrer(jeu) affiche l’accueil, puis les lieux, les énigmes, le chrono, les aides et le bilan.
-   jeu = { id, titre, …, lieux, zones, enigmes, bilan } : voir 5e-p1/enigmes.js pour un exemple complet.
+   jeu = { id, titre, …, lieux, zones, enigmes, bilan } : 5e-p1 (salles autour d’un poste central, pièces d’un code) et 5e-p2 (exploration : sac, plan, passages).
    Tout est tiré du « numéro de mission » : même numéro = mêmes nombres et mêmes codes, sur n’importe quel appareil.
    Rien n’est envoyé : la partie en cours reste dans le navigateur. À charger après js/ui.js. */
 (function (MJ) {
@@ -44,7 +44,7 @@
   let J, S, D, racine, tic = 0, ouverte = null;
   const cle = () => 'mj.escape.' + J.id;
   const garder = () => { try { localStorage.setItem(cle(), JSON.stringify(S)); } catch {} };
-  const reprendre = () => { try { return JSON.parse(localStorage.getItem(cle()) || 'null'); } catch { return null; } };
+  const reprendre = () => { try { const s = JSON.parse(localStorage.getItem(cle()) || 'null'); return s && J.lieux[s.lieu] ? s : null; } catch { return null; } };
   const tirer = mission => { const d = {}; J.enigmes.forEach((e, i) => { d[e.id] = e.tirage(E.hasard(mission * 97 + i * 7919), d); }); return d; };
   const enigme = id => J.enigmes.find(e => e.id === id);
 
@@ -94,6 +94,7 @@
   }
 
   /* ---------- Écran de jeu ---------- */
+  let main = null; // objet du sac tenu en main
   let elTemps, elJauge, elScene, elParole, elPieces;
   function jouer(debut) {
     document.body.className = 'esc jeu';
@@ -106,6 +107,7 @@
         elPieces,
         h('div', { class: 'outils' },
           h('button', { class: 'outil', type: 'button', onclick: montrer }, 'Montrer les zones'),
+          ...(J.outils || []).map(o => h('button', { class: 'outil', type: 'button', onclick: () => { if (!cineEnCours) o.f(); } }, o.nom)),
           h('button', { class: 'outil', type: 'button', onclick: carnet }, M.carnet), son,
           h('button', { class: 'rond', type: 'button', title: 'Quitter la partie (elle est gardée)', 'aria-label': 'Quitter', onclick: () => { if (!cineEnCours) accueil(); } }, '✕'))),
       elScene,
@@ -149,11 +151,23 @@
   function dessiner() {
     const l = J.lieux[S.lieu], x = elScene.scrollLeft;
     elScene.innerHTML = l.decor(); elScene.scrollLeft = x;
+    if (J.sac) return sac();
     elPieces.replaceChildren(...J.pieces.map(p => { const v = S.objets.includes(p.id); return h('span', { class: 'piece' + (v ? ' eue' : ''), title: v ? `${p.nom} : ${E.fr(p.valeur(D))}` : `${p.nom} : à trouver` }, h('b', { class: 'signe' }, p.signe), v ? E.fr(p.valeur(D)) : '?'); }));
   }
   E.dessiner = dessiner;
+  /* Sac (facultatif) : jeu.sac = { id: { nom, img } }. On touche un objet pour le prendre en main (un autre le remplace), puis l’endroit où s’en servir :
+     jeu.utiliser(lieu, zone, objet) renvoie true si l’objet sert ici. */
+  function sac() {
+    const L = Object.keys(J.sac).filter(id => S.objets.includes(id)); if (!L.includes(main)) main = null;
+    elPieces.className = 'pieces sac';
+    elPieces.replaceChildren(h('span', { class: 'sac-nom' }, 'Sac'), ...L.map(id => h('button', { class: 'objet', type: 'button', title: J.sac[id].nom, 'aria-label': J.sac[id].nom, 'aria-pressed': String(main === id), html: J.sac[id].img, onclick: () => { if (cineEnCours) return; main = main === id ? null : id; U.sound('pop'); sac(); E.dire(main ? `Tu tiens ${J.sac[id].nom}. Touche l’endroit où tu veux t’en servir.` : `Tu ranges ${J.sac[id].nom}.`); } })), L.length ? '' : h('span', { class: 'sac-vide' }, 'vide'));
+    elScene.classList.toggle('tient', !!main);
+  }
+  E.jeter = id => { S.objets = S.objets.filter(o => o !== id); garder(); };
+  E.marquer = id => { S.faits[id] = S.joue || 1; garder(); };
+  E.vu = lieu => !!S.vus[lieu];
   E.aller = function (lieu, muet) {
-    S.lieu = lieu; garder(); dessiner();
+    S.lieu = lieu; S.vus[lieu] = 1; garder(); dessiner();
     elScene.classList.remove('entree'); void elScene.offsetWidth; elScene.classList.add('entree');
     elScene.scrollLeft = (elScene.scrollWidth - elScene.clientWidth) / 2;
     if (!muet) { E.bruitage('porte'); E.dire(J.lieux[lieu].parole()); }
@@ -164,6 +178,10 @@
   E.prendre = id => { if (!S.objets.includes(id)) { S.objets.push(id); garder(); U.sound('pop'); } };
   E.a = id => S.objets.includes(id);
   function agir(z) {
+    if (main && !cineEnCours && J.zones[S.lieu][z]) {
+      const o = main; if (J.utiliser(S.lieu, z, o)) { main = null; sac(); return; }
+      if (!(J.passages && J.passages(z))) { U.sound('bad'); return E.dire(`Ça ne marche pas : ${J.sac[o].nom} ne sert à rien ici.`); }
+    }
     const f = J.zones[S.lieu][z]; if (!f || cineEnCours) return;
     if (typeof f === 'string') { U.sound('pop'); E.dire(f); } else f();
   }
@@ -231,6 +249,8 @@
   }
   function fermer() { if (!ouverte) return; const { f, avant } = ouverte; ouverte = null; f.remove(); if (avant && avant.isConnected) avant.focus({ preventScroll: true }); }
   E.fermer = fermer;
+  E.fenetre = fenetre;
+  E.perdre = perdre;
 
   E.ouvrir = function (id) {
     const e = enigme(id), d = D[id];
@@ -297,7 +317,7 @@
     });
     racine.replaceChildren(E.typo(h('div', { class: 'accueil-page' }, h('div', { class: 'accueil-decor', html: J.affiche(true) }),
       h('div', { class: 'accueil-carte bilan' }, h('p', { class: 'sur' }, `${M.partie} ${S.mission} ${M.fin}`), h('h1', {}, rang.nom), h('p', {}, h('b', {}, S.equipe), ` : ${rang.mot}`),
-        h('dl', {}, ...[['Temps de jeu', duree(S.joue)], [M.reserve, S.reste > 0 ? chrono(S.reste) : M.apres], ['Erreurs', err], ['Coups de pouce', pou], ['Solutions', sol]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, String(b))))),
+        h('dl', {}, ...[['Temps de jeu', duree(S.joue)], [M.reserve, S.reste > 0 ? chrono(S.reste) : M.apres], ['Erreurs', err], ['Coups de pouce', pou], ['Solutions', sol], ...(J.lignes ? J.lignes(S) : [])].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, String(b))))),
         h('ul', { class: 'chapitres' }, lignes),
         h('div', { class: 'rangee' }, E.bouton('Rejouer avec d’autres codes', () => { try { localStorage.removeItem(cle()); } catch {} accueil(); }), h('a', { class: 'btn clair', href: J.retour }, 'Retour aux chapitres'))))));
   }
@@ -308,6 +328,6 @@
     const num = h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, value: '1000', 'aria-label': M.numero }), liste = h('div');
     const voir = () => { if (!/^\d{4}$/.test(num.value)) return; const d = tirer(Number(num.value)); liste.replaceChildren(E.typo(h('ol', {}, J.enigmes.map(e => h('li', {}, h('b', {}, e.titre), ` · ${e.partie}`, h('div', { html: e.solution(d[e.id]) })))))); };
     num.addEventListener('input', voir);
-    racine.replaceChildren(h('main', {}, h('h1', {}, `${J.titre} : fiche du professeur`), h('p', {}, 'Tape le numéro d’une équipe pour voir toutes ses solutions. Donne le même numéro à toute la classe pour une correction commune, ou un numéro par groupe.'), h('label', {}, M.numero + ' ', num), liste)); voir();
+    racine.replaceChildren(h('main', {}, h('h1', {}, `${J.titre} : fiche du professeur`), h('p', {}, 'Tape le numéro d’une équipe pour voir toutes ses solutions. Donne le même numéro à toute la classe pour une correction commune, ou un numéro par groupe.'), h('label', {}, M.numero + ' ', num), J.parcours ? h('div', { html: J.parcours }) : null, liste)); voir();
   }
 })(window.MJ);

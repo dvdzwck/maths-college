@@ -1,5 +1,6 @@
 /* Le Secret de la pyramide · 5e, période 2 (progression de David : novembre-décembre, chapitres 5 à 8).
-   Miroirs = ch. 5 (symétries), scribe = ch. 6 (calcul littéral), offrandes = ch. 7 (fractions), arpenteurs = ch. 8 (longueurs et aires).
+   Une exploration : on part du fond du puits et on monte vers le sommet, par le chemin qu’on veut. Les objets trouvés (SAC) servent dans d’autres salles.
+   Symétries = ch. 5, calcul littéral = ch. 6, fractions = ch. 7, longueurs et aires = ch. 8. Deux épreuves facultatives donnent les trésors.
    Chaque énigme : tirage(R) donne ses nombres, rendu(ctx) la dessine, solution(d) sert à l’aide et à la fiche du professeur. */
 (function (MJ) {
   const U = MJ.U, { h } = U, E = MJ.Escape, { fr, champ, bouton, svg } = E, C = E.COUL, FAIT = E.fait, frac = U.frac;
@@ -54,13 +55,10 @@
   const EGAUX = [[.75, [3, 4], [6, 8], '75 %', [7, 5]], [1.5, [3, 2], [6, 4], '150 %', [1, 5]], [.2, [1, 5], [2, 10], '20 %', [1, 2]], [.4, [2, 5], [4, 10], '40 %', [1, 4]], [1.2, [6, 5], [12, 10], '120 %', [1, 2]], [2.5, [5, 2], [10, 4], '250 %', [2, 5]], [.25, [1, 4], [2, 8], '25 %', [2, 5]]];
   const ecr = e => Array.isArray(e) ? f2(e) : e, val = e => Array.isArray(e) ? e[0] / e[1] : parseFloat(e) / 100;
 
-  const PIECES = [['a', 'Amulette de l’œil'], ['b', 'Amulette de la vie'], ['c', 'Amulette du scarabée'], ['d', 'Amulette du lotus']].map(([id, nom]) => ({ id, signe: id, nom, valeur: D => D.soleil[id] }));
-
   const ENIGMES = [
     {
       id: 'mosaique', ch: 5, titre: 'La mosaïque brisée', partie: 'Symétrie axiale',
       tirage(R) { let m; do m = R.melange(Array.from({ length: 24 }, (_, i) => i)).slice(0, 9).sort((a, b) => a - b); while ([0, 1, 2, 3].some(c => !m.some(i => i % 4 === c)) || new Set(m.map(i => i >> 2)).size < 5); return { motif: m }; },
-      besoin: () => { const m = [0, 1, 2].filter(i => !E.a('t' + i)).length; return m ? `Il manque ${m} pierre${s_(m)} turquoise à la mosaïque. Promène ta torche : elles brillent dans le noir.` : null; },
       consigne: 'La moitié droite de la mosaïque a disparu. Complète-la par symétrie par rapport à l’axe rouge.',
       rendu({ d, zone, etat, ok, non, garder }) {
         etat.p = etat.p || []; const g = h('div', { class: 'mosa' }), coul = (l, c) => ['#2fb0ab', '#e9a92f', '#c8452f'][(l + c) % 3], bs = {};
@@ -73,7 +71,7 @@
         peindre();
         zone.append(g, bouton('Appuyer sur la mosaïque', () => {
           const trop = etat.p.filter(k => !d.motif.includes(k)), manque = d.motif.filter(k => !etat.p.includes(k)).length;
-          if (!trop.length && !manque) return ok('La mosaïque est complète : quelque chose s’enflamme !');
+          if (!trop.length && !manque) return ok('La mosaïque est complète : la grille se soulève !');
           if (!etat.p.length) return E.dire('Touche les cases de droite pour poser les pierres.');
           trop.forEach(k => bs[k].classList.add('faux')); non(trop.length ? `${trop.length} pierre${s_(trop.length)} mal placée${s_(trop.length)}${manque ? `, et il en manque ${manque}` : ''}.` : `Il manque encore ${manque} pierre${s_(manque)}.`);
         }));
@@ -81,11 +79,11 @@
       rappel: '<p>Deux figures symétriques par rapport à une droite se superposent par pliage le long de cette droite.</p><p>Un point et son symétrique sont à la même distance de l’axe.</p>',
       pouce: () => '<p>Travaille ligne par ligne. Une pierre collée à l’axe a son image collée à l’axe. Une pierre tout à gauche a son image tout à droite.</p>',
       solution: d => `<p>En comptant les cases à partir de l’axe :<br>${[0, 1, 2, 3, 4, 5].map(l => { const c = d.motif.filter(k => k >> 2 === l).map(k => 4 - k % 4).sort(); return `ligne ${l + 1} : ${c.length ? `case${s_(c.length)} ${c.join(', ')}` : 'aucune'}`; }).join('<br>')}</p>`,
-      victoire: 'Les braseros s’allument ! Les salles des miroirs et du scribe sont ouvertes.', apres: 'La mosaïque est complète et elle est magnifique.'
+      victoire: 'La grille est levée : voilà le trésor de la reine !', apres: 'La mosaïque est complète et elle est magnifique.'
     },
     /* ================= Miroirs (ch. 5) ================= */
     {
-      id: 'ciel', ch: 5, titre: 'La carte du ciel', partie: 'Symétrie centrale',
+      id: 'ciel', ch: 5, besoin: () => FAIT('brasier') ? null : 'Il fait trop sombre pour lire la carte du ciel. Ce grand brasier n’attend qu’un peu d’huile.', titre: 'La carte du ciel', partie: 'Symétrie centrale',
       tirage(R) { const P = [], O = [6, 4]; while (P.length < 4) { const p = [R.ent(1, 11), R.ent(1, 7)], q = [12 - p[0], 8 - p[1]], dx = p[0] - 6, dy = p[1] - 4; if (!dx || !dy || Math.abs(dx) + Math.abs(dy) < 3) continue; const pris = P.flatMap(a => [a, [12 - a[0], 8 - a[1]]]); if (pris.some(a => [p, q].some(b => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < 2))) continue; P.push(p); } return { P, O }; },
       consigne: 'Une moitié du ciel s’est effacée. Place le symétrique de chaque étoile par rapport au point O : touche le quadrillage.',
       rendu({ d, zone, etat, ok, non, bien }) {
@@ -111,12 +109,11 @@
       rappel: '<p>A′ est le symétrique de A par rapport à O quand O est le milieu du segment [AA′].</p><p>Sur un quadrillage : on compte le déplacement de A jusqu’à O, puis on refait le même à partir de O.</p>',
       pouce: d => { const [a, b] = d.P[0], g = 6 - a, k = 4 - b; return `<p>De A à O, on avance de ${Math.abs(g)} vers la ${g > 0 ? 'droite' : 'gauche'} et de ${Math.abs(k)} vers le ${k > 0 ? 'haut' : 'bas'}. Refais exactement ce déplacement à partir de O.</p>`; },
       solution: d => `<p>À partir de O :<br>${d.P.map(([a, b], i) => `${'ABCD'[i]}′ : ${Math.abs(6 - a)} vers la ${a < 6 ? 'droite' : 'gauche'}, ${Math.abs(4 - b)} vers le ${b < 4 ? 'haut' : 'bas'}`).join('<br>')}</p>`,
-      victoire: 'La lumière des étoiles rebondit sur les miroirs jusqu’au coffret !', apres: 'Le ciel de la reine est complet.'
+      victoire: 'Les étoiles brillent si fort que leur lumière frappe le premier miroir. Mais le deuxième support est vide !', apres: 'Le ciel de la reine est complet.'
     },
     {
-      id: 'sceaux', ch: 5, cristal: 'a', titre: 'Le coffret aux six sceaux', partie: 'Axe et centre de symétrie',
+      id: 'sceaux', ch: 5, titre: 'Le coffret aux six sceaux', partie: 'Axe et centre de symétrie',
       tirage(R) { const n = R.melange([2, 2, 2]); return { S: R.melange([...R.melange(FIGS.axe.map((_, i) => i)).slice(0, n[0]).map(i => ['axe', i]), ...R.melange(FIGS.centre.map((_, i) => i)).slice(0, n[1]).map(i => ['centre', i]), ...R.melange(FIGS.deux.map((_, i) => i)).slice(0, n[2]).map(i => ['deux', i])]) }; },
-      besoin: () => FAIT('ciel') ? null : 'Trop sombre pour voir les sceaux : il faut d’abord réparer la carte du ciel.',
       consigne: 'Pour chaque sceau, choisis ce qu’il possède : au moins un axe de symétrie, un centre de symétrie, ou les deux.',
       rendu({ d, zone, etat, ok, non, garder }) {
         etat.c = etat.c || d.S.map(() => ({ axe: false, centre: false })); const g = h('div', { class: 'sceaux' }), cartes = [];
@@ -130,11 +127,11 @@
           cartes.forEach((c, k) => { c.classList.toggle('faux', !v[k]); c.classList.toggle('juste', v[k]); }); const n = v.filter(x => !x).length; if (!n) ok('Les six sceaux se brisent. Le coffret s’ouvre !'); else non(`${n} sceau${n > 1 ? 'x résistent' : ' résiste'} encore.`);
         }));
       },
-      gain() { E.prendre('a'); E.prendre('corde'); },
+      gain() { const o = E.donnees('coffre').ordre; E.noter('tablette', 'Tablette de la crypte (de gauche à droite)', o.join(', ')); },
       rappel: '<p>Axe de symétrie : la figure se superpose à elle-même par pliage.</p><p>Centre de symétrie : la figure ne change pas quand on lui fait faire un demi-tour.</p>',
       pouce: () => '<p>Pour le centre, imagine que tu retournes ta feuille la tête en bas. Le parallélogramme et la lettre S ont un centre, mais aucun axe.</p>',
       solution: d => `<p>${d.S.map(([t, i]) => `${FIGS[t][i][0]} : ${{ axe: 'axe', centre: 'centre', deux: 'axe et centre' }[t]}`).join('<br>')}</p>`,
-      victoire: 'Dans le coffret : l’amulette de l’œil et une corde à nœuds. La corde ouvre la salle des arpenteurs !', apres: 'Le coffret est vide maintenant.'
+      get victoire() { return `Dans le coffret, une tablette montre trois symboles : ${E.donnees('coffre').ordre.join(', ').toLowerCase()}. C’est noté dans le carnet de fouilles.`; }, apres: 'Le coffret est ouvert. La tablette est recopiée dans le carnet de fouilles.'
     },
     /* ================= Scribe (ch. 6) ================= */
     {
@@ -145,7 +142,8 @@
       rappel: `<p>Le double de ${X} : 2 × ${X} = 2${X}. Le carré de ${X} : ${X} × ${X} = ${X}². L’entier qui suit ${X} : ${X} + 1.</p><p>Si on multiplie toute une somme, on met des parenthèses.</p>`,
       pouce: d => `<p>« Le double de la somme » : on fait d’abord la somme ${X} + ${d.k}, puis on multiplie tout par 2. Il faut donc des parenthèses.</p>`,
       solution: d => `<p>double de ${X}, augmenté de ${d.k} : ${lit(d.B[0])}<br>double de la somme : ${lit(d.B[1])}<br>carré de ${X}, diminué de ${d.m} : ${lit(d.B[2])}<br>triple de l’entier qui suit ${X} : ${lit(d.B[3])}</p>`,
-      apres: 'Le papyrus est recollé. Il parle d’une pyramide de briques et d’une balance.'
+      gain() { E.noter('papyrus', 'Le papyrus recollé', '« Sous le puits dort la crypte. Derrière le grand dormeur debout souffle le vent. La clé de vie est au juge qui pèse. »'); },
+      victoire: 'Il parle de passages secrets ! J’ai tout recopié dans le carnet de fouilles.', apres: 'Le papyrus est recollé. Son texte est dans le carnet de fouilles.'
     },
     {
       id: 'briques', ch: 6, titre: 'La pyramide de briques', partie: 'Réduire une expression',
@@ -166,16 +164,16 @@
       rappel: `<p>Réduire, c’est regrouper les termes de même famille : 4${X} + 7 + 3${X} − 2 = 7${X} + 5.</p><p>${X} tout seul, c’est 1${X}. On ne peut pas additionner 7${X} et 5.</p>`,
       pouce: d => `<p>Brique de gauche : ${lit(ecrire(...d.B[0]))} + ${lit(ecrire(...d.B[1]))}. Ajoute d’abord les ${X} : ${d.B[0][0]}${X} + ${d.B[1][0]}${X} = ${d.R[0][0]}${X}.</p>`,
       solution: d => `<p>Gauche : ${lit(ecrire(...d.R[0]))}<br>Droite : ${lit(ecrire(...d.R[1]))}<br>Sommet : ${lit(ecrire(...d.R[2]))}</p>`,
-      apres: 'La petite pyramide est solide.'
+      victoire: 'Les briques font un escalier : on peut grimper à droite !', apres: 'La petite pyramide est solide. Elle sert d’escalier.'
     },
     {
-      id: 'balance', ch: 6, cristal: 'b', titre: 'La balance de Maât', partie: 'Tester une égalité',
+      id: 'balance', ch: 6, titre: 'La balance de Maât', partie: 'Tester une égalité',
       tirage(R) {
         const s = R.ent(2, 6), r = R.ent(1, 3), p = r + R.ent(1, 2), q = R.ent(1, 6), v = R.ent(2, 4), t = R.ent(v, 6), u = R.ent(1, 5);
         const choix = z => { const L = new Set([z]); while (L.size < 4) L.add(Math.max(1, z + R.ent(-3, 4))); return [...L].sort((a, b) => a - b); };
         return { E: [{ g: [0, p, q], d: [0, r, (p - r) * s + q], s, ch: choix(s) }, { g: [1, 0, u], d: [0, v, t * t + u - v * t], s: t, ch: choix(t) }] };
       },
-      besoin: () => !FAIT('papyrus') ? 'Le mode d’emploi de la balance est sur le papyrus déchiré. Il faut d’abord le recoller.' : !FAIT('briques') ? 'La balance est bancale : pose d’abord la pyramide de briques qui la cale.' : null,
+      besoin: () => FAIT('papyrus') ? null : 'Je ne connais pas la règle de cette balance. Le scribe l’a sûrement écrite sur un papyrus.',
       consigne: () => h('span', { html: `Teste l’égalité : quelle valeur de ${X} donne le même résultat des deux côtés ?` }),
       rendu({ d, zone, etat, ok, non, bien }) {
         etat.i = etat.i || 0; const n = h('p', { class: 'etapes' }), eq = h('p', { class: 'code' }), fig = div(''), bas = h('div', { class: 'ligne' }), val = ([a, b, c], x) => a * x * x + b * x + c; let libre = true;
@@ -190,11 +188,11 @@
         };
         scene(); zone.append(n, eq, fig, bas);
       },
-      gain() { E.prendre('b'); },
+      gain() { E.prendre('ankh'); },
       rappel: `<p>Pour tester une égalité, on remplace ${X} par la valeur dans chaque membre, on calcule les deux séparément, puis on compare.</p><p>2${X} veut dire 2 × ${X}, et ${X}² veut dire ${X} × ${X}.</p>`,
       pouce: d => { const q = d.E[0], v = q.ch.find(x => x !== q.s); return `<p>Première pesée, avec ${X} = ${v} : à gauche ${q.g[1]} × ${v} + ${q.g[2]} = ${q.g[1] * v + q.g[2]}, à droite ${q.d[1]} × ${v} + ${q.d[2]} = ${q.d[1] * v + q.d[2]}. Ce n’est pas ${v}. Essaie les autres de la même façon.</p>`; },
       solution: d => `<p>Pesée 1 : ${X} = <b>${d.E[0].s}</b><br>Pesée 2 : ${X} = <b>${d.E[1].s}</b></p>`,
-      victoire: 'La balance t’offre l’amulette de la vie, et la salle des offrandes s’ouvre !', apres: 'La balance est en équilibre.'
+      victoire: 'La balance t’offre la clé de vie. Elle ouvre sûrement une porte importante.', apres: 'La balance est en équilibre.'
     },
     /* ================= Offrandes (ch. 7) ================= */
     {
@@ -215,7 +213,8 @@
       rappel: `<p>On partage chaque unité en autant de parts que le dénominateur, puis on compte autant de parts que le numérateur à partir de 0.</p><p>${frac(7, 3)} : on compte 7 tiers. ${frac(7, 3)} = 2 + ${frac(1, 3)}.</p>`,
       pouce: d => { const q = d.C.find(c => c[1] !== d.D) || d.C[1]; return `<p>Ici, une graduation vaut ${frac(1, d.D)}. Par exemple, ${f2(q)} = ${frac(q[0] * d.D / q[1], d.D)} : on compte ${q[0] * d.D / q[1]} graduations.</p>`; },
       solution: d => `<p>${d.C.map(c => `${f2(c)} : ${c[0] * d.D / c[1]} graduation${s_(c[0] * d.D / c[1])} à partir de 0`).join('<br>')}</p>`,
-      apres: 'Le nilomètre est réglé, l’eau est à la bonne hauteur.'
+      gain() { E.prendre('levier'); },
+      victoire: 'L’eau monte et la barque flotte : on peut traverser le canal. Et il y a un levier de bronze dedans !', apres: 'Le nilomètre est réglé, la barque flotte.'
     },
     {
       id: 'jarres', ch: 7, titre: 'Les quatre jarres', partie: 'Écritures égales',
@@ -236,23 +235,23 @@
       rappel: `<p>${frac(3, 4)} = 3 ÷ 4 = 0,75 = ${frac(75, 100)} = 75 %.</p><p>Une fraction ne change pas si on multiplie ou si on divise en haut et en bas par le même nombre : ${frac(6, 8)} = ${frac(3, 4)}.</p>`,
       pouce: () => `<p>À connaître : ${frac(1, 2)} = 0,5 ; ${frac(1, 4)} = 0,25 ; ${frac(1, 5)} = 0,2. Attention, 0,2 n’est pas ${frac(1, 2)} ! Et 1 = 100 %.</p>`,
       solution: d => `<p>${d.J.map(j => `${fr(j.v)} = ${ecr(j.e)}`).join('<br>')}</p>`,
-      apres: 'Les jarres sont bien fermées.'
+      gain() { E.prendre('huile'); },
+      victoire: 'La dernière jarre était pleine d’huile. Je t’en donne un flacon, ça brûle très bien !', apres: 'Les jarres sont bien fermées.'
     },
     {
-      id: 'coffre', ch: 7, cristal: 'c', titre: 'Le coffre de la reine', partie: 'Fraction d’une quantité',
+      id: 'coffre', ch: 7, titre: 'Le coffre de la reine', partie: 'Fraction d’une quantité',
       tirage(R) { const T = [[3, 4], [2, 3], [2, 5], [3, 5], [5, 6]], q = R.melange(T).slice(0, 2).map(([n, d]) => { const k = R.ent(3, 8); return { n, d, q: d * k, r: n * k }; }), [p, m] = R.un([[25, 4], [50, 2], [10, 10]]), k = m === 10 ? R.ent(3, 9) : R.ent(3, 12); const S = [q[0], q[1], { p, m, q: m * k, r: k }]; return { S, noms: ['Soleil', 'Lune', 'Étoile'], ordre: R.melange(['Soleil', 'Lune', 'Étoile']) }; },
-      besoin: () => !FAIT('nil') ? 'Le coffre est mouillé et glissant : règle d’abord le nilomètre.' : !FAIT('jarres') ? 'Les jarres ouvertes bloquent le passage : il faut d’abord les sceller.' : null,
-      consigne: 'Le code est formé de trois nombres. L’ordre des symboles est gravé quelque part dans la salle des colonnes.',
+      consigne: 'Le code est formé de trois nombres. L’ordre des symboles est gravé quelque part dans la pyramide.',
       rendu({ d, zone, ok, non }) {
         const cs = [1, 2, 3].map(i => champ({ label: `Nombre ${i}`, large: 3 })), QU = ['dattes', 'figues', 'galettes'], co = ['#c7683a', '#9a6bb5', '#e9b54a'];
         const v = () => { if (cs.some(c => !c.v.trim())) return E.dire('Il faut trois nombres.'); const bon = d.ordre.map(n => d.S[d.noms.indexOf(n)].r), eu = cs.map(c => E.lire(c.v)); if (bon.every((x, i) => x === eu[i])) { cs.forEach(c => c.marque(true)); ok('Clac, clac, clac : le coffre s’ouvre !'); } else { cs.forEach(c => c.marque(false)); non(bon.slice().sort().join() === eu.slice().sort().join() ? 'Les trois nombres sont justes, mais pas dans cet ordre.' : 'Code refusé.'); } };
         zone.append(h('div', { class: 'cuves' }, ...d.S.map((s, i) => h('div', { class: 'cuve', style: `--c:${co[i]}` }, div(svg('0 0 200 90', E.symbole(d.noms[i], 40, 45, 32) + Array.from({ length: s.q }, (_, j) => `<circle cx="${92 + j % 10 * 11}" cy="${7 + Math.floor(j / 10) * 9.5}" r="4" fill="${co[i]}"/>`).join(''), `Symbole ${d.noms[i]}, ${s.q} ${QU[i]}`)), h('p', { html: `La reine offre ${s.p ? `<b>${s.p} %</b>` : f2([s.n, s.d])} de <b>${s.q} ${QU[i]}</b>. Combien en offre-t-elle ?` })))), h('div', { class: 'ligne' }, ...cs.map(c => c.el), bouton('Ouvrir', v))); E.entree(zone, v);
       },
-      gain() { E.prendre('c'); },
+      gain() { E.prendre('miroir'); },
       rappel: `<p>Prendre ${frac(3, 4)} de 20 : on partage 20 en 4, puis on prend 3 parts. 20 ÷ 4 = 5 et 3 × 5 = 15.</p><p>50 %, c’est la moitié ; 25 %, c’est le quart ; 10 %, c’est le dixième.</p>`,
-      pouce: d => `<p>Soleil : ${d.S[0].q} ÷ ${d.S[0].d} = ${d.S[0].q / d.S[0].d}, puis multiplie par ${d.S[0].n}.</p><p>L’ordre des symboles est sur la petite frise, à droite de la porte du Soleil.</p>`,
+      pouce: d => `<p>Soleil : ${d.S[0].q} ÷ ${d.S[0].d} = ${d.S[0].q / d.S[0].d}, puis multiplie par ${d.S[0].n}.</p><p>L’ordre des symboles est sur une tablette, dans la crypte cachée sous le puits. Une fois trouvée, elle est notée dans le carnet.</p>`,
       solution: d => `<p>${d.S.map((s, i) => `${d.noms[i]} : ${s.p ? `${s.q} ÷ ${s.m}` : `${s.q} ÷ ${s.d} × ${s.n}`} = ${s.r}`).join('<br>')}</p><p>Code : <b>${d.ordre.map(n => d.S[d.noms.indexOf(n)].r).join(' – ')}</b></p>`,
-      victoire: 'Au fond du coffre : l’amulette du scarabée !', apres: 'Le coffre est ouvert, tu as déjà pris l’amulette.'
+      victoire: 'Au fond du coffre : un miroir de bronze, avec un pied à emboîter.', apres: 'Le coffre est ouvert, tu as déjà pris le miroir.'
     },
     /* ================= Arpenteurs (ch. 8) ================= */
     {
@@ -272,12 +271,12 @@
       rappel: '<p>Périmètre d’un rectangle : 2 × (longueur + largeur).</p><p>Aire d’un rectangle : longueur × largeur.</p>',
       pouce: d => { const [a, b] = d.Q[0]; return `<p>Champ 1 : longueur + largeur, c’est la moitié de la corde, donc ${a + b} m. Cherche deux nombres dont la somme est ${a + b} et le produit ${a * b}.</p>`; },
       solution: d => `<p>${d.Q.map(([a, b], i) => `Champ ${i + 1} : ${a} m sur ${b} m, car 2 × (${a} + ${b}) = ${2 * (a + b)} et ${a} × ${b} = ${a * b}`).join('<br>')}</p>`,
-      apres: 'La corde à nœuds est bien rangée.'
+      gain() { E.prendre('corde'); },
+      victoire: 'Garde la corde à nœuds : elle est solide, on pourrait y grimper.', apres: 'Les deux champs sont tracés au cordeau.'
     },
     {
       id: 'parcelles', ch: 8, titre: 'Le plan des champs', partie: 'Aires',
       tirage(R) { const pb = R.ent(6, 9), ph = R.ent(3, 5), tb = R.ent(2, 5) * 2, th = R.ent(3, 7), r = R.ent(3, 9); return { pb, ph, po: ph + 1, tb, th, r, A: [pb * ph, tb * th / 2, r * r] }; },
-      besoin: () => FAIT('corde') ? null : 'Pas de mesures sans corde : entraîne-toi d’abord avec les tendeurs de corde.',
       consigne: 'Le Nil a effacé les aires des champs. Recalcule-les.',
       rendu({ d, zone, ok, non }) {
         const pt = 'stroke="#fdf3df" stroke-width="4" stroke-linejoin="round"', ti = 'stroke="#fdf3df" stroke-width="3" stroke-dasharray="7 6"', F = [
@@ -291,12 +290,11 @@
       rappel: '<p>Parallélogramme : côté × hauteur. Triangle rectangle : produit des côtés de l’angle droit, divisé par 2. Disque : π × rayon × rayon.</p>',
       pouce: d => `<p>Blé : ${d.pb} × ${d.ph}, le côté de ${d.po} m ne sert pas. Orge : ${d.tb} × ${d.th} ÷ 2. Bassin : ${d.r} × ${d.r}, et le × π est déjà écrit.</p>`,
       solution: d => `<p>Blé : ${d.pb} × ${d.ph} = <b>${d.A[0]} m²</b><br>Orge : ${d.tb} × ${d.th} ÷ 2 = <b>${d.A[1]} m²</b><br>Bassin : ${d.r} × ${d.r} × π = <b>${d.A[2]} × π m²</b></p>`,
-      apres: 'Le plan des champs est à jour.'
+      victoire: 'Une cachette s’ouvre derrière le plan : un collier de turquoises ! C’est un trésor pour le musée.', apres: 'Le plan des champs est à jour.'
     },
     {
-      id: 'bornes', ch: 8, cristal: 'd', titre: 'La borne aux trois anneaux', partie: 'Conversions d’unités d’aire',
+      id: 'bornes', ch: 8, titre: 'La borne aux trois anneaux', partie: 'Conversions d’unités d’aire',
       tirage(R) { const a = R.ent(2, 9), b = R.ent(1, 8) + .5, c = R.ent(2, 9); return { L: R.melange([{ q: `${a} m²`, u: 'dm²', r: a * 100, w: `${a} × 100` }, { q: `${b * 100} cm²`, u: 'dm²', r: b, w: `${b * 100} ÷ 100` }, { q: `${c} ha`, u: 'm²', r: c * 10000, w: `${c} × 10 000` }]) }; },
-      besoin: () => FAIT('parcelles') ? null : 'Les anneaux portent des aires : il faut d’abord réécrire le plan des champs.',
       consigne: 'Tourne chaque anneau : écris la même aire dans l’autre unité.',
       rendu({ d, zone, ok, non }) {
         const cs = d.L.map((l, i) => champ({ label: `${l.q} en ${l.u}`, unite: l.u, large: 6 }));
@@ -304,107 +302,173 @@
         const carre = svg('0 0 210 210', '<rect x="4" y="4" width="200" height="200" fill="#ecd2a0"/>' + Array.from({ length: 11 }, (_, i) => `<path d="M${4 + i * 20} 4V204M4 ${4 + i * 20}H204" stroke="#7a4e28" stroke-width="2"/>`).join('') + '<rect x="4" y="4" width="20" height="20" fill="#d9563f"/>', 'Un carré partagé en 10 lignes de 10 carreaux');
         zone.append(h('div', { class: 'deux' }, h('div', { class: 'plaque', style: 'max-width:240px' }, div(carre), h('p', { class: 'etapes' }, 'Côté du grand carré : 1 m')), h('div', { class: 'zone' }, ...d.L.map((l, i) => h('div', { class: 'ligne' }, h('span', { class: 'code' }, `${l.q} =`), cs[i].el)))), bouton('Tourner les anneaux', v)); E.entree(zone, v);
       },
-      gain() { E.prendre('d'); },
+      gain() { E.prendre('scarabee'); },
       rappel: '<p>D’une unité d’aire à la suivante, on multiplie par 100 : 1 m² = 100 dm² et 1 dm² = 100 cm².</p><p>1 hectare : 1 ha = 10 000 m².</p>',
       pouce: () => '<p>Dans un carré de 1 m de côté, il y a 10 × 10 = 100 carreaux de 1 dm². Pour aller vers une unité plus grande, on divise par 100.</p>',
       solution: d => `<p>${d.L.map(l => `${l.q} = ${l.w} = <b>${fr(l.r)} ${l.u}</b>`).join('<br>')}</p>`,
-      victoire: 'Dans la borne : l’amulette du lotus !', apres: 'La borne est ouverte.'
+      victoire: 'Dans la borne : un scarabée d’or. Il a la forme d’une serrure !', apres: 'La borne est ouverte.'
     },
-    /* ================= Sortie ================= */
+    /* ================= Le couloir aux pièges (ch. 6) ================= */
     {
-      id: 'soleil', ch: 6, titre: 'La porte du Soleil', partie: 'Calculer la valeur d’une expression',
-      tirage(R) { const a = R.ent(3, 7), b = R.ent(2, 5), c = R.ent(3, 9), d = R.ent(1, 8); return { a, b, c, d, v: a * a + b * c - d }; },
-      besoin: () => { const m = PIECES.filter(p => !E.a(p.id)); return m.length ? `Il manque ${m.length} amulette${s_(m.length)} sur la porte. Il y en a une par salle.` : null; },
-      consigne: 'Remplace chaque lettre par le nombre de son amulette, puis calcule le code de la porte.',
-      rendu({ d, zone, ok, non }) {
-        const c = champ({ label: 'Code de la porte', large: 4 }), v = () => { if (!c.v.trim()) return c.i.focus(); if (E.egal(c.v, d.v)) { c.marque(true); ok('Le mécanisme se débloque. La porte du Soleil s’ouvre !'); } else { c.marque(false); non(E.egal(c.v, 2 * d.a + d.b * d.c - d.d) ? '_a_² veut dire _a_ × _a_, pas 2 × _a_.' : E.egal(c.v, d.a * d.a + d.b + d.c - d.d) || E.egal(c.v, d.a * d.a + Number(`${d.b}${d.c}`) - d.d) ? '_bc_ veut dire _b_ × _c_.' : 'La porte ne bouge pas. Vérifie les priorités.'); } };
-        zone.append(div(svg('0 0 600 150', E.AMULETTES.map((a, i) => E.amulette(a, 90 + i * 140, 62, 52, true) + `<text x="${90 + i * 140}" y="144" text-anchor="middle" font-size="28" fill="#fdf3df"><tspan class="var">${a}</tspan> = ${d[a]}</text>`).join(''), `a = ${d.a}, b = ${d.b}, c = ${d.c}, d = ${d.d}`)), h('p', { class: 'code', style: 'font-size:2.7rem', html: `${V('a')}² + ${V('b')}${V('c')} − ${V('d')}` }), h('div', { class: 'ligne' }, c.el, bouton('Pousser la porte', v))); E.entree(zone, v);
-      },
-      suite: () => E.ouvrir('fuite'),
-      rappel: `<p>On remplace chaque lettre par sa valeur, et on fait réapparaître les signes × : ${V('b')}${V('c')} = ${V('b')} × ${V('c')} et ${V('a')}² = ${V('a')} × ${V('a')}.</p><p>Les multiplications passent avant les additions et les soustractions.</p>`,
-      pouce: d => `<p>${V('a')}² = ${d.a} × ${d.a} et ${V('b')}${V('c')} = ${d.b} × ${d.c}.</p>`,
-      solution: d => `<p>${d.a} × ${d.a} + ${d.b} × ${d.c} − ${d.d} = ${d.a * d.a} + ${d.b * d.c} − ${d.d} = <b>${d.v}</b></p>`,
-      victoire: 'La porte s’ouvre, mais le plafond tremble. Cours !', apres: 'La porte du Soleil est ouverte. Cours !'
-    },
-    {
-      id: 'fuite', ch: 0, titre: 'La fuite', partie: 'Révision des quatre chapitres',
+      id: 'dalles', ch: 6, titre: 'Les dalles piégées', partie: 'Calculer la valeur d’une expression',
       tirage(R) {
-        const k = R.ent(2, 9) + .5, a = R.ent(3, 6), b = R.ent(2, 5), n = R.ent(7, 9), c = R.ent(4, 9), s = R.ent(5, 9), z = R.ent(3, 7), x = R.ent(3, 9), ar = R.ent(5, 12) * 2;
-        const Q = [
-          { q: `A′ est le symétrique de A par rapport à O, et OA = ${fr(k)} cm. Combien mesure AA′ ?`, o: [`${fr(2 * k)} cm`, `${fr(k)} cm`, `${fr(k + 2)} cm`] },
-          { q: `Réduis ${a}${X} + ${b}${X}`, o: [`${a + b}${X}`, `${a + b}${X}²`, `${a * b}${X}`] },
-          { q: 'Quelle fraction est plus grande que 1 ?', o: [frac(n + 1, n), frac(n, n + 1), frac(3, n)] },
-          { q: `Un carré a un côté de ${s} m. Quel est son périmètre ?`, o: [`${4 * s} m`, `${s * s} m`, `${2 * s} m`] },
-          { q: `Un triangle a une aire de ${ar} cm². Quelle est l’aire de son symétrique ?`, o: [`${ar} cm²`, `${2 * ar} cm²`, `${ar / 2} cm²`] },
-          { q: 'Quelle est la plus grande fraction ?', o: [frac(z, z + 1), frac(z, z + 3), frac(z, z + 6)] },
-          { q: `Pour ${X} = ${x}, combien vaut 3${X} ?`, o: [`${3 * x}`, `3${x}`, `${3 + x}`] },
-          { q: '1 m² est égal à…', o: ['100 dm²', '10 dm²', '1 000 dm²'] }];
-        return { Q: Q.map(q => ({ q: q.q, bon: q.o[0], o: R.melange(q.o) })) };
+        let a, b, L; do { a = R.ent(4, 7); b = R.ent(2, 3); L = [['ab', a * b, a + b, Number(`${a}${b}`)], ['a²', a * a, 2 * a, a + 2], ['3a + b', 3 * a + b, 3 * (a + b), 3 + a + b], ['2(a + b)', 2 * (a + b), 2 * a + b, a + b + 2], ['a² − b', a * a - b, 2 * a - b, (a - b) * (a - b)]]; } while (L.some(l => new Set(l.slice(1)).size < 3));
+        return { a, b, L: L.map(([e, ...v]) => ({ e, bon: v[0], v: R.melange(v) })) };
       },
-      besoin: () => FAIT('soleil') ? null : 'Il faut d’abord ouvrir la porte du Soleil.',
-      consigne: 'Dernière épreuve ! À chaque carrefour, prends le passage qui porte la bonne réponse.',
-      rendu({ d, zone, etat, ok, non, info }) {
-        etat.i = etat.i || 0; let libre = true; const vue = h('div', { class: 'couloir' }), q = h('p', { class: 'question' }), bs = h('div', { class: 'ligne' }), n = h('p', { class: 'etapes' }), X0 = [130, 360, 590];
-        const scene = () => {
-          const e = d.Q[etat.i]; n.textContent = `Carrefour ${etat.i + 1} sur 8`; q.innerHTML = `<span>${e.q}</span>`; E.typo(q); info('');
-          vue.innerHTML = svg('0 0 720 330', `<clipPath id="cFuite"><rect width="720" height="330" rx="14"/></clipPath><g clip-path="url(#cFuite)"><image href="${E.IMG.mur}" width="720" height="260" preserveAspectRatio="xMidYMid slice"/><rect width="720" height="260" fill="#1a0f06" opacity=".45"/><path d="M0 250H720V330H0Z" fill="#a87a45"/>${X0.map(x => `<path d="M${x - 66} 252L${x - 58} 74H${x + 58}L${x + 66} 252Z" fill="#c79a5f" stroke="#2a180b" stroke-width="4"/><path d="M${x - 48} 252V94H${x + 48}V252Z" fill="#150b04"/><path d="M${x - 48} 252L${x - 14} 200H${x + 14}L${x + 48} 252Z" fill="#ecd2a0" opacity=".35"/>${E.flamme(x, 70, .42)}`).join('')}${Array.from({ length: 9 }, (_, i) => `<path class="caillou" d="M${40 + i * 80} ${-20 - i % 3 * 30}l14-8 16 8 2 16-18 8-14-8z" fill="#8a6236" stroke="#2a180b" stroke-width="3" opacity="0"/>`).join('')}<g class="fuyard" style="transform:translate(360px,225px)"><image href="${E.IMG.zelie}" x="-32" y="-10" width="64" height="104"/></g></g>`);
-          bs.replaceChildren(...e.o.map((v, i) => h('button', { class: 'tuile', type: 'button', html: v, onclick: () => choisir(i) }))); E.typo(bs);
+      consigne: d => h('span', { html: `L’œil d’Anubis murmure : « ${V('a')} = ${d.a} et ${V('b')} = ${d.b} ». À chaque rangée, saute sur la dalle qui porte la valeur de l’expression. Les autres s’écroulent !` }),
+      rendu({ d, zone, etat, ok, non, bien }) {
+        etat.i = etat.i || 0; const g = h('div', { class: 'traversee' }), rangs = [];
+        [4, 3, 2, 1, 0].forEach(i => { const l = d.L[i], bs = l.v.map(v => h('button', { class: 'dalle-b', type: 'button', onclick: e => sauter(i, v, e.currentTarget) }, String(v))); rangs[i] = { bs, el: h('div', { class: 'rang' }, h('span', { class: 'expr', html: lit(l.e) }), ...bs) }; g.append(rangs[i].el); });
+        const pion = () => h('img', { class: 'pion', src: E.IMG.zelie, alt: 'Zélie' }), depart = h('div', { class: 'rang depart' }); g.append(depart);
+        const peindre = () => { g.querySelectorAll('.pion').forEach(p => p.remove()); if (!etat.i) depart.append(pion()); rangs.forEach((r, i) => { r.el.classList.toggle('ici', i === etat.i); r.bs.forEach(b => { const bon = Number(b.textContent) === d.L[i].bon; if (i < etat.i) { b.classList.toggle('juste', bon); b.disabled = true; if (bon && i === etat.i - 1) b.append(pion()); } else if (i > etat.i) b.disabled = true; else if (!b.classList.contains('tombe')) b.disabled = false; }); }); };
+        const sauter = (i, v, b) => {
+          if (i !== etat.i) return; const l = d.L[i];
+          if (v === l.bon) { etat.i++; peindre(); if (etat.i === 5) { etat.i = 4; return ok('Tu as traversé sans tomber !'); } bien('La dalle tient bon. Rangée suivante !'); const s = rangs[etat.i].bs.find(x => !x.disabled); if (s) s.focus({ preventScroll: true }); }
+          else { b.classList.add('tombe'); b.disabled = true; non(/^a²/.test(l.e) && v === l.bon - d.a * d.a + 2 * d.a ? 'La dalle s’écroule ! _a_² veut dire _a_ × _a_, pas 2 × _a_.' : l.e === 'ab' ? 'La dalle s’écroule ! _ab_ veut dire _a_ × _b_.' : 'La dalle s’écroule ! Remets les signes × et respecte les priorités.'); }
         };
-        const choisir = i => {
-          if (!libre) return; libre = false; const e = d.Q[etat.i], v = e.o[i], z = vue.querySelector('.fuyard'); bs.children[i].classList.add('choisie'); z.style.transform = `translate(${X0[i]}px,210px)`;
-          setTimeout(() => {
-            if (v === e.bon) { z.style.transform = `translate(${X0[i]}px,190px) scale(.35)`; U.sound('good'); setTimeout(() => { etat.i++; if (etat.i === 8) { etat.i = 7; ok('De la lumière au bout du couloir !'); } else { scene(); libre = true; } }, 600); }
-            else { vue.querySelectorAll('.caillou').forEach((c, j) => c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(330px) rotate(200deg)', opacity: 1 }], { duration: 700 + j % 3 * 120, easing: 'ease-in' })); non('Ce passage s’écroule ! Reviens vite au carrefour.'); z.style.transform = 'translate(360px,225px)'; bs.children[i].classList.remove('choisie'); bs.children[i].disabled = true; libre = true; }
-          }, 650);
-        };
-        scene(); zone.append(n, q, vue, bs);
+        peindre(); zone.append(g);
       },
-      suite: () => E.gagner(),
-      rappel: `<p>Symétries : elles conservent les longueurs, les angles et les aires, et O est le milieu de [AA′].</p><p>${X} + ${X} = 2${X}, mais ${X} × ${X} = ${X}². Une fraction est plus grande que 1 quand son numérateur dépasse son dénominateur. 1 m² = 100 dm².</p>`,
-      pouce: () => '<p>Avec le même numérateur, la plus grande fraction est celle qui a le plus petit dénominateur. Le périmètre d’un carré, c’est 4 fois son côté.</p>',
-      solution: d => `<p>${d.Q.map((q, i) => `${i + 1}. ${q.bon}`).join('<br>')}</p>`,
-      victoire: 'Le soleil ! On est dehors !', apres: 'Le soleil ! On est dehors !'
+      rappel: `<p>On remplace chaque lettre par sa valeur, et on fait réapparaître les signes × : ${V('ab')} = ${V('a')} × ${V('b')} et ${V('a')}² = ${V('a')} × ${V('a')}.</p><p>Les parenthèses d’abord, puis les multiplications, puis les additions et les soustractions.</p>`,
+      pouce: d => `<p>${V('ab')} = ${d.a} × ${d.b}. Pour 3${V('a')} + ${V('b')}, seul le ${V('a')} est multiplié par 3. Pour 2(${V('a')} + ${V('b')}), calcule d’abord ${d.a} + ${d.b}.</p>`,
+      solution: d => `<p>De bas en haut :<br>${d.L.map(l => `${lit(l.e)} = <b>${l.bon}</b>`).join('<br>')}</p>`,
+      victoire: 'On est passés ! L’escalier monte jusqu’à la chambre de la reine.', apres: 'Les bonnes dalles sont solides, tu peux passer.'
+    },
+    /* ================= La dernière porte ================= */
+    {
+      id: 'soleil', ch: 0, titre: 'Les huit pierres de vérité', partie: 'Les quatre chapitres',
+      tirage(R) {
+        const a = R.ent(3, 6), b = R.ent(2, 5), n = R.ent(7, 9), s = R.ent(5, 9), z = R.ent(3, 7), x = R.ent(4, 9), ar = R.ent(5, 12) * 2, q = R.ent(2, 9);
+        // chaque ligne : [phrase vraie, phrase fausse]
+        const P = [
+          [['O est le milieu de [AA′], donc A′ est le symétrique de A par rapport à O.', 'O est sur le segment [AA′], donc O en est toujours le milieu.'], ['Une symétrie centrale, c’est un demi-tour.', 'Une symétrie centrale, c’est un pliage.'], [`Une figure de ${ar} cm² a un symétrique de ${ar} cm².`, `Une figure de ${ar} cm² a un symétrique de ${2 * ar} cm².`]],
+          [[`${a}${X} + ${b}${X} = ${a + b}${X}`, `${a}${X} + ${b}${X} = ${a + b}${X}²`], [`Si ${X} = ${x}, alors 3${X} = ${3 * x}.`, `Si ${X} = ${x}, alors 3${X} = 3${x}.`], [`${X} × ${X} = ${X}²`, `${X} × ${X} = 2${X}`]],
+          [[`${frac(n + 1, n)} est plus grand que 1.`, `${frac(n, n + 1)} est plus grand que 1.`], [`${frac(z, z + 1)} est plus grand que ${frac(z, z + 3)}.`, `${frac(z, z + 3)} est plus grand que ${frac(z, z + 1)}.`], [`25 % de ${4 * q}, c’est ${q}.`, `25 % de ${4 * q}, c’est ${2 * q}.`]],
+          [[`Un carré de ${s} m de côté a un périmètre de ${4 * s} m.`, `Un carré de ${s} m de côté a un périmètre de ${s * s} m.`], ['1 m² = 100 dm²', '1 m² = 10 dm²'], [`L’aire d’un disque de rayon ${s} cm est ${s * s} × π cm².`, `L’aire d’un disque de rayon ${s} cm est ${2 * s} × π cm².`]]];
+        let L; do L = P.flatMap(c => R.melange(c).slice(0, 2).map(([v, f]) => { const ok = R.ent(0, 1) === 1; return { t: ok ? v : f, ok, v }; })); while (![3, 4, 5].includes(L.filter(l => l.ok).length));
+        return { L: R.melange(L) };
+      },
+      besoin: () => FAIT('s-scarabee') && FAIT('s-ankh') && FAIT('rayon') ? null : serrures(),
+      consigne: 'La reine ne laisse passer que ceux qui disent vrai. Enfonce toutes les pierres vraies, et seulement celles-là.',
+      rendu({ d, zone, etat, ok, non, garder }) {
+        etat.p = etat.p || []; const bs = d.L.map((l, i) => h('button', { class: 'pierre', type: 'button', onclick: () => { U.sound('pop'); etat.p = etat.p.includes(i) ? etat.p.filter(x => x !== i) : [...etat.p, i]; garder(); peindre(); } }, h('span', { html: l.t }))), peindre = () => bs.forEach((b, i) => b.setAttribute('aria-pressed', String(etat.p.includes(i)))); peindre();
+        zone.append(h('div', { class: 'pierres' }, ...bs), bouton('Pousser la porte', () => {
+          if (!etat.p.length) return E.dire('Enfonce d’abord les pierres qui disent vrai.');
+          const trop = etat.p.filter(i => !d.L[i].ok).length, manque = d.L.filter((l, i) => l.ok && !etat.p.includes(i)).length;
+          if (!trop && !manque) return ok('Tout est vrai. La porte du Soleil s’ouvre !');
+          non([trop ? `${trop} pierre${s_(trop)} enfoncée${s_(trop)} ${trop > 1 ? 'mentent' : 'ment'}` : '', manque ? `il manque ${manque} pierre${s_(manque)} vraie${s_(manque)}` : ''].filter(Boolean).join(', et ').replace(/^i/, 'I') + '.');
+        }));
+      },
+      suite: async () => { await E.cine({ id: 'fuite' }); E.gagner(); },
+      rappel: `<p>Symétries : elles conservent les longueurs et les aires. ${X} + ${X} = 2${X}, mais ${X} × ${X} = ${X}².</p><p>Une fraction est plus grande que 1 quand son numérateur dépasse son dénominateur. 25 %, c’est le quart. 1 m² = 100 dm². Aire du disque : π × rayon × rayon.</p>`,
+      pouce: d => `<p>Il y a ${d.L.filter(l => l.ok).length} pierres vraies.</p>`,
+      solution: d => `<p>Pierres vraies :<br>${d.L.filter(l => l.ok).map(l => l.t).join('<br>')}</p>`,
+      victoire: 'De la lumière ! Cours !', apres: 'La porte est ouverte. Cours !'
     }
   ];
 
-  const BUTS = [['sceaux', 'la salle des miroirs'], ['balance', 'la salle du scribe'], ['coffre', 'la salle des offrandes'], ['bornes', 'la salle des arpenteurs']];
-  const O = id => () => E.ouvrir(id), liste = L => L.join(', ').replace(/, ([^,]*)$/, ' et $1');
-  const porte = (lieu, ouverte, non) => () => { if (ouverte()) E.aller(lieu); else { U.sound('bad'); E.dire(non); } };
-  const parle = () => { const e = E.etat(), n = BUTS.filter(s => !FAIT(s[0])); U.sound('pop'); E.dire(!FAIT('mosaique') ? 'Trouve les trois pierres turquoise avec ta torche, puis va à la mosaïque, sur le sol à gauche.' : n.length ? `Il reste une amulette dans ${liste(n.map(s => s[1]))}. Ouvre le carnet de fouilles pour relire tes indices.` : e.lieu === 'colonnes' ? 'Tu as les quatre amulettes ! Va à la porte du Soleil.' : 'Tu as les quatre amulettes ! Retourne à la salle des colonnes.'); };
-  const commun = { zelie: parle, sortie: () => E.aller('colonnes') };
-  const ch = (num, titre) => ({ num, titre, lien: `../../index.html#/5e/ch0${num}` });
+  /* ---------- Le sac ---------- */
+  const ico = t => `<svg viewBox="0 0 60 60" aria-hidden="true">${t}</svg>`, trait = 'stroke="#2a180b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const SAC = {
+    levier: { nom: 'le levier de bronze', img: ico(`<path d="M10 46L42 14q8-6 10 4" fill="none" stroke="#2a180b" stroke-width="12" stroke-linecap="round"/><path d="M10 46L42 14q8-6 10 4" fill="none" stroke="#f2b84b" stroke-width="6" stroke-linecap="round"/>`) },
+    corde: { nom: 'la corde à nœuds', img: ico('<g fill="none" stroke-linecap="round"><g stroke="#2a180b" stroke-width="11"><ellipse cx="30" cy="30" rx="19" ry="15"/><path d="M44 40l8 12"/></g><g stroke="#e9c27a" stroke-width="6"><ellipse cx="30" cy="30" rx="19" ry="15"/><path d="M44 40l8 12"/></g></g><circle cx="12" cy="28" r="5" fill="#7a4e28"/><circle cx="36" cy="16" r="5" fill="#7a4e28"/>') },
+    huile: { nom: 'le flacon d’huile', img: ico(`<g transform="translate(30 10) scale(.46)">${E.jarre(0, 0, 1, '#2c8f8a')}</g>`) },
+    miroir: { nom: 'le miroir de bronze', img: ico(`<path d="M27 38h6v18h-6z" fill="#a06a38" ${trait}/><ellipse cx="30" cy="23" rx="17" ry="19" fill="#f2b84b" ${trait}/><ellipse cx="30" cy="23" rx="11" ry="13" fill="#fff1c4"/>`) },
+    ankh: { nom: 'la clé de vie', img: ico(E.im('ankh', 13, 2, 34, 56)) },
+    scarabee: { nom: 'le scarabée d’or', img: ico('<circle cx="30" cy="30" r="29" fill="#1d5f63"/>' + E.im('or', 6, 9, 48, 42)) }
+  };
+
+  /* ---------- Se déplacer ---------- */
+  const OUVERT = { 'canal-grenier': 'nil', 'scribe-maat': 'briques', 'grenier-pieges': 'levier2', 'maat-miroirs': 'grappin', 'pieges-reine': 'dalles', 'puits-crypte': 'dalle', 'maat-alcove': 'sarco' };
+  const libre = (a, b) => { const k = OUVERT[`${a}-${b}`] || OUVERT[`${b}-${a}`]; return !k || FAIT(k); };
+  const voisins = n => E.LIENS.filter(l => l[0] === n || l[1] === n).map(l => l[0] === n ? l[1] : l[0]).filter(v => libre(n, v));
+  const chemin = (a, b) => { const de = { [a]: null }, f = [a]; while (f.length) { const n = f.shift(); if (n === b) break; voisins(n).forEach(v => { if (!(v in de) && (E.vu(v) || v === b)) { de[v] = n; f.push(v); } }); } const L = [b]; while (de[L[0]]) L.unshift(de[L[0]]); return L; };
+  const marcher = async vers => { const lieu = E.etat().lieu; E.trajet = chemin(lieu, vers); if (E.trajet[0] !== lieu) return; const neuf = !E.vu(vers); E.dire(neuf ? 'Je te suis. Reste sur tes gardes…' : 'On y va !'); await E.cine({ id: 'marche' }); E.aller(vers, true); E.dire((neuf ? DECOUVERTE[vers] : '') || LIEUX[vers][1]()); };
+  const passage = (vers, non) => () => { if (libre(E.etat().lieu, vers)) marcher(vers); else { U.sound('bad'); E.dire(typeof non === 'function' ? non() : non); } };
+  const geste = async (fait, effet, texte, retire) => { E.marquer(fait); if (retire) E.jeter(retire); E.dessiner(); await E.cine({ id: effet }); E.dessiner(); E.dire(texte); };
+  const plan = () => {
+    const ici = E.etat().lieu, c = h('div', { class: 'corps' }), z = h('div', { class: 'plan-zone', html: E.plan(ici, `<g transform="translate(${E.POS[ici][0] - E.POS[ici][2] / 2 - 6} ${E.POS[ici][1] - 46})">${E.im('zelie', -30, 0, 50, 81)}</g>`) });
+    const f = e => { const g = e.target.closest('[data-n]'); if (g) { E.fermer(); marcher(g.dataset.n); } }; z.addEventListener('click', f); z.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(e); } });
+    c.append(h('p', { class: 'consigne' }, 'Touche une salle déjà visitée pour y retourner. Point orange : il reste quelque chose à faire. Coche verte : tout est fait.'), z); E.fenetre('Plan de la pyramide', 'Il se dessine quand tu explores', c, 'e-plan');
+  };
+
+  const serrures = () => { const m = [[FAIT('s-scarabee'), 'un scarabée d’or'], [FAIT('s-ankh'), 'une clé de vie'], [FAIT('rayon'), 'un rayon de lumière sur l’œil']].filter(x => !x[0]).map(x => x[1]); return `La porte du Soleil a trois serrures. Il manque ${m.join(', ').replace(/, ([^,]*)$/, ' et $1')}.`; };
+  /* Conseils de Zélie : le premier qui convient à la situation */
+  const conseil = () => {
+    const v = E.vu, a = E.a, l = E.etat().lieu, C = [
+      [!v('canal') && !v('scribe'), 'À gauche, j’entends de l’eau. À droite, ça sent l’encre. Choisis, je te suis !'],
+      [a('levier') && !FAIT('dalle') && l === 'puits', 'Avec le levier, on pourrait soulever cette dalle fissurée. Touche le levier dans le sac, puis la dalle.'],
+      [a('levier') && !FAIT('levier2') && l === 'grenier', 'Cette poutre bloque un passage. Et si on faisait levier ?'],
+      [a('corde') && l === 'maat' && !FAIT('grappin'), 'Il y a un crochet dans la cheminée. Une corde s’y accrocherait bien.'],
+      [a('huile') && l === 'miroirs', 'Ce brasier a besoin d’huile. Tu en as dans le sac !'], [a('miroir') && l === 'miroirs' && FAIT('ciel'), 'Le support vide est juste à la taille de ton miroir.'],
+      [(a('ankh') || a('scarabee')) && l === 'reine', 'Regarde les creux de la porte : tu as un objet de la bonne forme.'],
+      [v('canal') && !FAIT('nil'), 'Le canal est presque à sec. Le nilomètre règle le niveau de l’eau.'], [v('scribe') && !FAIT('briques'), 'Chez le scribe, il manque des briques pour grimper.'],
+      [!v('canal'), 'On n’est pas encore allés vers le bruit de l’eau, à gauche du puits.'], [!v('scribe'), 'On n’est pas encore allés à droite du puits.'],
+      [!v('grenier'), 'De l’autre côté du canal, une ouverture monte.'], [!v('maat'), 'L’escalier de briques du scribe mène plus haut.'], [!v('champs'), 'Il y a une salle au cœur de la pyramide qu’on n’a pas encore vue.'],
+      [!FAIT('papyrus'), 'Le papyrus déchiré du scribe cache sûrement des secrets.'], [!FAIT('dalle'), 'Au fond du puits, une dalle fissurée sonne creux.'], [!FAIT('sceaux'), 'Le coffret de la crypte a encore ses six sceaux.'],
+      [!FAIT('jarres'), 'Dans le grenier, quatre jarres sont encore ouvertes.'], [!FAIT('coffre'), 'Le coffre du grenier attend trois nombres. L’ordre est noté dans le carnet.'],
+      [!FAIT('corde'), 'Dans la salle des champs, il y a une corde qui nous servirait bien.'], [!FAIT('balance'), 'La balance n’est pas en équilibre.'], [!FAIT('grappin'), 'Dans la salle de la balance, une cheminée monte. Il faut une corde.'],
+      [!FAIT('brasier'), 'La salle des miroirs est trop sombre. Il faut de l’huile pour le brasier.'], [!FAIT('ciel'), 'La carte du ciel est incomplète.'], [!FAIT('rayon'), 'Un support de miroir est vide, sous la carte du ciel.'],
+      [!FAIT('levier2'), 'Dans le grenier, une poutre bloque un passage vers le haut.'], [!FAIT('dalles'), 'Il faut traverser le couloir aux pièges, au-dessus du grenier.'], [!FAIT('bornes'), 'La borne aux trois anneaux, dans la salle des champs, est encore fermée.']];
+    return (C.find(c => c[0]) || [0, 'On a tout ! Vite, à la chambre de la reine, tout en haut.'])[1];
+  };
+
+  const DECOUVERTE = {
+    canal: 'Un canal sous la pyramide ! La barque est échouée, et la sortie est de l’autre côté.', scribe: 'L’atelier du scribe. Il écrivait déjà des calculs avec des lettres !', crypte: 'Une crypte secrète ! Personne n’est venu ici depuis 4 000 ans.',
+    grenier: 'Le grenier aux offrandes. Que de richesses, et que de fractions !', champs: 'On est au cœur de la pyramide. Ici, on préparait la mesure des champs.', maat: 'La salle de la balance. Regarde, il y a une cheminée dans le plafond !',
+    alcove: 'Un trésor derrière une grille ! Il n’est pas obligatoire pour sortir, mais quelle trouvaille.', pieges: 'Stop ! Ne bouge plus. Certaines dalles sont piégées.', miroirs: 'La salle des miroirs. On n’y voit presque rien.', reine: 'La chambre de la reine Néférou ! Derrière cette porte, c’est la sortie.'
+  };
+  const LIEUX = {
+    puits: ['Le fond du puits', () => !E.vu('canal') && !E.vu('scribe') ? 'Aïe ! Rien de cassé ? On ne peut pas remonter par là. À gauche, j’entends de l’eau. À droite, ça sent l’encre. On va où ?' : FAIT('dalle') ? 'Le fond du puits. L’échelle descend dans la crypte.' : 'Le fond du puits. Tiens, cette dalle sonne creux…'],
+    canal: ['Le canal', () => FAIT('nil') ? 'La barque nous attend.' : 'La barque est échouée. Le nilomètre règle le niveau de l’eau.'], scribe: ['L’atelier du scribe', () => FAIT('briques') ? 'L’escalier de briques tient bon.' : 'Il y a une ouverture en hauteur, mais pas d’escalier.'],
+    crypte: ['La crypte', () => FAIT('sceaux') ? 'Le coffret est ouvert. Chut, on ne réveille personne.' : 'Ce coffret a six sceaux.'], grenier: ['Le grenier', () => FAIT('coffre') && FAIT('jarres') ? 'On a tout trouvé ici.' : 'Le grenier aux offrandes. Fouillons un peu.'],
+    champs: ['La salle des champs', () => 'Le cœur de la pyramide : deux passages, une corde, un plan et une drôle de borne.'], maat: ['La salle de la balance', () => FAIT('grappin') ? 'La corde pend dans la cheminée. On peut grimper.' : 'Cette cheminée monte quelque part…'],
+    alcove: ['L’alcôve', () => FAIT('mosaique') ? 'Quel trésor !' : 'La grille du trésor est reliée à la mosaïque du sol.'], pieges: ['Le couloir aux pièges', () => FAIT('dalles') ? 'Les bonnes dalles sont solides.' : 'Il faut traverser sans se tromper de dalle.'],
+    miroirs: ['La salle des miroirs', () => !FAIT('brasier') ? 'Il fait trop sombre. Ce brasier est vide.' : FAIT('rayon') ? 'La lumière file vers la chambre de la reine.' : 'La lumière des étoiles doit traverser le mur, par cette fente.'],
+    reine: ['La chambre de la reine', () => FAIT('s-scarabee') && FAIT('s-ankh') && FAIT('rayon') ? 'Les trois serrures sont actives. Touche la porte !' : serrures()]
+  };
+  const O = id => () => E.ouvrir(id), Z = o => ({ zelie: () => { U.sound('pop'); E.dire(conseil()); }, ...o });
+  const poser = (id, i, texte) => { E.serrure = [[670, 480], [930, 480]][i]; geste('s-' + id, 'serrure', texte, id).then(() => { if (FAIT('s-scarabee') && FAIT('s-ankh') && FAIT('rayon')) E.dire('Les trois serrures sont actives ! Touche la porte.'); }); return true; };
+  /* Objet du sac utilisé sur une zone : vrai s’il sert ici */
+  const USAGES = {
+    'puits v-crypte levier': () => FAIT('dalle') ? false : (geste('dalle', 'dalle', 'La dalle bascule : un passage secret descend sous le puits !', FAIT('levier2') && 'levier'), true),
+    'grenier v-pieges levier': () => FAIT('levier2') ? false : (geste('levier2', 'poutre', 'La poutre a cédé ! Le passage monte dans le noir…', FAIT('dalle') && 'levier'), true),
+    'maat v-miroirs corde': () => (geste('grappin', 'grappin', 'La corde est accrochée au crochet. On peut grimper !', 'corde'), true),
+    'miroirs brasier huile': () => (geste('brasier', 'brasier', 'Quelle lumière ! La carte du ciel est enfin lisible.', 'huile'), true),
+    'miroirs support miroir': () => { if (!FAIT('ciel')) { E.dire('Le miroir va bien ici, mais il n’y a pas encore de lumière à renvoyer. Complète d’abord la carte du ciel.'); return true; } geste('rayon', 'rayon', 'Le rayon traverse la fente du mur, vers la chambre de la reine !', 'miroir'); return true; },
+    'reine soleil scarabee': () => poser('scarabee', 0, 'Clac ! Le scarabée s’emboîte dans la porte.'), 'reine soleil ankh': () => poser('ankh', 1, 'La clé de vie tourne toute seule…')
+  };
+  const ch = (num, titre) => ({ num, titre, lien: `../../index.html#/5e/ch0${num}` }), tresors = () => ['parcelles', 'mosaique'].filter(FAIT).length;
 
   E.demarrer({
-    id: '5e-p2', titre: 'Le Secret de la pyramide', sur: 'Escape game de maths · 5e, période 2', minutes: 30, depart: 'colonnes', retour: '../../index.html#/5e',
-    mots: { equipe: 'Nom d’équipe', exemple: 'Les Scarabées', numero: 'Numéro d’expédition', partie: 'Expédition', commencer: 'Entrer dans la pyramide', reprendre: 'Reprendre l’expédition', nouvelle: 'Nouvelle expédition', fin: 'réussie', jauge: 'Torche', reserve: 'Torche restante', secours: 'Bougie', apres: 'fini à la bougie', carnet: 'Carnet de fouilles', but: 'Objectif', bientot: 'Ta torche n’a plus que 5 minutes ! Les rappels de cours sont gratuits.', vide: 'La torche s’éteint ! J’allume une bougie de secours : on continue, mais dépêche-toi.' },
-    histoire: ['Tu explores la pyramide de la reine Néférou avec Zélie, l’archéologue. Soudain, une dalle tombe : l’entrée est bouchée, et ta torche ne brûlera que 30 minutes.', 'Explore les quatre salles, trouve les quatre amulettes et ouvre la porte du Soleil.'],
-    affiche: E.affiche, guide: { nom: 'Zélie, l’archéologue', img: E.IMG.zelie }, pieces: PIECES, enigmes: ENIGMES,
-    objectif: () => { const n = BUTS.filter(s => !FAIT(s[0])); return !FAIT('mosaique') ? 'Trouver les trois pierres turquoise et compléter la mosaïque.' : n.length ? `Trouver l’amulette de ${liste(n.map(s => s[1]))}.` : 'Ouvrir la porte du Soleil, puis fuir la pyramide.'; },
-    lieux: {
-      colonnes: { nom: 'Salle des colonnes', decor: E.DECORS.colonnes, parole: () => !FAIT('mosaique') ? 'Ici Zélie. On n’y voit rien ! Avec ta torche, trouve les trois pierres turquoise de la mosaïque.' : FAIT('soleil') ? 'La porte est ouverte, cours !' : BUTS.every(s => FAIT(s[0])) ? 'Tu as les quatre amulettes ! Va à la porte du Soleil.' : 'La salle des colonnes. Quatre portes, quatre amulettes à trouver.' },
-      miroirs: { nom: 'Miroirs', decor: E.DECORS.miroirs, parole: () => FAIT('sceaux') ? 'La lumière danse sur les miroirs.' : 'La salle des miroirs. Une moitié du ciel a disparu.' },
-      scribe: { nom: 'Scribe', decor: E.DECORS.scribe, parole: () => FAIT('balance') ? 'Le scribe serait fier de toi.' : 'La salle du scribe. Il écrivait déjà des calculs avec des lettres !' },
-      offrandes: { nom: 'Offrandes', decor: E.DECORS.offrandes, parole: () => FAIT('coffre') ? 'Le coffre est ouvert, tout brille.' : 'La salle des offrandes. Que de richesses, et que de fractions !' },
-      arpenteurs: { nom: 'Arpenteurs', decor: E.DECORS.arpenteurs, parole: () => FAIT('bornes') ? 'Tous les champs sont mesurés.' : 'La salle des arpenteurs. Ils mesuraient les champs après chaque crue du Nil.' }
-    },
+    id: '5e-p2', titre: 'Le Secret de la pyramide', sur: 'Escape game de maths · 5e, période 2', minutes: 30, depart: 'puits', retour: '../../index.html#/5e',
+    mots: { equipe: 'Nom d’équipe', exemple: 'Les Scarabées', numero: 'Numéro d’expédition', partie: 'Expédition', commencer: 'Sauter dans le puits', reprendre: 'Reprendre l’expédition', nouvelle: 'Nouvelle expédition', fin: 'réussie', jauge: 'Torche', reserve: 'Torche restante', secours: 'Bougie', apres: 'fini à la bougie', carnet: 'Carnet de fouilles', but: 'Objectif', bientot: 'Ta torche n’a plus que 5 minutes ! Les rappels de cours sont gratuits.', vide: 'La torche s’éteint ! J’allume une bougie de secours : on continue, mais dépêche-toi.' },
+    histoire: ['Le sable s’ouvre sous tes pieds : te voilà au fond de la pyramide de la reine Néférou, avec Zélie, l’archéologue. La seule sortie est tout en haut, et ta torche ne brûlera que 30 minutes.', 'Choisis ton chemin, dessine ton plan, méfie-toi des pièges et garde l’œil ouvert : la pyramide cache des passages secrets et des trésors.'],
+    affiche: E.affiche, guide: { nom: 'Zélie, l’archéologue', img: E.IMG.zelie }, pieces: [], sac: SAC, enigmes: ENIGMES, outils: [{ nom: 'Plan', f: plan }],
+    objectif: () => `Monter jusqu’à la sortie, au sommet de la pyramide. ${E.vu('reine') ? (FAIT('soleil') ? '' : FAIT('s-scarabee') && FAIT('s-ankh') && FAIT('rayon') ? 'Les trois serrures de la porte sont actives.' : serrures()) : ''} Trésors trouvés : ${tresors()} sur 2.`,
+    passages: z => z.startsWith('v-') && libre(E.etat().lieu, z.slice(2)),
+    utiliser: (lieu, z, o) => { const u = USAGES[`${lieu} ${z} ${o}`]; return u ? u() : false; },
+    lignes: () => [['Trésors', `${tresors()} sur 2`]],
+    lieux: Object.fromEntries(Object.entries(LIEUX).map(([k, [nom, parole]]) => [k, { nom, parole, decor: E.DECORS[k] }])),
     zones: {
-      colonnes: {
-        ...commun, ...Object.fromEntries([0, 1, 2].map(i => ['t' + i, () => { E.prendre('t' + i); const n = [0, 1, 2].filter(k => E.a('t' + k)).length, c = document.getElementById('faisceau'), p = c && [c.getAttribute('cx'), c.getAttribute('cy')]; E.dessiner(); const c2 = document.getElementById('faisceau'); if (p && c2) { c2.setAttribute('cx', p[0]); c2.setAttribute('cy', p[1]); } E.dire(n < 3 ? `Pierre turquoise trouvée : ${n} sur 3.` : 'Les trois pierres ! Va à la mosaïque, sur le sol à gauche.'); }])),
-        mosaique: O('mosaique'), soleil: () => FAIT('soleil') ? E.ouvrir('fuite') : FAIT('mosaique') ? E.ouvrir('soleil') : E.dire('Une porte immense. Il fait trop noir pour voir comment l’ouvrir.'),
-        frise: () => { if (!FAIT('mosaique')) return E.dire('Trop sombre pour lire cette frise.'); const o = E.donnees('coffre').ordre; E.noter('frise', 'Petite frise de la salle des colonnes (de haut en bas)', o.join(', ')); U.sound('pop'); E.dire(`La frise montre, de haut en bas : ${o.join(', ').toLowerCase()}. C’est noté dans le carnet de fouilles.`); },
-        sarcophage: 'Un sarcophage vide. Chut, on ne réveille personne.',
-        'p-miroirs': porte('miroirs', () => FAIT('mosaique'), 'La dalle ne bouge pas. Il faut d’abord de la lumière.'), 'p-scribe': porte('scribe', () => FAIT('mosaique'), 'La dalle ne bouge pas. Il faut d’abord de la lumière.'),
-        'p-arpenteurs': porte('arpenteurs', () => E.a('corde'), 'Un anneau attend une corde à nœuds. Elle est sûrement dans la salle des miroirs.'), 'p-offrandes': porte('offrandes', () => FAIT('balance'), 'Deux plateaux gravés sur la porte… Il faut d’abord équilibrer la balance du scribe.')
-      },
-      miroirs: { ...commun, ciel: O('ciel'), sceaux: O('sceaux'), statue: 'La reine Néférou. Son sarcophage a un axe de symétrie, ou presque.' },
-      scribe: { ...commun, papyrus: O('papyrus'), briques: O('briques'), balance: O('balance') },
-      offrandes: { ...commun, nil: O('nil'), jarres: O('jarres'), coffre: O('coffre'), masque: 'Un masque d’or. On le laisse au musée, d’accord ?' },
-      arpenteurs: { ...commun, corde: O('corde'), parcelles: O('parcelles'), bornes: O('bornes') }
+      puits: Z({ 'v-canal': passage('canal'), 'v-scribe': passage('scribe'), 'v-crypte': passage('crypte', 'Cette dalle est fissurée et sonne creux. À la main, impossible de la soulever : il faudrait un levier.'), haut: 'C’est beaucoup trop haut et trop lisse. Il faut trouver un autre chemin.', gravure: 'La gravure montre la reine tout en haut de la pyramide, face au soleil. La sortie est là-haut !' }),
+      canal: Z({ nil: O('nil'), 'v-puits': passage('puits'), 'v-grenier': passage('grenier', 'L’ouverture est de l’autre côté du canal. Il faudrait que la barque flotte.'), barque: () => { U.sound('pop'); E.dire(FAIT('nil') ? 'La barque flotte. Passe par l’ouverture, derrière elle.' : 'La barque est échouée au fond. Quelque chose brille dedans, mais on ne peut pas l’atteindre.'); } }),
+      scribe: Z({ papyrus: O('papyrus'), briques: O('briques'), 'v-puits': passage('puits'), 'v-maat': passage('maat', 'L’ouverture est trop haute. Avec des briques bien posées, on aurait un escalier.') }),
+      crypte: Z({ sceaux: O('sceaux'), 'v-puits': passage('puits'), anubis: 'Anubis, le gardien des tombeaux. Il te regarde. Ne le vexe pas.' }),
+      grenier: Z({ jarres: O('jarres'), coffre: O('coffre'), 'v-canal': passage('canal', 'Ça descend vers un canal, mais la barque est échouée. Il faut passer par le fond du puits.'), 'v-champs': passage('champs'), 'v-pieges': passage('pieges', 'Une grosse poutre bloque ce passage. Il faudrait faire levier.'),
+        masque: () => { if (FAIT('masque')) return E.dire('On n’y touche plus, merci !'); const s = E.etat(); if (!s.faits['masque-vu']) { E.marquer('masque-vu'); U.sound('pop'); return E.dire('Un masque d’or posé bien en vue… Le socle bouge. Ça sent le piège, n’y touche pas !'); } geste('masque', 'piege', 'Je l’avais dit : c’était un piège ! Du sable tombe et tu perds 30 secondes.'); E.perdre(30); } }),
+      champs: Z({ corde: O('corde'), parcelles: O('parcelles'), bornes: O('bornes'), 'v-grenier': passage('grenier'), 'v-maat': passage('maat') }),
+      maat: Z({ balance: O('balance'), 'v-scribe': passage('scribe', 'Le mur descend à pic vers l’atelier du scribe. Il manque un escalier : il faut faire le tour par la salle des champs.'), 'v-champs': passage('champs'), 'v-miroirs': passage('miroirs', 'Il y a un crochet dans cette cheminée. Avec une corde, on pourrait grimper.'),
+        'v-alcove': () => { if (FAIT('sarco')) return marcher('alcove'); if (!FAIT('air')) { E.marquer('air'); U.sound('pop'); return E.dire('Tu sens ce courant d’air ? Il vient de derrière le sarcophage. Pousse-le encore !'); } geste('sarco', 'sarco', 'Le sarcophage glisse : un passage secret !'); } }),
+      alcove: Z({ mosaique: O('mosaique'), 'v-maat': passage('maat'), collier: () => { U.sound('pop'); E.dire(FAIT('mosaique') ? 'Le trésor de la reine ! Il ira au musée.' : 'La grille est bloquée. La mosaïque du sol doit être complète pour l’ouvrir.'); } }),
+      pieges: Z({ dalles: O('dalles'), 'v-grenier': passage('grenier'), 'v-reine': passage('reine', 'Il faut d’abord traverser les dalles piégées.') }),
+      miroirs: Z({ ciel: O('ciel'), 'v-maat': passage('maat'), brasier: () => { U.sound('pop'); E.dire(FAIT('brasier') ? 'Attention, ça brûle !' : 'Le brasier est vide. Il lui faut de l’huile.'); }, support: () => { U.sound('pop'); E.dire(FAIT('rayon') ? 'Le miroir renvoie la lumière vers la fente.' : 'Ce support est vide : il manque un miroir.'); }, fente: () => { U.sound('pop'); E.dire(FAIT('rayon') ? 'Le rayon passe par la fente, vers la chambre de la reine.' : 'Une fente percée dans le mur. Un rayon de lumière pourrait y passer.'); } }),
+      reine: Z({ soleil: () => FAIT('soleil') ? E.cine({ id: 'fuite' }).then(E.gagner) : E.ouvrir('soleil'), 'v-pieges': passage('pieges') })
     },
+    parcours: '<p><b>Parcours.</b> L’élève part du fond du puits et choisit son chemin. À gauche : le canal (nilomètre), qui donne le levier. À droite : le scribe, dont les briques font un escalier. Les deux chemins se rejoignent dans la salle des champs.</p><ul><li>Levier : dalle fissurée du puits (crypte) et poutre du grenier (couloir aux pièges).</li><li>Tablette de la crypte : ordre du code du coffre, dans le grenier. Le coffre donne le miroir.</li><li>Huile des jarres : brasier de la salle des miroirs. Corde des champs : cheminée de la salle de la balance.</li><li>Dernière porte : scarabée d’or (borne), clé de vie (balance, après le papyrus) et rayon de lumière (carte du ciel, puis miroir).</li><li>Facultatif, pour les deux trésors : le plan des champs, et la mosaïque derrière le sarcophage de la salle de la balance (le toucher deux fois).</li></ul>',
     chapitres: [ch(5, 'Utiliser une symétrie'), ch(6, 'Utiliser le calcul littéral'), ch(7, 'Utiliser les fractions'), ch(8, 'Calculer des longueurs et des aires')],
     rangs: [
-      { si: b => b.reste > 0 && b.sol === 0 && b.err <= 4, nom: 'Pharaon', mot: 'une expédition presque parfaite, la reine te salue !' },
-      { si: b => b.reste > 0 && b.sol <= 2, nom: 'Grand scribe', mot: 'toute l’équipe est sortie avant la fin de la torche, bravo !' },
-      { si: () => true, nom: 'Explorateur', mot: 'toute l’équipe est dehors, et les quatre amulettes iront au musée.' }]
+      { si: b => b.reste > 0 && b.sol === 0 && b.err <= 4 && tresors() === 2, nom: 'Pharaon', mot: 'une expédition presque parfaite, et les deux trésors iront au musée !' },
+      { si: b => b.reste > 0 && b.sol <= 2, nom: 'Grand explorateur', mot: 'toute l’équipe est sortie avant la fin de la torche, bravo !' },
+      { si: () => true, nom: 'Explorateur', mot: 'toute l’équipe est dehors, bravo !' }]
   });
 })(window.MJ);

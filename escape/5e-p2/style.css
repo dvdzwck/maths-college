@@ -31,3 +31,19 @@
 .couloir { width: 100%; position: relative; } .couloir .fuyard { transition: transform .6s cubic-bezier(.4, 0, .3, 1); transform-box: view-box; } .question { font: 800 1.35rem/1.3 "Baloo 2"; text-align: center; min-height: 2.6em; display: grid; place-items: center; }
 .eau-fig { transition: y .25s, height .25s; } .fleau2, .plat2 { transition: transform .8s cubic-bezier(.3, 1.4, .5, 1); transform-box: view-box; }
 @media (max-width: 760px) { .sceaux { grid-template-columns: repeat(2, minmax(0, 1fr)); } .piece { padding: 4px 7px; } .outil { white-space: nowrap; padding: 9px 8px; font-size: .86rem !important; } .outils { gap: 6px; } .question { font-size: 1.15rem; } }
+
+/* Exploration : sac, plan, dalles piégées, pierres de vérité */
+.sac { align-items: center; flex-wrap: wrap; } .sac-nom { font: 800 1rem/1 "Baloo 2"; color: var(--doux); } .sac-vide { color: var(--doux); font-size: .95rem; }
+.objet { width: 50px; height: 50px; padding: 3px; border-radius: 12px; border: 3px solid var(--bord); background: #fdf0cf; cursor: pointer; } .objet svg { width: 100%; height: 100%; display: block; } .objet[aria-pressed=true] { border-color: #fff; background: var(--jaune); box-shadow: 0 0 0 4px var(--jaune); transform: translateY(3px) scale(1.08); }
+.scene svg.plan { width: 100%; height: 100%; min-width: 0; }
+.tient [data-z] { cursor: copy; }
+.e-plan { width: min(1100px, 100%); max-width: none; } .plan-zone { width: 100%; overflow-x: auto; } .plan-zone svg { width: 100%; min-width: 620px; display: block; border-radius: 14px; } .plan [data-n] { cursor: pointer; } .plan [data-n]:hover rect, .plan [data-n]:focus rect { fill: #7a4e28; } .plan [data-n]:focus { outline: none; }
+.traversee { display: grid; gap: 7px; width: min(560px, 100%); background: #0f0803; padding: 12px; border-radius: 14px; } .rang { display: grid; grid-template-columns: 1.25fr repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; opacity: .5; } .rang.ici, .rang:has(.juste) { opacity: 1; } .rang.depart { opacity: 1; display: flex; justify-content: center; min-height: 44px; }
+.expr { font: 800 1.35rem/1.1 "Baloo 2"; white-space: nowrap; text-align: center; padding: 8px 2px; border-radius: 10px; } .ici .expr { background: var(--jaune); color: #2a180b; }
+.esc .dalle-b, .esc .pierre { color: #2a180b; }
+.dalle-b { position: relative; min-height: 54px; border: 0; border-radius: 8px; background: linear-gradient(#dcb378, #a87a45); color: #2a180b; font: 800 1.35rem/1 "Baloo 2"; cursor: pointer; } .dalle-b:disabled { cursor: default; } .ici .dalle-b:hover:not(:disabled) { filter: brightness(1.12); } .dalle-b.juste { background: linear-gradient(#ffe39a, #e9ae3c); } .dalle-b.tombe { animation: tombe .7s ease-in forwards; } @keyframes tombe { 30% { transform: rotate(-5deg); } to { transform: translateY(40px) scale(.6) rotate(12deg); opacity: .12; } }
+.pion { height: 50px; } .dalle-b .pion { position: absolute; right: 4px; bottom: 6px; }
+.pierres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; } .pierre { min-height: 74px; padding: 10px 14px; border-radius: 12px; border: 4px solid #7a4e28; background: linear-gradient(#e2bb80, #b0834c); color: #2a180b; font: 700 1.08rem/1.3 "Baloo 2"; cursor: pointer; box-shadow: 0 6px 0 #54331a; } .pierre[aria-pressed=true] { background: linear-gradient(#ffe39a, #f2b84b); border-color: #fff; box-shadow: none; transform: translateY(5px); }
+.fx .marcheur, .marcheur { transform-box: view-box; transform-origin: 0 0; }
+@media (max-width: 760px) { .objet { width: 42px; height: 42px; } .pierres { grid-template-columns: minmax(0, 1fr); } .pierre { min-height: 56px; } .expr { font-size: 1.1rem; } }
+@media (max-width: 480px) { .esc .outils { gap: 4px; width: 100%; justify-content: space-between; } .esc .outil { padding: 9px 6px; font-size: .78rem !important; } .esc .hud .rond { width: 36px; height: 36px; flex: none; } }

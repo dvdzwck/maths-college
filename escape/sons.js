@@ -38,9 +38,9 @@
   /* Coupe en douceur le bruitage en cours (bouton « Passer », son coupé) */
   E.silence = () => { if (!E.enCours) return; const { s, g } = E.enCours, t = C.currentTime; g.gain.setTargetAtTime(0, t, .06); s.stop(t + .4); E.enCours = null; };
 
-  /* ---------- Clics et bonnes réponses : un son tiré au hasard, jamais deux fois de suite le même ----------
+  /* ---------- Clics, bonnes réponses et erreurs : un son tiré au hasard, jamais deux fois de suite le même ----------
      La famille reste la même pendant toute une épreuve ; elle change à l’ouverture de l’épreuve suivante.
-     Un fichier par famille : 5 clics (toutes les 0,6 s), puis 5 bonnes réponses (toutes les 1,6 s). Pour écarter une famille,
+     Un fichier par famille : 5 clics (toutes les 0,6 s), 5 bonnes réponses (toutes les 1,6 s), 5 erreurs (toutes les 1,2 s). Pour écarter une famille,
      l’enlever de cette liste. */
   const FAMILLES = E.FAMILLES = {
     carillon: S + 'reponses/carillon.mp3',
@@ -56,12 +56,12 @@
     dernier = performance.now(); if (U.muted) return;
     // pas encore chargés (tout premier clic) : le son du site prend le relais
     if (!C) E.preparer(); if (!famille) E.changerFamille();
-    const f = famille, L = [0, 1, 2, 3, 4].filter(i => f + ',' + i !== avant[type]); if (!f) { duSite(type === 'bien' ? 'good' : 'pop'); return; }
+    const f = famille, L = [0, 1, 2, 3, 4].filter(i => f + ',' + i !== avant[type]); if (!f) { duSite({ bien: 'good', faux: 'bad', clic: 'pop' }[type]); return; }
     const i = L[Math.floor(Math.random() * L.length)], s = C.createBufferSource(); avant[type] = f + ',' + i;
     if (C.state === 'suspended') C.resume();
-    s.buffer = decodes[f]; s.connect(C.destination); if (type === 'bien') s.start(0, 3 + i * 1.6, 1.55); else s.start(0, i * .6, .55);
+    s.buffer = decodes[f]; s.connect(C.destination); const [debut, pas] = { clic: [0, .6], bien: [3, 1.6], faux: [11, 1.2] }[type]; s.start(0, debut + i * pas, pas - .05);
   };
-  U.sound = type => { if (type === 'good') tirer('bien'); else if (type === 'pop') tirer('clic'); else { dernier = performance.now(); duSite(type); } };
+  U.sound = type => { if (type === 'good') tirer('bien'); else if (type === 'pop') tirer('clic'); else if (type === 'bad') tirer('faux'); else { dernier = performance.now(); duSite(type); } };
   // tout bouton ou objet touché fait un clic, sauf si l’action vient déjà de jouer un son
   document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('button, [data-z]'); if (t && performance.now() - dernier > 60) tirer('clic'); });
 })(window.MJ);

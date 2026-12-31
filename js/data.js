@@ -1381,6 +1381,13 @@
       {
         /* Progression de 3e : dossiers « Chapitre N - … » du Drive « Mes cours de collège » */
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
+        escapes: [
+          {
+            titre: 'Le Diamant de l’Express de nuit', periode: 'Période 1', url: 'escape/3e-p1/index.html', img: 'img/escape/3e-p1.jpg',
+            resume: 'En pleine montagne, l’Étoile des Neiges, le diamant de la diva Hippolyta, disparaît à bord d’un train de nuit. Il reste 30 minutes avant l’arrivée en gare. Avec Basile, le contrôleur, interroge six voyageurs, trouve cinq preuves, innocente cinq personnes et rattrape le voleur sur le toit du train.',
+            chapitres: { 1: 'diviseurs communs, multiples, nombres premiers', 2: 'triangles emboîtés, configuration papillon', 3: 'image et antécédent, tableau et graphique', 4: 'exécuter, compléter et écrire un script Scratch' }
+          }
+        ],
         chapitres: [
           ch(1, 'Arithmétique et nombres premiers', {
             /* Calculatrice avec la touche DÉCOMP, seulement pour les applications (partie IV, messages chiffrés, rendez-vous) :

@@ -11,10 +11,10 @@
     h('div', { class: 'dom-half' + (d.d.pic ? ' pic' : ''), html: d.d.html }));
 
   function mount(root, { content, scoreId, backHref }) {
-    let timer = null;
+    let timer = null, attente = 0;
 
     function start() {
-      clearInterval(timer); timer = null;
+      clearInterval(timer); timer = null; clearTimeout(attente);
       const data = content.dominos(6, 1);
       const T = Object.assign({ consigne: 'Accroche au bout de la chaîne le domino dont la moitié gauche vaut le même nombre.', faux: 'Les deux moitiés qui se touchent ne valent pas le même nombre.' }, content.dominosTextes);
       let bout = data.depart.vd, poses = 0, erreurs = 0, ratesIci = 0, secondes = 0;
@@ -40,6 +40,7 @@
       });
 
       function essayer(d, el) {
+        if (poses === data.aPoser) return;   // chaîne finie : on laisse seulement le temps de la regarder
         if (!timer) timer = setInterval(() => { secondes++; hudT.textContent = `⏱ ${secondes} s`; }, 1000);
         if (d.vg === bout) {
           sound('good');
@@ -65,13 +66,16 @@
       function finir() {
         clearInterval(timer); timer = null;
         slot.remove(); chaine.classList.remove('en-cours');
+        info.textContent = 'Et voilà le dernier domino : la chaîne est complète !';
+        chaine.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         const score = Math.max(0, 80 - erreurs * 5 + Math.max(0, 60 - secondes) / 2 | 0);
         const best = MJ.Store.record(scoreId, score);
-        endScreen({
+        /* Le dernier domino se pose sous les yeux de l'élève avant l'écran de fin */
+        attente = setTimeout(() => endScreen({
           title: 'Chaîne complète !',
           message: erreurs === 0 ? 'Aucune erreur, quel œil de lynx !' : `Tu as fait <strong>${erreurs} erreur${erreurs > 1 ? 's' : ''}</strong> en ${secondes} secondes.`,
           score, best, stars: erreurs === 0 ? 3 : erreurs <= 2 ? 2 : 1, onReplay: start, backHref
-        });
+        }), 2500);
       }
 
       root.innerHTML = '';
@@ -81,7 +85,7 @@
     }
 
     start();
-    return () => clearInterval(timer);
+    return () => { clearInterval(timer); clearTimeout(attente); };
   }
 
   MJ.GAMES = MJ.GAMES || {};

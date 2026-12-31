@@ -262,6 +262,8 @@ main > h2 { margin-top: 26px; }
 
 /* ---------- Exercices à trous ---------- */
 .exo-board { padding: clamp(14px, 3vw, 30px); min-height: 360px; display: grid; place-items: center; }
+.q-entier { display: inline-block; max-width: 100%; }
+.q-entier > span { white-space: nowrap; }
 .q-carte { width: min(720px, 100%); background: #fffdf7; border: 3px solid var(--ink); border-radius: 20px; padding: clamp(16px, 3vw, 28px); box-shadow: 0 6px 0 rgba(0,0,0,.15); }
 .q-consigne { margin: 0 0 12px; font-weight: 800; color: var(--ink-soft); }
 .q-corps { font-size: clamp(1.2rem, 2.8vw, 1.6rem); line-height: 2.2; font-weight: 700; }

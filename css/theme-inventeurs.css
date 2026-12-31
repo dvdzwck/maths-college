@@ -106,7 +106,7 @@ body[data-theme="inventeurs"] .bul-ball { width: 14px; height: 14px; background:
 .in-atelier { display: flex; align-items: flex-end; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .in-machine { display: flex; align-items: center; gap: 4px; background: #d64933; border: 4px solid #23313f; border-radius: 18px; padding: 12px; flex-wrap: wrap; justify-content: center; }
 .in-entree, .in-sortie { display: grid; justify-items: center; gap: 2px; color: #fff; font-weight: 700; }
-.in-jeton { min-width: 62px; min-height: 52px; display: grid; place-items: center; padding: 2px 8px; background: #fff6dc; border: 3px solid #23313f; border-radius: 10px; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; color: #23313f; }
+.in-jeton { min-width: 62px; min-height: 52px; display: grid; place-items: center; padding: 2px 8px; background: #fff6dc; border: 3px solid #23313f; border-radius: 10px; font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; color: #23313f; white-space: nowrap; }
 .in-sortie.in-sort .in-jeton { background: #bff0cf; animation: in-pop .4s; }
 @keyframes in-pop { 50% { transform: scale(1.2); } }
 .in-tuyau { width: 18px; height: 10px; background: #4a5a68; border: 2px solid #23313f; }

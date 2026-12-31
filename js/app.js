@@ -1,6 +1,7 @@
 /* Navigation du site (routes avec #, compatible GitHub Pages et ouverture directe du fichier).
    #/                 accueil et choix du niveau
    #/5e               chapitres du niveau
+   #/5e/escape        escape games du niveau
    #/5e/ch07          page du chapitre et ses jeux
    #/5e/ch07/dominos  un jeu */
 (function (MJ) {
@@ -60,9 +61,25 @@
           h('div', { class: 'title' }, `${c.num}. ${c.titre}`),
           h('div', { class: 'meta' }, ok ? `${c.univers} · ${c.games.filter(g => g.groupe !== 'off').length} jeux` : 'Jeux bientôt disponibles')));
     });
-    const escapes = (n.escapes || []).map(x => h('a', { class: 'video-card escape-card', href: x.url }, h('img', { src: x.img, alt: '' }),
-      h('span', { class: 'video-card-txt' }, h('b', {}, `${x.titre} · ${x.periode}`), h('span', {}, x.resume)), h('span', { class: 'btn' }, 'Jouer')));
-    app.append(h('h1', {}, `Niveau ${n.nom}`), h('p', {}, 'Les chapitres suivent la progression de la classe.'), ...escapes, h('div', { class: 'chapters' }, cards));
+    const nb = (n.escapes || []).length;
+    const bandeau = nb ? h('a', { class: 'video-card escape-bandeau', href: `#/${nid}/escape` }, h('img', { src: n.escapes[0].img, alt: '' }),
+      h('span', { class: 'video-card-txt' }, h('b', {}, `Escape games de ${n.nom}`), h('span', {}, 'Des énigmes de maths à résoudre avant la fin du temps.')), h('span', { class: 'btn' }, 'Découvrir')) : '';
+    app.append(h('h1', {}, `Niveau ${n.nom}`), h('p', {}, 'Les chapitres suivent la progression de la classe.'), h('div', { class: 'chapters' }, cards), bandeau);
+  }
+
+  /* Escape games d'un niveau : liste « escapes » du niveau dans js/data.js */
+  function pageEscapes(nid) {
+    const n = MJ.DATA.niveau(nid);
+    if (!n || !(n.escapes || []).length) return notFound();
+    document.body.dataset.theme = 'accueil';
+    setCrumbs([['Accueil', '#/'], [n.nom, `#/${nid}`], ['Escape games']]);
+    app.append(h('h1', {}, `Escape games de ${n.nom}`), ...n.escapes.map(x => h('article', { class: 'escape-fiche' },
+      h('a', { class: 'escape-img', href: x.url, tabindex: '-1', 'aria-hidden': 'true' }, h('img', { src: x.img, alt: '' })),
+      h('div', {},
+        h('span', { class: 'escape-periode' }, x.periode), h('h2', {}, x.titre), h('p', {}, x.resume),
+        h('h3', {}, 'Les maths de cet escape game'),
+        h('ul', {}, n.chapitres.filter(c => x.chapitres[c.num]).map(c => h('li', {}, h('a', { href: `#/${nid}/${c.id}` }, `${c.num}. ${c.titre}`), ` : ${x.chapitres[c.num]}`))),
+        h('a', { class: 'btn', href: x.url, 'aria-label': `Jouer à ${x.titre}` }, 'Jouer')))));
   }
 
   function pageChapitre(nid, cid) {
@@ -204,6 +221,7 @@
     if (parts.length === 0) pageAccueil();
     else if (parts[0] === 'credits') pageCredits();
     else if (parts.length === 1) pageNiveau(parts[0]);
+    else if (parts.length === 2 && parts[1] === 'escape') pageEscapes(parts[0]);
     else if (parts.length === 2) pageChapitre(parts[0], parts[1]);
     else pageJeu(parts[0], parts[1], parts[2]);
     window.scrollTo(0, 0);

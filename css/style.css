@@ -215,7 +215,16 @@ main > h2 { margin-top: 26px; }
 .video-card-txt { flex: 1; display: grid; gap: 2px; color: var(--ink-soft); font-weight: 600; }
 .video-card-txt b { font-family: var(--font-title); font-size: 1.4rem; line-height: 1.2; color: var(--t-title); }
 @media (max-width: 600px) { .video-card { flex-wrap: wrap; } .video-card-txt { flex: 1 1 55%; } .video-card .btn { width: 100%; } }
-.escape-card { margin-bottom: 26px; }
+.escape-bandeau { margin-top: 28px; }
+.escape-bandeau img { width: clamp(96px, 16vw, 150px); border-radius: 12px; }
+.escape-fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; background: var(--t-card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-top: 26px; }
+.escape-img img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
+.escape-periode { display: inline-block; background: #ffcf4a; color: #2b2250; border-radius: 99px; padding: 3px 14px; margin-bottom: 10px; font-weight: 800; }
+.escape-fiche p { margin: 0 0 16px; }
+.escape-fiche ul { margin: 0 0 20px; padding-left: 1.2em; }
+.escape-fiche li { margin-bottom: 4px; }
+.escape-fiche li a { color: inherit; font-weight: 800; }
+@media (max-width: 800px) { .escape-fiche { grid-template-columns: minmax(0, 1fr); gap: 16px; } .escape-fiche .btn { width: 100%; } }
 .carnet-card { display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: var(--radius); background: var(--t-card); box-shadow: var(--shadow); border: 3px solid var(--t-title); }
 .carnet-card h2 { margin: 0 0 2px; }
 .carnet-card p { margin: 0 0 10px; color: var(--ink-soft); font-weight: 600; }

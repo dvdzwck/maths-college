@@ -15,6 +15,7 @@
   const stopAnims = () => { anims.forEach(a => cancelAnimationFrame(a.raf)); anims = new Set(); };
 
   function jeu(root, o) {
+    MJ.U.parQuestion(o);
     let tick = 0, alive = true, minuteurs = [];
     const stop = () => { clearInterval(tick); minuteurs.forEach(clearTimeout); minuteurs = []; stopAnims(); };
 

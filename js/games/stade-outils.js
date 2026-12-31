@@ -10,6 +10,7 @@
   const DUREE = 60, VIES = 3;
 
   function jeu(root, o) {
+    MJ.U.parQuestion(o);
     let tick = 0, alive = true, minuteurs = [];
     const stop = () => { clearInterval(tick); minuteurs.forEach(clearTimeout); minuteurs = []; };
 

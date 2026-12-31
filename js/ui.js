@@ -179,6 +179,14 @@ window.MJ = window.MJ || {};
     U.notes(...(SONS[type] || SONS.pop));
   };
 
+  /* Chaque tour d'un jeu est une nouvelle question : js/sons.js y change de famille de sons (sans lui, rien ne se passe). */
+  U.nouvelleQuestion = () => {};
+  U.parQuestion = o => {
+    const tour = o.tour; if (!tour || tour.parQuestion) return;
+    o.tour = function (...a) { U.nouvelleQuestion(); return tour.apply(this, a); };
+    o.tour.parQuestion = true;
+  };
+
   /* Fenêtre modale simple. content : Node ou HTML ; retourne une fonction de fermeture */
   U.modal = function (content, { closable = true } = {}) {
     const m = U.$('#modal'), body = U.$('#modal-body');
@@ -227,7 +235,7 @@ window.MJ = window.MJ || {};
         tick = setInterval(() => { if (!hudT.isConnected) { clearInterval(tick); return; } hudT.textContent = '🕒 ' + fmt(P.secondes()); }, 1000);
       },
       secondes: () => (t0 ? Math.round((Date.now() - t0) / 1000) : 0),
-      suivante() { if (n >= nb) return false; n++; hudQ.textContent = `❓ ${n} / ${nb}`; return true; },
+      suivante() { if (n >= nb) return false; n++; U.nouvelleQuestion(); hudQ.textContent = `❓ ${n} / ${nb}`; return true; },
       get numero() { return n; },
       derniere: () => n >= nb,
       stop() { clearInterval(tick); },

@@ -21,7 +21,7 @@
     { titre: 'Electricity Game Sound Pack', auteur: 'faxcorp', site: 'OpenGameArt', url: 'https://opengameart.org/content/electricity-game-sound-pack', licence: 'CC0 1.0 (domaine public)', usage: 'Courant, soudure' },
     { titre: 'Bubble Sound Effects', auteur: 'BMacZero', site: 'OpenGameArt', url: 'https://opengameart.org/content/bubble-sound-effects', licence: 'CC0 1.0 (domaine public)', usage: 'Bulles' },
     { titre: 'Mechanical Sounds', auteur: 'BMacZero', site: 'OpenGameArt', url: 'https://opengameart.org/content/mechanical-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Leviers, tiroir' },
-    { titre: 'Interface Sounds', auteur: 'Kenney', site: 'OpenGameArt', url: 'https://opengameart.org/content/interface-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Clics et bonnes réponses : bulles, vaisseau' },
+    { titre: 'Interface Sounds', auteur: 'Kenney', site: 'OpenGameArt', url: 'https://opengameart.org/content/interface-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Clics, bonnes réponses et erreurs des jeux du collège : bulles, vaisseau' },
     { titre: 'Bell Dings/Chimes', auteur: 'PWL', site: 'OpenGameArt', url: 'https://opengameart.org/content/bell-dingschimes', licence: 'CC0 1.0 (domaine public)', usage: 'Carillon' }
   ] };
 })(window.MJ);

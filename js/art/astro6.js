@@ -22,10 +22,6 @@
     { titre: 'Bubble Sound Effects', auteur: 'BMacZero', site: 'OpenGameArt', url: 'https://opengameart.org/content/bubble-sound-effects', licence: 'CC0 1.0 (domaine public)', usage: 'Bulles' },
     { titre: 'Mechanical Sounds', auteur: 'BMacZero', site: 'OpenGameArt', url: 'https://opengameart.org/content/mechanical-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Leviers, tiroir' },
     { titre: 'Interface Sounds', auteur: 'Kenney', site: 'OpenGameArt', url: 'https://opengameart.org/content/interface-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Clics et bonnes réponses : bulles, vaisseau' },
-    { titre: '51 UI sound effects', auteur: 'Kenney', site: 'OpenGameArt', url: 'https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks', licence: 'CC0 1.0 (domaine public)', usage: 'Manettes' },
-    { titre: 'Interface Beeps', auteur: 'bart', site: 'OpenGameArt', url: 'https://opengameart.org/content/interface-beeps', licence: 'CC0 1.0 (domaine public)', usage: 'Manettes' },
-    { titre: 'Kalimba: Two Notes', auteur: 'railkill', site: 'OpenGameArt', url: 'https://opengameart.org/content/kalimba-two-notes', licence: 'CC0 1.0 (domaine public)', usage: 'Kalimba' },
-    { titre: 'Children\'s Xylophone', auteur: 'AntumDeluge', site: 'OpenGameArt', url: 'https://opengameart.org/content/childrens-xylophone', licence: 'CC0 1.0 (domaine public)', usage: 'Xylophone' },
     { titre: 'Bell Dings/Chimes', auteur: 'PWL', site: 'OpenGameArt', url: 'https://opengameart.org/content/bell-dingschimes', licence: 'CC0 1.0 (domaine public)', usage: 'Carillon' }
   ] };
 })(window.MJ);

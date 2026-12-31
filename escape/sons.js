@@ -39,24 +39,25 @@
   E.silence = () => { if (!E.enCours) return; const { s, g } = E.enCours, t = C.currentTime; g.gain.setTargetAtTime(0, t, .06); s.stop(t + .4); E.enCours = null; };
 
   /* ---------- Clics et bonnes réponses : un son tiré au hasard, jamais deux fois de suite le même ----------
+     La famille reste la même pendant toute une épreuve ; elle change à l’ouverture de l’épreuve suivante.
      Un fichier par famille : 5 clics (toutes les 0,6 s), puis 5 bonnes réponses (toutes les 1,6 s). Pour écarter une famille,
      l’enlever de cette liste. */
   const FAMILLES = E.FAMILLES = {
-    kalimba: S + 'reponses/kalimba.mp3',
-    xylophone: S + 'reponses/xylophone.mp3',
     carillon: S + 'reponses/carillon.mp3',
     bulles: S + 'reponses/bulles.mp3',
-    vaisseau: S + 'reponses/vaisseau.mp3',
-    manettes: S + 'reponses/manettes.mp3'
+    vaisseau: S + 'reponses/vaisseau.mp3'
   };
-  const U = MJ.U, duSite = U.sound, avant = {}; let dernier = -1;
+  const U = MJ.U, duSite = U.sound, avant = {}; let dernier = -1, famille = null;
   Object.assign(BRUITS, FAMILLES);
+  /* Appelé par le moteur à l’ouverture d’une épreuve */
+  let question = null; // rouvrir la même épreuve garde sa famille
+  E.changerFamille = id => { if (id && id === question && famille) return; if (id) question = id; const L = Object.keys(FAMILLES).filter(f => decodes[f]), M = L.filter(f => f !== famille), P = M.length ? M : L; famille = P.length ? P[Math.floor(Math.random() * P.length)] : null; };
   const tirer = type => {
     dernier = performance.now(); if (U.muted) return;
     // pas encore chargés (tout premier clic) : le son du site prend le relais
-    const L = Object.keys(FAMILLES).filter(f => decodes[f]).flatMap(f => [0, 1, 2, 3, 4].map(i => [f, i])).filter(x => x.join() !== avant[type]);
-    if (!C) { E.preparer(); } if (!L.length) { duSite(type === 'bien' ? 'good' : 'pop'); return; }
-    const [f, i] = L[Math.floor(Math.random() * L.length)], s = C.createBufferSource(); avant[type] = f + ',' + i;
+    if (!C) E.preparer(); if (!famille) E.changerFamille();
+    const f = famille, L = [0, 1, 2, 3, 4].filter(i => f + ',' + i !== avant[type]); if (!f) { duSite(type === 'bien' ? 'good' : 'pop'); return; }
+    const i = L[Math.floor(Math.random() * L.length)], s = C.createBufferSource(); avant[type] = f + ',' + i;
     if (C.state === 'suspended') C.resume();
     s.buffer = decodes[f]; s.connect(C.destination); if (type === 'bien') s.start(0, 3 + i * 1.6, 1.55); else s.start(0, i * .6, .55);
   };

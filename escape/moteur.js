@@ -226,6 +226,7 @@
     const e = enigme(id), d = D[id];
     if (E.fait(id)) { E.dire(e.apres || 'Ce système est réparé.'); U.sound('pop'); return; }
     const manque = e.besoin && e.besoin(); if (manque) { E.dire(manque); U.sound('bad'); return; }
+    if (E.changerFamille) E.changerFamille(id);
     if (e.ouverture) e.ouverture(d);
     const zone = h('div', { class: 'zone' }), msg = h('p', { class: 'message', role: 'status' }), aides = h('div', { class: 'aides' }), boutons = h('div', { class: 'aide-boutons' });
     let fini = false;

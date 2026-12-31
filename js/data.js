@@ -491,8 +491,19 @@
       },
       {
         id: '5e', nom: '5e', couleur: 'linear-gradient(135deg,#ff8a3d,#e5484d)', ouvert: true,
-        escapes: [{ titre: 'Mission Astro-6', periode: 'Période 1', resume: 'Escape game de 30 minutes sur les chapitres 1 à 4 : répare le vaisseau avant la fin de l’oxygène.', url: 'escape/5e-p1/index.html', img: 'img/robots/robot-bleu.png' },
-          { titre: 'Le Secret de la pyramide', periode: 'Période 2', resume: 'Escape game de 30 minutes sur les chapitres 5 à 8 : choisis ton chemin, trouve les passages secrets et remonte au sommet de la pyramide avant que ta torche s’éteigne.', url: 'escape/5e-p2/index.html', img: 'img/pyramide/scarabee.png' }],
+        /* Page #/5e/escape. Image 4:3 (1120 × 840) dans img/escape/ ; le titre de chaque chapitre vient du catalogue. */
+        escapes: [
+          {
+            titre: 'Mission Astro-6', periode: 'Période 1', url: 'escape/5e-p1/index.html', img: 'img/escape/5e-p1.jpg',
+            resume: 'Une éruption solaire a coupé tous les systèmes du vaisseau Astro-6, qui dérive vers une ceinture d’astéroïdes. Il reste 30 minutes d’oxygène. Avec Véga, le robot de bord, explore cinq salles, répare les quatre systèmes, trouve les quatre cristaux et relance les moteurs.',
+            chapitres: { 1: 'ranger, droite graduée, se repérer dans le plan', 2: 'inégalité triangulaire, somme des angles, aire', 3: 'priorités, distributivité, divisions', 4: 'fréquences, lecture d’un graphique, moyenne' }
+          },
+          {
+            titre: 'Le Secret de la pyramide', periode: 'Période 2', url: 'escape/5e-p2/index.html', img: 'img/escape/5e-p2.jpg',
+            resume: 'Le sable s’ouvre sous tes pieds et te voilà au fond de la pyramide de la reine Néférou, avec Zélie, l’archéologue. La seule sortie est tout en haut et ta torche ne brûlera que 30 minutes. Choisis ton chemin, dessine ton plan, méfie-toi des pièges et trouve les passages secrets.',
+            chapitres: { 5: 'symétrie axiale, symétrie centrale, axe et centre', 6: 'écrire, réduire et calculer une expression, tester une égalité', 7: 'placer une fraction, écritures égales, fraction d’une quantité', 8: 'périmètres, aires, conversions' }
+          }
+        ],
         chapitres: [
           ch(1, 'Utiliser les nombres décimaux', {
             theme: 'clinique',
@@ -1370,7 +1381,13 @@
       {
         /* Progression de 3e : dossiers « Chapitre N - … » du Drive « Mes cours de collège » */
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
-        escapes: [{ titre: 'Le Diamant de l’Express de nuit', periode: 'Période 1', resume: 'Escape game de 30 minutes sur les chapitres 1 à 4 : interroge six voyageurs, trouve cinq preuves et démasque le voleur avant l’arrivée du train.', url: 'escape/3e-p1/index.html', img: 'img/detective/diamant.png' }],
+        escapes: [
+          {
+            titre: 'Le Diamant de l’Express de nuit', periode: 'Période 1', url: 'escape/3e-p1/index.html', img: 'img/escape/3e-p1.jpg',
+            resume: 'En pleine montagne, l’Étoile des Neiges, le diamant de Mademoiselle Rubis, disparaît à bord d’un train de nuit. Il reste 30 minutes avant l’arrivée en gare. Avec l’inspecteur Granit, interroge six voyageurs, trouve cinq preuves, innocente cinq personnes et rattrape le voleur sur le toit du train.',
+            chapitres: { 1: 'diviseurs communs, multiples, nombres premiers', 2: 'triangles emboîtés, configuration papillon', 3: 'image et antécédent, tableau et graphique', 4: 'exécuter, compléter et écrire un script Scratch' }
+          }
+        ],
         chapitres: [
           ch(1, 'Arithmétique et nombres premiers', {
             /* Calculatrice avec la touche DÉCOMP, seulement pour les applications (partie IV, messages chiffrés, rendez-vous) :

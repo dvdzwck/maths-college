@@ -491,7 +491,8 @@
       },
       {
         id: '5e', nom: '5e', couleur: 'linear-gradient(135deg,#ff8a3d,#e5484d)', ouvert: true,
-        escapes: [{ titre: 'Mission Astro-6', periode: 'Période 1', resume: 'Escape game de 30 minutes sur les chapitres 1 à 4 : répare le vaisseau avant la fin de l’oxygène.', url: 'escape/5e-p1/index.html', img: 'img/robots/robot-bleu.png' }],
+        escapes: [{ titre: 'Mission Astro-6', periode: 'Période 1', resume: 'Escape game de 30 minutes sur les chapitres 1 à 4 : répare le vaisseau avant la fin de l’oxygène.', url: 'escape/5e-p1/index.html', img: 'img/robots/robot-bleu.png' },
+          { titre: 'Le Secret de la pyramide', periode: 'Période 2', resume: 'Escape game de 30 minutes sur les chapitres 5 à 8 : choisis ton chemin, trouve les passages secrets et remonte au sommet de la pyramide avant que ta torche s’éteigne.', url: 'escape/5e-p2/index.html', img: 'img/pyramide/scarabee.png' }],
         chapitres: [
           ch(1, 'Utiliser les nombres décimaux', {
             theme: 'clinique',

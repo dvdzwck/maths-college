@@ -34,6 +34,11 @@
     return phrases.filter(Boolean).join(' ') || 'Tape ta réponse.';
   }
 
+  /* « f( {0} ) = {1} », « A({0} ; {1}) »… : la notation ne se coupe pas en fin de ligne, elle passe entière à la ligne suivante.
+     Sur un écran trop étroit pour la garder entière, elle ne se coupe qu'avant le signe =. */
+  const NOTATION = /((?:<(\w+)[^<>]*>[^<>]*<\/\2>|[^\s<>(){}]*)\(\s?\{\d\}(?:\s?[;,]\s?\{\d\})?\s?\)(?:<sup>[^<]*<\/sup>)?[^\s<{]*)(\s?=\s?(?:\{\d\}|[^\s<{]+)[.,]?)?/g;
+  const garderEntier = html => html.replace(NOTATION, (_, debut, balise, fin) => `<span class="q-entier"><span>${debut}</span>${fin ? ` <span>${fin.trim()}</span>` : ''}</span>`);
+
   function mount(root, { content, scoreId, backHref, game, chapitre }) {
     function start() {
       const questions = content.exos[game.partie]();
@@ -69,7 +74,7 @@
           const longueur = E.taille || (E.etiquettes ? Math.max(...E.etiquettes.map(e => e.length)) + 2 : 5);
           const corps = E.phrases
             ? h('ol', { class: 'q-corps q-ordre' }, E.trous.map((_, k) => h('li', {}, caseOrdre(k))))
-            : h('div', { class: 'q-corps', html: E.html.replace(/\{(\d)\}/g, (_, k) => `<input class="q-trou" data-i="${k}" size="${longueur}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${+k + 1}">`) });
+            : h('div', { class: 'q-corps', html: garderEntier(E.html).replace(/\{(\d)\}/g, (_, k) => `<input class="q-trou" data-i="${k}" size="${longueur}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${+k + 1}">`) });
           const champs = [...corps.querySelectorAll('.q-trou')].sort((a, b) => a.dataset.i - b.dataset.i);
           champs.forEach(c => {
             c.addEventListener('focus', () => { actif = c; });

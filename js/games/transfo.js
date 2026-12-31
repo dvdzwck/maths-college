@@ -39,7 +39,7 @@
         const type = n === 1 ? 'image' : pick(['image', 'image', 'formule', 'notation']);
         const panneau = h('div', { class: 'in-panneau-q' });
         /* La machine : entrée, deux engrenages, sortie */
-        const jeton = t => h('div', { class: 'in-jeton', html: t });
+        const jeton = t => h('div', { class: 'in-jeton' }, h('span', { html: t }));   // un seul bloc : f(x) reste sur une ligne
         const entree = h('div', { class: 'in-entree' }, h('small', {}, 'entrée'), jeton(type === 'formule' ? X : nb(x)));
         const sortie = h('div', { class: 'in-sortie' }, h('small', {}, 'sortie'), jeton(type === 'formule' ? fde() : type === 'notation' ? nb(y) : '?'));
         const engr = ops.map(o => h('div', { class: 'in-engrenage' },
@@ -63,7 +63,7 @@
           zone = MJ.Atelier.choix([{ html: nb(y), bon: true }, ...shuffle([...new Set(faux)]).slice(0, 3).map(z => ({ html: nb(z), bon: false }))],
             bon => fin(bon, bon ? calcul : `${calcul} Les engrenages s’appliquent dans l’ordre !`));
         } else if (type === 'formule') {
-          panneau.append(h('small', {}, `Le nombre de départ s’appelle ${X}.`), h('strong', {}, 'Quelle est la formule de la machine ?'));
+          panneau.append(h('small', { html: `Le nombre de départ s’appelle ${X}.` }), h('strong', {}, 'Quelle est la formule de la machine ?'));
           const bonne = ops[1].ecr(ops[0].ecr('x'));
           /* Formules fausses : engrenages inversés, oubli des parenthèses… */
           const inverse = ops[0].ecr(ops[1].ecr('x'));
@@ -73,11 +73,11 @@
           const tester = s => { const L = MJ.Lit.lire(s.replace(/−/g, '-')); return L ? [-2, 1, 3].map(t => MJ.Lit.evaluer(L.arbre, { x: t })) : null; };
           const ref = tester(bonne);
           const faux = [...new Set(autres.filter(Boolean))].filter(s => { const t = tester(s); return !t || t.some((z, k) => Math.abs(z - ref[k]) > 1e-9); });
-          const joli = s => s.replace(/x/g, X).replace(/-/g, '−');
+          const joli = s => s.replace(/-/g, '−').replace(/x/g, X);   // le tiret d’abord : il y en a un dans le HTML de X
           zone = MJ.Atelier.choix([{ html: `${fde()} = ${joli(bonne)}`, bon: true }, ...shuffle(faux).slice(0, 3).map(s => ({ html: `${fde()} = ${joli(s)}`, bon: false }))],
             bon => fin(bon, `D’abord ${ops[0].lab} : ${joli(ops[0].ecr('x'))}, puis ${ops[1].lab} : ${joli(bonne)}.`), 'in-formules');
         } else {
-          panneau.append(h('small', {}, `La machine ${v('f')} transforme ${nb(x)} en ${nb(y)}.`), h('strong', {}, 'Comment l’écrire ?'));
+          panneau.append(h('small', { html: `La machine ${v('f')} transforme ${nb(x)} en ${nb(y)}.` }), h('strong', {}, 'Comment l’écrire ?'));
           zone = MJ.Atelier.choix([
             { html: `${fde('f', x)} = ${nb(y)}`, bon: true },
             { html: `${fde('f', y)} = ${nb(x)}`, bon: false },

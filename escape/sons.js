@@ -18,6 +18,8 @@
     moteurs: S + 'astro/moteurs.mp3',
     saut: S + 'astro/saut.mp3'
   };
+  /* Un autre jeu remplace la liste par la sienne : E.bruits({ porte: 'pyramide/porte.mp3', … }) */
+  E.bruits = L => { Object.keys(BRUITS).forEach(n => { if (!FAMILLES[n]) delete BRUITS[n]; }); Object.entries(L).forEach(([n, f]) => { BRUITS[n] = f.startsWith('data:') ? f : S + f; }); };
   const prets = {}, decodes = {}; let C = null;
   /* La version en un seul fichier contient les sons en base64 : on les décode sans passer par le réseau */
   const lire = async u => u.startsWith('data:') ? Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0)).buffer : (await fetch(u)).arrayBuffer();

@@ -1,0 +1,33 @@
+/* « Le Secret de la pyramide » : couleurs de pierre, d’or et de turquoise par-dessus escape.css */
+:root { --nuit: #1a1008; --fond: #2c1c10; --carte: #3d2817; --bord: #8a6338; --encre: #fdf3df; --doux: #dfc8a2; --jaune: #f2b84b; --rouge: #ff8b70; --vert: #a5e08f; --bleu: #6fd6d2; --creux: #20130a; --bouton: #64452a; }
+.btn.clair, .rond, .outil, .tuile { background: var(--bouton); } .tuile:hover:where(:not(:disabled)) { background: #7d5936; }
+.accueil-carte { background: rgba(44, 28, 16, .94); } .reprise { background: #54371f; }
+.esc input[type=text], .zone input.champ, .jauge { background: var(--creux); } .piece { background: var(--creux); color: #b0946c; }
+.signe { font-style: italic; font-family: "STIX Two Text", "Cambria Math", Cambria, Georgia, serif; font-size: 1.15em; }
+.jauge i { background: linear-gradient(90deg, #d9563f, var(--jaune)); }
+.scene { background: #0f0803; } .passer { background: rgba(44, 28, 16, .9); }
+.logement, .cuve, .plaque { background: #2a1a0e; } .zone th, .zone td { background: #2a1a0e; } .calcul .op { background: var(--bouton); }
+.chapitres li { border-color: #64452a; }
+.var { font-family: "STIX Two Text", "Cambria Math", Cambria, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; }
+.fig text.var, .fig .var { font-family: "STIX Two Text", "Cambria Math", Cambria, Georgia, serif; }
+
+/* Décor */
+.flamme { transform-box: fill-box; transform-origin: 50% 100%; animation: flamme .5s ease-in-out infinite alternate; } @keyframes flamme { from { transform: scale(.94, 1) skewX(-3deg); } to { transform: scale(1.04, 1.12) skewX(4deg); } }
+.halo { animation: cligne .9s ease-in-out infinite alternate; }
+.sable-monte { transform: translateY(calc(var(--danger, 0) * -46px)); transition: transform 1s; }
+.fx *, .battant, .brique, .anneau, .tess, .champ, .couvercle, .pot, .etoiles path, .niche, .plateau { transform-box: fill-box; transform-origin: center; } .couvercle { transform-origin: 50% 100%; } .eau { transform-box: fill-box; transform-origin: 50% 100%; }
+.fig .cible { fill: transparent; }
+
+/* Épreuves */
+.mosa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 8px repeat(4, minmax(0, 1fr)); gap: 4px; width: min(480px, 100%); background: #5d3c1e; padding: 8px; border-radius: 12px; }
+.mosa i { background: var(--rouge); border-radius: 4px; } .mosa span, .mosa button { aspect-ratio: 1.15; border: 0; border-radius: 6px; background: #d8b98a; } .mosa button:hover { background: #ecd2a0; } .mosa .plein, .mosa .plein:hover { background: var(--c); box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .22); } .mosa button.faux { background: var(--rouge) !important; }
+.ciel { width: 100%; cursor: crosshair; touch-action: manipulation; } .ciel .fig { max-height: 50dvh; }
+.sceaux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; } .sceau { background: #2a1a0e; border: 3px solid transparent; border-radius: 14px; padding: 10px; display: grid; gap: 8px; justify-items: center; } .sceau.faux { border-color: var(--rouge); } .sceau.juste { border-color: var(--vert); }
+.sceau svg { width: 100px; height: 100px; } .sceau div { display: flex; gap: 6px; } .sceau .tuile { font-size: 1.05rem !important; padding: 8px 12px; }
+.relie .tuile { font-size: clamp(.95rem, 3vw, 1.18rem) !important; line-height: 1.25 !important; } .relie.tuyaux { grid-template-columns: minmax(0, 1.5fr) clamp(36px, 10vw, 110px) minmax(0, 1fr); }
+.pyr { display: grid; gap: 6px; justify-items: center; width: 100%; } .pyr > div { display: flex; gap: 6px; } .pyr .br { width: clamp(100px, 26vw, 190px); min-height: 62px; display: grid; place-items: center; border-radius: 8px; background: linear-gradient(#dcb378, #b0834c); color: #2a180b; font: 800 1.4rem/1.1 "Baloo 2"; } .pyr .br input.champ { width: 90%; color: var(--encre); }
+.jarres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; } .jarres > div { display: grid; justify-items: center; gap: 6px; } .jarres svg { width: 100%; max-height: 150px; } .jarres .logement { width: min(104px, 100%); }
+.tuile .frac, .logement .frac { font-size: 1.15rem; }
+.couloir { width: 100%; position: relative; } .couloir .fuyard { transition: transform .6s cubic-bezier(.4, 0, .3, 1); transform-box: view-box; } .question { font: 800 1.35rem/1.3 "Baloo 2"; text-align: center; min-height: 2.6em; display: grid; place-items: center; }
+.eau-fig { transition: y .25s, height .25s; } .fleau2, .plat2 { transition: transform .8s cubic-bezier(.3, 1.4, .5, 1); transform-box: view-box; }
+@media (max-width: 760px) { .sceaux { grid-template-columns: repeat(2, minmax(0, 1fr)); } .piece { padding: 4px 7px; } .outil { white-space: nowrap; padding: 9px 8px; font-size: .86rem !important; } .outils { gap: 6px; } .question { font-size: 1.15rem; } }

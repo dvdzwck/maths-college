@@ -20,10 +20,12 @@
   /* ---------- Nombres et textes ---------- */
   E.fr = x => U.dec(x).replace('-', '−');
   /* « 57° », « 45 % », « 20 m² », « 12 h »… : l’unité est facultative */
-  E.lire = s => { const n = U.lireNombre(String(s || '').replace(/(°c|°|%|m²|m2|bidons?|dalles?|batteries|capsules?|bars?|heures?)\s*$/i, '')); return n ? n.n / n.d : null; };
+  E.lire = s => { const n = U.lireNombre(String(s || '').replace(/(°c|°|%|[dc]?m²|[dc]?m2|m|bidons?|dalles?|batteries|capsules?|bars?|heures?|dattes|figues|galettes)\s*$/i, '')); return n ? n.n / n.d : null; };
   E.egal = (s, v) => { const n = E.lire(s); return n != null && Math.abs(n - v) < 1e-9; };
-  const typo = s => s.replace(/ ([:;!?»%€])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (m²|m|L|h|s|min|bars?)(?![a-zà-ÿ])/g, '$1 $2');
+  const typo = s => s.replace(/ ([:;!?»%€])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (m²|dm²|cm²|ha|cm|m|L|h|s|min|bars?)(?![a-zà-ÿ])/g, '$1 $2');
   E.typo = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode, n = typo(t.data); if (n !== t.data) t.data = n; } return el; };
+  /* « _x_ » dans un message s’affiche en italique arrondi, comme dans le cours */
+  const afficher = (el, t) => { el.textContent = typo(t); if (/_\w+_/.test(t)) el.innerHTML = el.innerHTML.replace(/_([a-z]+)_/g, '<i class="var">$1</i>'); };
   const chrono = s => { const n = Math.abs(Math.round(s)); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
   const duree = s => { const m = Math.floor(s / 60); return m ? `${m} min ${String(Math.round(s % 60)).padStart(2, '0')} s` : `${Math.round(s)} s`; };
 
@@ -50,8 +52,16 @@
   E.etat = () => S;
   E.donnees = id => D[id];
 
+  /* Mots propres à l’histoire : un jeu peut tous les changer avec « mots » (voir 5e-p2/enigmes.js) */
+  const MOTS = {
+    equipe: 'Nom d’équipage', exemple: 'Les Comètes', numero: 'Numéro de mission', partie: 'Mission', commencer: 'Commencer la mission', reprendre: 'Reprendre la mission', nouvelle: 'Nouvelle mission', fin: 'accomplie',
+    jauge: 'O₂', reserve: 'Oxygène restant', secours: 'Secours', apres: 'réserve de secours', carnet: 'Carnet de bord', but: 'Mission',
+    bientot: 'Plus que 5 minutes d’oxygène ! Les rappels de cours sont gratuits.', vide: 'Réservoir principal vide ! J’ouvre la réserve de secours : on continue, mais dépêche-toi.'
+  };
+  let M = MOTS;
+
   E.demarrer = function (jeu) {
-    J = jeu; racine = $('#escape');
+    J = jeu; M = { ...MOTS, ...jeu.mots }; racine = $('#escape');
     document.title = J.titre;
     if (/[?&]prof/.test(location.search) || location.hash === '#prof') return ficheProf();
     accueil();
@@ -61,25 +71,25 @@
     clearInterval(tic); document.body.className = 'esc accueil';
     const ancienne = reprendre();
     let pseudo = ''; try { pseudo = localStorage.getItem('mj.pseudo') || ''; } catch {}
-    const nom = h('input', { type: 'text', maxlength: 24, value: ancienne ? ancienne.equipe : pseudo, placeholder: 'Les Comètes', 'aria-label': 'Nom d’équipage', autocomplete: 'off' });
-    const num = h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, value: String(U.rand(1000, 9999)), 'aria-label': 'Numéro de mission', autocomplete: 'off' });
+    const nom = h('input', { type: 'text', maxlength: 24, value: ancienne ? ancienne.equipe : pseudo, placeholder: M.exemple, 'aria-label': M.equipe, autocomplete: 'off' });
+    const num = h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, value: String(U.rand(1000, 9999)), 'aria-label': M.numero, autocomplete: 'off' });
     const err = h('p', { class: 'erreur', role: 'alert' });
     const partir = () => {
       const m = Number(num.value.trim());
-      if (!/^\d{4}$/.test(num.value.trim())) { err.textContent = 'Le numéro de mission a 4 chiffres.'; num.focus(); return; }
-      S = { mission: m, equipe: nom.value.trim() || 'Les Comètes', reste: J.minutes * 60, joue: 0, faits: {}, aides: {}, erreurs: {}, detail: {}, objets: [], notes: [], vus: {}, lieu: J.depart, fini: false };
+      if (!/^\d{4}$/.test(num.value.trim())) { err.textContent = `${M.numero} : il faut 4 chiffres.`; num.focus(); return; }
+      S = { mission: m, equipe: nom.value.trim() || M.exemple, reste: J.minutes * 60, joue: 0, faits: {}, aides: {}, erreurs: {}, detail: {}, objets: [], notes: [], vus: {}, lieu: J.depart, fini: false };
       D = tirer(m); garder(); jouer(true);
     };
     racine.replaceChildren(E.typo(h('div', { class: 'accueil-page' },
       h('div', { class: 'accueil-decor', html: J.affiche() }),
       h('div', { class: 'accueil-carte' },
         h('p', { class: 'sur' }, J.sur), h('h1', {}, J.titre), ...J.histoire.map(t => h('p', {}, t)),
-        ancienne && !ancienne.fini ? h('div', { class: 'reprise' }, h('p', {}, `Mission ${ancienne.mission} en cours (${ancienne.equipe}).`),
-          E.bouton('Reprendre la mission', () => { S = ancienne; D = tirer(S.mission); jouer(false); })) : null,
+        ancienne && !ancienne.fini ? h('div', { class: 'reprise' }, h('p', {}, `${M.partie} ${ancienne.mission} en cours (${ancienne.equipe}).`),
+          E.bouton(M.reprendre, () => { S = ancienne; D = tirer(S.mission); jouer(false); })) : null,
         h('div', { class: 'accueil-champs' },
-          h('label', {}, h('b', {}, 'Nom d’équipage'), nom, h('small', {}, 'Un nom inventé, pas ton vrai nom.')),
-          h('label', {}, h('b', {}, 'Numéro de mission'), num, h('small', {}, 'Même numéro, mêmes codes.'))),
-        err, E.bouton(ancienne && !ancienne.fini ? 'Nouvelle mission' : 'Commencer la mission', partir, ancienne && !ancienne.fini ? 'clair' : ''),
+          h('label', {}, h('b', {}, M.equipe), nom, h('small', {}, 'Un nom inventé, pas ton vrai nom.')),
+          h('label', {}, h('b', {}, M.numero), num, h('small', {}, 'Même numéro, mêmes codes.'))),
+        err, E.bouton(ancienne && !ancienne.fini ? M.nouvelle : M.commencer, partir, ancienne && !ancienne.fini ? 'clair' : ''),
         h('p', { class: 'petit' }, 'La partie est gardée sur cet appareil. Rien n’est envoyé sur Internet. ', h('a', { href: '../../index.html#/credits', target: '_blank', rel: 'noopener' }, 'Crédits des images et des sons'))))));
   }
 
@@ -92,11 +102,11 @@
     const son = h('button', { class: 'rond', type: 'button', title: 'Couper ou remettre le son', 'aria-label': 'Son', onclick: () => { U.muted = !U.muted; if (U.muted && E.silence) E.silence(); try { localStorage.setItem('mj.muted', U.muted ? '1' : '0'); } catch {} son.textContent = U.muted ? '🔇' : '🔊'; } }, U.muted ? '🔇' : '🔊');
     racine.replaceChildren(
       h('header', { class: 'hud' },
-        h('div', { class: 'o2', role: 'timer', 'aria-label': 'Oxygène restant' }, h('span', {}, 'O₂'), h('div', { class: 'jauge' }, elJauge), elTemps),
+        h('div', { class: 'o2', role: 'timer', 'aria-label': M.reserve }, h('span', {}, M.jauge), h('div', { class: 'jauge' }, elJauge), elTemps),
         elPieces,
         h('div', { class: 'outils' },
           h('button', { class: 'outil', type: 'button', onclick: montrer }, 'Montrer les zones'),
-          h('button', { class: 'outil', type: 'button', onclick: carnet }, 'Carnet de bord'), son,
+          h('button', { class: 'outil', type: 'button', onclick: carnet }, M.carnet), son,
           h('button', { class: 'rond', type: 'button', title: 'Quitter la partie (elle est gardée)', 'aria-label': 'Quitter', onclick: () => { if (!cineEnCours) accueil(); } }, '✕'))),
       elScene,
       h('footer', { class: 'parole' }, h('img', { src: J.guide.img, alt: J.guide.nom }), elParole));
@@ -114,14 +124,14 @@
     if (document.hidden || S.fini || cineEnCours) return;
     S.reste--; S.joue++;
     if (S.reste === 0) secours();
-    if (S.reste === 300) E.dire('Plus que 5 minutes d’oxygène ! Les rappels de cours sont gratuits.');
+    if (S.reste === 300) E.dire(M.bientot);
     if (S.joue % 5 === 0) garder();
     afficherTemps();
   }
-  function secours() { U.sound('boom'); E.dire('Réservoir principal vide ! J’ouvre la réserve de secours : on continue, mais dépêche-toi.'); }
+  function secours() { U.sound('boom'); E.dire(M.vide); }
   function afficherTemps() {
     const total = J.minutes * 60, p = Math.max(0, S.reste / total);
-    elTemps.textContent = S.reste >= 0 ? chrono(S.reste) : 'Secours ' + chrono(S.reste);
+    elTemps.textContent = S.reste >= 0 ? chrono(S.reste) : M.secours + ' ' + chrono(S.reste);
     elJauge.style.width = p * 100 + '%';
     racine.querySelector('.o2').classList.toggle('bas', S.reste < 300);
     elScene.style.setProperty('--danger', Math.min(1, 1 - p).toFixed(2));
@@ -139,7 +149,7 @@
   function dessiner() {
     const l = J.lieux[S.lieu], x = elScene.scrollLeft;
     elScene.innerHTML = l.decor(); elScene.scrollLeft = x;
-    elPieces.replaceChildren(...J.pieces.map(p => { const v = S.objets.includes(p.id); return h('span', { class: 'piece' + (v ? ' eue' : ''), title: v ? `${p.nom} : ${E.fr(p.valeur(D))}` : `${p.nom} : à trouver` }, h('b', {}, p.signe), v ? E.fr(p.valeur(D)) : '?'); }));
+    elPieces.replaceChildren(...J.pieces.map(p => { const v = S.objets.includes(p.id); return h('span', { class: 'piece' + (v ? ' eue' : ''), title: v ? `${p.nom} : ${E.fr(p.valeur(D))}` : `${p.nom} : à trouver` }, h('b', { class: 'signe' }, p.signe), v ? E.fr(p.valeur(D)) : '?'); }));
   }
   E.dessiner = dessiner;
   E.aller = function (lieu, muet) {
@@ -149,7 +159,7 @@
     if (!muet) { E.bruitage('porte'); E.dire(J.lieux[lieu].parole()); }
   };
   /* Si une console est ouverte, elle cache le bandeau du bas : le message s’affiche aussi dedans */
-  E.dire = t => { elParole.textContent = typo(t); const m = ouverte && ouverte.f.querySelector('.message'); if (m && !ouverte.f.querySelector('.finie')) { m.className = 'message'; m.textContent = typo(t); } };
+  E.dire = t => { afficher(elParole, t); const m = ouverte && ouverte.f.querySelector('.message'); if (m && !ouverte.f.querySelector('.finie')) { m.className = 'message'; afficher(m, t); } };
   E.noter = (id, titre, html) => { if (S.notes.some(n => n.id === id)) return; S.notes.push({ id, titre, html }); garder(); };
   E.prendre = id => { if (!S.objets.includes(id)) { S.objets.push(id); garder(); U.sound('pop'); } };
   E.a = id => S.objets.includes(id);
@@ -232,16 +242,16 @@
     let fini = false;
     const ctx = {
       d, zone, etat: S.detail[id] = S.detail[id] || {}, garder,
-      info: t => { msg.className = 'message'; msg.textContent = typo(t); },
-      bien: t => { U.sound('good'); msg.className = 'message bien'; msg.textContent = typo(t); garder(); },
+      info: t => { msg.className = 'message'; afficher(msg, t); },
+      bien: t => { U.sound('good'); msg.className = 'message bien'; afficher(msg, t); garder(); },
       non: t => {
         S.erreurs[id] = (S.erreurs[id] || 0) + 1; U.sound('bad'); perdre(COUT.erreur);
-        msg.className = 'message non'; msg.textContent = typo(t + (S.erreurs[id] === 3 && !S.aides[id] ? ' Besoin d’aide ? Le rappel de cours est gratuit.' : ''));
+        msg.className = 'message non'; afficher(msg, t + (S.erreurs[id] === 3 && !S.aides[id] ? ' Besoin d’aide ? Le rappel de cours est gratuit.' : ''));
       },
       ok: t => {
         if (fini) return; fini = true;
         S.faits[id] = S.joue || 1; delete S.detail[id]; if (e.gain) e.gain(d); garder(); U.sound('good'); dessiner();
-        msg.className = 'message bien'; msg.textContent = typo(t); boutons.remove(); zone.classList.add('finie'); zone.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
+        msg.className = 'message bien'; afficher(msg, t); boutons.remove(); zone.classList.add('finie'); zone.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
         const suite = E.bouton('Continuer', async () => { fermer(); await E.cine(e); if (e.suite) e.suite(d); }); msg.after(suite); suite.focus();
         E.dire(e.victoire || e.apres);
       }
@@ -267,10 +277,10 @@
 
   function carnet() {
     const c = h('div', { class: 'corps' });
-    c.append(h('div', { class: 'buts' }, h('b', {}, 'Mission'), h('p', {}, J.objectif())));
+    c.append(h('div', { class: 'buts' }, h('b', {}, M.but), h('p', {}, J.objectif())));
     if (!S.notes.length) c.append(h('p', {}, 'Rien de noté pour l’instant. Les indices que tu trouves s’écrivent ici.'));
     S.notes.forEach(n => c.append(h('div', { class: 'note' }, h('b', {}, n.titre), h('div', { html: n.html }))));
-    fenetre('Carnet de bord', `Mission ${S.mission} · ${S.equipe}`, c);
+    fenetre(M.carnet, `${M.partie} ${S.mission} · ${S.equipe}`, c);
   }
   E.carnet = carnet;
 
@@ -286,8 +296,8 @@
       return h('li', {}, h('span', {}, c.titre), h('b', { class: cl }, avis), h('a', { href: c.lien }, 'S’entraîner'));
     });
     racine.replaceChildren(E.typo(h('div', { class: 'accueil-page' }, h('div', { class: 'accueil-decor', html: J.affiche(true) }),
-      h('div', { class: 'accueil-carte bilan' }, h('p', { class: 'sur' }, `Mission ${S.mission} accomplie`), h('h1', {}, rang.nom), h('p', {}, h('b', {}, S.equipe), ` : ${rang.mot}`),
-        h('dl', {}, ...[['Temps de jeu', duree(S.joue)], ['Oxygène restant', S.reste > 0 ? chrono(S.reste) : 'réserve de secours'], ['Erreurs', err], ['Coups de pouce', pou], ['Solutions', sol]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, String(b))))),
+      h('div', { class: 'accueil-carte bilan' }, h('p', { class: 'sur' }, `${M.partie} ${S.mission} ${M.fin}`), h('h1', {}, rang.nom), h('p', {}, h('b', {}, S.equipe), ` : ${rang.mot}`),
+        h('dl', {}, ...[['Temps de jeu', duree(S.joue)], [M.reserve, S.reste > 0 ? chrono(S.reste) : M.apres], ['Erreurs', err], ['Coups de pouce', pou], ['Solutions', sol]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, String(b))))),
         h('ul', { class: 'chapitres' }, lignes),
         h('div', { class: 'rangee' }, E.bouton('Rejouer avec d’autres codes', () => { try { localStorage.removeItem(cle()); } catch {} accueil(); }), h('a', { class: 'btn clair', href: J.retour }, 'Retour aux chapitres'))))));
   }
@@ -295,9 +305,9 @@
   /* ---------- Fiche du professeur : ?prof ---------- */
   function ficheProf() {
     document.body.className = 'esc prof';
-    const num = h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, value: '1000', 'aria-label': 'Numéro de mission' }), liste = h('div');
+    const num = h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, value: '1000', 'aria-label': M.numero }), liste = h('div');
     const voir = () => { if (!/^\d{4}$/.test(num.value)) return; const d = tirer(Number(num.value)); liste.replaceChildren(E.typo(h('ol', {}, J.enigmes.map(e => h('li', {}, h('b', {}, e.titre), ` · ${e.partie}`, h('div', { html: e.solution(d[e.id]) })))))); };
     num.addEventListener('input', voir);
-    racine.replaceChildren(h('main', {}, h('h1', {}, `${J.titre} : fiche du professeur`), h('p', {}, 'Tape le numéro de mission d’une équipe pour voir toutes ses solutions. Donne le même numéro à toute la classe pour une correction commune, ou un numéro par groupe.'), h('label', {}, 'Numéro de mission ', num), liste)); voir();
+    racine.replaceChildren(h('main', {}, h('h1', {}, `${J.titre} : fiche du professeur`), h('p', {}, 'Tape le numéro d’une équipe pour voir toutes ses solutions. Donne le même numéro à toute la classe pour une correction commune, ou un numéro par groupe.'), h('label', {}, M.numero + ' ', num), liste)); voir();
   }
 })(window.MJ);

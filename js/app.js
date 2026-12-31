@@ -60,7 +60,9 @@
           h('div', { class: 'title' }, `${c.num}. ${c.titre}`),
           h('div', { class: 'meta' }, ok ? `${c.univers} · ${c.games.filter(g => g.groupe !== 'off').length} jeux` : 'Jeux bientôt disponibles')));
     });
-    app.append(h('h1', {}, `Niveau ${n.nom}`), h('p', {}, 'Les chapitres suivent la progression de la classe.'), h('div', { class: 'chapters' }, cards));
+    const escapes = (n.escapes || []).map(x => h('a', { class: 'video-card escape-card', href: x.url }, h('img', { src: x.img, alt: '' }),
+      h('span', { class: 'video-card-txt' }, h('b', {}, `${x.titre} · ${x.periode}`), h('span', {}, x.resume)), h('span', { class: 'btn' }, 'Jouer')));
+    app.append(h('h1', {}, `Niveau ${n.nom}`), h('p', {}, 'Les chapitres suivent la progression de la classe.'), ...escapes, h('div', { class: 'chapters' }, cards));
   }
 
   function pageChapitre(nid, cid) {

@@ -215,6 +215,7 @@ main > h2 { margin-top: 26px; }
 .video-card-txt { flex: 1; display: grid; gap: 2px; color: var(--ink-soft); font-weight: 600; }
 .video-card-txt b { font-family: var(--font-title); font-size: 1.4rem; line-height: 1.2; color: var(--t-title); }
 @media (max-width: 600px) { .video-card { flex-wrap: wrap; } .video-card-txt { flex: 1 1 55%; } .video-card .btn { width: 100%; } }
+.escape-card { margin-bottom: 26px; }
 .carnet-card { display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: var(--radius); background: var(--t-card); box-shadow: var(--shadow); border: 3px solid var(--t-title); }
 .carnet-card h2 { margin: 0 0 2px; }
 .carnet-card p { margin: 0 0 10px; color: var(--ink-soft); font-weight: 600; }

@@ -491,6 +491,7 @@
       },
       {
         id: '5e', nom: '5e', couleur: 'linear-gradient(135deg,#ff8a3d,#e5484d)', ouvert: true,
+        escapes: [{ titre: 'Mission Astro-6', periode: 'Période 1', resume: 'Escape game de 30 minutes sur les chapitres 1 à 4 : répare le vaisseau avant la fin de l’oxygène.', url: 'escape/5e-p1/index.html', img: 'img/robots/robot-bleu.png' }],
         chapitres: [
           ch(1, 'Utiliser les nombres décimaux', {
             theme: 'clinique',

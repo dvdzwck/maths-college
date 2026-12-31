@@ -60,7 +60,9 @@
           h('div', { class: 'title' }, `${c.num}. ${c.titre}`),
           h('div', { class: 'meta' }, ok ? `${c.univers} · ${c.games.filter(g => g.groupe !== 'off').length} jeux` : 'Jeux bientôt disponibles')));
     });
-    app.append(h('h1', {}, `Niveau ${n.nom}`), h('p', {}, 'Les chapitres suivent la progression de la classe.'), h('div', { class: 'chapters' }, cards));
+    const escapes = (n.escapes || []).map(x => h('a', { class: 'video-card escape-card', href: x.url }, h('img', { src: x.img, alt: '' }),
+      h('span', { class: 'video-card-txt' }, h('b', {}, `${x.titre} · ${x.periode}`), h('span', {}, x.resume)), h('span', { class: 'btn' }, 'Jouer')));
+    app.append(h('h1', {}, `Niveau ${n.nom}`), h('p', {}, 'Les chapitres suivent la progression de la classe.'), ...escapes, h('div', { class: 'chapters' }, cards));
   }
 
   function pageChapitre(nid, cid) {
@@ -129,10 +131,11 @@
           h('td', {}, cr.usage));
       });
       return h('section', { class: 'credits-bloc' },
-        h('h2', {}, ch ? `${ch.c.univers} (${ch.n.nom}, chapitre ${ch.c.num})` : theme),
+        h('h2', {}, ch ? `${ch.c.univers} (${ch.n.nom}, chapitre ${ch.c.num})` : a.nom || theme),
         h('div', { class: 'credits-scroll' }, h('table', { class: 'credits' },
           h('thead', {}, h('tr', {}, ['', 'Image', 'Auteur', 'Source', 'Licence', 'Utilisation'].map(t => h('th', {}, t)))),
-          h('tbody', {}, rows))));
+          h('tbody', {}, rows))),
+        a.sons ? h('p', {}, 'Sons : ', ...a.sons.flatMap((x, i) => [i ? ' ; ' : '', h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.titre), ` de ${x.auteur} (${x.site}, ${x.licence}), ${x.usage.toLowerCase()}`]), '.') : null);
     });
     app.append(
       h('h1', {}, 'Crédits'),

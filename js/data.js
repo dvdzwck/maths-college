@@ -1384,7 +1384,7 @@
         escapes: [
           {
             titre: 'Le Diamant de l’Express de nuit', periode: 'Période 1', url: 'escape/3e-p1/index.html', img: 'img/escape/3e-p1.jpg',
-            resume: 'En pleine montagne, l’Étoile des Neiges, le diamant de Mademoiselle Minuit, disparaît à bord d’un train de nuit. Il reste 30 minutes avant l’arrivée en gare. Avec l’inspecteur Grizzli, interroge six voyageurs, trouve cinq preuves, innocente cinq personnes et rattrape le voleur sur le toit du train.',
+            resume: 'En pleine montagne, l’Étoile des Neiges, le diamant de la diva Hippolyta, disparaît à bord d’un train de nuit. Il reste 30 minutes avant l’arrivée en gare. Avec Basile, le contrôleur, interroge six voyageurs, trouve cinq preuves, innocente cinq personnes et rattrape le voleur sur le toit du train.',
             chapitres: { 1: 'diviseurs communs, multiples, nombres premiers', 2: 'triangles emboîtés, configuration papillon', 3: 'image et antécédent, tableau et graphique', 4: 'exécuter, compléter et écrire un script Scratch' }
           }
         ],

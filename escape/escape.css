@@ -77,7 +77,7 @@ body.esc { background: var(--nuit); color: var(--encre); font: 600 17px/1.45 Nun
 .champ-bloc { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-size: 1.15rem; }
 .ligne { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; }
 .tuile { border: 0; border-radius: 12px; padding: 10px 16px; min-width: 52px; min-height: 48px; background: #2c4c64; font: 800 1.35rem/1.2 "Baloo 2" !important; touch-action: manipulation; }
-.tuile:hover:not(:disabled) { background: #3a607c; } .tuile.choisie, .tuile[aria-pressed=true] { background: var(--jaune); color: #2a1c00; } .tuile.ok { background: #1f6b57; } .tuile:disabled { cursor: default; }
+.tuile:hover:where(:not(:disabled)) { background: #3a607c; } .tuile.choisie, .tuile[aria-pressed=true], .tuile.choisie:hover, .tuile[aria-pressed=true]:hover { background: var(--jaune); color: #2a1c00; outline: 3px solid #fff; outline-offset: 2px; } .tuile.ok { background: #1f6b57; } .tuile:disabled { cursor: default; }
 .logement { width: 104px; height: 74px; border: 3px dashed var(--bord); border-radius: 12px; background: #0f2435; font: 800 1.35rem/1 "Baloo 2" !important; } .logement.plein { border: 0; background: var(--jaune); color: #2a1c00; } .logement.faux { background: var(--rouge); }
 .calcul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font: 800 2rem/1.2 "Baloo 2"; } .calcul .op { border: 0; border-radius: 12px; min-width: 52px; height: 56px; background: #2c4c64; font: inherit; } .calcul .op:hover { background: var(--jaune); color: #2a1c00; } .calcul .fait { color: var(--vert); }
 .etapes { color: var(--doux); font-weight: 700; }

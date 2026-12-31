@@ -199,22 +199,26 @@
       id: 'cadre', ch: 2, titre: 'Le cadre de la brèche', partie: 'Inégalité triangulaire',
       tirage(R) { const b = R.un([[2, 3, 4, 7, 12], [3, 4, 6, 10, 17], [3, 5, 7, 12, 20], [2, 5, 6, 11, 18], [4, 5, 7, 12, 20], [3, 6, 7, 13, 21]]); return { b, ordre: R.melange(b) }; },
       consigne: 'Il faut un cadre en triangle. Choisis les trois barres qui peuvent se fermer, puis soude.',
-      rendu({ d, zone, etat, ok, non }) {
-        etat.ch = etat.ch || []; const fig = div(''), choix = h('div', { class: 'barre-choix' });
+      rendu({ d, zone, etat, ok, non, garder }) {
+        etat.ch = etat.ch || []; const COL = [C.jaune, C.bleu, C.rouge], col = x => COL[etat.ch.indexOf(x)] || C.jaune; // une barre garde la même couleur sur son bouton et sur le dessin
+        const fig = div(''), compte = h('p', { class: 'etapes', role: 'status' }), choix = h('div', { class: 'barre-choix' });
         const plan = (t = [], ferme = false) => {
           const s = [...t].sort((a, b) => b - a), k = 560 / (s[0] || 1), [a, b, c] = s.map(x => x * k), x0 = 40, x1 = 40 + (a || 560); let g = '';
           if (!t.length) g = tx(320, 160, 'Trois barres à choisir', 26, '#7f9bae');
           else {
             const constr = s.length === 3 && s[0] < s[1] + s[2], al = constr ? Math.acos((a * a + b * b - c * c) / (2 * a * b)) * 180 / Math.PI : 0, be = constr ? Math.acos((a * a + c * c - b * b) / (2 * a * c)) * 180 / Math.PI : 0;
-            const bar = (l, col, r, o, t) => `<g class="bras" style="transform-origin:${o}px 270px;transform:rotate(${r}deg)"><path d="M${o} 270h${l}" stroke="#12263a" stroke-width="22" stroke-linecap="round"/><path d="M${o} 270h${l}" stroke="${col}" stroke-width="14" stroke-linecap="round"/></g>`;
-            g = bar(a, C.jaune, 0, x0) + (b ? bar(b, C.bleu, ferme ? -al : -62, x0) : '') + (c ? bar(-c, C.rouge, ferme ? be : 62, x1).replace(/h-(-?)/g, 'h-') : '');
-            g += tx((x0 + x1) / 2, 312, `${s[0]} dm`, 24, C.jaune) + (b ? tx(70, 32, `${s[1]} dm`, 24, C.bleu, 'start') : '') + (c ? tx(570, 32, `${s[2]} dm`, 24, C.rouge, 'end') : '');
+            const leve = l => Math.min(62, Math.asin(Math.min(1, 235 / l)) * 180 / Math.PI); // bras levés sans sortir du cadre
+            const bar = (l, col, r, o) => `<g class="bras" style="transform-origin:${o}px 270px;transform:rotate(${r}deg)"><path d="M${o} 270h${l}" stroke="#12263a" stroke-width="22" stroke-linecap="round"/><path d="M${o} 270h${l}" stroke="${col}" stroke-width="14" stroke-linecap="round"/></g>`;
+            g = bar(a, col(s[0]), 0, x0) + (b ? bar(b, col(s[1]), ferme ? -al : -leve(b), x0) : '') + (c ? bar(-c, col(s[2]), ferme ? be : leve(c), x1).replace(/h-(-?)/g, 'h-') : '');
+            g += tx((x0 + x1) / 2, 312, `${s[0]} dm`, 24, col(s[0])) + (b ? tx(70, 32, `${s[1]} dm`, 24, col(s[1]), 'start') : '') + (c ? tx(570, 32, `${s[2]} dm`, 24, col(s[2]), 'end') : '');
           }
           fig.innerHTML = svg('0 0 640 324', g, `Barres choisies : ${t.join(' ; ') || 'aucune'}`);
         };
-        const peindre = () => { choix.replaceChildren(...d.ordre.map(x => h('button', { class: 'tuile', type: 'button', 'aria-pressed': etat.ch.includes(x), onclick: () => { U.sound('pop'); if (etat.ch.includes(x)) etat.ch = etat.ch.filter(y => y !== x); else if (etat.ch.length < 3) etat.ch.push(x); else return E.dire('Trois barres au plus : retires-en une.'); peindre(); } }, `${x} dm`))); plan(etat.ch); };
+        const peindre = () => { choix.replaceChildren(...d.ordre.map(x => h('button', { class: 'tuile', type: 'button', 'aria-pressed': String(etat.ch.includes(x)), onclick: () => { U.sound('pop'); if (etat.ch.includes(x)) etat.ch = etat.ch.filter(y => y !== x); else { if (etat.ch.length === 3) etat.ch.pop(); etat.ch.push(x); } garder(); peindre(); } }, `${etat.ch.includes(x) ? '✓ ' : ''}${x} dm`)));
+          [...choix.children].forEach((b, i) => { if (etat.ch.includes(d.ordre[i])) b.style.background = col(d.ordre[i]); });
+          compte.textContent = etat.ch.length < 3 ? `${etat.ch.length} barre${etat.ch.length > 1 ? 's' : ''} sur 3` : `3 barres sur 3. Une autre barre remplacera celle de ${etat.ch[2]} dm.`; E.typo(choix); E.typo(compte); plan(etat.ch); };
         peindre(); fig.style.width = '100%';
-        zone.append(fig, choix, bouton('Souder', () => {
+        zone.append(fig, compte, choix, bouton('Souder', () => {
           if (etat.ch.length < 3) return E.dire('Il faut trois barres.'); const s = [...etat.ch].sort((a, b) => b - a), som = s[1] + s[2];
           plan(etat.ch); requestAnimationFrame(() => requestAnimationFrame(() => {
             const bras = fig.querySelectorAll('.bras'), [a, b, c] = s, ang = (x, y, z) => { const q = (x * x + y * y - z * z) / (2 * x * y); return q >= 1 ? 0 : Math.acos(q) * 180 / Math.PI; };

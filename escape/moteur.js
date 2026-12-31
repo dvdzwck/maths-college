@@ -148,7 +148,8 @@
     elScene.scrollLeft = (elScene.scrollWidth - elScene.clientWidth) / 2;
     if (!muet) { U.sound('flip'); E.dire(J.lieux[lieu].parole()); }
   };
-  E.dire = t => { elParole.textContent = typo(t); };
+  /* Si une console est ouverte, elle cache le bandeau du bas : le message s’affiche aussi dedans */
+  E.dire = t => { elParole.textContent = typo(t); const m = ouverte && ouverte.f.querySelector('.message'); if (m && !ouverte.f.querySelector('.finie')) { m.className = 'message'; m.textContent = typo(t); } };
   E.noter = (id, titre, html) => { if (S.notes.some(n => n.id === id)) return; S.notes.push({ id, titre, html }); garder(); };
   E.prendre = id => { if (!S.objets.includes(id)) { S.objets.push(id); garder(); U.sound('pop'); } };
   E.a = id => S.objets.includes(id);

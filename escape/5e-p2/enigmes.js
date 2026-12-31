@@ -413,7 +413,7 @@
   };
 
   const DECOUVERTE = {
-    canal: 'Un canal sous la pyramide ! La barque est échouée, et la sortie est de l’autre côté.', scribe: 'L’atelier du scribe. Il écrivait déjà des calculs avec des lettres !', crypte: 'Une crypte secrète ! Personne n’est venu ici depuis 4 000 ans.',
+    canal: 'Un canal sous la pyramide ! La barque est échouée, et un passage s’ouvre de l’autre côté.', scribe: 'L’atelier du scribe. Il écrivait déjà des calculs avec des lettres !', crypte: 'Une crypte secrète ! Personne n’est venu ici depuis 4 000 ans.',
     grenier: 'Le grenier aux offrandes. Que de richesses, et que de fractions !', champs: 'On est au cœur de la pyramide. Ici, on préparait la mesure des champs.', maat: 'La salle de la balance. Regarde, il y a une cheminée dans le plafond !',
     alcove: 'Un trésor derrière une grille ! Il n’est pas obligatoire pour sortir, mais quelle trouvaille.', pieges: 'Stop ! Ne bouge plus. Certaines dalles sont piégées.', miroirs: 'La salle des miroirs. On n’y voit presque rien.', reine: 'La chambre de la reine Néférou ! Derrière cette porte, c’est la sortie.'
   };

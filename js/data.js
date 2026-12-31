@@ -1370,6 +1370,7 @@
       {
         /* Progression de 3e : dossiers « Chapitre N - … » du Drive « Mes cours de collège » */
         id: '3e', nom: '3e', couleur: 'linear-gradient(135deg,#ff5fa2,#b8327a)', ouvert: true,
+        escapes: [{ titre: 'Le Diamant de l’Express de nuit', periode: 'Période 1', resume: 'Escape game de 30 minutes sur les chapitres 1 à 4 : interroge six voyageurs, trouve cinq preuves et démasque le voleur avant l’arrivée du train.', url: 'escape/3e-p1/index.html', img: 'img/detective/diamant.png' }],
         chapitres: [
           ch(1, 'Arithmétique et nombres premiers', {
             /* Calculatrice avec la touche DÉCOMP, seulement pour les applications (partie IV, messages chiffrés, rendez-vous) :

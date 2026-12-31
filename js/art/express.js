@@ -1,15 +1,16 @@
 /* Escape game « Le Diamant de l’Express de nuit » : crédits des images (img/express) et des sons (sons/express), affichés sur #/credits.
-   Les personnages sont des dessins au trait mis en couleur. La mallette, le diamant et le robot viennent des univers agents, detective et robots. Les sons sont des montages courts. */
+   Les personnages sont des gravures anciennes, certaines mises en couleur pour le jeu. La mallette, le diamant et le robot viennent des univers agents, detective et robots. Les sons sont des montages courts. */
 (function (MJ) {
   MJ.ART = MJ.ART || {};
   MJ.ART.express = { nom: 'Escape game « Le Diamant de l’Express de nuit » (3e)', credits: [
-    { fichier: 'granit.png', titre: 'Retro detective', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/338548', licence: 'CC0 1.0 (domaine public)', usage: 'L’inspecteur Granit (dessin au trait mis en couleur pour le jeu)' },
-    { fichier: 'rubis.png', titre: 'Flapper', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341094', licence: 'CC0 1.0 (domaine public)', usage: 'Mademoiselle Rubis (dessin au trait mis en couleur pour le jeu)' },
-    { fichier: 'topaze.png', titre: 'Retro woman', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341474', licence: 'CC0 1.0 (domaine public)', usage: 'La cheffe Topaze (dessin au trait mis en couleur pour le jeu)' },
-    { fichier: 'saphir.png', titre: 'Flapper', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341374', licence: 'CC0 1.0 (domaine public)', usage: 'La comtesse Saphir (dessin au trait mis en couleur pour le jeu)' },
-    { fichier: 'jade.png', titre: 'Doctor', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341157', licence: 'CC0 1.0 (domaine public)', usage: 'Le docteur Jade (dessin au trait mis en couleur pour le jeu)' },
-    { fichier: 'amethyste.png', titre: 'Mysterious man', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341455', licence: 'CC0 1.0 (domaine public)', usage: 'Le baron Améthyste (dessin au trait mis en couleur pour le jeu)' },
-    { fichier: 'ambre.png', titre: 'Smiling pilot', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/339008', licence: 'CC0 1.0 (domaine public)', usage: 'Le capitaine Ambre (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'grizzli.png', titre: 'Orange Umbrella Bear', auteur: 'j4p4n', site: 'Openclipart', url: 'https://openclipart.org/detail/334165', licence: 'CC0 1.0 (domaine public)', usage: 'L’inspecteur Grizzli' },
+    { fichier: 'grizzli-tete.png', titre: 'Orange Umbrella Bear', auteur: 'j4p4n', site: 'Openclipart', url: 'https://openclipart.org/detail/334165', licence: 'CC0 1.0 (domaine public)', usage: 'Portrait de l’inspecteur Grizzli' },
+    { fichier: 'minuit.png', titre: 'Vintage Cat Playing Banjo', auteur: 'GDJ', site: 'Openclipart', url: 'https://openclipart.org/detail/230930', licence: 'CC0 1.0 (domaine public)', usage: 'Mademoiselle Minuit' },
+    { fichier: 'goupil.png', titre: 'Fox and goose', auteur: 'Firkin', site: 'Openclipart', url: 'https://openclipart.org/detail/225010', licence: 'CC0 1.0 (domaine public)', usage: 'La cheffe Goupil (gravure mise en couleur pour le jeu)' },
+    { fichier: 'garenne.png', titre: 'The white rabbit (isolated, colour)', auteur: 'Firkin', site: 'Openclipart', url: 'https://openclipart.org/detail/227411', licence: 'CC0 1.0 (domaine public)', usage: 'Le comte de Garenne' },
+    { fichier: 'hulotte.png', titre: 'Wise Owl - Colour', auteur: 'j4p4n', site: 'Openclipart', url: 'https://openclipart.org/detail/303927', licence: 'CC0 1.0 (domaine public)', usage: 'Le professeur Hulotte' },
+    { fichier: 'mirobol.png', titre: 'Badger in a Suit', auteur: 'j4p4n', site: 'Openclipart', url: 'https://openclipart.org/detail/320667', licence: 'CC0 1.0 (domaine public)', usage: 'Mirobol le magicien (gravure mise en couleur pour le jeu)' },
+    { fichier: 'ivoire.png', titre: 'Elephant in a Suit', auteur: 'j4p4n', site: 'Openclipart', url: 'https://openclipart.org/detail/191232', licence: 'CC0 1.0 (domaine public)', usage: 'Le colonel Barrit (gravure mise en couleur pour le jeu)' },
     { fichier: 'montagne.jpg', titre: 'Oil painting landscapes', auteur: 'JAP', site: 'OpenGameArt', url: 'https://opengameart.org/content/oil-painting-landscapes', licence: 'CC0 1.0 (domaine public)', usage: 'Montagnes enneigées' },
     { fichier: 'bois.jpg', titre: 'Old wood', auteur: 'VladimirP', site: 'OpenGameArt', url: 'https://opengameart.org/content/old-wood', licence: 'CC0 1.0 (domaine public)', usage: 'Boiseries des wagons' },
     { fichier: 'piano.png', titre: 'Grand piano', auteur: 'Manuela', site: 'Openclipart', url: 'https://openclipart.org/detail/341215', licence: 'CC0 1.0 (domaine public)', usage: 'Piano du salon' },

@@ -80,7 +80,7 @@
           h('label', {}, h('b', {}, 'Nom d’équipage'), nom, h('small', {}, 'Un nom inventé, pas ton vrai nom.')),
           h('label', {}, h('b', {}, 'Numéro de mission'), num, h('small', {}, 'Même numéro, mêmes codes.'))),
         err, E.bouton(ancienne && !ancienne.fini ? 'Nouvelle mission' : 'Commencer la mission', partir, ancienne && !ancienne.fini ? 'clair' : ''),
-        h('p', { class: 'petit' }, 'La partie est gardée sur cet appareil. Rien n’est envoyé sur Internet.')))));
+        h('p', { class: 'petit' }, 'La partie est gardée sur cet appareil. Rien n’est envoyé sur Internet. ', h('a', { href: '../../index.html#/credits', target: '_blank', rel: 'noopener' }, 'Crédits des images et des sons'))))));
   }
 
   /* ---------- Écran de jeu ---------- */
@@ -89,7 +89,7 @@
     document.body.className = 'esc jeu';
     elTemps = h('b', {}); elJauge = h('i'); elPieces = h('div', { class: 'pieces' });
     elScene = h('div', { class: 'scene' }); elParole = h('p', { 'aria-live': 'polite' });
-    const son = h('button', { class: 'rond', type: 'button', title: 'Couper ou remettre le son', 'aria-label': 'Son', onclick: () => { U.muted = !U.muted; try { localStorage.setItem('mj.muted', U.muted ? '1' : '0'); } catch {} son.textContent = U.muted ? '🔇' : '🔊'; } }, U.muted ? '🔇' : '🔊');
+    const son = h('button', { class: 'rond', type: 'button', title: 'Couper ou remettre le son', 'aria-label': 'Son', onclick: () => { U.muted = !U.muted; if (U.muted && E.silence) E.silence(); try { localStorage.setItem('mj.muted', U.muted ? '1' : '0'); } catch {} son.textContent = U.muted ? '🔇' : '🔊'; } }, U.muted ? '🔇' : '🔊');
     racine.replaceChildren(
       h('header', { class: 'hud' },
         h('div', { class: 'o2', role: 'timer', 'aria-label': 'Oxygène restant' }, h('span', {}, 'O₂'), h('div', { class: 'jauge' }, elJauge), elTemps),
@@ -97,7 +97,7 @@
         h('div', { class: 'outils' },
           h('button', { class: 'outil', type: 'button', onclick: montrer }, 'Montrer les zones'),
           h('button', { class: 'outil', type: 'button', onclick: carnet }, 'Carnet de bord'), son,
-          h('button', { class: 'rond', type: 'button', title: 'Quitter la partie (elle est gardée)', 'aria-label': 'Quitter', onclick: accueil }, '✕'))),
+          h('button', { class: 'rond', type: 'button', title: 'Quitter la partie (elle est gardée)', 'aria-label': 'Quitter', onclick: () => { if (!cineEnCours) accueil(); } }, '✕'))),
       elScene,
       h('footer', { class: 'parole' }, h('img', { src: J.guide.img, alt: J.guide.nom }), elParole));
     elScene.addEventListener('click', e => { const g = e.target.closest('[data-z]'); if (g) agir(g.dataset.z); });
@@ -111,7 +111,7 @@
     if (S.fini) bilan();
   }
   function battre() {
-    if (document.hidden || S.fini) return;
+    if (document.hidden || S.fini || cineEnCours) return;
     S.reste--; S.joue++;
     if (S.reste === 0) secours();
     if (S.reste === 300) E.dire('Plus que 5 minutes d’oxygène ! Les rappels de cours sont gratuits.');
@@ -146,7 +146,7 @@
     S.lieu = lieu; garder(); dessiner();
     elScene.classList.remove('entree'); void elScene.offsetWidth; elScene.classList.add('entree');
     elScene.scrollLeft = (elScene.scrollWidth - elScene.clientWidth) / 2;
-    if (!muet) { U.sound('flip'); E.dire(J.lieux[lieu].parole()); }
+    if (!muet) { E.bruitage('porte'); E.dire(J.lieux[lieu].parole()); }
   };
   /* Si une console est ouverte, elle cache le bandeau du bas : le message s’affiche aussi dedans */
   E.dire = t => { elParole.textContent = typo(t); const m = ouverte && ouverte.f.querySelector('.message'); if (m && !ouverte.f.querySelector('.finie')) { m.className = 'message'; m.textContent = typo(t); } };
@@ -154,9 +154,46 @@
   E.prendre = id => { if (!S.objets.includes(id)) { S.objets.push(id); garder(); U.sound('pop'); } };
   E.a = id => S.objets.includes(id);
   function agir(z) {
-    const f = J.zones[S.lieu][z]; if (!f) return;
+    const f = J.zones[S.lieu][z]; if (!f || cineEnCours) return;
     if (typeof f === 'string') { U.sound('pop'); E.dire(f); } else f();
   }
+  /* ---------- Animation d’une épreuve réussie : la caméra zoome sur l’objet réparé, qui se remet en marche ---------- */
+  let cineEnCours = false;
+  E.cine = async function (e) {
+    const fx = E.EFFETS && E.EFFETS[e.id]; if (!fx || !racine.contains(elScene)) return;
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; E.bruitage(fx.son);
+    if (fx.plein && calme) return;
+    cineEnCours = true; const anims = [], attendre = ms => new Promise(ok => { const t = setTimeout(ok, ms); passer.push(() => { clearTimeout(t); ok(); }); }), passer = [];
+    if (fx.plein) elScene.innerHTML = fx.decor();
+    const svg = elScene.querySelector('svg'), calque = document.createElementNS('http://www.w3.org/2000/svg', 'g'); calque.setAttribute('class', 'fx'); calque.setAttribute('pointer-events', 'none'); svg.append(calque);
+    const k = {
+      tous: q => [...svg.querySelectorAll(q)],
+      ajoute(t) { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = t; calque.append(g); return g; },
+      anime(q, etapes, o) { if (calme) return; const el = typeof q === 'string' ? svg.querySelector(q) : q; if (el) anims.push(el.animate(etapes, { easing: 'linear', ...o })); }
+    };
+    const saut = h('button', { class: 'passer', type: 'button', onclick: () => { passe = true; if (E.silence) E.silence(); passer.forEach(f => f()); } }, 'Passer'); let passe = false; elScene.after(saut);
+    const cadre = () => elScene.getBoundingClientRect(); let zoom = null;
+    if (!calme && !fx.plein) {
+      const [x, y, w, hh] = fx.vue;
+      if (elScene.scrollWidth > elScene.clientWidth + 20) elScene.scrollLeft = (x + w / 2) / 1600 * svg.getBoundingClientRect().width - elScene.clientWidth / 2;
+      const m = svg.getScreenCTM(), c = new DOMPoint(x + w / 2, y + hh / 2).matrixTransform(m), b = svg.getBoundingClientRect(), z = cadre(), s = Math.max(1, Math.min(2.1, z.width / (w * m.a), z.height / (hh * m.a)) * .97);
+      if (s > 1.02) { svg.style.transformOrigin = `${c.x - b.left}px ${c.y - b.top}px`; 
+        // la caméra ne sort jamais du décor
+        const borne = (c0, a0, a1, z0, z1) => Math.min(z0 - c0 + s * (c0 - a0), Math.max(z1 - c0 - s * (a1 - c0), (z0 + z1) / 2 - c0));
+        zoom = svg.animate([{ transform: 'none' }, { transform: `translate(${borne(c.x, b.left, b.right, z.left, z.right)}px,${borne(c.y, b.top, b.bottom, z.top, z.bottom)}px) scale(${s})` }], { duration: 450, easing: 'ease-in-out', fill: 'forwards' }); }
+    }
+    fx.jouer(k); if (calme) calque.replaceChildren();
+    await attendre(calme ? 900 : fx.ms);
+    const p = J.pieces.find(q => q.id === e.cristal);
+    if (p && !passe) {
+      E.bruitage('cristal'); const [x, y, w, hh] = fx.vue, v = `translate(${x + w / 2}px,${y + hh / 2}px) `, g = k.ajoute(E.dessinCristal(p.signe, E.fr(p.valeur(D)))).firstChild; g.style.transform = v;
+      k.anime(g, [{ transform: v + 'scale(0) rotate(-90deg)', opacity: 1 }, { transform: v + 'scale(1.15)', offset: .22 }, { transform: v + 'scale(1)', offset: .3 }, { transform: v + 'scale(1)', opacity: 1, offset: .8 }, { transform: v + 'translateY(-260px) scale(.1)', opacity: 0 }], { duration: 2300, easing: 'ease-in-out', fill: 'forwards' });
+      const vu = elPieces.children[J.pieces.indexOf(p)]; if (vu && !calme) anims.push(vu.animate([{ transform: 'none' }, { transform: 'scale(1.5)' }, { transform: 'none' }], { duration: 600, delay: 2000 })); await attendre(2300);
+    }
+    if (zoom && !passe) { zoom.reverse(); await attendre(450); }
+    anims.forEach(a => a.cancel()); if (zoom) zoom.cancel(); svg.style.transformOrigin = ''; calque.remove(); saut.remove(); cineEnCours = false;
+  };
+
   function montrer() {
     const svg = elScene.querySelector('svg'); svg.querySelectorAll('.repere').forEach(r => r.remove());
     svg.querySelectorAll('[data-z]').forEach(g => {
@@ -202,9 +239,9 @@
       },
       ok: t => {
         if (fini) return; fini = true;
-        S.faits[id] = S.joue || 1; delete S.detail[id]; if (e.gain) e.gain(d); garder(); U.sound('win'); dessiner();
+        S.faits[id] = S.joue || 1; delete S.detail[id]; if (e.gain) e.gain(d); garder(); U.sound('good'); dessiner();
         msg.className = 'message bien'; msg.textContent = typo(t); boutons.remove(); zone.classList.add('finie'); zone.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
-        const suite = E.bouton('Continuer', () => { fermer(); if (e.suite) e.suite(d); }); msg.after(suite); suite.focus();
+        const suite = E.bouton('Continuer', async () => { fermer(); await E.cine(e); if (e.suite) e.suite(d); }); msg.after(suite); suite.focus();
         E.dire(e.victoire || e.apres);
       }
     };

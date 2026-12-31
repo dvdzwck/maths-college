@@ -82,7 +82,7 @@
       apres: 'Antenne réglée. Les coordonnées sont dans le carnet de bord.'
     },
     {
-      id: 'radar', ch: 1, titre: 'Le grand écran radar', partie: 'Se repérer dans le plan',
+      id: 'radar', ch: 1, cristal: 'etoile', titre: 'Le grand écran radar', partie: 'Se repérer dans le plan',
       tirage(R) {
         const mot = R.un(['ASTRE', 'VENUS', 'LASER', 'RADIO', 'NUAGE', 'SONDE', 'CIBLE', 'TEMPS']), paires = [];
         for (let x = 0; x <= 7; x++) for (let y = 0; y < x; y++) if (x < 7 && y < 7) paires.push([x, y]);
@@ -175,7 +175,7 @@
       apres: 'Les vannes sont ouvertes, plus aucune fuite.'
     },
     {
-      id: 'digicode', ch: 3, titre: 'Le digicode du réacteur', partie: 'Diviser par un décimal, carrés et cubes',
+      id: 'digicode', ch: 3, cristal: 'losange', titre: 'Le digicode du réacteur', partie: 'Diviser par un décimal, carrés et cubes',
       tirage(R) { const [v, c] = R.un([[6, .5], [3, .2], [4, .25], [9, .5], [2, .1], [7, .5], [5, .2]]), n = R.ent(5, 9), k = R.ent(2, 4); return { v, c, n, k, val: { Rouge: Math.round(v / c), Bleu: n * n, Vert: k ** 3 }, ordre: R.melange(['Rouge', 'Bleu', 'Vert']) }; },
       besoin: () => !FAIT('allumage') ? 'Digicode éteint : valide d’abord la séquence d’allumage.' : !FAIT('tuyaux') ? 'Trop chaud ! Il faut d’abord réparer les vannes de refroidissement.' : null,
       consigne: 'Le code est formé de trois nombres, un par réservoir. L’ordre des couleurs est affiché quelque part dans le vaisseau.',
@@ -256,7 +256,7 @@
       apres: 'Les plaques sont posées. Reste à lancer le bouclier.'
     },
     {
-      id: 'bouclier', ch: 2, titre: 'Le générateur de bouclier', partie: 'Droites remarquables et aire',
+      id: 'bouclier', ch: 2, cristal: 'triangle', titre: 'Le générateur de bouclier', partie: 'Droites remarquables et aire',
       tirage(R) { const T = R.un([[[90, 330], [470, 300], [210, 70]], [[100, 300], [480, 330], [350, 70]], [[110, 330], [450, 350], [330, 60]]]); const b = R.ent(3, 8) * 2, hh = R.un([3, 4, 5, 6, 7, 9].filter(x => x < b)); return { T, b, h: hh, o: hh + 1, r: b * hh / 2 }; },
       besoin: () => FAIT('plaques') ? null : 'Le bouclier a besoin d’une coque fermée : il faut d’abord découper les plaques.',
       consigne: 'Place le générateur à la même distance des trois attaches A, B et C. Quelles droites faut-il tracer ?',
@@ -338,7 +338,7 @@
       apres: 'Le thermostat est réglé.'
     },
     {
-      id: 'bouteilles', ch: 4, titre: 'Les bouteilles d’oxygène', partie: 'Moyenne',
+      id: 'bouteilles', ch: 4, cristal: 'rond', titre: 'Les bouteilles d’oxygène', partie: 'Moyenne',
       tirage(R) {
         const m1 = R.ent(6, 10), a = R.ent(1, 3), b = R.ent(4, 5), s1 = R.melange([m1 + a, m1 - a, m1 + b - a, m1 - b + a].map((v, i) => i === 2 ? m1 + b : i === 3 ? m1 - b : v));
         let m2, s2; do { m2 = R.ent(7, 10); s2 = Array.from({ length: 4 }, () => R.ent(4, 14)); } while (new Set(s2).size < 4 || m2 * 5 - s2.reduce((x, y) => x + y) < 1 || m2 * 5 - s2.reduce((x, y) => x + y) > 16 || s2.reduce((x, y) => x + y) === m2 * 4);

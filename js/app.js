@@ -131,10 +131,11 @@
           h('td', {}, cr.usage));
       });
       return h('section', { class: 'credits-bloc' },
-        h('h2', {}, ch ? `${ch.c.univers} (${ch.n.nom}, chapitre ${ch.c.num})` : theme),
+        h('h2', {}, ch ? `${ch.c.univers} (${ch.n.nom}, chapitre ${ch.c.num})` : a.nom || theme),
         h('div', { class: 'credits-scroll' }, h('table', { class: 'credits' },
           h('thead', {}, h('tr', {}, ['', 'Image', 'Auteur', 'Source', 'Licence', 'Utilisation'].map(t => h('th', {}, t)))),
-          h('tbody', {}, rows))));
+          h('tbody', {}, rows))),
+        a.sons ? h('p', {}, 'Sons : ', ...a.sons.flatMap((x, i) => [i ? ' ; ' : '', h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.titre), ` de ${x.auteur} (${x.site}, ${x.licence}), ${x.usage.toLowerCase()}`]), '.') : null);
     });
     app.append(
       h('h1', {}, 'Crédits'),

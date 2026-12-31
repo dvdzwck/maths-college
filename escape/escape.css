@@ -45,6 +45,12 @@ body.esc { background: var(--nuit); color: var(--encre); font: 600 17px/1.45 Nun
 .scene svg { overflow: hidden; flex: none; margin: auto; height: 100%; width: 100%; min-width: 0; display: block; touch-action: pan-x; user-select: none; }
 .scene.entree { animation: entre .45s; } @keyframes entre { from { opacity: 0; } }
 .parole { display: flex; gap: 14px; align-items: center; padding: 8px 18px; background: var(--fond); min-height: 74px; font-size: 1.1rem; } .parole img { width: 58px; height: 58px; object-fit: contain; }
+/* Animations des épreuves réussies : chaque élément tourne ou grandit autour de son propre centre */
+.jeu #escape { position: relative; } .fx *, .vanne, .helice, .dome, .tole, .coeur, .terre, .tiroir, .levier { transform-box: fill-box; transform-origin: center; }
+.niveau, .pousse { transform-box: fill-box; transform-origin: bottom; } .aiguille { transform-box: view-box; transform-origin: 150px 515px; } .filet { transform-box: view-box; transform-origin: 800px 450px; }
+.nef, .cristal { transform-box: view-box !important; transform-origin: 0 0 !important; }
+.passer { position: absolute; right: 18px; bottom: 92px; z-index: 5; border: 0; border-radius: 10px; background: rgba(13, 28, 44, .85); padding: 9px 16px; }
+.scintille { animation: cligne 2.2s ease-in-out infinite alternate; } .lent { animation-duration: 3.6s; } .holo { animation: cligne 2.6s ease-in-out infinite alternate; }
 [data-z] { cursor: pointer; outline: none; } .cible { fill: transparent; stroke: transparent; stroke-width: 5; pointer-events: all; }
 [data-z]:hover > .cible { stroke: rgba(255, 255, 255, .5); } [data-z]:focus-visible > .cible { stroke: #fff; }
 .repere circle { fill: none; stroke: #fff; stroke-width: 6; animation: repere 1s ease-in-out infinite alternate; } .repere circle + circle { fill: #fff; stroke: none; } .repere { pointer-events: none; }

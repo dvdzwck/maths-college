@@ -40,6 +40,22 @@
   /* Coupe en douceur le bruitage en cours (bouton « Passer », son coupé) */
   E.silence = () => { if (!E.enCours) return; const { s, g } = E.enCours, t = C.currentTime; g.gain.setTargetAtTime(0, t, .06); s.stop(t + .4); E.enCours = null; };
 
+  /* Morceau de musique d’un objet du décor : E.musique('piano', 'express/piano.mp3') le lance (chargé seulement à ce moment-là) et renvoie true ;
+     toucher le même objet l’arrête. Le morceau s’arrête aussi en changeant de lieu, en ouvrant une épreuve ou en coupant le son.
+     E.joue contient la zone qui joue ; pendant ce temps, elle porte la classe « joue ». */
+  const morceaux = {}; let source = null, demandeM = 0;
+  const marquer = () => document.querySelectorAll('.scene [data-z]').forEach(g => g.classList.toggle('joue', g.dataset.z === E.joue));
+  E.finMusique = () => { demandeM++; E.joue = null; marquer(); if (!source) return; const { s, g } = source; source = null; s.onended = null; g.gain.setTargetAtTime(0, C.currentTime, .12); s.stop(C.currentTime + .8); };
+  E.musique = (zone, fichier) => {
+    dernier = performance.now(); const meme = E.joue === zone; E.finMusique(); if (meme || U.muted) return false;
+    E.preparer(); if (!C) return false; if (C.state === 'suspended') C.resume();
+    E.joue = zone; marquer(); const moi = demandeM, u = S + fichier;
+    (morceaux[u] || (morceaux[u] = lire(u).then(b => C.decodeAudioData(b)))).then(b => {
+      if (moi !== demandeM) return; const s = C.createBufferSource(), g = C.createGain(); s.buffer = b; g.gain.value = .85; s.connect(g).connect(C.destination); s.onended = () => { source = null; E.finMusique(); }; s.start(); source = { s, g };
+    }).catch(() => { delete morceaux[u]; if (moi === demandeM) E.finMusique(); });
+    return true;
+  };
+
   /* ---------- Clics, bonnes réponses et erreurs : un son tiré au hasard, jamais deux fois de suite le même ----------
      La famille reste la même pendant toute une épreuve ; elle change à l’ouverture de l’épreuve suivante.
      Un fichier par famille : 5 clics (toutes les 0,6 s), 5 bonnes réponses (toutes les 1,6 s), 5 erreurs (toutes les 1,2 s). Pour écarter une famille,

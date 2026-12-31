@@ -100,7 +100,7 @@
     document.body.className = 'esc jeu';
     elTemps = h('b', {}); elJauge = h('i'); elPieces = h('div', { class: 'pieces' });
     elScene = h('div', { class: 'scene' }); elParole = h('p', { 'aria-live': 'polite' });
-    const son = h('button', { class: 'rond', type: 'button', title: 'Couper ou remettre le son', 'aria-label': 'Son', onclick: () => { U.muted = !U.muted; if (U.muted && E.silence) E.silence(); try { localStorage.setItem('mj.muted', U.muted ? '1' : '0'); } catch {} son.textContent = U.muted ? '🔇' : '🔊'; } }, U.muted ? '🔇' : '🔊');
+    const son = h('button', { class: 'rond', type: 'button', title: 'Couper ou remettre le son', 'aria-label': 'Son', onclick: () => { U.muted = !U.muted; if (U.muted && E.silence) { E.silence(); E.finMusique(); } try { localStorage.setItem('mj.muted', U.muted ? '1' : '0'); } catch {} son.textContent = U.muted ? '🔇' : '🔊'; } }, U.muted ? '🔇' : '🔊');
     racine.replaceChildren(
       h('header', { class: 'hud' },
         h('div', { class: 'o2', role: 'timer', 'aria-label': M.reserve }, h('span', {}, M.jauge), h('div', { class: 'jauge' }, elJauge), elTemps),
@@ -167,6 +167,7 @@
   E.marquer = id => { S.faits[id] = S.joue || 1; garder(); };
   E.vu = lieu => !!S.vus[lieu];
   E.aller = function (lieu, muet) {
+    if (E.finMusique) E.finMusique();
     S.lieu = lieu; S.vus[lieu] = 1; garder(); dessiner();
     elScene.classList.remove('entree'); void elScene.offsetWidth; elScene.classList.add('entree');
     elScene.scrollLeft = (elScene.scrollWidth - elScene.clientWidth) / 2;
@@ -257,6 +258,7 @@
     if (E.fait(id)) { E.dire(e.apres || 'Ce système est réparé.'); U.sound('pop'); return; }
     const manque = e.besoin && e.besoin(); if (manque) { E.dire(manque); U.sound('bad'); return; }
     if (E.changerFamille) E.changerFamille(id);
+    if (E.finMusique) E.finMusique();
     if (e.ouverture) e.ouverture(d);
     const zone = h('div', { class: 'zone' }), msg = h('p', { class: 'message', role: 'status' }), aides = h('div', { class: 'aides' }), boutons = h('div', { class: 'aide-boutons' });
     let fini = false;

@@ -47,7 +47,13 @@
     { fichier: 'panier.png', titre: 'picnic basket', auteur: 'johnny_automatic', site: 'Openclipart', url: 'https://openclipart.org/detail/414', licence: 'CC0 1.0 (domaine public)', usage: 'Panier du fourgon' },
     { fichier: 'parapluie.png', titre: 'Red Umbrella', auteur: 'pixabella', site: 'Openclipart', url: 'https://openclipart.org/detail/13440', licence: 'CC0 1.0 (domaine public)', usage: 'Parapluie' },
     { fichier: 'bougie.png', titre: 'Candlestick', auteur: 'asmayr', site: 'Openclipart', url: 'https://openclipart.org/detail/285015', licence: 'CC0 1.0 (domaine public)', usage: 'Bougeoir' },
-    { fichier: 'manteaux.png', titre: 'Coat Stand', auteur: 'mazeo', site: 'Openclipart', url: 'https://openclipart.org/detail/63055', licence: 'CC0 1.0 (domaine public)', usage: 'Portemanteau' }
+    { fichier: 'manteaux.png', titre: 'Coat Stand', auteur: 'mazeo', site: 'Openclipart', url: 'https://openclipart.org/detail/63055', licence: 'CC0 1.0 (domaine public)', usage: 'Portemanteau' },
+    { fichier: 'gauss.jpg', titre: 'Karl Friedrich Gauss', auteur: 'AdamStanislav', site: 'Openclipart', url: 'https://openclipart.org/detail/250953', licence: 'CC0 1.0 (domaine public)', usage: 'Portrait de Gauss' },
+    { fichier: 'leibniz.jpg', titre: 'Gottfried Wilhelm Leibnitz (1646 - 1716)', auteur: 'AdamStanislav', site: 'Openclipart', url: 'https://openclipart.org/detail/292930', licence: 'CC0 1.0 (domaine public)', usage: 'Portrait de Leibniz' },
+    { fichier: 'lovelace.jpg', titre: 'Ada King Countess Of Lovelace Portrait', auteur: 'GDJ', site: 'Openclipart', url: 'https://openclipart.org/detail/237398', licence: 'CC0 1.0 (domaine public)', usage: 'Portrait d’Ada Lovelace' },
+    { fichier: 'hypatie.jpg', titre: 'Hypatia of Alexandria', auteur: 'j4p4n', site: 'Openclipart', url: 'https://openclipart.org/detail/319076', licence: 'CC0 1.0 (domaine public)', usage: 'Portrait imaginé d’Hypatie' },
+    { fichier: 'laitiere.jpg', titre: 'The Milkmaid By Johannes Vermeer', auteur: 'GDJ', site: 'Openclipart', url: 'https://openclipart.org/detail/253389', licence: 'CC0 1.0 (domaine public)', usage: 'La Laitière, de Vermeer' },
+    { fichier: 'nuit.jpg', titre: 'Van Gogh Starry Night', auteur: 'GDJ', site: 'Openclipart', url: 'https://openclipart.org/detail/219606', licence: 'CC0 1.0 (domaine public)', usage: 'La Nuit étoilée, de Van Gogh' }
   ], sons: [
     { titre: 'Steam whistle', auteur: 'bart', site: 'OpenGameArt', url: 'https://opengameart.org/content/steam-whistle', licence: 'CC0 1.0 (domaine public)', usage: 'Sifflet du train' },
     { titre: 'Steam release sounds', auteur: 'bart', site: 'OpenGameArt', url: 'https://opengameart.org/content/steam-release-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Jets de vapeur' },
@@ -58,6 +64,7 @@
     { titre: 'Applause in a large hall or church', auteur: 'eXpl0it3r', site: 'OpenGameArt', url: 'https://opengameart.org/content/applause-in-a-large-hall-or-church', licence: 'CC0 1.0 (domaine public)', usage: 'Applaudissements de l’arrivée' },
     { titre: 'old elevator door', auteur: 'sinny', site: 'OpenGameArt', url: 'https://opengameart.org/content/old-elevator-door', licence: 'CC0 1.0 (domaine public)', usage: 'Portes des wagons' },
     { titre: 'Quick Drill Fix', auteur: 'qubodup', site: 'OpenGameArt', url: 'https://opengameart.org/content/quick-drill-fix', licence: 'CC0 1.0 (domaine public)', usage: 'Moteur du robot' },
-    { titre: 'Lockpicking Sound', auteur: 'Tegurd', site: 'OpenGameArt', url: 'https://opengameart.org/content/lockpicking-sound', licence: 'CC0 1.0 (domaine public)', usage: 'Vitrine et mallette' }
+    { titre: 'Lockpicking Sound', auteur: 'Tegurd', site: 'OpenGameArt', url: 'https://opengameart.org/content/lockpicking-sound', licence: 'CC0 1.0 (domaine public)', usage: 'Vitrine et mallette' },
+    { titre: 'MuseScore General (sons d’instruments)', auteur: 'S. Christian Collins, Frank Wen', site: 'MuseScore', url: 'https://musescore.org/en/handbook/3/soundfonts-and-sfz-files', licence: 'MIT', usage: 'Piano, violoncelle, violon et gramophone. Œuvres du domaine public : Beethoven, Bach, Scott Joplin, danse traditionnelle' }
   ] };
 })(window.MJ);

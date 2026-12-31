@@ -97,3 +97,11 @@
   .scratch, .scratch:has(.toit-fig) { grid-template-columns: minmax(0, 1fr); } .billets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ticket { padding: 8px; } .quot { gap: 8px; } .quot .logement { width: 60px; } .outils { gap: 6px; } .outil { white-space: nowrap; }
 }
 @media (max-width: 480px) { .e-farine table { font-size: .82rem; } .e-farine th, .e-farine td { padding: 6px 3px !important; min-width: 0 !important; }  .esc .outils { gap: 4px; width: 100%; justify-content: space-between; } .esc .outil { padding: 9px 6px; font-size: .78rem !important; } .esc .hud .rond { width: 36px; height: 36px; flex: none; } }
+
+/* Fiches de culture et instruments */
+.curio { grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 22px; } .curio > div { display: grid; gap: 12px; } .curio .consigne { font-size: 1.15rem; line-height: 1.45; } .curio-img img, .curio-img svg { width: 100%; max-height: 330px; object-fit: contain; border-radius: 6px; border: 7px solid #d9a441; background: #1b1030; }
+@media (max-width: 640px) { .curio { grid-template-columns: minmax(0, 1fr); } .curio-img { justify-items: center; } .curio-img img, .curio-img svg { width: auto; max-width: 100%; max-height: 200px; } }
+.notes { opacity: 0; transition: opacity .4s; } .joue .notes { opacity: 1; } .notes > g { opacity: 0; } .joue .notes > g { animation: note 2.8s linear infinite; }
+@keyframes note { 0% { transform: translate(0, 30px); opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(24px, -120px); opacity: 0; } }
+.balance { transform-box: fill-box; transform-origin: 50% 100%; } .joue .balance { animation: balance .9s ease-in-out infinite alternate; } @keyframes balance { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.curio-img .ciel { background: linear-gradient(#7fa6dc, #e9d9c4); }

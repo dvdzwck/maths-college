@@ -1,19 +1,18 @@
 /* Escape game « Le Diamant de l’Express de nuit » : crédits des images (img/express) et des sons (sons/express), affichés sur #/credits.
-   Basile, la mallette, le robot et le diamant viennent des univers agents, robots et detective. Les sons sont des montages courts. */
+   Les personnages sont des dessins au trait mis en couleur ; les objets sont passés en noir et blanc. La mallette et le diamant viennent des univers agents et detective. Les sons sont des montages courts. */
 (function (MJ) {
   MJ.ART = MJ.ART || {};
   MJ.ART.express = { nom: 'Escape game « Le Diamant de l’Express de nuit » (3e)', credits: [
+    { fichier: 'kai.png', titre: 'Anime man in spiked hair', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341978', licence: 'CC0 1.0 (domaine public)', usage: 'Kaï, le détective (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'rockeuse.png', titre: 'Punk rocker woman', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/342920', licence: 'CC0 1.0 (domaine public)', usage: 'Ryoko la rockeuse (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'cheffe.png', titre: 'Anime pizza delivery', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/342958', licence: 'CC0 1.0 (domaine public)', usage: 'La cheffe Mika (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'comtesse.png', titre: 'Woman with raven', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341310', licence: 'CC0 1.0 (domaine public)', usage: 'La comtesse Corvina (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'professeure.png', titre: 'Steampunk woman in goggles', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341230', licence: 'CC0 1.0 (domaine public)', usage: 'La professeure Astra (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'mirage.png', titre: 'Masked anime character', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341606', licence: 'CC0 1.0 (domaine public)', usage: 'Mirage le justicier (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'titan.png', titre: 'Hero man', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/341602', licence: 'CC0 1.0 (domaine public)', usage: 'Capitaine Titan (dessin au trait mis en couleur pour le jeu)' },
+    { fichier: 'robo.png', titre: 'Robot woman', auteur: 'liftarn', site: 'Openclipart', url: 'https://openclipart.org/detail/342124', licence: 'CC0 1.0 (domaine public)', usage: 'Le robot Valise (dessin au trait mis en couleur pour le jeu)' },
     { fichier: 'montagne.jpg', titre: 'Oil painting landscapes', auteur: 'JAP', site: 'OpenGameArt', url: 'https://opengameart.org/content/oil-painting-landscapes', licence: 'CC0 1.0 (domaine public)', usage: 'Montagnes enneigées' },
     { fichier: 'bois.jpg', titre: 'Old wood', auteur: 'VladimirP', site: 'OpenGameArt', url: 'https://opengameart.org/content/old-wood', licence: 'CC0 1.0 (domaine public)', usage: 'Boiseries des wagons' },
-    { fichier: 'mouton.png', titre: 'Cartoon Black Sheep', auteur: 'Schplook', site: 'Openclipart', url: 'https://openclipart.org/detail/190737', licence: 'CC0 1.0 (domaine public)', usage: 'La comtesse de Bêlépine' },
-    { fichier: 'canard.png', titre: 'Cartoon Mallard', auteur: '14thWarrior', site: 'Openclipart', url: 'https://openclipart.org/detail/83473', licence: 'CC0 1.0 (domaine public)', usage: 'Le chef Colvert' },
-    { fichier: 'hibou.png', titre: 'Cartoon owl', auteur: 'lemmling', site: 'Openclipart', url: 'https://openclipart.org/detail/17566', licence: 'CC0 1.0 (domaine public)', usage: 'Le professeur Hululu' },
-    { fichier: 'raton.png', titre: 'Cartoon Raccoon', auteur: 'pumby_rhino', site: 'Openclipart', url: 'https://openclipart.org/detail/348680', licence: 'CC0 1.0 (domaine public)', usage: 'Mirobol le magicien' },
-    { fichier: 'elephant.png', titre: 'Elephant', auteur: 'j4p4n', site: 'Openclipart', url: 'https://openclipart.org/detail/355430', licence: 'CC0 1.0 (domaine public)', usage: 'Le colonel Ivoire' },
-    { fichier: 'hippo.png', titre: 'Cartoon hippo', auteur: 'StudioFibonacci', site: 'Openclipart', url: 'https://openclipart.org/detail/22337', licence: 'CC0 1.0 (domaine public)', usage: 'La diva Hippolyta' },
-    { fichier: 'toque.png', titre: 'Chef Hat', auteur: 'Arvin61r58', site: 'Openclipart', url: 'https://openclipart.org/detail/189636', licence: 'CC0 1.0 (domaine public)', usage: 'Toque du chef' },
-    { fichier: 'chapeau.png', titre: 'Top hat yellow', auteur: 'cschreuders', site: 'Openclipart', url: 'https://openclipart.org/detail/276325', licence: 'CC0 1.0 (domaine public)', usage: 'Chapeau du magicien' },
-    { fichier: 'medaille.png', titre: 'Medal', auteur: 'Ehecatl1138', site: 'Openclipart', url: 'https://openclipart.org/detail/78067', licence: 'CC0 1.0 (domaine public)', usage: 'Médaille du colonel' },
     { fichier: 'piano.png', titre: 'Grand piano', auteur: 'Manuela', site: 'Openclipart', url: 'https://openclipart.org/detail/341215', licence: 'CC0 1.0 (domaine public)', usage: 'Piano du salon' },
     { fichier: 'gramophone.png', titre: 'Gramophone', auteur: 'Andy', site: 'Openclipart', url: 'https://openclipart.org/detail/25563', licence: 'CC0 1.0 (domaine public)', usage: 'Gramophone' },
     { fichier: 'fauteuil.png', titre: 'old-fashioned armchair', auteur: 'hatalar205', site: 'Openclipart', url: 'https://openclipart.org/detail/169443', licence: 'CC0 1.0 (domaine public)', usage: 'Fauteuil' },

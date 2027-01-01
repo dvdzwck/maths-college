@@ -68,7 +68,7 @@
   };
 
   function accueil() {
-    clearInterval(tic); document.body.className = 'esc accueil';
+    clearInterval(tic); document.body.className = 'esc accueil'; if (E.finMusique) E.finMusique(); ambiance();
     const ancienne = reprendre();
     let pseudo = ''; try { pseudo = localStorage.getItem('mj.pseudo') || ''; } catch {}
     const nom = h('input', { type: 'text', maxlength: 24, value: ancienne ? ancienne.equipe : pseudo, placeholder: M.exemple, 'aria-label': M.equipe, autocomplete: 'off' });
@@ -95,12 +95,21 @@
 
   /* ---------- Écran de jeu ---------- */
   let main = null; // objet du sac tenu en main
+  const signeSon = () => U.muted ? '🔇' : J.fond && E.sansFond ? '🔉' : '🔊';
+  /* Musique de fond (facultative) : jeu.fond(S) donne sa boucle ; elle baisse pendant une épreuve ou une animation, et se tait pendant une scène en plein écran */
+  let scenePleine = false;
+  const ambiance = E.ambiance = () => { if (J.fond && E.fond) E.fond(!S || S.fini || scenePleine || !document.body.classList.contains('jeu') ? null : J.fond(S), cineEnCours ? .55 : ouverte ? .5 : 1); };
   let elTemps, elJauge, elScene, elParole, elPieces;
   function jouer(debut) {
     document.body.className = 'esc jeu';
     elTemps = h('b', {}); elJauge = h('i'); elPieces = h('div', { class: 'pieces' });
     elScene = h('div', { class: 'scene' }); elParole = h('p', { 'aria-live': 'polite' });
-    const son = h('button', { class: 'rond', type: 'button', title: 'Couper ou remettre le son', 'aria-label': 'Son', onclick: () => { U.muted = !U.muted; if (U.muted && E.silence) E.silence(); try { localStorage.setItem('mj.muted', U.muted ? '1' : '0'); } catch {} son.textContent = U.muted ? '🔇' : '🔊'; } }, U.muted ? '🔇' : '🔊');
+    const son = h('button', { class: 'rond', type: 'button', title: 'Couper ou remettre le son', 'aria-label': 'Son', onclick: () => {
+      // avec une musique de fond, trois réglages : tout, sans la musique de fond, rien
+      if (J.fond && !U.muted && !E.sansFond) E.sansFond = true; else { U.muted = !U.muted; E.sansFond = false; }
+      if (U.muted && E.silence) { E.silence(); E.finMusique(); } try { localStorage.setItem('mj.muted', U.muted ? '1' : '0'); localStorage.setItem('mj.sansfond', E.sansFond ? '1' : '0'); } catch {}
+      son.textContent = signeSon(); ambiance(); if (J.fond) E.dire(U.muted ? 'Son coupé.' : E.sansFond ? 'Musique de fond coupée, les bruitages restent.' : 'Son et musique de fond remis.');
+    } }, signeSon());
     racine.replaceChildren(
       h('header', { class: 'hud' },
         h('div', { class: 'o2', role: 'timer', 'aria-label': M.reserve }, h('span', {}, M.jauge), h('div', { class: 'jauge' }, elJauge), elTemps),
@@ -126,11 +135,11 @@
     if (document.hidden || S.fini || cineEnCours) return;
     S.reste--; S.joue++;
     if (S.reste === 0) secours();
-    if (S.reste === 300) E.dire(M.bientot);
+    if (S.reste === 300) { E.dire(M.bientot); E.bruitage('alerte'); }
     if (S.joue % 5 === 0) garder();
     afficherTemps();
   }
-  function secours() { U.sound('boom'); E.dire(M.vide); }
+  function secours() { if (E.BRUITS.alerte) E.bruitage('alerte'); else U.sound('boom'); E.dire(M.vide); }
   function afficherTemps() {
     const total = J.minutes * 60, p = Math.max(0, S.reste / total);
     elTemps.textContent = S.reste >= 0 ? chrono(S.reste) : M.secours + ' ' + chrono(S.reste);
@@ -138,6 +147,7 @@
     racine.querySelector('.o2').classList.toggle('bas', S.reste < 300);
     elScene.style.setProperty('--danger', Math.min(1, 1 - p).toFixed(2));
     if (J.piste) J.piste(elPieces, S);
+    ambiance();
   }
   function perdre(s) {
     const avant = S.reste; S.reste -= s; if (avant > 0 && S.reste <= 0) { secours(); if (S.reste === 0) S.reste = -1; }
@@ -171,7 +181,8 @@
   E.marquer = id => { S.faits[id] = S.joue || 1; garder(); };
   E.vu = lieu => !!S.vus[lieu];
   E.aller = function (lieu, muet) {
-    S.lieu = lieu; S.vus[lieu] = 1; garder(); dessiner();
+    if (E.finMusique) E.finMusique();
+    S.lieu = lieu; S.vus[lieu] = 1; garder(); dessiner(); ambiance();
     elScene.classList.remove('entree'); void elScene.offsetWidth; elScene.classList.add('entree');
     elScene.scrollLeft = (elScene.scrollWidth - elScene.clientWidth) / 2;
     if (!muet) { E.bruitage('porte'); E.dire(J.lieux[lieu].parole()); }
@@ -195,7 +206,7 @@
     const fx = E.EFFETS && E.EFFETS[e.id]; if (!fx || !racine.contains(elScene)) return;
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; E.bruitage(fx.son);
     if (fx.plein && calme) return;
-    cineEnCours = true; const anims = [], attendre = ms => new Promise(ok => { const t = setTimeout(ok, ms); passer.push(() => { clearTimeout(t); ok(); }); }), passer = [];
+    cineEnCours = true; scenePleine = !!fx.plein; ambiance(); const anims = [], attendre = ms => new Promise(ok => { const t = setTimeout(ok, ms); passer.push(() => { clearTimeout(t); ok(); }); }), passer = [];
     if (fx.plein) elScene.innerHTML = fx.decor();
     const svg = elScene.querySelector('svg'), calque = document.createElementNS('http://www.w3.org/2000/svg', 'g'); calque.setAttribute('class', 'fx'); calque.setAttribute('pointer-events', 'none'); svg.append(calque);
     const k = {
@@ -223,7 +234,7 @@
       const vu = elPieces.children[J.pieces.indexOf(p)]; if (vu && !calme) anims.push(vu.animate([{ transform: 'none' }, { transform: 'scale(1.5)' }, { transform: 'none' }], { duration: 600, delay: 2000 })); await attendre(2300);
     }
     if (zoom && !passe) { zoom.reverse(); await attendre(450); }
-    anims.forEach(a => a.cancel()); if (zoom) zoom.cancel(); svg.style.transformOrigin = ''; calque.remove(); saut.remove(); cineEnCours = false;
+    anims.forEach(a => a.cancel()); if (zoom) zoom.cancel(); svg.style.transformOrigin = ''; calque.remove(); saut.remove(); cineEnCours = scenePleine = false; ambiance();
   };
 
   function montrer() {
@@ -248,10 +259,10 @@
       const t = [...f.querySelectorAll('button:not(:disabled),input,a[href],[tabindex="0"]')].filter(x => x.getClientRects().length); if (!t.length) return;
       if (e.shiftKey && document.activeElement === t[0]) { e.preventDefault(); t.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === t.at(-1)) { e.preventDefault(); t[0].focus(); }
     });
-    ouverte = { f, avant }; racine.append(E.typo(f)); f.querySelector('header button').focus({ preventScroll: true });
+    ouverte = { f, avant }; ambiance(); racine.append(E.typo(f)); f.querySelector('header button').focus({ preventScroll: true });
     return f;
   }
-  function fermer() { if (!ouverte) return; const { f, avant } = ouverte; ouverte = null; f.remove(); if (avant && avant.isConnected) avant.focus({ preventScroll: true }); }
+  function fermer() { if (!ouverte) return; const { f, avant } = ouverte; ouverte = null; f.remove(); ambiance(); if (avant && avant.isConnected) avant.focus({ preventScroll: true }); }
   E.fermer = fermer;
   E.fenetre = fenetre;
   E.perdre = perdre;
@@ -261,6 +272,7 @@
     if (E.fait(id)) { E.dire(e.apres || 'Ce système est réparé.'); U.sound('pop'); return; }
     const manque = e.besoin && e.besoin(); if (manque) { E.dire(manque); U.sound('bad'); return; }
     if (E.changerFamille) E.changerFamille(id);
+    if (E.finMusique) E.finMusique();
     if (e.ouverture) e.ouverture(d);
     const zone = h('div', { class: 'zone' }), msg = h('p', { class: 'message', role: 'status' }), aides = h('div', { class: 'aides' }), boutons = h('div', { class: 'aide-boutons' });
     let fini = false;
@@ -311,7 +323,7 @@
   /* ---------- Bilan ---------- */
   E.gagner = function () { S.fini = true; garder(); clearInterval(tic); bilan(); };
   function bilan() {
-    clearInterval(tic); document.body.className = 'esc accueil';
+    clearInterval(tic); document.body.className = 'esc accueil'; if (E.finMusique) E.finMusique(); ambiance();
     const err = Object.values(S.erreurs).reduce((a, b) => a + b, 0), sol = Object.values(S.aides).filter(n => n >= 3).length, pou = Object.values(S.aides).filter(n => n >= 2).length;
     const rang = J.rangs.find(r => r.si({ reste: S.reste, err, sol, pou }));
     const lignes = J.chapitres.map(c => {

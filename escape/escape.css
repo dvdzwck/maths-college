@@ -115,3 +115,4 @@ body.esc { background: var(--nuit); color: var(--encre); font: 600 17px/1.45 Nun
   .corps { padding: 14px; } .cuve svg { max-height: 74px; } .console h2 { font-size: 1.35rem; } .logement { width: 58px; height: 62px; font-size: 1rem !important; } .logement + .logement { margin-left: -6px; } .calcul { font-size: 1.5rem; } .calcul .op { min-width: 44px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .esc *, .esc { animation: none !important; transition: none !important; } }
+.perte { pointer-events: none; }

@@ -5,7 +5,9 @@
    Chaque énigme : tirage(R, d) donne ses nombres (d : ceux des énigmes d’avant), rendu(ctx) la dessine, solution(d) sert à l’aide et à la fiche du professeur. */
 (function (MJ) {
   const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg, T } = E, C = E.COUL, FAIT = E.fait, S = MJ.Scr, frac = U.frac;
-  E.bruits(Object.fromEntries(['porte', 'depart', 'vitrine', 'billet', 'assiettes', 'pas', 'robot', 'cles', 'lampe', 'ombre', 'vapeur', 'frein', 'grue', 'tampon', 'accuse', 'poursuite', 'mallette', 'arrivee'].map(n => [n, `express/${n}.mp3`])));
+  E.familles({ piano: 'express/f-piano.mp3', cordes: 'express/f-cordes.mp3', gare: 'express/f-gare.mp3' });
+  E.bruits(Object.fromEntries(['porte', 'depart', 'vitrine', 'billet', 'assiettes', 'pas', 'robot', 'cles', 'lampe', 'ombre', 'vapeur', 'frein', 'grue', 'tampon', 'accuse', 'poursuite', 'mallette', 'arrivee'].map(n => [n, `express/${n}.mp3`]).concat(['indice', 'preuve', 'alerte'].map(n => [n, `express/e-${n}.mp3`]))));
+  E.fonds({ voyage: ['express/fond-voyage.mp3', 41.73913, .24], enquete: ['express/fond-enquete.mp3', 41.73913, .22], tension: ['express/fond-tension.mp3', 34.28571, .26], poursuite: ['express/fond-poursuite.mp3', 25.26316, .32] });
   const div = (html, cl = '') => h('div', { class: cl, html });
   const s_ = n => n > 1 ? 's' : '', V = s => `<i class="var">${s}</i>`, pgcd = (a, b) => b ? pgcd(b, a % b) : a;
   const tx = (x, y, t, s = 26, c = '#fff', a = 'middle', plus = '') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="${c}" ${plus}>${t}</text>`;
@@ -59,7 +61,7 @@
   const interroge = id => !!E.etat().faits['s-' + id], innocent = id => !!E.etat().faits['i-' + id], nbInno = () => IDS.filter(innocent).length;
   const TOUT = () => Object.fromEntries(ENIGMES.map(e => [e.id, E.donnees(e.id)]));
   const gainPreuve = id => () => E.noter('p-' + id, `Preuve : ${PREUVES[id].nom.toLowerCase()}`, PREUVES[id].texte(TOUT()));
-  const suitePreuve = id => () => E.dire(`Nouvelle preuve ! ${PREUVES[id].texte(TOUT())} Ouvre le tableau pour voir qui n’y correspond pas.`);
+  const suitePreuve = id => () => E.bruitage('preuve') && E.dire(`Nouvelle preuve ! ${PREUVES[id].texte(TOUT())} Ouvre le tableau pour voir qui n’y correspond pas.`);
 
   /* ---------- Figures de Thalès ---------- */
   const seg = (a, b, c = '#8ec9ff', w = 5, plus = '') => `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${plus}/>`;
@@ -339,7 +341,7 @@
   const passage = vers => () => entrer(vers);
   const fiche = id => { const q = affaire().q[id], v = interroge(id), f = (n, x) => `<div><dt>${n}</dt><dd>${v ? x : '?'}</dd></div>`; return `<dl>${f('Billet n°', q.billet)}${f('Taille', q.taille + ' cm')}${f('Pointure', q.pointure)}${f('Cabine', q.cabine)}${f('Vu à', heure(q.heure))}</dl>`; };
   const interroger = id => () => {
-    U.sound('pop'); const neuf = !interroge(id), q = QUI[id]; if (neuf) { E.marquer('s-' + id); E.dessiner(); }
+    const neuf = !interroge(id), q = QUI[id]; if (neuf) E.bruitage('indice'); else U.sound('pop'); if (neuf) { E.marquer('s-' + id); E.dessiner(); }
     const c = h('div', { class: 'corps temoin' }, h('div', { class: 'temoin-img', html: E.portrait(id) }), h('div', {}, h('p', { class: 'consigne' }, `« ${innocent(id) ? 'Je vous l’avais bien dit : je suis hors de cause ! ' : ''}${q.mot} »`), div(fiche(id), 'fiche'), h('p', { class: 'petit' }, neuf ? 'C’est noté sur le tableau d’enquête.' : 'Ces informations sont sur le tableau d’enquête.'), h('div', { class: 'ligne gauche' }, bouton('Continuer', E.fermer), bouton('Voir le tableau', () => tableau(), 'clair'))));
     E.fenetre(q.nom, 'Interrogatoire', c, 'e-temoin'); E.dire(neuf ? `${q.nom} a répondu à toutes tes questions.` : 'Rien de nouveau de ce côté.');
   };
@@ -375,6 +377,31 @@
     if (r.length) return AIDE[r[0]];
     const reste = E.ORDRE.filter(n => E.RESTE[n].some(e => !FAIT(e)) || !interroge(E.HOTE[n])); return reste.length ? `Ici, tout est fait. Il reste du travail ailleurs : ${reste.map(n => NOMS[n].toLowerCase()).join(', ')}.` : 'On a tout. Ouvre le tableau d’enquête !';
   };
+  /* Petites fiches de culture : portraits, tableaux et inventions à toucher dans les wagons */
+  const CURIO = E.CURIO = {
+    gauss: { nom: 'Carl Friedrich Gauss', sous: 'Mathématicien allemand, 1777-1855', texte: 'À 15 ans, il compte les nombres premiers dans des tables et devine à quel rythme ils se raréfient. Il faudra environ cent ans pour prouver qu’il avait raison !', lien: 'Les nombres premiers, chapitre 1' },
+    nuit: { nom: 'La Nuit étoilée', sous: 'Vincent van Gogh, 1889', texte: 'Van Gogh peint ce ciel d’après la vue de sa chambre, à Saint-Rémy-de-Provence. Le gros point blanc, à droite du cyprès, serait la planète Vénus.', lien: 'Une image célèbre' },
+    laitiere: { nom: 'La Laitière', sous: 'Johannes Vermeer, vers 1658', texte: 'On a retrouvé un trou d’épingle dans la toile. Le peintre y attachait sans doute un fil pour tracer les lignes de la pièce : elles se rejoignent toutes en ce point. C’est la perspective, de la géométrie !', lien: 'Une image célèbre' },
+    hypatie: { nom: 'Hypatie d’Alexandrie', sous: 'Savante grecque d’Égypte, vers 360-415', texte: 'Elle enseigne les mathématiques et l’astronomie à Alexandrie, et commente un grand livre d’arithmétique, celui de Diophante. C’est l’une des premières mathématiciennes connues. Son vrai visage reste inconnu : ce portrait est imaginé.', lien: 'L’arithmétique, chapitre 1' },
+    thales: { nom: 'Thalès et la pyramide', sous: 'Savant grec, vers 625-547 avant J.-C.', texte: 'On raconte qu’il a mesuré la hauteur d’une pyramide d’Égypte sans y monter, en comparant son ombre à celle d’un bâton. La grande pyramide de Khéops mesurait environ 147 m.', lien: 'Le théorème de Thalès, chapitre 2' },
+    globe: { nom: 'Ératosthène et la Terre', sous: 'Savant grec, vers 276-194 avant J.-C.', texte: 'Il calcule le tour de la Terre en mesurant l’ombre d’un bâton à Alexandrie : environ 40 000 km. On lui doit aussi le crible, une méthode pour trouver les nombres premiers.', lien: 'Les nombres premiers, chapitre 1' },
+    telescope: { nom: 'La lunette de Galilée', sous: 'Invention améliorée par Galilée en 1609', texte: 'Avec sa lunette, Galilée découvre en 1610 quatre lunes autour de Jupiter. C’est la preuve que tout ne tourne pas autour de la Terre.', lien: 'Une invention' },
+    leibniz: { nom: 'Gottfried Wilhelm Leibniz', sous: 'Mathématicien et philosophe allemand, 1646-1716', texte: 'C’est lui qui emploie le premier le mot « fonction » en mathématiques, en 1673. Il étudie aussi le calcul avec seulement des 0 et des 1, celui des ordinateurs d’aujourd’hui.', lien: 'Les fonctions, chapitre 3' },
+    foyer: { nom: 'La locomotive à vapeur', sous: 'Invention de Richard Trevithick, 1804', texte: 'Le charbon chauffe l’eau, et la vapeur pousse des pistons qui font tourner les roues. En 1829, la Fusée de George Stephenson roule à près de 47 km/h : un record !', lien: 'Une invention' },
+    lovelace: { nom: 'Ada Lovelace', sous: 'Mathématicienne anglaise, 1815-1852', texte: 'En 1843, elle publie une suite d’instructions pour une machine à calculer qui n’a jamais été terminée. On la considère souvent comme la première programmeuse de l’histoire.', lien: 'Les scripts, chapitre 4' }
+  };
+  const curio = (id, visuel) => () => {
+    U.sound('pop'); const c = CURIO[id];
+    E.fenetre(c.nom, c.sous, h('div', { class: 'corps curio' }, h('div', { class: 'curio-img', html: visuel ? visuel() : `<img src="${E.IMG[id]}" alt="">` }), h('div', {}, h('p', { class: 'consigne' }, c.texte), h('p', { class: 'petit' }, c.lien), h('div', { class: 'ligne gauche' }, bouton('Continuer', E.fermer)))), 'e-temoin');
+  };
+  /* Instruments qui jouent un vrai morceau : on touche pour écouter, on retouche pour arrêter */
+  const MUSIQUE = {
+    piano: 'Au piano : la Lettre à Élise, de Beethoven (1810).',
+    violoncelle: 'Au violoncelle : le prélude de la Suite n° 1, de Bach (vers 1720).',
+    violon: 'Au violon : The Irish Washerwoman, une danse irlandaise du XVIIIᵉ siècle.',
+    gramophone: 'Sur le gramophone : Maple Leaf Rag, de Scott Joplin (1899).'
+  };
+  const instrument = id => () => E.dire(E.musique(id, `express/${id}.mp3`) ? MUSIQUE[id] + ' Touche encore pour arrêter.' : U.muted ? 'Le son est coupé : remets-le avec le bouton en haut à droite.' : 'La musique s’arrête.');
   const O = id => () => E.ouvrir(id), dit = t => () => { U.sound('pop'); E.dire(typeof t === 'function' ? t() : t); }, Z = o => ({ basile: () => { U.sound('pop'); E.dire(conseil()); }, ...o });
   const hors = f => () => { if (E.etat().lieu === 'toit') { U.sound('bad'); return E.dire('Pas le temps : le voleur est juste devant nous !'); } f(); };
   const LIEUX = {
@@ -393,18 +420,19 @@
     id: '3e-p1', titre: 'Le Diamant de l’Express de nuit', sur: 'Escape game de maths · 3e, période 1', minutes: 30, depart: 'train', retour: '../../index.html#/3e',
     mots: { equipe: 'Nom d’équipe', exemple: 'Les Fins Limiers', numero: 'Numéro de l’affaire', partie: 'Affaire', commencer: 'Monter dans le train', reprendre: 'Reprendre l’enquête', nouvelle: 'Nouvelle affaire', fin: 'résolue', jauge: 'Gare', reserve: 'Temps avant l’arrivée', secours: 'Retard', apres: 'train retenu en gare', carnet: 'Carnet', but: 'Mission', bientot: 'Le train arrive dans 5 minutes ! Les rappels de cours sont gratuits.', vide: 'Nous arrivons en gare ! Je garde les portes fermées encore un peu : dépêche-toi.' },
     histoire: ['21 h passées, en pleine montagne. L’Étoile des Neiges, le diamant de la diva Hippolyta, vient de disparaître. Dans 30 minutes, l’Express de nuit entre en gare et le voleur descendra avec.', 'Interroge les six voyageurs, trouve cinq preuves et innocente cinq personnes. Attention : le coupable change à chaque affaire !'],
+    fond: p => p.lieu === 'toit' ? (p.faits.poursuite ? 'voyage' : 'poursuite') : p.reste < 300 ? 'tension' : p.lieu === 'train' ? 'voyage' : 'enquete',
     affiche: E.affiche, guide: { nom: 'Basile, le contrôleur', img: E.IMG.basile }, pieces: [], enigmes: ENIGMES, outils: [{ nom: 'Train', f: hors(() => { if (E.etat().lieu !== 'train') entrer('train'); else E.dire('Choisis un wagon.'); }) }, { nom: 'Tableau', f: hors(() => { U.sound('pop'); tableau(); }) }],
     objectif: () => FAIT('accuse') ? 'Rattraper le voleur sur le toit et récupérer le diamant.' : `Trouver qui a volé le diamant avant l’arrivée du train. Voyageurs innocentés : ${nbInno()} sur 5.`,
     lignes: () => [['Coupable', QUI[E.coupable()].nom]],
     lieux: Object.fromEntries(Object.entries(LIEUX).map(([k, [nom, parole]]) => [k, { nom, parole, decor: E.DECORS[k] }])),
     zones: {
       train: Object.fromEntries(E.ORDRE.map(n => ['w-' + n, () => entrer(n, true)])),
-      salon: Z({ vitrine: O('vitrine'), 's-diva': interroger('diva'), piano: dit('Une partition ouverte : « Thalès, valse en trois quotients ».'), gramophone: dit('Le disque tourne encore. Personne n’a pensé à l’arrêter.'), tableau: dit('La diva a fait accrocher son propre portrait. Très grand.'), 'v-couloir': passage('couloir'), 'v-restaurant': passage('restaurant') }),
-      restaurant: Z({ menu: O('menu'), farine: O('farine'), hublot: dit(() => FAIT('menu') ? 'La cuisine sent le caramel.' : 'Fermé ! Le chef n’ouvrira que si on l’aide à dresser ses assiettes de desserts.'), 's-chef': interroger('chef'), 'v-salon': passage('salon'), 'v-panorama': passage('panorama') }),
-      couloir: Z({ cles: O('cles'), robot: O('robot'), bagages: dit('Des valises de luxe. Et un violon, mais pas de diamant.'), 's-comtesse': interroger('comtesse'), 'v-fourgon': passage('fourgon'), 'v-salon': passage('salon') }),
-      panorama: Z({ papillon: O('papillon'), ombre: O('ombre'), telescope: dit('Saturne est superbe ce soir. Mais ce n’est pas elle qu’on cherche.'), 's-professeur': interroger('professeur'), 'v-restaurant': passage('restaurant'), 'v-loco': passage('loco') }),
-      loco: Z({ chaudiere: O('chaudiere'), vitesse: O('vitesse'), foyer: dit('Attention, ça brûle !'), 's-colonel': interroger('colonel'), 'v-panorama': passage('panorama') }),
-      fourgon: Z({ grue: O('grue'), billet: O('billet'), cage: dit('La malle de Mirobol. Elle est vide… ou alors c’est un très bon tour.'), 's-magicien': interroger('magicien'), 'v-couloir': passage('couloir') }),
+      salon: Z({ vitrine: O('vitrine'), 's-diva': interroger('diva'), piano: instrument('piano'), violoncelle: instrument('violoncelle'), gramophone: instrument('gramophone'), 'c-gauss': curio('gauss'), 'c-nuit': curio('nuit'), tableau: dit('La diva a fait accrocher son propre portrait. Très grand.'), 'v-couloir': passage('couloir'), 'v-restaurant': passage('restaurant') }),
+      restaurant: Z({ menu: O('menu'), farine: O('farine'), 'c-laitiere': curio('laitiere'), hublot: dit(() => FAIT('menu') ? 'La cuisine sent le caramel.' : 'Fermé ! Le chef n’ouvrira que si on l’aide à dresser ses assiettes de desserts.'), 's-chef': interroger('chef'), 'v-salon': passage('salon'), 'v-panorama': passage('panorama') }),
+      couloir: Z({ cles: O('cles'), robot: O('robot'), bagages: dit('Une valise de luxe, mais pas de diamant.'), violon: instrument('violon'), 'c-hypatie': curio('hypatie'), 's-comtesse': interroger('comtesse'), 'v-fourgon': passage('fourgon'), 'v-salon': passage('salon') }),
+      panorama: Z({ papillon: O('papillon'), ombre: O('ombre'), telescope: curio('telescope', () => `<img class="ciel" src="${E.IMG.telescope}" alt="">`), globe: curio('globe'), 'c-thales': curio('thales', () => E.pyramide(0, 0, 500, 400).replace('<svg x="0" y="0" width="500" height="400"', '<svg')), 's-professeur': interroger('professeur'), 'v-restaurant': passage('restaurant'), 'v-loco': passage('loco') }),
+      loco: Z({ chaudiere: O('chaudiere'), vitesse: O('vitesse'), foyer: curio('foyer', E.vapeur), 'c-leibniz': curio('leibniz'), 's-colonel': interroger('colonel'), 'v-panorama': passage('panorama') }),
+      fourgon: Z({ grue: O('grue'), billet: O('billet'), 'c-lovelace': curio('lovelace'), cage: dit('La malle de Mirobol. Elle est vide… ou alors c’est un très bon tour.'), 's-magicien': interroger('magicien'), 'v-couloir': passage('couloir') }),
       toit: Z({ robot: O('poursuite'), voleur: dit(() => FAIT('poursuite') ? '« D’accord, d’accord, je me rends ! »' : '« Vous ne m’attraperez jamais ! »'), mallette: O('mallette') })
     },
     parcours: '<p><b>Parcours.</b> L’élève visite les six wagons dans l’ordre qu’il veut et interroge un voyageur dans chacun.</p><ul><li>Salon : la vitrine donne un morceau de billet. Fourgon : la grue libère le registre, puis le registre donne la preuve « billet ».</li><li>Restaurant : les assiettes ouvrent la cuisine, puis la farine donne la preuve « pointure ».</li><li>Cabines : le placard libère le robot, qui donne la preuve « cabine ».</li><li>Vigie : le projecteur éclaire la marque, qui donne la preuve « taille ».</li><li>Locomotive : les vannes rallument l’enregistreur, qui donne la preuve « heure ».</li></ul><p>Sur le tableau d’enquête, chaque preuve innocente un seul voyageur. L’élève accuse le dernier, puis le rattrape sur le toit (script Scratch) et ouvre la mallette (Thalès). La solution complète de l’affaire est à la fin de la liste.</p>',

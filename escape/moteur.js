@@ -202,6 +202,7 @@
   }
   /* ---------- Animation d’une épreuve réussie : la caméra zoome sur l’objet réparé, qui se remet en marche ---------- */
   let cineEnCours = false;
+  E.occupe = () => cineEnCours;
   E.cine = async function (e) {
     const fx = E.EFFETS && E.EFFETS[e.id]; if (!fx || !racine.contains(elScene)) return;
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; E.bruitage(fx.son);

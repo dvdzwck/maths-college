@@ -1398,6 +1398,11 @@
             titre: 'Cavale à la tour Obsidienne', periode: 'Période 2', url: 'escape/3e-p2/index.html', img: 'img/escape/3e-p2.jpg',
             resume: 'Au 40e étage de la tour Obsidienne, l’alarme sonne. Nox la chatte vient de reprendre la couronne volée au musée. Il faut fuir par le toit, la grue et le port, sans jamais revenir en arrière. Chaque erreur rapproche le vigile Brutus et sa meute, et trois courses de calcul mental permettent de les semer.',
             chapitres: { 5: 'simple et double distributivité, calcul de tête', 6: 'vocabulaire, calcul d’une longueur et d’un angle', 7: 'moyenne, médiane et étendue', 8: 'coordonnées dans un pavé droit' }
+          },
+          {
+            titre: 'Paradoxe à l’Observatoire', periode: 'Période 3', url: 'escape/3e-p3/index.html', img: 'img/escape/3e-p3.jpg',
+            resume: 'La grande horloge de l’observatoire s’est arrêtée, et trois siècles se sont mélangés. Avec la montre de Philéas la tortue, on visite le même lieu en 1889, en 2027 et en 2189. Ce que l’on répare dans le passé change le présent et le futur : il faut retrouver une pièce de l’horloge à chaque époque, avant minuit.',
+            chapitres: { 9: 'image, antécédent, droite, fonctions linéaires et affines', 10: 'équations, produit nul et factorisation', 11: 'droites parallèles ou non, configuration papillon', 12: 'rapport positif ou négatif, longueurs et aires', 13: '« si… alors », « sinon », « et », « ou »' }
           }
         ],
         chapitres: [

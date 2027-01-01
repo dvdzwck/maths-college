@@ -1,35 +1,34 @@
-/* Cavale à la tour Obsidienne · 3e, période 2 (progression de David : novembre-décembre, chapitres 5 à 8).
-   Une course-poursuite : sept lieux en ligne droite, jamais de retour en arrière, la meute de Brutus derrière (elle avance avec le chrono),
-   et trois courses de calcul mental où l’on regagne du temps. Distributivité = ch. 5, trigonométrie = ch. 6, statistiques = ch. 7, repérage = ch. 8.
-   Chaque énigme : tirage(R) donne ses nombres, rendu(ctx) la dessine, solution(d) sert à l’aide et à la fiche du professeur. */
+/* La Chambre qui n’existe pas · 3e, période 2 (progression de David : novembre-décembre, chapitres 5 à 8).
+   Un palace dont chaque pièce est un point (x ; y ; z). On circule librement avec un ascenseur qui va dans les trois directions, en tapant des coordonnées.
+   Quatre pièces sont accessibles dès le début, dans n’importe quel ordre. Dans chacune : une première épreuve donne un objet, dont un AUTRE client a besoin pour la seconde.
+   Chaque client satisfait donne une médaille (un nombre) et un indice. Deux indices situent une pièce cachée ; les sept médailles situent la chambre secrète.
+   Distributivité = ch. 5, trigonométrie = ch. 6, statistiques = ch. 7, repérage = ch. 8. tirage(R) donne les nombres, rendu(ctx) dessine, solution(d) sert à l’aide et à la fiche du professeur. */
 (function (MJ) {
-  const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg } = E, FAIT = E.fait, frac = U.frac, ORDRE = E.ORDRE, NOMS = E.NOMS, C = E.COUL;
-  E.bruits({ porte: 'cavale/porte.mp3', grille: 'cavale/grille.mp3', camera: 'cavale/camera.mp3', baie: 'cavale/baie.mp3', lasers: 'cavale/lasers.mp3', gardes: 'cavale/gardes.mp3', cable: 'cavale/cable.mp3', vent: 'cavale/vent.mp3', treuil: 'cavale/treuil.mp3', charge: 'cavale/charge.mp3', grue: 'cavale/grue.mp3', drone: 'cavale/drone.mp3', portique: 'cavale/portique.mp3', moteur: 'cavale/moteur.mp3', alarme: 'cavale/alarme.mp3', cours: 'cavale/cours.mp3', helico: 'cavale/helico.mp3', tyrolienne: 'cavale/tyrolienne.mp3', arrivee: 'cavale/arrivee.mp3', depart1: 'cavale/depart1.mp3', depart2: 'cavale/depart2.mp3', depart3: 'cavale/depart3.mp3', urgence: 'cavale/urgence.mp3', seme: 'cavale/seme.mp3', talons: 'cavale/talons.mp3', alerte: 'cavale/alerte.mp3' });
-  /* Bande-son de film (outil : bande-son-cavale.py) : une ambiance par quartier, et chaque course en deux versions calées l’une sur l’autre, la seconde avec les cuivres */
-  E.fonds({ casse: ['cavale/fond-casse.mp3', 35.55556, .34], hauteurs: ['cavale/fond-hauteurs.mp3', 31.30435, .36], docks: ['cavale/fond-docks.mp3', 30, .34], meute: ['cavale/fond-meute.mp3', 30.47619, .36],
-    course1: ['cavale/course1.mp3', 24, .5], 'course1-fort': ['cavale/course1-fort.mp3', 24, .55], course2: ['cavale/course2.mp3', 22.32558, .5], 'course2-fort': ['cavale/course2-fort.mp3', 22.32558, .55], course3: ['cavale/course3.mp3', 14.4, .5], 'course3-fort': ['cavale/course3-fort.mp3', 14.4, .55] });
-  let allure = ''; // '' hors course, sinon 'course' ou 'fort'
-  const DEDANS = ['galerie', 'serveurs', 'ascenseur'], MER = ['port', 'quai', 'course3'];
-  E.familles({ coffre: 'cavale/f-coffre.mp3', casse: 'cavale/f-casse.mp3', nuit: 'cavale/f-nuit.mp3', course: 'cavale/f-course.mp3' }, () => { const S = E.etat && E.etat(), l = S ? S.lieu : 'galerie'; return /course/.test(l) ? ['course'] : DEDANS.includes(l) ? ['coffre', 'casse'] : ['nuit', 'coffre']; });
+  const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg } = E, FAIT = E.fait, frac = U.frac, C = E.COUL;
+  const LB = 38.4; // durée des boucles de musique, en secondes
+  const B = n => `vertigo/${n}.mp3`;
+  E.bruits(Object.fromEntries(['porte', 'ascenseur', 'sonnette', 'tambour', 'arrosage', 'floraison', 'biscuits', 'gateau', 'echelle', 'passage', 'dalles', 'valse', 'globe', 'telegraphe', 'etoile', 'neons', 'plaque', 'maquette', 'final', 'medaille', 'alerte'].map(n => [n, B(n)])));
+  /* Bande-son composée pour le jeu (outil : sons-vertigo.py) : le même thème, arrangé pour chaque pièce */
+  E.fonds({ hall: [B('fond-hall'), LB, .3], jardin: [B('fond-jardin'), LB, .32], cuisine: [B('fond-cuisine'), LB, .28], bibliotheque: [B('fond-biblio'), LB, .32], bal: [B('fond-bal'), LB, .3], voyages: [B('fond-voyages'), LB, .3], toit: [B('fond-toit'), LB, .32], chambre: [B('fond-chambre'), LB, .32], presse: [B('fond-presse'), LB, .3] });
+  E.familles({ vibra: B('f-vibra'), jazz: B('f-jazz'), celesta: B('f-celesta'), cuivres: B('f-cuivres') }, () => ({ jardin: ['celesta', 'vibra'], cuisine: ['jazz', 'cuivres'], bibliotheque: ['celesta', 'jazz'], bal: ['cuivres', 'vibra'], toit: ['vibra', 'cuivres'], chambre: ['celesta', 'vibra'] }[E.etat() && E.etat().lieu] || ['vibra', 'jazz']));
+
   const div = (html, cl = '') => h('div', { class: cl, html });
-  const V = s => `<i class="var">${s}</i>`, x = V('x'), s_ = n => n > 1 ? 's' : '', fr = E.fr;
+  const V = s => `<i class="var">${s}</i>`, x = V('x'), fr = E.fr;
   const tx = (a, b, t, s = 26, c = '#fff', an = 'middle', plus = '') => `<text x="${a}" y="${b}" text-anchor="${an}" font-size="${s}" fill="${c}" ${plus}>${t}</text>`;
-  const seg = (a, b, c = '#7cc6ff', w = 5, plus = '') => `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none" ${plus}/>`;
+  const seg = (a, b, c = '#8ecbff', w = 5, plus = '') => `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none" ${plus}/>`;
   const nb = (label, o = {}) => champ({ label, large: 2, ...o });
   const code = (...p) => h('div', { class: 'code' }, ...p.map(q => typeof q === 'string' ? h('span', { html: q }) : q.el));
-  /* Vérifie des champs numériques : vides → rappel gratuit ; sinon chaque champ se colore */
   const verifier = (cs, vs) => { if (cs.some(c => !c.v.trim())) { E.dire('Il reste une case vide.'); return null; } const r = cs.map((c, i) => E.egal(c.v, vs[i])); cs.forEach((c, i) => c.marque(r[i])); return r; };
-  const valider = (zone, cs, vs, texte, oui, non) => { const v = () => { const r = verifier(cs, vs); if (r) r.every(Boolean) ? oui() : non(r); }; zone.append(bouton(texte, v)); E.entree(zone, v); };
-  const somme = L => L.reduce((a, b) => a + b, 0), tri = L => [...L].sort((a, b) => a - b), etendue = L => Math.max(...L) - Math.min(...L);
+  const valider = (zone, cs, vs, texte, oui, non) => { const v = () => { const r = verifier(cs, vs); if (r) r.every(Boolean) ? (b.remove(), oui()) : non(r); }, b = bouton(texte, v); zone.append(b); const f = cs.at(-1).i; f.addEventListener('keydown', e => { if (e.key === 'Enter' && b.isConnected) v(); }); };
+  const somme = L => L.reduce((a, b) => a + b, 0), tri = L => [...L].sort((a, b) => a - b), etendue = L => Math.max(...L) - Math.min(...L), mediane = L => tri(L)[L.length >> 1];
   const distincts = (R, n, a, b) => R.melange(Array.from({ length: b - a + 1 }, (_, i) => a + i)).slice(0, n);
-  /* « k(ax + b) » écrit sans 1 inutile */
-  const ax = a => (a === 1 ? '' : a) + x;
-  /* Des lignes de choix : [intitulé, options, bonne réponse] */
-  const choix = ({ zone, etat, garder, ok, non }, lignes, bt, fin, aide) => {
-    etat.c = etat.c || {}; const g = h('div', { class: 'choix-lignes' });
-    const L = lignes.map(([t, opts], i) => { const b = opts.map(o => h('button', { class: 'tuile', type: 'button', html: o, onclick: () => { etat.c[i] = o; U.sound('pop'); garder(); peindre(); } })); g.append(h('div', {}, h('span', { html: t }), h('div', { class: 'barre' }, ...b))); return b; });
-    const peindre = () => L.forEach((b, i) => b.forEach((e, j) => { e.classList.remove('faux'); e.setAttribute('aria-pressed', String(etat.c[i] === lignes[i][1][j])); })); peindre();
-    zone.append(g, bouton(bt, () => { if (lignes.some((_, i) => !etat.c[i])) return E.dire('Il reste une ligne sans réponse.'); const f = lignes.map((l, i) => etat.c[i] !== l[2] ? i : -1).filter(i => i >= 0); if (!f.length) return ok(fin); f.forEach(i => { L[i][lignes[i][1].indexOf(etat.c[i])].classList.add('faux'); L[i][lignes[i][1].indexOf(etat.c[i])].setAttribute('aria-pressed', 'false'); delete etat.c[i]; }); garder(); non(`${f.length} réponse${s_(f.length)} à revoir. ${aide}`); }));
+  /* Une rangée de tuiles : un nouveau choix remplace le dernier */
+  const tuiles = (opts, clic, v0 = null) => { const o = { v: v0 }, b = opts.map((t, i) => h('button', { class: 'tuile', type: 'button', html: String(t), 'aria-pressed': String(v0 === i), onclick: () => { o.v = i; U.sound('pop'); b.forEach((e, j) => e.setAttribute('aria-pressed', String(i === j))); if (clic) clic(i); } })); o.b = b; o.el = h('div', { class: 'ligne' }, ...b); o.vide = () => { o.v = null; b.forEach(e => e.setAttribute('aria-pressed', 'false')); }; return o; };
+  /* Une suite de manches : manche(i, zone, suivant) dessine la manche i ; les manches gagnées restent gagnées */
+  const manches = ({ zone, etat, garder, bien, ok }, n, manche, fin) => {
+    etat.m = etat.m || 0; const pips = h('div', { class: 'pips', 'aria-hidden': 'true' }), z = h('div', { class: 'zone' }); zone.append(pips, z);
+    const aller = () => { pips.replaceChildren(...Array.from({ length: n }, (_, i) => h('i', { class: i < etat.m ? 'fait' : i === etat.m ? 'ici' : '' }))); z.replaceChildren(); manche(etat.m, z, t => { etat.m++; garder(); if (etat.m >= n) { pips.lastChild.className = 'fait'; etat.m = n - 1; return ok(fin); } bien(t); aller(); z.firstChild.scrollIntoView({ block: 'nearest' }); }); E.typo(z); };
+    aller();
   };
 
   /* ---------- Un pavé droit gradué, vu en perspective : x vers la droite, y vers le fond, z vers le haut ---------- */
@@ -48,12 +47,11 @@
   };
   /* Un point et son chemin depuis l’origine : x, puis y, puis z */
   const point = (p3, p, nom, c, chemin = true) => { const [a, b, z] = p, q = p3.X(...p); return (chemin ? p3.li([a, 0, 0], [a, b, 0], AX.y, 3.5, 'stroke-dasharray="8 7"') + p3.li([a, b, 0], [a, b, z], AX.z, 3.5, 'stroke-dasharray="8 7"') + `<circle cx="${p3.X(a, 0, 0)[0]}" cy="${p3.X(a, 0, 0)[1]}" r="5" fill="${AX.x}"/>` : p3.li([a, b, 0], [a, b, z], AX.z, 3.5, 'stroke-dasharray="8 7"') + `<circle cx="${p3.X(a, b, 0)[0]}" cy="${p3.X(a, b, 0)[1]}" r="5" fill="#fff" opacity=".8"/>`) + `<g class="pt3"><circle cx="${q[0]}" cy="${q[1]}" r="${chemin ? 12 : 17}" fill="${c}" stroke="#05070d" stroke-width="3"/>${chemin ? tx(q[0] + 22, q[1] - 10, nom, 28, '#fff') : tx(q[0], q[1] + 8, nom, 22, '#fff')}</g>`; };
-  const triplet = (nom, cs) => h('span', { class: 'triplet' }, nom + ' (', cs[0].el, ' ; ', cs[1].el, ' ; ', cs[2].el, ')');
-  const trois = nom => ['abscisse', 'ordonnée', 'altitude'].map(t => nb(`${t} de ${nom}`, { large: 1 }));
-  const co = p => `(${p.join(' ; ')})`;
-  const permute = (nom, p, cs) => cs.some((c, i) => !E.egal(c.v, p[i])) && String(cs.map(c => E.lire(c.v)).sort()) === String([...p].sort());
 
-  /* ---------- Triangle rectangle : angle droit en bas à droite ou à gauche ---------- */
+  const LIM = [6, 4, 5], co = p => `(${p.join(' ; ')})`;
+  const memes = (a, b) => a.every((v, i) => v === b[i]), permute = (p, q) => !memes(p, q) && String(tri(p)) === String(tri(q));
+
+  /* ---------- Triangle rectangle ---------- */
   const triangle = (S, A0, { droit = [430, 250], sommet = [70, 250], haut = [430, 60] } = {}, plus = '') => { const [K, B, A] = [droit, sommet, haut], s = K[0] > B[0] ? -1 : 1, ang = Math.atan2(K[1] - A[1], Math.abs(K[0] - B[0])), r = 74, fin = [B[0] - s * r * Math.cos(ang), B[1] - r * Math.sin(ang)];
     return `<path d="M${B}L${K}L${A}Z" fill="#e9b44c" opacity=".16"/>` + `<path d="M${K[0] + s * 24} ${K[1]}v-24h${-s * 24}" fill="none" stroke="#fff" stroke-width="3"/>` + `<path d="M${B[0] - s * r} ${B[1]}A${r} ${r} 0 0 ${s < 0 ? 0 : 1} ${fin[0].toFixed(1)} ${fin[1].toFixed(1)}" fill="none" stroke="#ff9d8a" stroke-width="5"/>` + seg(B, K) + seg(K, A) + seg(B, A, '#ffe3a0', 6) + tx(B[0] + s * 24, B[1] + 14, S[0], 30, '#ffe7a8') + tx(K[0] - s * 24, K[1] + 14, S[1], 30, '#ffe7a8') + tx(A[0] - s * 22, A[1] - 6, S[2], 30, '#ffe7a8') + (A0 ? tx(B[0] - s * 106, B[1] - 16, A0, 24, '#ffb9a8') : '') + plus; };
 
@@ -73,348 +71,476 @@
     tiers(R) { const L = R.un([['On connaît l’hypoténuse, on cherche le côté opposé. On utilise…', 'le sinus', 'le cosinus', 'la tangente'], ['On connaît l’hypoténuse, on cherche le côté adjacent. On utilise…', 'le cosinus', 'le sinus', 'la tangente'], ['On connaît les côtés opposé et adjacent. On utilise…', 'la tangente', 'le sinus', 'le cosinus']]); return L; },
     fois(R) { const [n, k] = [R.un([20, 30, 50]), R.un([5, 6, 8])]; return [`Hypoténuse ${n} m et cosinus ${fr(k / 10)} : côté adjacent ?`, `${n * k / 10} m`, `${n * k} m`, `${n + k} m`]; },
     coord(R) { const p = distincts(R, 3, 1, 9), i = R.ent(0, 2), o = [0, 1, 2].filter(j => j !== i); return [`Point M (${p.join(' ; ')}) : quelle est son ${['abscisse', 'ordonnée', 'altitude'][i]} ?`, ...[i, ...o].map(j => String(p[j]))]; },
+    geo(R) { return R.un([['La latitude se mesure à partir…', 'de l’équateur', 'du méridien de Greenwich', 'du pôle Nord'], ['La longitude se mesure à partir…', 'du méridien de Greenwich', 'de l’équateur', 'du pôle Sud'], ['Un point a pour latitude 20° Sud. Il est…', 'sous l’équateur', 'au-dessus de l’équateur', 'à gauche de Greenwich'], ['Dans (4 ; 1 ; 3), de combien monte-t-on ?', '3', '4', '1']]); },
     angle(R) { const a = 5 * R.ent(4, 14); const b = a === 45 ? 40 : a; return [`Triangle rectangle : un angle aigu mesure ${b}°. L’autre ?`, `${90 - b}°`, `${180 - b}°`, `${100 - b}°`]; }
   };
+  const GROUPES = [['Première aile : distributivité', ['dev', 'dev2', 'red', 'double', 'cent']], ['Deuxième aile : trigonométrie', ['cos', 'hyp', 'tiers', 'fois']], ['Troisième aile : statistiques', ['moy', 'med', 'eten']], ['Quatrième aile : repérage', ['coord', 'geo']]];
+  /* Angles et valeurs approchées de leur tangente */
+  const TAN = [[17, .3], [27, .5], [31, .6], [39, .8], [45, 1], [50, 1.2]];
+  /* Latitude, longitude (positives vers le nord et vers l’est), nom, une phrase */
+  const MONDE = {
+    paris: [49, 2, 'Paris', 'La tour Eiffel, haute de 330 m, y a été construite en deux ans pour l’Exposition universelle de 1889.'], caire: [30, 31, 'Gizeh, en Égypte', 'La pyramide de Khéops a été la plus haute construction du monde pendant plus de 3 800 ans.'], agra: [27, 78, 'Agra, en Inde', 'Le Taj Mahal y est célèbre pour sa symétrie presque parfaite.'],
+    rio: [-23, -43, 'Rio de Janeiro, au Brésil', 'La statue du Christ rédempteur y domine la baie depuis 1931.'], cusco: [-13, -73, 'le Machu Picchu, au Pérou', 'Cette cité inca est construite à plus de 2 400 m d’altitude.'], sydney: [-34, 151, 'Sydney, en Australie', 'Les toits de son opéra sont tous découpés dans une même sphère.'],
+    newyork: [41, -74, 'New York, aux États-Unis', 'C’est la ville d’Elisha Otis, qui a rendu les ascenseurs sûrs.'], paques: [-27, -109, 'l’île de Pâques', 'Près de 900 statues géantes, les moaïs, y ont été sculptées.'], lecap: [-34, 18, 'Le Cap, en Afrique du Sud', 'La montagne de la Table y est plate comme… une table.'], tokyo: [36, 140, 'Tokyo, au Japon', 'Dans cette ville, des immeubles sont posés sur des amortisseurs pour résister aux séismes.'], mada: [-19, 47, 'Madagascar', 'C’est la seule terre où vivent les lémuriens à l’état sauvage.'], quebec: [47, -71, 'Québec, au Canada', 'Le château Frontenac y est l’un des hôtels les plus photographiés du monde.']
+  };
+
+  /* ---------- Les pièces et les clients ---------- */
+  const LIEUX = { hall: 'Le hall', jardin: 'Le jardin d’hiver', cuisine: 'La cuisine', bibliotheque: 'La bibliothèque', bal: 'La salle de bal', voyages: 'Le salon des voyages', toit: 'Le toit', chambre: 'La chambre qui n’existe pas' };
+  const LETTRE = E.LETTRE = { hall: 'O', jardin: 'J', cuisine: 'C', bibliotheque: 'B', bal: 'S', voyages: 'V', toit: 'T', chambre: '?' }, TEINTE = { hall: '#ffffff', jardin: '#62e0a6', cuisine: '#ffb27a', bibliotheque: '#ff8a94', bal: '#c79bff', voyages: '#8ecbff', toit: '#ff9bd0', chambre: '#ffe08a' };
+  const DERNIERE = E.DERNIERE = { jardin: 'jardin2', cuisine: 'cuisine2', bibliotheque: 'biblio2', bal: 'bal2', voyages: 'voyages2', toit: 'toit2' }, CLIENTS = Object.keys(DERNIERE), PREMIERS = CLIENTS.slice(0, 4);
+  /* objet : donné dans une pièce, demandé dans une autre */
+  const OBJETS = { citron: ['un citron', 'cuisine'], chocolat: ['un chocolat chaud', 'bibliotheque'], partition: ['une partition', 'bal'], projecteur: ['un projecteur', 'jardin'] };
+  const VEUT = Object.fromEntries(Object.entries(OBJETS).map(([o, [, l]]) => [l, o]));
+  const fini = l => FAIT(DERNIERE[l]), P = () => E.donnees('plaque').p;
+  const connue = l => l === 'hall' || PREMIERS.includes(l) || (l === 'voyages' ? fini('jardin') && fini('cuisine') : l === 'toit' ? fini('bibliotheque') && fini('bal') : FAIT('plaque')) || E.vu(l);
+  E.adresse = (l, court) => { const d = E.donnees('plaque'); return d && (l !== 'chambre' || FAIT('plaque')) ? co(d.p[l]) : court ? '( ? ; ? ; ? )' : '? ; ? ; ?'; };
+  const INDICE = { jardin: 'Le salon des voyages est pile au-dessus du jardin d’hiver : même abscisse, même ordonnée.', cuisine: 'Le salon des voyages est au même étage que la bibliothèque : même altitude.', bibliotheque: 'Le toit est à l’altitude 5, et il a la même abscisse que la salle de bal.', bal: 'Le toit a la même ordonnée que la cuisine.' };
+
+  /* Ce que demande un client avant sa seconde épreuve : si l’objet est dans le sac, il est donné tout de suite */
+  const demande = (l, t) => () => { const o = VEUT[l]; if (FAIT('objet-' + l)) return null; if (E.a(o)) { E.jeter(o); E.marquer('objet-' + l); return null; } return t; };
+  const donne = o => () => E.prendre(o);
 
   const ENIGMES = [
-    /* ================= 1. La galerie ================= */
+    /* ================= La plaque : les sept médailles donnent l’adresse de la chambre ================= */
     {
-      id: 'camera', ch: 7, titre: 'La caméra qui pivote', partie: 'Médiane et étendue',
-      tirage: R => { let L; do L = distincts(R, 7, 4, 24); while (String(L) === String(tri(L)) || L[3] === tri(L)[3]); return { L, m: tri(L)[3], e: etendue(L) }; },
-      consigne: 'Voici la durée de sept balayages de la caméra, en secondes. Range-les dans l’ordre croissant, puis trouve la médiane et l’étendue : la caméra se coupera.',
-      rendu({ d, zone, etat, ok, non, garder }) {
-        etat.r = etat.r || []; const haut = h('div', { class: 'valeurs' }), bas = h('div', { class: 'valeurs rangees', 'aria-label': 'Valeurs rangées' }), suite = h('div', { class: 'zone' }), T = tri(d.L); let pose = false;
-        const peindre = () => {
-          haut.replaceChildren(...d.L.map(v => h('button', { class: 'tuile' + (etat.r.includes(v) ? ' pris' : ''), type: 'button', disabled: etat.r.includes(v) || null, onclick: () => { if (v !== T[etat.r.length]) return non(`Il reste une valeur plus petite que ${v}.`); etat.r.push(v); U.sound('pop'); garder(); peindre(); } }, String(v))));
-          bas.replaceChildren(...(etat.r.length ? etat.r.map(v => h('span', { class: 'tuile ok' }, String(v))) : [h('span', { class: 'etapes' }, 'Touche les valeurs, de la plus petite à la plus grande.')]));
-          if (etat.r.length === 7 && !pose) { pose = true; const cs = [nb('Médiane', { unite: 's' }), nb('Étendue', { unite: 's' })]; suite.append(h('div', { class: 'questions' }, h('p', {}, 'Médiane :', cs[0].el), h('p', {}, 'Étendue :', cs[1].el))); valider(suite, cs, [d.m, d.e], 'Couper la caméra', () => ok('Clic. L’écran de contrôle devient noir.'), r => non(!r[0] ? 'La médiane partage la série rangée en deux groupes de même effectif.' : 'L’étendue est la différence entre la plus grande et la plus petite valeur.')); E.typo(suite); }
-        }; peindre(); zone.append(haut, bas, suite);
+      id: 'plaque', ch: 7, titre: 'La plaque de l’architecte', partie: 'Médiane, moyenne et étendue',
+      besoin: () => CLIENTS.every(fini) ? null : `Il manque des médailles : ${CLIENTS.filter(fini).length + (FAIT('intro') ? 1 : 0)} sur 7. Chaque client rassuré donne la sienne.`,
+      tirage: R => {
+        for (;;) {
+          const pt = () => [R.ent(1, 6), R.ent(1, 4), R.ent(0, 4)], p = { hall: [0, 0, 0], jardin: pt(), cuisine: pt(), bibliotheque: pt(), bal: pt() }, Q = PREMIERS.map(l => p[l]);
+          if (Q.some(q => new Set(q).size < 3) || p.bibliotheque[2] <= p.jardin[2] || new Set(Q.map(q => q[0])).size < 4) continue;
+          p.voyages = [p.jardin[0], p.jardin[1], p.bibliotheque[2]]; p.toit = [p.bal[0], p.cuisine[1], 5];
+          const m = Array.from({ length: 7 }, () => R.ent(1, 6)), s = somme(m); if (s % 7) continue;
+          p.chambre = [mediane(m), s / 7, etendue(m)]; if (new Set(p.chambre).size < 3 || p.chambre[1] > 4 || p.chambre[2] < 1 || m[3] === p.chambre[0]) continue;
+          if (new Set(Object.values(p).map(String)).size < 8) continue;
+          return { p, m };
+        }
       },
-      rappel: '<p>La <b>médiane</b> partage la série rangée en deux groupes de même effectif : autant de valeurs avant qu’après.</p><p>L’<b>étendue</b> est la différence entre la plus grande et la plus petite valeur.</p>',
-      pouce: d => `<p>Série rangée : ${tri(d.L).join(' ; ')}. Il y a 7 valeurs : la médiane est la 4<sup>e</sup>.</p>`,
-      solution: d => `<p>Série rangée : ${tri(d.L).join(' ; ')}. Médiane : <b>${d.m} s</b>. Étendue : ${Math.max(...d.L)} − ${Math.min(...d.L)} = <b>${d.e} s</b>.</p>`,
-      victoire: 'Caméra coupée ! Brutus ne nous voit plus. Au clavier, maintenant.', apres: 'La caméra dort. Elle ne nous verra pas sortir.'
-    },
-    {
-      id: 'grille', ch: 5, titre: 'Le code de la grille', partie: 'Simple distributivité',
-      tirage: R => ({ k: R.ent(2, 5), a: R.ent(2, 4), b: R.ent(2, 9), k2: R.ent(3, 6), b2: R.ent(2, 7), b3: R.ent(3, 9), c3: R.ent(2, 4) }),
-      consigne: 'Le clavier attend trois expressions développées. Complète avec les bons nombres.',
+      consigne: 'Sous la poussière, on lit : « Mon abscisse est la médiane, mon ordonnée est la moyenne, mon altitude est l’étendue. » Voici les sept médailles.',
       rendu({ d, zone, ok, non }) {
-        const c = Array.from({ length: 6 }, (_, i) => nb('Case ' + (i + 1))), vs = [d.k * d.a, d.k * d.b, d.k2, d.k2 * d.b2, d.c3, d.c3 * d.b3];
-        zone.append(h('div', { class: 'egalites' }, code(`${d.k}(${ax(d.a)} + ${d.b}) =`, c[0], `${x} +`, c[1]), code(`${d.k2}(${x} − ${d.b2}) =`, c[2], `${x} −`, c[3]), code(`${ax(d.c3)}(${x} + ${d.b3}) =`, c[4], `${x}² +`, c[5], x)));
-        valider(zone, c, vs, 'Entrer le code', () => ok('Code accepté : la grille se lève !'), r => non(!r[1] || !r[3] || !r[5] ? 'Le facteur multiplie chaque terme de la parenthèse, pas seulement le premier.' : 'Multiplie le facteur par le premier terme de la parenthèse.'));
+        const c = [nb('abscisse, la médiane'), nb('ordonnée, la moyenne'), nb('altitude, l’étendue')], ordre = h('div', { class: 'medailles' }); let r = [];
+        const m = d.m.map((v, i) => ({ v, i })), peindre = () => ordre.replaceChildren(...[...r, ...m.filter(o => !r.includes(o))].map(o => h('button', { class: 'medaille' + (r.includes(o) ? ' rangee-m' : ''), type: 'button', 'aria-label': 'Médaille ' + o.v, onclick: () => { r = r.includes(o) ? r.filter(q => q !== o) : [...r, o]; U.sound('pop'); peindre(); } }, String(o.v))));
+        peindre(); zone.append(h('p', { class: 'etapes' }, 'Touche les médailles dans l’ordre croissant pour les ranger, si cela t’aide.'), ordre, h('div', { class: 'questions' }, h('p', {}, 'Médiane :', c[0].el), h('p', {}, 'Moyenne :', c[1].el), h('p', {}, 'Étendue :', c[2].el)));
+        valider(zone, c, d.p.chambre, 'Lire l’adresse', () => ok(`La chambre secrète est en ${co(d.p.chambre)}.`), r => non(!r[0] ? 'La médiane est la valeur du milieu, une fois les sept médailles rangées : la quatrième.' : !r[1] ? 'Moyenne : additionne les sept nombres, puis divise par 7.' : 'Étendue : la plus grande valeur moins la plus petite.'));
+      },
+      rappel: '<p>La <b>médiane</b> partage la série rangée en deux groupes de même effectif.</p><p>La <b>moyenne</b> : somme des valeurs ÷ nombre de valeurs.</p><p>L’<b>étendue</b> : plus grande valeur − plus petite valeur.</p>',
+      pouce: d => `<p>Série rangée : ${tri(d.m).join(' ; ')}. Somme : ${somme(d.m)}.</p>`,
+      solution: d => `<p>Médailles rangées : ${tri(d.m).join(' ; ')}. Médiane <b>${d.p.chambre[0]}</b>, moyenne ${somme(d.m)} ÷ 7 = <b>${d.p.chambre[1]}</b>, étendue ${Math.max(...d.m)} − ${Math.min(...d.m)} = <b>${d.p.chambre[2]}</b>.</p><p>Adresses : ${Object.keys(LIEUX).map(l => `${LIEUX[l].toLowerCase()} ${co(d.p[l])}`).join(', ')}.</p>`,
+      gain: d => E.noter('chambre', 'La chambre qui n’existe pas', `<p>Son adresse : <b>${co(d.p.chambre)}</b>.</p>`),
+      victoire: 'Une adresse qui n’est sur aucun plan ! Viens, l’ascenseur nous attend.', apres: 'La plaque a livré son secret. Prends l’ascenseur !'
+    },
+    /* ================= Le jardin d’hiver ================= */
+    {
+      id: 'jardin1', ch: 5, titre: 'Les vannes d’arrosage', partie: 'Simple distributivité',
+      tirage: R => {
+        const [a, b] = distincts(R, 2, 2, 6), k = R.ent(2, 5), k2 = R.un([2, 3, 4].filter(v => v !== k)), c = R.ent(2, 5), e = R.ent(2, 7);
+        const paires = [[`${k}(${x} + ${a})`, `${k}${x} + ${k * a}`], [`${k}(${x} + ${b})`, `${k}${x} + ${k * b}`], [`${k2}(2${x} − ${c})`, `${2 * k2}${x} − ${k2 * c}`], [`${x}(${x} + ${e})`, `${x}² + ${e}${x}`]], pieges = [`${k}${x} + ${a === k * b ? b : a}`, `${2 * k2}${x} − ${c}`];
+        return { paires, g: R.melange([0, 1, 2, 3]), dr: R.melange([0, 1, 2, 3, 4, 5]), rep: [...paires.map(p => p[1]), ...pieges], k, a };
+      },
+      consigne: 'Relie chaque vanne au pot qui a la même expression, développée. Touche une vanne, puis un pot. Deux pots ne servent à rien.',
+      rendu({ d, zone, etat, ok, non, garder }) {
+        etat.l = etat.l || {}; let main = null; const box = h('div', { class: 'tuyaux' }), cs = ['#62e0a6', '#8ecbff', '#ffb27a', '#ff9bd0'], s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const ga = d.g.map(i => h('button', { class: 'tuile', type: 'button', html: d.paires[i][0], onclick: () => { main = main === i ? null : i; U.sound('pop'); peindre(); } })), dr = d.dr.map(j => h('button', { class: 'tuile', type: 'button', html: d.rep[j], onclick: () => { if (main == null) return E.dire('Touche d’abord une vanne, à gauche.'); Object.keys(etat.l).forEach(k => { if (etat.l[k] === j) delete etat.l[k]; }); etat.l[main] = j; main = null; U.sound('pop'); garder(); peindre(); } }));
+        const peindre = () => { ga.forEach((b, q) => { const i = d.g[q]; b.setAttribute('aria-pressed', String(main === i)); b.style.boxShadow = etat.l[i] != null ? `inset 0 -6px ${cs[i]}` : ''; }); dr.forEach((b, q) => { const i = Object.keys(etat.l).find(k => etat.l[k] === d.dr[q]); b.style.boxShadow = i != null ? `inset 0 -6px ${cs[i]}` : ''; });
+          const o = box.getBoundingClientRect(); if (!o.width) return; s.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`); s.innerHTML = Object.entries(etat.l).map(([i, j]) => { const a = ga[d.g.indexOf(+i)].getBoundingClientRect(), b = dr[d.dr.indexOf(j)].getBoundingClientRect(), x1 = a.right - o.left, x2 = b.left - o.left, y1 = a.top - o.top + a.height / 2, y2 = b.top - o.top + b.height / 2; return `<path d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}" fill="none" stroke="${cs[i]}" stroke-width="8" stroke-linecap="round"/>`; }).join(''); };
+        box.append(h('div', {}, ...ga), h('div', { class: 'droite' }, ...dr), s); zone.append(box, bouton('Ouvrir l’eau', () => { if (Object.keys(etat.l).length < 4) return E.dire('Il reste une vanne sans pot.'); const f = Object.keys(etat.l).filter(i => etat.l[i] !== +i); if (!f.length) return ok('L’eau coule dans les quatre pots, sans une goutte perdue.'); f.forEach(i => delete etat.l[i]); garder(); peindre(); non(`${f.length === 1 ? 'Un tuyau fuit' : f.length + ' tuyaux fuient'}. Le facteur multiplie les deux termes de la parenthèse.`); }));
+        requestAnimationFrame(peindre); setTimeout(peindre, 250); if (window.ResizeObserver) new ResizeObserver(peindre).observe(box);
       },
       rappel: `<p>${V('k')}(${V('a')} + ${V('b')}) = ${V('k')} × ${V('a')} + ${V('k')} × ${V('b')}</p><p>Exemple : 3(2${x} + 5) = 3 × 2${x} + 3 × 5 = 6${x} + 15.</p>`,
-      pouce: d => `<p>Première ligne : ${d.k} × ${d.a}${x} et ${d.k} × ${d.b}. Troisième ligne : ${d.c3}${x} × ${x} = ${d.c3}${x}².</p>`,
-      solution: d => `<p>${d.k}(${d.a}${x} + ${d.b}) = <b>${d.k * d.a}</b>${x} + <b>${d.k * d.b}</b><br>${d.k2}(${x} − ${d.b2}) = <b>${d.k2}</b>${x} − <b>${d.k2 * d.b2}</b><br>${d.c3}${x}(${x} + ${d.b3}) = <b>${d.c3}</b>${x}² + <b>${d.c3 * d.b3}</b>${x}</p>`,
-      victoire: 'La grille se lève. Attention : elle retombera derrière nous !', apres: 'La grille est ouverte.'
-    },
-    /* ================= 2. Les serveurs ================= */
-    {
-      id: 'baie', ch: 8, titre: 'La carte des serveurs', partie: 'Lire des coordonnées dans un pavé droit',
-      tirage: R => { let A, B; do { A = [R.ent(1, 5), R.ent(1, 3), R.ent(1, 3)]; B = [R.ent(1, 5), R.ent(1, 3), R.ent(1, 3)]; } while (new Set(A).size < 3 || new Set(B).size < 3 || Math.abs(A[0] + A[1] * .52 - B[0] - B[1] * .52) < 1.2 || A[0] === B[0]); return { A, B }; },
-      consigne: 'Deux serveurs alimentent les lasers. Lis leurs coordonnées sur la carte 3D. L’unité est la case.',
-      rendu({ d, zone, ok, non }) {
-        const p = pave([5, 3, 3]), a = trois('A'), b = trois('B'); zone.append(div(svg(`0 0 ${p.W} ${p.Ht}`, p.g + point(p, d.A, 'A', '#d8323f') + point(p, d.B, 'B', '#c98a2b'), 'Pavé droit de 5 sur 3 sur 3 avec deux points A et B. On suit les pointillés : x vers la droite, puis y vers le fond, puis z vers le haut'), 'pave3d'), h('div', { class: 'triplets' }, triplet('A', a), triplet('B', b)));
-        valider(zone, [...a, ...b], [...d.A, ...d.B], 'Pirater les serveurs', () => ok('Accès obtenu. Les lasers perdent leur source principale.'), () => non(permute('A', d.A, a) || permute('B', d.B, b) ? 'Les bons nombres, mais pas dans le bon ordre : abscisse, ordonnée, altitude.' : 'Pars de O et suis les pointillés : d’abord x, ensuite y, puis z.'));
-      },
-      rappel: `<p>Dans un pavé droit, un point est repéré par trois coordonnées, toujours dans cet ordre : (<b>abscisse</b> ; <b>ordonnée</b> ; <b>altitude</b>).</p><p>On part de O : on avance le long de ${V('x')}, puis de ${V('y')}, puis on monte le long de ${V('z')}.</p>`,
-      pouce: d => `<p>Pour A : le pointillé vert part de l’axe ${V('x')} à la graduation ${d.A[0]}. C’est l’abscisse. Il avance ensuite de ${d.A[1]} vers le fond.</p>`,
-      solution: d => `<p>A <b>${co(d.A)}</b> et B <b>${co(d.B)}</b>.</p>`,
-      victoire: 'Je suis dans leur réseau ! Il reste un pare-feu sur les lasers.', apres: 'La carte des serveurs est piratée.'
+      pouce: d => `<p>${d.paires[0][0]} : on calcule ${d.k} × ${x} puis ${d.k} × ${d.a}.</p>`,
+      solution: d => `<p>${d.paires.map(p => `${p[0]} = <b>${p[1]}</b>`).join('<br>')}</p>`,
+      gain: donne('citron'), victoire: 'Argus : « Mon citronnier a donné un fruit ! Prends ce citron, quelqu’un en cherche un. »', apres: 'Les pots sont arrosés, tout pousse.'
     },
     {
-      id: 'lasers', ch: 5, titre: 'Le mur de lasers', partie: 'Double distributivité et aires',
-      besoin: () => FAIT('baie') ? null : 'Les lasers sont alimentés par deux serveurs. Il faut d’abord les trouver sur la carte 3D.',
-      tirage: R => { const [a, b] = distincts(R, 2, 2, 7); return { a, b, m: R.melange([0, 1, 2, 3, 4, 5]) }; },
-      consigne: d => h('span', { html: `Le mur de lasers a pour aire (${x} + ${d.a})(${x} + ${d.b}). Place l’aire de chaque zone, puis réduis. Deux étiquettes sont en trop.` }),
-      rendu({ d, zone, etat, ok, non, bien, garder }) {
-        const bons = [`${x}²`, `${d.b}${x}`, `${d.a}${x}`, String(d.a * d.b)], et = [...bons, `2${x}`, String(d.a + d.b)], et2 = d.m.map(i => et[i]); etat.r = etat.r || [null, null, null, null]; let main = null, pose = false;
-        const cases = bons.map((_, i) => h('button', { class: 'logement', type: 'button', 'aria-label': 'Zone ' + (i + 1), onclick: () => { if (main == null) { if (etat.r[i]) { etat.r[i] = null; garder(); peindre(); } else E.dire('Choisis d’abord une étiquette.'); return; } etat.r = etat.r.map(v => v === main ? null : v); etat.r[i] = main; main = null; U.sound('pop'); garder(); peindre(); } }));
-        const tu = et2.map(t => h('button', { class: 'tuile', type: 'button', html: t, onclick: () => { main = main === t ? null : t; U.sound('pop'); peindre(); } }));
-        const sp = t => h('span', { html: t }), bas = h('div', { class: 'zone' }), l = h('div', { class: 'ligne' }, ...tu);
-        const peindre = () => { cases.forEach((c, i) => { c.innerHTML = etat.r[i] || ''; c.classList.toggle('plein', !!etat.r[i]); }); tu.forEach((b, i) => { b.setAttribute('aria-pressed', String(main === et2[i])); b.classList.toggle('ok', etat.r.includes(et2[i])); }); };
-        const reduire = () => { if (pose) return; pose = true; l.remove(); bt.remove(); cases.forEach(c => { c.disabled = true; }); const cs = [nb('Coefficient de x'), nb('Terme constant')]; bas.append(code(`(${x} + ${d.a})(${x} + ${d.b}) = ${x}² +`, cs[0], `${x} +`, cs[1])); valider(bas, cs, [d.a + d.b, d.a * d.b], 'Couper les lasers', () => ok('Extinction ! Le passage est libre.'), () => non(`Ajoute les deux termes en x : ${d.b} et ${d.a}.`)); };
-        const bt = bouton('Vérifier les aires', () => { if (etat.r.some(v => !v)) return E.dire('Il reste une zone sans étiquette.'); const f = etat.r.map((v, i) => v !== bons[i] ? i : -1).filter(i => i >= 0); if (f.length) { f.forEach(i => { etat.r[i] = null; }); garder(); peindre(); return non('L’aire d’un rectangle, c’est longueur × largeur. Les étiquettes fausses sont retirées.'); } etat.ok = true; bien('Les quatre aires sont justes. Maintenant, réduis.'); reduire(); });
-        zone.append(h('div', { class: 'aires' }, sp(''), sp(x), sp(String(d.b)), sp(x), cases[0], cases[1], sp(String(d.a)), cases[2], cases[3]), l, bt, bas); peindre(); if (etat.ok) reduire();
-      },
-      rappel: `<p>(${V('a')} + ${V('b')})(${V('c')} + ${V('d')}) = ${V('ac')} + ${V('ad')} + ${V('bc')} + ${V('bd')} : quatre produits, comme les quatre zones du rectangle.</p><p>Exemple : (${x} + 2)(${x} + 5) = ${x}² + 5${x} + 2${x} + 10 = ${x}² + 7${x} + 10.</p>`,
-      pouce: d => `<p>La zone en haut à droite mesure ${x} sur ${d.b} : son aire est ${d.b}${x}. En bas à droite : ${d.a} sur ${d.b}.</p>`,
-      solution: d => `<p>Ligne du haut : <b>${x}²</b> et <b>${d.b}${x}</b>. Ligne du bas : <b>${d.a}${x}</b> et <b>${d.a * d.b}</b>.<br>Total : ${x}² + <b>${d.a + d.b}</b>${x} + <b>${d.a * d.b}</b>.</p>`,
-      victoire: 'Plus un seul rayon. Fonce vers l’ascenseur !', apres: 'Les lasers sont éteints.'
-    },
-    /* ================= 3. L’ascenseur ================= */
-    {
-      id: 'gardes', ch: 7, titre: 'Les rondes de garde', partie: 'Moyenne d’une série',
-      tirage: R => { const [m1, m2] = distincts(R, 2, 6, 12), s = m => { let L; do { L = [0, 0, 0].map(() => m + R.ent(-4, 4)); L.push(4 * m - somme(L)); } while (L[3] < 2 || L[3] > 18 || new Set(L).size < 3); return L; }; return { A: s(m1), B: s(m2), m1, m2 }; },
-      consigne: 'Rex et Molosse passent chacun leur tour. Voici la durée de leurs quatre dernières rondes, en minutes. Calcule les deux moyennes, puis passe derrière celui qui est le plus lent en moyenne.',
-      rendu({ d, zone, etat, ok, non, bien, garder }) {
-        const cs = [nb('Moyenne de Rex', { unite: 'min' }), nb('Moyenne de Molosse', { unite: 'min' })], bas = h('div', { class: 'zone' }), lent = d.m1 > d.m2 ? 'Rex' : 'Molosse'; let pose = false;
-        const qui = () => { if (pose) return; pose = true; bt.remove(); bas.append(h('p', { class: 'etapes' }, 'Derrière qui passer ?'), h('div', { class: 'ligne' }, ...['Rex', 'Molosse'].map(n => h('button', { class: 'tuile', type: 'button', onclick: () => n === lent ? ok(`Bien vu : ${n} est le plus lent en moyenne.`) : non(`${n} revient trop vite : compare les deux moyennes.`) }, n)))); };
-        const serie = (n, L, c) => h('div', { class: 'serie' }, h('b', {}, n), h('div', { class: 'nombres' }, L.join(' ; ')), h('div', { class: 'ligne' }, 'Moyenne :', c.el));
-        const v = () => { const r = verifier(cs, [d.m1, d.m2]); if (!r) return; if (r.every(Boolean)) { etat.ok = true; garder(); bien('Les deux moyennes sont justes.'); qui(); } else non('Additionne les quatre durées, puis divise par 4.'); };
-        const bt = bouton('Calculer', v); zone.append(h('div', { class: 'series' }, serie('Rex', d.A, cs[0]), serie('Molosse', d.B, cs[1])), bt, bas); E.entree(zone, v); if (etat.ok) { cs.forEach((c, i) => { c.i.value = [d.m1, d.m2][i]; c.marque(true); }); qui(); }
-      },
-      rappel: '<p>Moyenne = somme de toutes les valeurs ÷ nombre de valeurs.</p><p>Exemple : 5 ; 7 ; 9 ; 11 → 32 ÷ 4 = 8.</p>',
-      pouce: d => `<p>Rex : ${d.A.join(' + ')} = ${somme(d.A)}. Divise par 4. Fais pareil pour Molosse.</p>`,
-      solution: d => `<p>Rex : ${somme(d.A)} ÷ 4 = <b>${d.m1} min</b>. Molosse : ${somme(d.B)} ÷ 4 = <b>${d.m2} min</b>. Le plus lent : <b>${d.m1 > d.m2 ? 'Rex' : 'Molosse'}</b>.</p>`,
-      victoire: 'Ils sont passés. Occupe-toi du câble, vite !', apres: 'Les gardes sont loin, pour l’instant.'
-    },
-    {
-      id: 'cable', ch: 6, titre: 'Le câble de l’ascenseur', partie: 'Vocabulaire du triangle rectangle',
-      tirage: R => { const S = R.un([['A', 'B', 'C'], ['R', 'S', 'T'], ['E', 'F', 'G'], ['K', 'L', 'M']]), q = R.un([0, 1, 2]); return { S, miroir: R.un([false, true]), q }; },
-      consigne: d => `Le câble tendu forme un triangle ${d.S.join('')} rectangle en ${d.S[1]}. Pour l’angle marqué en ${d.S[0]}, donne le nom de chaque côté, puis choisis la bonne formule.`,
+      id: 'jardin2', ch: 6, titre: 'La reine de la nuit', partie: 'Tangente d’un angle',
+      besoin: demande('jardin', 'Argus : « Ma reine de la nuit ne s’ouvre que dans un faisceau de lumière. Il me faut un projecteur ! Ophélie en a, dans la salle de bal. »'),
+      tirage: R => { const ts = distincts(R, 2, 0, 5), d1 = 10, d2 = R.un([5, 20]); return { q: [[d1, ts[0]], [d2, ts[1]]] }; },
+      consigne: d => 'Incline le projecteur pour que le faisceau touche la fleur. Calcule la tangente de l’angle, puis lis l’angle dans la table.',
       rendu(ctx) {
-        const { d } = ctx, [P0, K, A] = d.S, N = ['hypoténuse', 'côté opposé', 'côté adjacent'], F = ['cosinus', 'sinus', 'tangente'], g = d.miroir ? { droit: [90, 250], sommet: [450, 250], haut: [90, 60] } : undefined;
-        const cas = [['le côté adjacent', 'l’hypoténuse', 'cosinus'], ['le côté opposé', 'l’hypoténuse', 'sinus'], ['le côté opposé', 'le côté adjacent', 'tangente']][d.q];
-        ctx.zone.append(div(svg('10 10 520 280', triangle(d.S, '', g), `Triangle ${d.S.join('')} rectangle en ${K}, angle marqué en ${P0}`), 'pave3d'));
-        choix(ctx, [[`[${P0}${A}]`, N, N[0]], [`[${K}${A}]`, N, N[1]], [`[${P0}${K}]`, N, N[2]], [`Formule avec ${cas[0]} et ${cas[1]}`, F, cas[2]]], 'Tendre le câble', 'Le câble tient ! La cabine remonte.', 'L’hypoténuse est en face de l’angle droit. Le côté opposé est en face de l’angle marqué.');
+        const { d, zone, non, bien } = ctx;
+        manches(ctx, 2, (i, z, suivant) => {
+          const [dist, k] = d.q[i], t = TAN[k][1], ht = dist * t, base = Math.min(390, 225 / t), X = 90 + base, hp = base * t, fig = div('', 'figure'), vue = a => { const th = a == null ? null : TAN[a][1] * base; fig.innerHTML = svg('0 0 620 330', `<path d="M40 290H590" stroke="#5f7f6c" stroke-width="6"/>${th == null ? '' : `<path d="M90 290L${X} ${(290 - th - 15).toFixed(0)}V${(290 - th + 15).toFixed(0)}Z" fill="#fff3c4" opacity=".65"/>`}${seg([90, 290], [X, 290])}${seg([X, 290], [X, 290 - hp])}<path d="M${X - 24} 290v-24h24" fill="none" stroke="#fff" stroke-width="3"/>${seg([90, 290], [X, 290 - hp], '#ffe3a0', 3, 'stroke-dasharray="10 9"')}<path d="M170 290A80 80 0 0 0 ${(90 + 80 * Math.cos(Math.atan(t))).toFixed(0)} ${(290 - 80 * Math.sin(Math.atan(t))).toFixed(0)}" fill="none" stroke="#ff9d8a" stroke-width="5"/>${E.im('projecteur', 22, 222, 84, 82, 'transform="translate(130 0) scale(-1 1)"')}<circle cx="${X}" cy="${290 - hp}" r="15" fill="#d9ccff" stroke="#4d3a86" stroke-width="5"/>` + tx(90 + base / 2, 322, `${dist} m`, 27, '#8ecbff') + tx(X + 18, 290 - hp / 2 + 9, `${fr(ht)} m`, 27, '#8ecbff', 'start') + tx(194, 282, '?', 28, '#ffb9a8'), `Triangle rectangle : côté adjacent ${dist} mètres, côté opposé ${fr(ht)} mètres`); }; vue();
+          const c = nb('tangente de l’angle', { large: 3 }), suite = h('div', { class: 'zone' });
+          z.append(fig, code('tan(angle) =', c), suite);
+          valider(suite, [c], [t], 'Valider', () => { bien('Bonne tangente. Cherche l’angle dans la table.'); const a = tuiles(TAN.map(([g, v]) => `<b>${g}°</b><small>tan ≈ ${fr(v)}</small>`)); a.el.classList.add('table-tan'); suite.append(a.el, bouton('Allumer', () => { if (a.v == null) return E.dire('Choisis un angle.'); vue(a.v); if (a.v === k) { setTimeout(() => suivant('Le faisceau touche la fleur. Encore une !'), 500); } else non(a.v > k ? 'Trop haut ! Le faisceau passe au-dessus.' : 'Trop bas ! Le faisceau passe en dessous.'); })); E.typo(suite); }, () => non(`Tangente = côté opposé ÷ côté adjacent, donc ${fr(ht)} ÷ ${dist}.`));
+        }, 'Les deux faisceaux se croisent sur la fleur.');
       },
-      rappel: `<p>L’<b>hypoténuse</b> est en face de l’angle droit. Le côté <b>opposé</b> est en face de l’angle étudié. Le côté <b>adjacent</b> touche cet angle, sans être l’hypoténuse.</p><p>CAH – SOH – TOA : cos = ${frac('adjacent', 'hypoténuse')}, sin = ${frac('opposé', 'hypoténuse')}, tan = ${frac('opposé', 'adjacent')}.</p>`,
-      pouce: d => `<p>L’angle droit est en ${d.S[1]} : l’hypoténuse est le côté qui ne contient pas ${d.S[1]}. L’angle marqué est en ${d.S[0]} : le côté opposé ne contient pas ${d.S[0]}.</p>`,
-      solution: d => `<p>[${d.S[0]}${d.S[2]}] : <b>hypoténuse</b>. [${d.S[1]}${d.S[2]}] : <b>côté opposé</b>. [${d.S[0]}${d.S[1]}] : <b>côté adjacent</b>. Formule : <b>${['cosinus', 'sinus', 'tangente'][d.q]}</b>.</p>`,
-      victoire: 'La cabine est bloquée en haut : la cage est libre. Les escaliers mènent au toit !', apres: 'Le câble est tendu, la cabine ne gêne plus.'
+      rappel: `<p>Dans un triangle rectangle : tan(angle) = ${frac('côté opposé', 'côté adjacent')}</p><p>Le côté opposé est en face de l’angle. Le côté adjacent va de l’angle à l’angle droit.</p>`,
+      pouce: d => `<p>Première fleur : ${fr(d.q[0][0] * TAN[d.q[0][1]][1])} ÷ ${d.q[0][0]}.</p>`,
+      solution: d => `<p>${d.q.map(([m, k]) => `${fr(m * TAN[k][1])} ÷ ${m} = <b>${fr(TAN[k][1])}</b>, donc <b>${TAN[k][0]}°</b>`).join('<br>')}</p>`,
+      victoire: 'Argus : « Elle s’ouvre… Trente ans que j’attendais ça ! »', apres: 'La reine de la nuit est en fleur.'
     },
-    /* ================= 4. Le toit ================= */
+    /* ================= La cuisine ================= */
     {
-      id: 'vent', ch: 7, titre: 'Le vent au sommet', partie: 'Comparer des étendues',
-      tirage: R => { const E3 = distincts(R, 3, 4, 20), S = E3.map(e => { const b = R.ent(18, 40), M = [b, b + e, b + R.ent(1, e - 1), b + R.ent(1, e - 1), b + R.ent(1, e - 1)]; return R.melange(M); }); return { S, E3 }; },
-      consigne: 'La station météo donne la vitesse du vent, en km/h, à trois moments. Pour s’élancer, il faut le vent le plus régulier : calcule les étendues, puis choisis le bon moment.',
+      id: 'cuisine1', ch: 7, titre: 'Cinq assiettes bien égales', partie: 'Moyenne',
+      tirage: R => { const m = R.ent(4, 6); let L; do { L = Array.from({ length: 4 }, () => m + R.ent(-3, 3)); L.push(5 * m - somme(L)); } while (L[4] < 1 || L[4] > 9 || L.some(v => v < 1) || somme(L.map(v => Math.abs(v - m))) > 10 || somme(L.map(v => Math.abs(v - m))) < 6); return { L, m }; },
+      consigne: 'Barnabé veut le même nombre de biscuits dans chaque assiette. Touche une assiette trop pleine, puis une assiette trop vide : un biscuit change de place.',
       rendu({ d, zone, etat, ok, non, bien, garder }) {
-        const N = ['Moment 1', 'Moment 2', 'Moment 3'], cs = N.map(n => nb('Étendue, ' + n, { unite: 'km/h' })), bas = h('div', { class: 'zone' }), b0 = d.E3.indexOf(Math.min(...d.E3)); let pose = false;
-        const quand = () => { if (pose) return; pose = true; bt.remove(); bas.append(h('p', { class: 'etapes' }, 'Quel moment choisir ?'), h('div', { class: 'ligne' }, ...N.map((n, i) => h('button', { class: 'tuile', type: 'button', onclick: () => i === b0 ? ok('C’est le vent le plus régulier. On y va !') : non('Une grande étendue veut dire que le vent change beaucoup.') }, n)))); };
-        const v = () => { const r = verifier(cs, d.E3); if (!r) return; if (r.every(Boolean)) { etat.ok = true; garder(); bien('Les trois étendues sont justes.'); quand(); } else non('Étendue = plus grande valeur − plus petite valeur.'); };
-        const bt = bouton('Vérifier', v); zone.append(h('div', { class: 'series' }, ...d.S.map((L, i) => h('div', { class: 'serie' }, h('b', {}, N[i]), h('div', { class: 'nombres' }, L.join(' ; ')), h('div', { class: 'ligne' }, 'Étendue :', cs[i].el)))), bt, bas); E.entree(zone, v); if (etat.ok) { cs.forEach((c, i) => { c.i.value = d.E3[i]; c.marque(true); }); quand(); }
+        etat.l = etat.l || [...d.L]; let de = null, pose = false; const t = h('div', { class: 'assiettes' }), bas = h('div', { class: 'zone' });
+        const peindre = () => t.replaceChildren(...etat.l.map((n, i) => h('button', { class: 'assiette', type: 'button', 'aria-pressed': String(de === i), 'aria-label': `Assiette ${i + 1} : ${n} biscuits`, disabled: pose || null, onclick: () => { if (de == null) { de = i; U.sound('pop'); } else if (de === i) de = null; else if (!etat.l[de]) { E.dire('Cette assiette est vide.'); de = null; } else { etat.l[de]--; etat.l[i]++; if (etat.l[de] <= d.m) de = null; U.sound('pop'); garder(); } peindre(); if (!pose && etat.l.every(v => v === d.m)) fin(); } }, h('span', { class: 'pile' }, ...Array.from({ length: n }, () => h('i'))), h('b', {}, String(n)))));
+        const fin = () => { pose = true; peindre(); bien('Toutes les assiettes sont égales !'); const c = [nb('moyenne'), nb('nouvelle moyenne')]; bas.append(h('div', { class: 'questions' }, h('p', {}, 'La moyenne de la série ' + d.L.join(' ; ') + ' est', c[0].el), h('p', {}, `Barnabé apporte une 6e assiette avec ${d.m + 6} biscuits. Nouvelle moyenne :`, c[1].el))); valider(bas, c, [d.m, d.m + 1], 'Servir', () => ok('Le compte est bon. La moyenne, c’est le partage équitable.'), r => non(!r[0] ? 'Regarde les assiettes : la moyenne est la valeur obtenue quand on partage également.' : `Il y a maintenant ${5 * d.m} + ${d.m + 6} = ${6 * d.m + 6} biscuits pour 6 assiettes.`)); E.typo(bas); };
+        zone.append(t, bas); peindre(); if (etat.l.every(v => v === d.m)) fin();
       },
-      rappel: '<p>Étendue = plus grande valeur − plus petite valeur.</p><p>Plus l’étendue est petite, plus la série est régulière.</p>',
-      pouce: d => `<p>Moment 1 : la plus grande valeur est ${Math.max(...d.S[0])}, la plus petite est ${Math.min(...d.S[0])}.</p>`,
-      solution: d => `<p>${d.S.map((L, i) => `Moment ${i + 1} : ${Math.max(...L)} − ${Math.min(...L)} = <b>${d.E3[i]} km/h</b>`).join('<br>')}<br>Le plus régulier : <b>moment ${d.E3.indexOf(Math.min(...d.E3)) + 1}</b>.</p>`,
-      victoire: 'Le vent sera régulier. Règle le treuil, maintenant.', apres: 'La station météo annonce un vent régulier.'
+      rappel: '<p>Moyenne = somme des valeurs ÷ nombre de valeurs.</p><p>C’est la valeur que l’on aurait partout si l’on partageait également.</p>',
+      pouce: d => `<p>Il y a ${5 * d.m} biscuits en tout, pour 5 assiettes.</p>`,
+      solution: d => `<p>Moyenne : ${5 * d.m} ÷ 5 = <b>${d.m}</b>. Avec la 6<sup>e</sup> assiette : ${6 * d.m + 6} ÷ 6 = <b>${d.m + 1}</b>.</p>`,
+      gain: donne('chocolat'), victoire: 'Barnabé : « Parfait ! Tiens, un chocolat chaud. Il fait dormir même les insomniaques. »', apres: 'Les assiettes sont prêtes à partir.'
     },
     {
-      id: 'tyrolienne', ch: 6, titre: 'La tyrolienne', partie: 'Calculer une longueur',
-      tirage: R => { const L = R.un([20, 30, 40, 50, 100, 200]), g = R.un([37, 53]); return { L, g, s: g === 37 ? .6 : .8, c: g === 37 ? .8 : .6 }; },
-      consigne: d => h('span', { html: `Le câble [BA] mesure ${d.L} m et fait un angle de ${d.g}° avec l’horizontale. Calcule la hauteur de la descente AC et la distance BC. On donne : <b>sin ${d.g}° ≈ ${fr(d.s)}</b> et <b>cos ${d.g}° ≈ ${fr(d.c)}</b>.` }),
-      rendu({ d, zone, ok, non }) {
-        const g = d.g === 37 ? { droit: [430, 290], sommet: [70, 290], haut: [430, 20] } : { droit: [370, 300], sommet: [150, 300], haut: [370, 20] }, m = [(g.sommet[0] + g.haut[0]) / 2, (g.sommet[1] + g.haut[1]) / 2], cs = [nb('AC en mètres', { unite: 'm', large: 3 }), nb('BC en mètres', { unite: 'm', large: 3 })];
-        zone.append(div(svg('20 -14 480 360', triangle(['B', 'C', 'A'], d.g + '°', g, tx(m[0] - 34, m[1] - 14, d.L + ' m', 27, '#ffe3a0') + tx(g.droit[0] + 28, 170, '?', 34, '#ff9db0') + tx((g.sommet[0] + g.droit[0]) / 2, g.droit[1] + 36, '?', 34, '#ff9db0')), `Triangle ABC rectangle en C, BA = ${d.L} m, angle en B de ${d.g}°`), 'pave3d'), h('div', { class: 'ligne code' }, h('span', { class: 'duo' }, 'AC ≈', cs[0].el), h('span', { class: 'duo' }, 'BC ≈', cs[1].el)));
-        valider(zone, cs, [d.L * d.s, d.L * d.c], 'Régler le treuil', () => ok('Treuil réglé. Accroche-toi !'), () => non(E.egal(cs[0].v, d.L * d.c) ? 'Tu as échangé sinus et cosinus : [AC] est le côté opposé à l’angle B.' : 'Longueur cherchée = hypoténuse × sinus (côté opposé) ou × cosinus (côté adjacent).'));
-      },
-      rappel: `<p>sin B = ${frac('AC', 'BA')}, donc AC = BA × sin B.</p><p>cos B = ${frac('BC', 'BA')}, donc BC = BA × cos B.</p>`,
-      pouce: d => `<p>[BA] est l’hypoténuse. AC ≈ ${d.L} × ${fr(d.s)}. Pour t’aider : ${d.L} × ${d.s * 10} = ${Math.round(d.L * d.s * 10)}, puis divise par 10.</p>`,
-      solution: d => `<p>AC ≈ ${d.L} × ${fr(d.s)} = <b>${fr(Math.round(d.L * d.s))} m</b>. BC ≈ ${d.L} × ${fr(d.c)} = <b>${fr(Math.round(d.L * d.c))} m</b>.</p>`,
-      victoire: 'Le câble est prêt. L’hélicoptère revient : saute !', apres: 'Le treuil est réglé.'
-    },
-    /* ================= 5. Le chantier ================= */
-    {
-      id: 'charge', ch: 5, titre: 'Le monte-charge', partie: 'Calculer de tête avec la distributivité',
-      tirage: R => { const k3 = R.ent(3, 9), u = R.ent(11, 17); return { k: R.ent(3, 9), p: R.ent(2, 5), k2: R.ent(3, 9), k3, u, v: 20 - u }; },
-      consigne: 'Le monte-charge démarre si on lui donne trois masses exactes, en kilogrammes. Pas de calculatrice : utilise la distributivité.',
-      rendu({ d, zone, ok, non }) {
-        const c = Array.from({ length: 6 }, (_, i) => nb('Case ' + (i + 1), { large: i % 2 ? 3 : 2 })), vs = [d.k * d.p, d.k * (100 + d.p), d.k2, d.k2 * 99, 20, d.k3 * 20];
-        zone.append(h('div', { class: 'egalites' }, code(`${d.k} × ${100 + d.p} = ${d.k * 100} +`, c[0], '=', c[1]), code(`${d.k2} × 99 = ${d.k2 * 100} −`, c[2], '=', c[3]), code(`${d.k3} × ${d.u} + ${d.k3} × ${d.v} = ${d.k3} ×`, c[4], '=', c[5])));
-        valider(zone, c, vs, 'Démarrer', () => ok('Les trois masses sont exactes : la plateforme monte.'), r => non(!r[0] || !r[1] ? `${100 + d.p} = 100 + ${d.p} : multiplie aussi ${d.p} par ${d.k}.` : !r[2] || !r[3] ? '99 = 100 − 1 : combien faut-il enlever ?' : `${d.k3} est le facteur commun : ajoute ${d.u} et ${d.v}.`));
-      },
-      rappel: '<p>4 × 103 = 4 × (100 + 3) = 400 + 12 = 412.</p><p>4 × 99 = 4 × (100 − 1) = 400 − 4 = 396.</p><p>4 × 13 + 4 × 7 = 4 × (13 + 7) = 4 × 20 = 80.</p>',
-      pouce: d => `<p>${d.k} × ${100 + d.p} = ${d.k} × 100 + ${d.k} × ${d.p}. ${d.k2} × 99 = ${d.k2} × 100 − ${d.k2} × 1.</p>`,
-      solution: d => `<p>${d.k * 100} + <b>${d.k * d.p}</b> = <b>${d.k * (100 + d.p)}</b><br>${d.k2 * 100} − <b>${d.k2}</b> = <b>${d.k2 * 99}</b><br>${d.k3} × <b>20</b> = <b>${d.k3 * 20}</b></p>`,
-      victoire: 'La plateforme monte. À la cabine de la grue !', apres: 'Le monte-charge fonctionne.'
-    },
-    {
-      id: 'grue', ch: 6, titre: 'La flèche de la grue', partie: 'Calculer un angle',
-      besoin: () => FAIT('charge') ? null : 'La cabine de la grue est tout en haut. Il faut d’abord faire démarrer le monte-charge.',
-      tirage: R => { const L = R.un([10, 20, 50]), c = R.un([.5, .6, .8]); return { L, c, D: Math.round(L * c), a: { .5: 60, .6: 53, .8: 37 }[c] }; },
-      consigne: d => `La flèche [GF] de la grue mesure ${d.L} m. Le bateau est à une distance horizontale GH de ${d.D} m. Calcule le cosinus de l’angle G, puis incline la flèche.`,
-      rendu({ d, zone, etat, ok, non, garder }) {
-        const TAB = [[20, .94], [30, .87], [37, .8], [45, .71], [53, .6], [60, .5], [70, .34]], G = [70, 270], Lg = 250; let i = etat.i ?? 0; const c = nb('Cosinus de l’angle G', { large: 3 }), ec = h('b', { class: 'code' });
-        const f = div(svg('30 -10 420 320', `<path d="M40 270H440" stroke="#5e7199" stroke-width="3"/><path d="M52 270h36v36h-36z" fill="#f0b429" stroke="#05070d" stroke-width="4"/><g class="fleche-grue" style="transform-origin:${G[0]}px ${G[1]}px">${seg(G, [G[0] + Lg, G[1]], '#f0b429', 13)}${seg(G, [G[0] + Lg, G[1]], '#7a4a08', 4, 'stroke-dasharray="4 16"')}</g><g class="mobile"></g>`, `La flèche de la grue, longue de ${d.L} m, au-dessus d’une ligne horizontale`), 'bras-ligne');
-        const cur = h('input', { type: 'range', min: 0, max: 6, step: 1, value: i, 'aria-label': 'Angle de la flèche', oninput: () => { i = etat.i = +cur.value; garder(); peindre(); } });
-        const peindre = () => { const a = TAB[i][0], r = a * Math.PI / 180, F = [G[0] + Lg * Math.cos(r), G[1] - Lg * Math.sin(r)]; f.querySelector('.fleche-grue').style.transform = `rotate(${-a}deg)`; f.querySelector('.mobile').innerHTML = seg(F, [F[0], 270], '#8ec9ff', 4, 'stroke-dasharray="9 8"') + `<path d="M${G[0] + 62} 270A62 62 0 0 0 ${G[0] + 62 * Math.cos(r)} ${270 - 62 * Math.sin(r)}" fill="none" stroke="#ff9d8a" stroke-width="5"/>` + tx(G[0] - 22, 262, 'G', 28, '#ffe7a8') + tx(F[0] + 20, F[1] - 4, 'F', 28, '#ffe7a8') + tx(F[0] + 6, 300, 'H', 28, '#ffe7a8') + tx((G[0] + F[0]) / 2 - 34, (270 + F[1]) / 2 - 8, d.L + ' m', 24, '#ffe3a0'); ec.textContent = a + '°'; cur.setAttribute('aria-valuetext', a + ' degrés'); }; peindre();
-        zone.append(f, h('div', { class: 'ligne code' }, h('span', { html: `cos G = ${frac('GH', 'GF')} = ${frac(d.D, d.L)} =` }), c.el), h('div', { class: 'defile', html: `<table><tr><th>angle</th>${TAB.map(t => `<td>${t[0]}°</td>`).join('')}</tr><tr><th>cosinus (environ)</th>${TAB.map(t => `<td>${fr(t[1])}</td>`).join('')}</tr></table>` }), h('div', { class: 'ligne bras-ligne' }, h('span', {}, 'Angle de la flèche :'), ec), h('div', { class: 'bras-ligne' }, cur), bouton('Bouger la flèche', () => { const r = verifier([c], [d.c]); if (!r) return; if (!r[0]) return non(`Divise la distance GH par la longueur GF : ${d.D} ÷ ${d.L}.`); TAB[i][0] === d.a ? ok('La flèche est juste au-dessus du quai.') : non(`Cherche dans le tableau l’angle dont le cosinus est ${fr(d.c)}.`); }));
-      },
-      rappel: `<p>cos G = ${frac('côté adjacent', 'hypoténuse')}. Quand on connaît le cosinus, on retrouve l’angle avec un tableau, ou avec la touche arccos de la calculatrice.</p>`,
-      pouce: d => `<p>cos G = ${frac(d.D, d.L)}. ${d.L === 10 ? 'Diviser par 10, c’est décaler la virgule.' : `Multiplie le haut et le bas par ${100 / d.L} pour obtenir un dénominateur égal à 100.`}</p>`,
-      solution: d => `<p>cos G = ${d.D} ÷ ${d.L} = <b>${fr(d.c)}</b>, donc l’angle mesure environ <b>${d.a}°</b>.</p>`,
-      victoire: 'Attrape le crochet, la grue nous dépose au port !', apres: 'La flèche est bien inclinée.'
-    },
-    /* ================= 6. Le port ================= */
-    {
-      id: 'drone', ch: 8, titre: 'Le drone de repérage', partie: 'Trouver un point par ses coordonnées',
-      tirage: R => { const T = R.un([[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]].slice(0, 1)), [a, b, c] = T, X = p => [p[0] + p[1] * .52, p[2] + p[1] * .36], loin = (p, q) => Math.hypot(X(p)[0] - X(q)[0], X(p)[1] - X(q)[1]) > .62; const P = R.melange([[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a], [4, 1, 2], [4, 3, 1], [4, 2, 3]]), S = []; P.forEach(p => { if (S.length < 6 && S.every(q => loin(p, q))) S.push(p); }); const N = R.melange(['A', 'B', 'C', 'D', 'E', 'F']).slice(0, S.length), i = R.melange(S.map((_, k) => k)); return { S, N, but: i.slice(0, 3) }; },
-      consigne: 'Le bateau attend derrière trois conteneurs à ouvrir. Le drone donne leurs coordonnées, l’une après l’autre : touche chaque fois le bon conteneur.',
+      id: 'cuisine2', ch: 5, titre: 'La plaque du gâteau', partie: 'Double distributivité',
+      besoin: demande('cuisine', 'Barnabé : « Impossible de finir ma tarte sans un citron ! Argus en fait pousser, au jardin d’hiver. »'),
+      tirage: R => { let a, b; do { a = R.ent(1, 3); b = R.ent(1, 3); } while (a * b < 2 || a + b === a * b); const [c, e] = distincts(R, 2, 2, 6); return { a, b, c, e }; },
+      consigne: d => h('span', { html: `La plaque mesure (${x} + ${d.a}) sur (${x} + ${d.b}). Combien de parts de chaque sorte faut-il pour la remplir ?` }),
       rendu({ d, zone, etat, ok, non, bien, garder }) {
-        etat.n = etat.n || 0; const p = pave([4, 3, 3], { u: 84 }), titre = h('p', { class: 'code' }), f = div(svg(`0 0 ${p.W} ${p.Ht}`, p.g + [...d.S.keys()].sort((a, b) => d.S[b][1] - d.S[a][1]).map(i => `<g class="boite" data-i="${i}" role="button" tabindex="0" aria-label="Conteneur ${d.N[i]}">${point(p, d.S[i], d.N[i], ['#b5432e', '#2f6f9e', '#6a4aa0', '#a06a1c', '#8a2f5e', '#3b5a78'][i], false)}</g>`).join(''), 'Pavé droit gradué de 4 sur 3 sur 3 avec des conteneurs. Un pointillé relie chaque conteneur au sol'), 'pave3d');
-        const peindre = () => { titre.textContent = `Conteneur ${etat.n + 1} sur 3 : ${co(d.S[d.but[etat.n]])}`; f.querySelectorAll('.boite').forEach(b => b.classList.toggle('bonne', d.but.slice(0, etat.n).includes(+b.dataset.i))); };
-        const choisir = i => { const b = d.S[d.but[etat.n]], q = d.S[i]; if (d.but.slice(0, etat.n).includes(i)) return; if (i !== d.but[etat.n]) return non(q[2] !== b[2] ? `L’altitude est le dernier nombre : cherche un conteneur à la hauteur ${b[2]}.` : `Regarde le pied du pointillé, au sol : il doit être à ${b[0]} sur l’axe x et à ${b[1]} sur l’axe y.`); etat.n++; garder(); if (etat.n === 3) { etat.n = 2; f.querySelector(`[data-i="${i}"]`).classList.add('bonne'); return ok('Les trois conteneurs sont ouverts. Le passage est là !'); } bien('Oui, c’est bien lui.'); peindre(); };
-        f.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) choisir(+b.dataset.i); }); f.addEventListener('keydown', e => { const b = e.target.closest('[data-i]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choisir(+b.dataset.i); } });
-        zone.append(titre, f); peindre();
+        etat.n = etat.n || [0, 0, 0]; const X = 120, u = 34, W = X + d.b * u, H = X + d.a * u, v = [1, d.a + d.b, d.a * d.b], cs = ['#f7c948', '#ff9f6b', '#ffe9a8'], ox = 60, oy = 44;
+        const part = (i, a, b) => { const [w, k] = [[X, X], i === 1 ? [u, 74] : [u, u], [u, u]][i]; void k; return `<rect x="${a}" y="${b}" width="${w}" height="${i ? (i === 1 ? X : u) : X}" rx="5" fill="${cs[i]}" stroke="#7a3a12" stroke-width="3"/>`; };
+        const fig = div('', 'figure'), vue = plein => { let g = `<rect x="${ox}" y="${oy}" width="${W}" height="${H}" rx="6" fill="#37444d" stroke="#aebcc6" stroke-width="6"/>`; if (plein) { g += part(0, ox, oy); for (let i = 0; i < d.b; i++) g += part(1, ox + X + i * u, oy); for (let j = 0; j < d.a; j++) g += `<rect x="${ox}" y="${oy + X + j * u}" width="${X}" height="${u}" rx="5" fill="${cs[1]}" stroke="#7a3a12" stroke-width="3"/>`; for (let i = 0; i < d.a * d.b; i++) g += part(2, ox + X + i % d.b * u, oy + X + (i / d.b | 0) * u); }
+          else { g += `<path d="M${ox + X} ${oy}V${oy + H}M${ox} ${oy + X}H${ox + W}" stroke="#aebcc6" stroke-width="3" stroke-dasharray="9 7"/>`; }
+          fig.innerHTML = svg(`0 0 ${W + 90} ${H + 70}`, g + tx(ox + X / 2, oy - 12, '<tspan class="var">x</tspan>', 30, '#ffe3a0') + tx(ox + X + d.b * u / 2, oy - 12, d.b, 28, '#ffe3a0') + tx(ox - 24, oy + X / 2 + 8, '<tspan class="var">x</tspan>', 30, '#ffe3a0') + tx(ox - 24, oy + X + d.a * u / 2 + 9, d.a, 28, '#ffe3a0'), `Rectangle de côtés x plus ${d.a} et x plus ${d.b}`); }; vue(false);
+        const sortes = [[`grand carré ${x}²`, '<rect x="2" y="2" width="46" height="46" rx="4"'], [`barre ${x}`, '<rect x="17" y="2" width="16" height="46" rx="4"'], ['petit carré 1', '<rect x="17" y="17" width="16" height="16" rx="4"']], nbs = sortes.map(() => h('b', {}));
+        const peindre = () => nbs.forEach((b, i) => { b.textContent = etat.n[i]; }), bouge = (i, k) => { etat.n[i] = Math.max(0, Math.min(12, etat.n[i] + k)); U.sound('pop'); garder(); peindre(); };
+        const reg = h('div', { class: 'parts' }, ...sortes.map(([t, r], i) => h('div', {}, div(`<svg viewBox="0 0 50 50" width="44" height="44">${r} fill="${cs[i]}" stroke="#7a3a12" stroke-width="3"/></svg>`), h('span', { html: t }), h('div', { class: 'pas' }, h('button', { class: 'tuile', type: 'button', 'aria-label': 'Une part de moins', onclick: () => bouge(i, -1) }, '−'), nbs[i], h('button', { class: 'tuile', type: 'button', 'aria-label': 'Une part de plus', onclick: () => bouge(i, 1) }, '+'))))), bas = h('div', { class: 'zone' });
+        const second = () => { b.remove(); vue(true); reg.querySelectorAll('button').forEach(q => { q.disabled = true; }); const c = [nb('coefficient de x'), nb('terme constant')]; bas.append(h('p', { class: 'etapes' }, 'Et pour la plaque du voisin, sans dessin :'), code(`(${x} + ${d.c})(${x} + ${d.e}) = ${x}² +`, c[0], `${x} +`, c[1])); valider(bas, c, [d.c + d.e, d.c * d.e], 'Enfourner', () => ok('Deux plaques, pas une miette de trop.'), r => non(!r[0] ? `Il y a deux sortes de barres : ${d.e}x et ${d.c}x. Ajoute-les.` : `Les petits carrés : ${d.c} × ${d.e}.`)); E.typo(bas); };
+        const b = bouton('Remplir la plaque', () => { const f = etat.n.map((q, i) => q !== v[i]); if (!f.some(Boolean)) { etat.ok = 1; garder(); bien(`La plaque est pleine : x² + ${d.a + d.b}x + ${d.a * d.b}.`.replace(/x/g, '_x_')); return second(); } non(f[0] ? 'Il n’y a qu’un seul grand carré de côté x.' : f[1] ? 'Compte les barres à droite, puis les barres en bas.' : 'Les petits carrés remplissent le coin : c’est un rectangle.'); });
+        zone.append(h('div', { class: 'deux' }, fig, reg), b, bas); peindre(); if (etat.ok) second();
       },
-      rappel: `<p>(abscisse ; ordonnée ; altitude), toujours dans cet ordre. Le point (3 ; 1 ; 2) est à 3 sur l’axe ${V('x')}, à 1 sur l’axe ${V('y')}, et à une hauteur de 2.</p><p>Il est différent du point (1 ; 3 ; 2).</p>`,
-      pouce: d => { const b = d.S[d.but[0]]; return `<p>Pour ${co(b)} : trouve sur le sol le croisement de ${b[0]} (axe ${V('x')}) et ${b[1]} (axe ${V('y')}). Monte ensuite de ${b[2]}.</p>`; },
-      solution: d => `<p>${d.but.map(i => `${co(d.S[i])} : conteneur <b>${d.N[i]}</b>`).join('<br>')}</p>`,
-      victoire: 'Trois conteneurs ouverts ! Le dernier bloque l’allée : il faut le soulever.', apres: 'Le drone s’est posé.'
+      rappel: `<p>(${V('a')} + ${V('b')})(${V('c')} + ${V('d')}) = ${V('ac')} + ${V('ad')} + ${V('bc')} + ${V('bd')}</p><p>Exemple : (${x} + 2)(${x} + 5) = ${x}² + 5${x} + 2${x} + 10 = ${x}² + 7${x} + 10.</p>`,
+      pouce: d => `<p>À droite du grand carré : ${d.b} barre${d.b > 1 ? 's' : ''}. En dessous : ${d.a}. Dans le coin : ${d.a} × ${d.b} petits carrés.</p>`,
+      solution: d => `<p>(${x} + ${d.a})(${x} + ${d.b}) : <b>1</b> grand carré, <b>${d.a + d.b}</b> barres, <b>${d.a * d.b}</b> petits carrés.<br>(${x} + ${d.c})(${x} + ${d.e}) = ${x}² + <b>${d.c + d.e}</b>${x} + <b>${d.c * d.e}</b>.</p>`,
+      victoire: 'Barnabé : « Ma tarte au citron est parfaite. Tu es un vrai pâtissier ! »', apres: 'La tarte refroidit. N’y touche pas !'
+    },
+    /* ================= La bibliothèque ================= */
+    {
+      id: 'biblio1', ch: 6, titre: 'La grande échelle', partie: 'Vocabulaire du triangle rectangle',
+      tirage: R => { const q = R.melange([0, 1, 2]); return { q: [...q, R.ent(0, 2)], m: R.melange([0, 1, 2, 3]), a: [0, 1, 1, 0].map(v => R.un([v, 1 - v])) }; },
+      consigne: 'L’échelle, le mur et le sol forment un triangle rectangle. Touche sur la figure le côté demandé.',
+      rendu(ctx) {
+        const { d, non } = ctx, F = [[[90, 260], [430, 260], [430, 50]], [[430, 260], [90, 260], [90, 50]], [[120, 50], [120, 260], [470, 260]], [[460, 50], [460, 260], [110, 260]]], N = ['l’hypoténuse', 'le côté opposé à l’angle marqué', 'le côté adjacent à l’angle marqué'];
+        manches(ctx, 5, (i, z, suivant) => {
+          if (i === 4) { const r = [['le sinus', 'le cosinus', 'la tangente'], [['opposé', 'hypoténuse'], ['adjacent', 'hypoténuse'], ['opposé', 'adjacent']]], k = d.q[3], t = tuiles(r[1].map(f => frac(...f)), v => v === k ? suivant('') : (t.vide(), non('« Sinus : opposé sur hypoténuse. Cosinus : adjacent sur hypoténuse. » La tangente n’a pas besoin de l’hypoténuse.'))); z.append(h('p', { class: 'demande' }, `Quel quotient donne ${r[0][k]} de l’angle ?`), t.el); return; }
+          const [A, K, Bb] = F[d.m[i]], inv = d.a[i], M = inv ? Bb : A, autre = inv ? A : Bb, but = d.q[i % 4] , cotes = [[A, Bb, 0], [K, autre, 1], [M, K, 2]], g = [(A[0] + Bb[0] + K[0]) / 3, (A[1] + Bb[1] + K[1]) / 3];
+          const dir = (p, q, r) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) * r / l, p[1] + (q[1] - p[1]) * r / l]; }, p1 = dir(M, K, 56), p2 = dir(M, autre, 56), cr = (p1[0] - M[0]) * (p2[1] - M[1]) - (p1[1] - M[1]) * (p2[0] - M[0]), k1 = dir(K, A, 24), k2 = dir(K, Bb, 24);
+          const fig = div(svg('0 0 560 310', `<path d="M${A}L${K}L${Bb}Z" fill="#f0bf5a" opacity=".16"/><path d="M${k1}L${k1[0] + k2[0] - K[0]} ${k1[1] + k2[1] - K[1]}L${k2}" fill="none" stroke="#fff" stroke-width="3"/><path d="M${p1}A56 56 0 0 ${cr > 0 ? 1 : 0} ${p2}L${M}Z" fill="#ff7d6b" opacity=".85"/>` + cotes.map(([p, q, n]) => `<g class="cote" data-n="${n}" role="button" tabindex="0" aria-label="Un côté du triangle">${seg(p, q, '#8ecbff', 9)}${seg(p, q, 'transparent', 54)}</g>`).join(''), 'Triangle rectangle avec un angle marqué en rouge'), 'figure');
+          const clic = e => { const t = e.target.closest('.cote'); if (!t || e.type === 'keydown' && !['Enter', ' '].includes(e.key)) return; const n = +t.dataset.n; if (n === but) return suivant('Oui ! ' + ['L’hypoténuse est en face de l’angle droit.', 'Le côté opposé est en face de l’angle.', 'Le côté adjacent va de l’angle à l’angle droit.'][n]); non(['C’est l’hypoténuse : elle est en face de l’angle droit.', 'C’est le côté opposé : il est en face de l’angle marqué.', 'C’est le côté adjacent : il touche l’angle marqué et l’angle droit.'][n]); };
+          fig.addEventListener('click', clic); fig.addEventListener('keydown', clic); z.append(h('p', { class: 'demande' }, `Touche ${N[but]}.`), fig);
+        }, 'L’échelle est bien calée. La partition est à toi !');
+      },
+      rappel: `<p><b>Hypoténuse</b> : le plus long côté, en face de l’angle droit.</p><p><b>Opposé</b> : en face de l’angle choisi. <b>Adjacent</b> : il relie l’angle choisi et l’angle droit.</p><p>cos = ${frac('adjacent', 'hypoténuse')} &nbsp; sin = ${frac('opposé', 'hypoténuse')} &nbsp; tan = ${frac('opposé', 'adjacent')}</p>`,
+      pouce: () => '<p>Cherche d’abord l’angle droit (le petit carré blanc) : le côté d’en face est l’hypoténuse. Puis regarde l’angle rouge.</p>',
+      solution: d => `<p>${[0, 1, 2, 3].map(i => ['l’hypoténuse : en face de l’angle droit', 'le côté opposé : en face de l’angle rouge', 'le côté adjacent : entre l’angle rouge et l’angle droit'][d.q[i]]).join('<br>')}<br>Quotient : <b>${['opposé ÷ hypoténuse', 'adjacent ÷ hypoténuse', 'opposé ÷ adjacent'][d.q[3]]}</b>.</p>`,
+      gain: donne('partition'), victoire: 'Tout en haut, une vieille partition : « La Valse du vertige ». Une pianiste serait ravie !', apres: 'L’échelle est bien calée.'
     },
     {
-      id: 'portique', ch: 8, titre: 'Le portique de levage', partie: 'Sommets, milieux et centre d’un pavé droit',
-      tirage: R => { let L, P, H; do { L = 2 * R.ent(2, 3); P = 2 * R.ent(1, 2); H = 2 * R.ent(1, 2); } while (L === P && P === H); return { D: [L, P, H] }; },
-      consigne: d => `Le conteneur est un pavé droit de ${d.D[0]} m de long, ${d.D[1]} m de profondeur et ${d.D[2]} m de haut. L’unité est le mètre. Donne les coordonnées du sommet S, du centre T du toit et du centre K du conteneur.`,
-      rendu({ d, zone, ok, non }) {
-        const [L, P, H] = d.D, p = pave(d.D, { u: 56, grille: false }), pts = [[L, P, H], [L / 2, P / 2, H], [L / 2, P / 2, H / 2]], cs = ['S', 'T', 'K'].map(trois);
-        const o = p.li([0, 0, H], [L, P, H], '#ffe3a0', 2.5, 'stroke-dasharray="6 7"') + p.li([L, 0, H], [0, P, H], '#ffe3a0', 2.5, 'stroke-dasharray="6 7"') + p.li([L / 2, P / 2, 0], [L / 2, P / 2, H], '#8ec9ff', 2.5, 'stroke-dasharray="6 7"'), r = pts.map((q, i) => { const [a, b] = p.X(...q); return `<circle cx="${a}" cy="${b}" r="9" fill="${['#d8323f', '#e9b44c', '#4fe08f'][i]}" stroke="#05070d" stroke-width="3"/>` + tx(a + 22, b + (i ? 8 : -8), 'STK'[i], 28); }).join('');
-        zone.append(div(svg(`0 0 ${p.W + 20} ${p.Ht}`, `<path d="M${p.X(0, 0, 0)}L${p.X(L, 0, 0)}L${p.X(L, 0, H)}L${p.X(0, 0, H)}Z" fill="#b5432e" opacity=".32"/><path d="M${p.X(0, 0, H)}L${p.X(L, 0, H)}L${p.X(L, P, H)}L${p.X(0, P, H)}Z" fill="#b5432e" opacity=".5"/>` + p.g + o + r, `Pavé droit de ${L} sur ${P} sur ${H}. S est le sommet en haut, au fond, à droite. T est le centre du toit. K est le centre du pavé`), 'pave3d'), h('div', { class: 'triplets' }, ...cs.map((c, i) => triplet('STK'[i], c))));
-        valider(zone, cs.flat(), pts.flat(), 'Accrocher', () => ok('Le crochet est au bon endroit : le conteneur se soulève.'), r => non(r.slice(0, 3).includes(false) ? 'S est le sommet le plus loin de O : ses coordonnées sont les trois dimensions.' : r.slice(3, 6).includes(false) ? 'T est au milieu du toit : la moitié de la longueur, la moitié de la profondeur, et toute la hauteur.' : 'K est au centre : la moitié de chaque dimension.'));
+      id: 'biblio2', ch: 7, titre: 'Les livres numérotés', partie: 'Médiane et étendue',
+      besoin: demande('bibliotheque', 'Monsieur Morphée : « Je n’ai pas dormi depuis trois jours. Un chocolat chaud, par pitié ! Ensuite, je te parlerai des livres numérotés. »'),
+      tirage: R => { let L; do L = distincts(R, 7, 3, 30); while (L[3] === mediane(L) || etendue(L) > 24); const g = Math.max(...L) + R.ent(1, 4), T = tri(L); return { L, g, t: [T[3] + 0, etendue(L)], ajout: [g, g + 2], nm: T[4] }; },
+      consigne: 'Ces livres cachent un passage. Tire les bons volumes, dans le bon ordre.',
+      rendu(ctx) {
+        const { d, non } = ctx, T = tri(d.L), cs = ['#d8495a', '#2f7ab0', '#3f9b5c', '#d8a23a', '#8a55c0', '#e07a3c', '#3aa8a0', '#c0568f', '#5a6fd0'];
+        const etag = (L, clic) => h('div', { class: 'livres' }, ...L.map((v, i) => h('button', { class: 'livre', type: 'button', style: `--c:${cs[i]}`, 'aria-label': 'Livre ' + v, onclick: e => clic(v, e.currentTarget) }, String(v))));
+        manches(ctx, 3, (i, z, suivant) => {
+          if (i === 0) z.append(h('p', { class: 'demande' }, 'Tire le livre qui porte la médiane.'), etag(d.L, v => v === T[3] ? suivant('Trois livres plus petits, trois livres plus grands : c’est la médiane.') : non(`${T.filter(w => w < v).length} livre(s) plus petit(s) et ${T.filter(w => w > v).length} plus grand(s) : il en faut autant de chaque côté.`)));
+          if (i === 1) { const c = nb('étendue'); z.append(h('p', { class: 'demande' }, 'Quelle est l’étendue de cette série ?'), etag(d.L, () => E.dire('Cherche le plus grand et le plus petit.')), code('Étendue :', c)); valider(z, [c], [etendue(d.L)], 'Valider', () => suivant('Un déclic… Le fond de l’étagère bouge.'), () => non('Étendue : plus grande valeur moins plus petite valeur.')); }
+          if (i === 2) z.append(h('p', { class: 'demande' }, `On ajoute les volumes ${d.ajout.join(' et ')}. Tire le livre de la nouvelle médiane.`), etag([...d.L, ...d.ajout], v => v === T[4] ? suivant('') : non(v === T[3] ? 'C’était l’ancienne médiane. Il y a maintenant neuf livres : quatre de chaque côté.' : 'Neuf livres : la médiane est le cinquième, dans l’ordre croissant.')));
+        }, 'L’étagère pivote : voilà le passage secret !');
       },
-      rappel: '<p>Les coordonnées du sommet opposé à l’origine sont les trois dimensions du pavé droit.</p><p>Au milieu d’une longueur, on prend la moitié. Le centre du pavé droit (6 ; 4 ; 2) est (3 ; 2 ; 1).</p>',
-      pouce: d => `<p>S ${co(d.D)}. Pour T, garde l’altitude ${d.D[2]} et prends la moitié des deux autres nombres.</p>`,
-      solution: d => { const [L, P, H] = d.D; return `<p>S <b>${co([L, P, H])}</b>, T <b>${co([L / 2, P / 2, H])}</b>, K <b>${co([L / 2, P / 2, H / 2])}</b>.</p>`; },
-      victoire: 'Le conteneur est en l’air. File au quai, je t’attends à bord !', apres: 'Le portique tient le dernier conteneur.'
+      rappel: '<p>La <b>médiane</b> partage la série rangée en deux groupes de même effectif : autant de valeurs avant qu’après.</p><p>L’<b>étendue</b> est la différence entre la plus grande et la plus petite valeur.</p>',
+      pouce: d => `<p>Série rangée : ${tri(d.L).join(' ; ')}.</p>`,
+      solution: d => `<p>Série rangée : ${tri(d.L).join(' ; ')}. Médiane <b>${mediane(d.L)}</b>. Étendue ${Math.max(...d.L)} − ${Math.min(...d.L)} = <b>${etendue(d.L)}</b>. Avec les deux nouveaux volumes, la médiane est <b>${tri(d.L)[4]}</b>.</p>`,
+      victoire: 'Monsieur Morphée : « Un passage… Et ce chocolat… Je crois que je… zzz. »', apres: 'Le passage est ouvert. Chut, Monsieur Morphée dort enfin.'
     },
-    /* ================= 7. Le quai ================= */
+    /* ================= La salle de bal ================= */
     {
-      id: 'moteur', ch: 5, titre: 'Le moteur de la vedette', partie: 'Double distributivité : développer et réduire',
-      tirage: R => ({ a: R.ent(2, 3), b: R.ent(1, 5), c: R.ent(2, 5) }),
-      consigne: 'Le moteur demande un code : développe, puis réduis. Quatre produits, sans en oublier un seul !',
-      rendu({ d, zone, ok, non }) {
-        const { a, b, c } = d, f = Array.from({ length: 7 }, (_, i) => nb('Case ' + (i + 1))), vs = [a, a * c, b, b * c, a, a * c + b, b * c];
-        zone.append(h('div', { class: 'egalites' }, code(`(${ax(a)} + ${b})(${x} + ${c}) =`), code('=', f[0], `${x}² +`, f[1], `${x} +`, f[2], `${x} +`, f[3]), code('=', f[4], `${x}² +`, f[5], `${x} +`, f[6])));
-        const v = () => { if (f.some(z => !z.v.trim())) return E.dire('Il reste une case vide.'); const n = f.map(z => E.lire(z.v)), ech = n[1] === b && n[2] === a * c, w = ech ? [a, b, a * c, ...vs.slice(3)] : vs, r = f.map((z, i) => { const o = n[i] === w[i]; z.marque(o); return o; }); r.every(Boolean) ? ok('Le moteur rugit. Larguez les amarres !') : non(r.slice(0, 4).includes(false) ? `Calcule un par un : ${a}x × x, ${a}x × ${c}, ${b} × x, puis ${b} × ${c}.`.replace(/x(?= )/g, '_x_').replace(/x,/g, '_x_,') : 'Réduis : ajoute seulement les deux termes en _x_.'); };
-        zone.append(bouton('Démarrer le moteur', v)); E.entree(zone, v);
+      id: 'bal1', ch: 5, titre: 'La piste lumineuse', partie: 'Développer et réduire',
+      tirage: R => { const a = R.ent(2, 5), e = b => b; void e; const bons = [`6(${x} + ${a})`, `3(2${x} + ${2 * a})`, `2(3${x} + ${3 * a})`, `4${x} + ${6 * a} + 2${x}`, `${6 * a} + 6${x}`], faux = [`6(${x} + ${6 * a})`, `3(2${x} + ${a})`, `2(3${x} + ${a})`, `6${x} + ${a}`, `${6 * a}${x}`, `5${x} + ${6 * a}`, `6${x} × ${a}`]; return { a, bons, t: R.melange([...bons, ...faux]) }; },
+      consigne: d => h('span', { html: `La piste s’allume si l’on ne marche que sur les dalles égales à 6${x} + ${6 * d.a}. Il y en a cinq.` }),
+      rendu({ d, zone, etat, ok, non, bien, garder }) {
+        etat.t = etat.t || []; const b = d.t.map(t => h('button', { class: 'dalle', type: 'button', html: t, onclick: () => { if (etat.t.includes(t)) return; if (!d.bons.includes(t)) { q.get(t).classList.add('faux'); setTimeout(() => q.get(t).classList.remove('faux'), 700); return non('Cette dalle grince. Développe : le facteur multiplie chaque terme.'); } etat.t.push(t); garder(); peindre(); if (etat.t.length === 5) ok('Cinq pas, zéro faute : la boule à facettes se met à tourner !'); else bien(`Bien dansé ! Encore ${5 - etat.t.length}.`); } })), q = new Map(d.t.map((t, i) => [t, b[i]]));
+        const peindre = () => d.t.forEach((t, i) => b[i].classList.toggle('allumee', etat.t.includes(t))); peindre(); zone.append(h('div', { class: 'piste-dalles' }, ...b));
       },
-      rappel: `<p>(${V('a')} + ${V('b')})(${V('c')} + ${V('d')}) = ${V('ac')} + ${V('ad')} + ${V('bc')} + ${V('bd')}</p><p>Exemple : (2${x} + 3)(${x} + 4) = 2${x}² + 8${x} + 3${x} + 12 = 2${x}² + 11${x} + 12.</p>`,
-      pouce: ({ a, b, c }) => `<p>${a}${x} × ${x} = ${a}${x}². ${a}${x} × ${c} = ${a * c}${x}. Il reste ${b} × ${x} et ${b} × ${c}.</p>`,
-      solution: ({ a, b, c }) => `<p>(${a}${x} + ${b})(${x} + ${c}) = <b>${a}</b>${x}² + <b>${a * c}</b>${x} + <b>${b}</b>${x} + <b>${b * c}</b> = <b>${a}</b>${x}² + <b>${a * c + b}</b>${x} + <b>${b * c}</b></p>`,
-      victoire: 'Le moteur tourne. Monte à bord !', apres: 'Le moteur ronronne.'
+      rappel: `<p>Pour comparer, développe et réduis : 3(2${x} + 4) = 6${x} + 12.</p><p>On réduit les termes de même sorte : 4${x} + 2${x} = 6${x}.</p>`,
+      pouce: d => `<p>3(2${x} + ${2 * d.a}) = 3 × 2${x} + 3 × ${2 * d.a}. Compare avec 6${x} + ${6 * d.a}.</p>`,
+      solution: d => `<p>Les bonnes dalles : <b>${d.bons.join('</b> ; <b>')}</b>.</p>`,
+      gain: donne('projecteur'), victoire: 'Ophélie : « Quel style ! Je n’ai plus besoin de ce projecteur, prends-le. »', apres: 'La piste brille de toutes ses couleurs.'
     },
-    /* ================= Les trois courses : calcul mental ================= */
-    ...[['course1', 'La course dans les escaliers', ['dev', 'dev2', 'red', 'moy', 'med', 'eten', 'cent']], ['course2', 'La course sur les toits', ['cos', 'hyp', 'tiers', 'fois', 'coord', 'coord', 'angle']], ['course3', 'La course en mer', ['double', 'dev', 'cos', 'coord', 'eten', 'fois', 'red']]].map(([id, titre, G]) => ({
-      id, titre, partie: 'Course de calcul mental', tirage: R => G.slice(0, 7).map(g => QUESTIONS[g](R)).map(([q, bon, ...faux]) => ({ q, bon, L: R.melange([bon, ...faux]) })), solution: d => `<p>${d.map(q => `${q.q} <b>${q.bon}</b>`).join('<br>')}</p>`, consigne: '', rendu() {}, rappel: '', pouce: () => ''
-    }))
+    {
+      id: 'bal2', ch: 7, titre: 'La Valse du vertige', partie: 'Diagramme, fréquence et moyenne',
+      besoin: demande('bal', 'Ophélie : « J’ai perdu ma partition ! Sans elle, pas de valse. Je crois que je l’ai laissée à la bibliothèque. »'),
+      tirage: R => { for (;;) { const n = Array.from({ length: 4 }, () => R.ent(1, 5)), s = somme(n.map((v, i) => v * (i + 1))); if (somme(n) === 10 && s % 10 === 0 && new Set(n).size > 2) return { n, m: s / 10, i: R.ent(0, 3) }; } },
+      consigne: 'Ophélie a compté les notes de chaque mesure. Lis le diagramme pour l’aider à trouver le bon tempo.',
+      rendu({ d, zone, ok, non }) {
+        const cs = ['#ff9bd0', '#8ecbff', '#ffe08a', '#62e0a6'], g = Array.from({ length: 6 }, (_, k) => `<path d="M70 ${250 - k * 38}H520" stroke="#fff" opacity=".25" stroke-width="2"/>` + tx(54, 258 - k * 38, k, 22)).join('') + d.n.map((v, i) => `<rect x="${100 + i * 106}" y="${250 - v * 38}" width="62" height="${v * 38}" rx="5" fill="${cs[i]}"/>` + tx(131 + i * 106, 280, i + 1, 26)).join('') + tx(295, 312, 'Nombre de notes dans la mesure', 21, '#d9cbe8') + `<g transform="translate(20 160) rotate(-90)">${tx(0, 0, 'Mesures', 21, '#d9cbe8')}</g>`;
+        const c = [nb('nombre total de mesures'), nb('fréquence en pourcentage', { unite: '%' }), nb('moyenne')];
+        zone.append(div(svg('0 0 540 322', g, `Diagramme en barres : ${d.n.map((v, i) => `${v} mesures de ${i + 1} note(s)`).join(', ')}`), 'figure'), h('div', { class: 'questions' }, h('p', {}, 'Nombre total de mesures :', c[0].el), h('p', {}, `Fréquence des mesures de ${d.i + 1} note${d.i ? 's' : ''} :`, c[1].el), h('p', {}, 'Nombre moyen de notes par mesure :', c[2].el)));
+        valider(zone, c, [10, d.n[d.i] * 10, d.m], 'Donner le tempo', () => ok('Un, deux, trois… Un, deux, trois… La valse commence !'), r => non(!r[0] ? 'Ajoute les hauteurs des quatre barres.' : !r[1] ? `Fréquence = ${d.n[d.i]} mesures sur 10.` : `Total des notes : ${d.n.map((v, i) => `${v} × ${i + 1}`).join(' + ')}. Divise ensuite par 10.`));
+      },
+      rappel: '<p>Effectif total : on ajoute tous les effectifs.</p><p>Fréquence = effectif ÷ effectif total.</p><p>Moyenne : on multiplie chaque valeur par son effectif, on ajoute, puis on divise par l’effectif total.</p>',
+      pouce: d => `<p>Total des notes : ${d.n.map((v, i) => `${v} × ${i + 1}`).join(' + ')} = ${d.m * 10}.</p>`,
+      solution: d => `<p>Total : <b>10</b> mesures. Fréquence : ${d.n[d.i]} ÷ 10 = <b>${d.n[d.i] * 10} %</b>. Moyenne : ${d.m * 10} ÷ 10 = <b>${d.m}</b>.</p>`,
+      victoire: 'Ophélie : « Écoute… C’est exactement ça ! »', apres: 'Ophélie joue, tout le monde valse.'
+    },
+    /* ================= Le salon des voyages ================= */
+    {
+      id: 'voyages1', ch: 8, titre: 'Les escales du commandant', partie: 'Latitude et longitude',
+      tirage: R => { const s = [[1, 1], [1, -1], [-1, 1], [-1, -1]], q = R.melange([0, 1, 2, 3]).slice(0, 3); return { q: q.map(i => [s[i][0] * R.un([15, 30, 45]), s[i][1] * R.un([15, 30, 45, 60])]) }; },
+      consigne: 'Le commandant a planté un drapeau à chaque escale. Lis la latitude et la longitude. Les lignes vont de 15° en 15° ; l’équateur est jaune, le méridien de Greenwich est rouge.',
+      rendu(ctx) {
+        const { d, non } = ctx;
+        manches(ctx, 3, (i, z, suivant) => {
+          const [a, b] = d.q[i], r = 190, [X, Y] = E.proj(a, b, 0, 0, r), gr = [-60, -45, -30, -15, 15, 30, 45, 60], c = [nb('latitude en degrés', { unite: '°' }), nb('longitude en degrés', { unite: '°' })], ns = tuiles(['Nord', 'Sud']), eo = tuiles(['Ouest', 'Est']);
+          const noms = gr.map(v => { const [p, q] = E.proj(v, 0, 0, 0, r), [s, t] = E.proj(0, v, 0, 0, r); return tx(p - 7, q - 5, Math.abs(v), 17, '#fff', 'end', 'stroke="#12355a" stroke-width="5" paint-order="stroke"') + tx(s, t + 20, Math.abs(v), 17, '#fff', 'middle', 'stroke="#12355a" stroke-width="5" paint-order="stroke"'); }).join('');
+          z.append(h('div', { class: 'deux' }, div(svg('-215 -215 430 430', E.globe(0, 0, r, 0, 0, { pas: 15, points: noms + `<circle cx="${X}" cy="${Y}" r="9" fill="#ff3d6a" stroke="#fff" stroke-width="3"/><path d="M${X} ${Y}v-46l32 11-32 11" fill="#ff3d6a" stroke="#fff" stroke-width="3"/>` }), `Globe avec un drapeau : latitude ${Math.abs(a)} degrés, longitude ${Math.abs(b)} degrés, côtés à déterminer`), 'figure globe-fig'), h('div', { class: 'zone coords' }, h('p', { class: 'demande' }, `Escale ${i + 1}`), h('div', { class: 'ligne' }, 'Latitude :', c[0].el, ns.el), h('div', { class: 'ligne' }, 'Longitude :', c[1].el, eo.el), bouton('Valider', () => {
+            if (ns.v == null || eo.v == null) return E.dire('Choisis aussi Nord ou Sud, et Ouest ou Est.'); const v = verifier(c, [Math.abs(a), Math.abs(b)]); if (!v) return; const o1 = ns.v === (a > 0 ? 0 : 1), o2 = eo.v === (b > 0 ? 1 : 0);
+            if (v[0] && v[1] && o1 && o2) return suivant('Escale retrouvée !'); non(E.egal(c[0].v, Math.abs(b)) && E.egal(c[1].v, Math.abs(a)) && Math.abs(a) !== Math.abs(b) ? 'Tu as échangé les deux. La latitude se lit de bas en haut, à partir de l’équateur.' : !v[0] || !v[1] ? 'Suis les lignes du drapeau jusqu’à l’équateur et jusqu’au méridien rouge, et compte de 15 en 15.' : !o1 ? 'Nord : au-dessus de l’équateur. Sud : en dessous.' : 'Est : à droite du méridien de Greenwich. Ouest : à gauche.');
+          }))));
+        }, 'Les trois escales sont retrouvées.');
+      },
+      rappel: '<p>Un point de la Terre est repéré par deux angles.</p><p><b>Latitude</b> : à partir de l’équateur, vers le Nord ou vers le Sud (de 0° à 90°).</p><p><b>Longitude</b> : à partir du méridien de Greenwich, vers l’Est ou vers l’Ouest (de 0° à 180°).</p>',
+      pouce: d => `<p>Première escale : la latitude est de ${Math.abs(d.q[0][0])}°. Reste à voir si c’est au Nord ou au Sud.</p>`,
+      solution: d => `<p>${d.q.map(([a, b], i) => `Escale ${i + 1} : <b>${Math.abs(a)}° ${a > 0 ? 'Nord' : 'Sud'}</b>, <b>${Math.abs(b)}° ${b > 0 ? 'Est' : 'Ouest'}</b>`).join('<br>')}</p>`,
+      victoire: 'Le commandant : « Bravo, matelot ! Mais trois télégrammes attendent une réponse… »', apres: 'Les trois drapeaux sont en place.'
+    },
+    {
+      id: 'voyages2', ch: 8, titre: 'Les télégrammes', partie: 'Trouver un lieu sur le globe',
+      besoin: () => FAIT('voyages1') ? null : 'Le commandant : « D’abord mes escales, sur le grand globe. Les télégrammes ensuite ! »',
+      tirage: R => ({ q: R.melange(Object.keys(MONDE)).slice(0, 12).filter((k, i, L) => L.findIndex(m => Math.sign(MONDE[m][0]) === Math.sign(MONDE[k][0]) && Math.sign(MONDE[m][1]) === Math.sign(MONDE[k][1])) === i).slice(0, 3) }),
+      consigne: 'Chaque télégramme donne seulement une position. Fais glisser le globe avec le doigt ou la souris pour l’amener sous la croix, puis ajuste avec les boutons. À 3° près, c’est bon.',
+      rendu(ctx) {
+        const { d, non } = ctx;
+        manches(ctx, 3, (i, z, suivant) => {
+          const [a, b, nom] = MONDE[d.q[i]], e = { a: 0, b: 0 }, fig = div('', 'figure globe-fig'), dit = h('p', { class: 'position' });
+          const vue = () => { fig.innerHTML = svg('-215 -215 430 430', E.globe(0, 0, 190, e.a, e.b, { pas: 30 }) + '<path d="M-26 0H-7M7 0H26M0-26V-7M0 7V26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle r="15" fill="none" stroke="#ff3d6a" stroke-width="4"/>', 'Globe terrestre qui tourne, avec une croix au centre'); dit.textContent = `Sous la croix : ${Math.abs(e.a)}°${e.a ? e.a > 0 ? ' Nord' : ' Sud' : ''} et ${Math.abs(e.b)}°${e.b ? e.b > 0 ? ' Est' : ' Ouest' : ''}`; }; vue();
+          // le globe se tourne au doigt ou à la souris ; les boutons avancent de 10° ou de 1°, et défilent si l’on reste appuyé
+          const curs = {}, pose = (k, v) => { const m = k === 'a' ? 90 : 180; e[k] = Math.max(-m, Math.min(m, Math.round(v))); curs[k].value = e[k]; };
+          const reg = (k, t, m) => {
+            const r = curs[k] = h('input', { type: 'range', min: -m, max: m, step: 1, value: 0, 'aria-label': t, oninput: () => { e[k] = +r.value; vue(); } });
+            const pas = n => {
+              let attente, file, long = false; const va = () => { pose(k, e[k] + n); vue(); }, fin = () => { clearTimeout(attente); clearInterval(file); };
+              const b = h('button', { class: 'tuile', type: 'button', 'aria-label': `${t} ${n > 0 ? '+' : '−'}${Math.abs(n)}°`, onclick: () => { if (long) { long = false; return; } U.sound('pop'); va(); } }, `${n > 0 ? '+' : '−'}${Math.abs(n)}°`);
+              b.addEventListener('pointerdown', () => { long = false; fin(); attente = setTimeout(() => { long = true; file = setInterval(() => b.isConnected ? va() : fin(), Math.abs(n) > 1 ? 160 : 60); }, 350); });
+              ['pointerup', 'pointerleave', 'pointercancel'].forEach(x => b.addEventListener(x, fin)); b.addEventListener('contextmenu', x => x.preventDefault()); return b;
+            };
+            return h('div', { class: 'reglage' }, h('span', {}, t), pas(-10), pas(-1), pas(1), pas(10), r);
+          };
+          let prise = null; fig.classList.add('tournant');
+          fig.addEventListener('pointerdown', x => { prise = { x: x.clientX, y: x.clientY, a: e.a, b: e.b, r: fig.querySelector('svg').getBoundingClientRect().height * 190 / 430 }; fig.setPointerCapture(x.pointerId); });
+          fig.addEventListener('pointermove', x => { if (!prise) return; const g = 57.3 / prise.r; pose('a', prise.a + (x.clientY - prise.y) * g); pose('b', prise.b - (x.clientX - prise.x) * g); vue(); });
+          ['pointerup', 'pointercancel'].forEach(x => fig.addEventListener(x, () => { prise = null; }));
+          z.append(h('p', { class: 'telegramme' }, `TÉLÉGRAMME ${i + 1} · ${Math.abs(a)}° ${a > 0 ? 'N' : 'S'} · ${Math.abs(b)}° ${b > 0 ? 'E' : 'O'} · STOP`), h('div', { class: 'deux large telegr' }, fig, h('div', { class: 'zone' }, dit, reg('a', 'Sud ↔ Nord', 90), reg('b', 'Ouest ↔ Est', 180), bouton('Atterrir', () => { if (Math.abs(e.a - a) <= 3 && Math.abs(e.b - b) <= 3) { E.noter('v-' + d.q[i], nom, `<p>${MONDE[d.q[i]][3]}</p>`); return suivant(`C’est ${nom} ! ${MONDE[d.q[i]][3]}`); } non(Math.abs(e.a + a) <= 3 && Math.abs(a) > 3 ? 'Bon angle, mais du mauvais côté de l’équateur.' : Math.abs(e.b + b) <= 3 ? 'Bon angle, mais du mauvais côté de Greenwich.' : Math.abs(e.a - a) > 3 ? 'La latitude (N ou S) ne correspond pas encore.' : 'La longitude (E ou O) ne correspond pas encore.'); }))));
+        }, 'Les trois télégrammes sont partis.');
+      },
+      rappel: '<p>N ou S : la <b>latitude</b>, au nord ou au sud de l’équateur.</p><p>E ou O : la <b>longitude</b>, à l’est ou à l’ouest du méridien de Greenwich.</p>',
+      pouce: d => `<p>Premier télégramme : fais tourner le globe jusqu’à ${Math.abs(MONDE[d.q[0]][0])}° ${MONDE[d.q[0]][0] > 0 ? 'Nord' : 'Sud'}, puis ${Math.abs(MONDE[d.q[0]][1])}° ${MONDE[d.q[0]][1] > 0 ? 'Est' : 'Ouest'}.</p>`,
+      solution: d => `<p>${d.q.map(k => { const [a, b, n] = MONDE[k]; return `${Math.abs(a)}° ${a > 0 ? 'Nord' : 'Sud'} et ${Math.abs(b)}° ${b > 0 ? 'Est' : 'Ouest'} : <b>${n}</b>`; }).join('<br>')}</p>`,
+      victoire: 'Le commandant : « Messages transmis ! Tu as le pied marin. »', apres: 'Les télégrammes sont partis.'
+    },
+    /* ================= Le toit ================= */
+    {
+      id: 'toit1', ch: 6, titre: 'Hisser l’étoile', partie: 'Calculer une longueur',
+      tirage: R => { const n = R.melange([10, 20, 30, 50]); return { q: [['sin', n[0], 37], ['cos', n[1], 37], ['hyp', R.un([4, 6, 9]), 30]] }; },
+      consigne: 'Le câble de l’étoile forme un triangle rectangle avec le mât et le toit. Choisis le bon calcul.',
+      rendu(ctx) {
+        const { d, non, bien } = ctx;
+        manches(ctx, 3, (i, z, suivant) => {
+          const [t, n, g] = d.q[i], r = t === 'hyp' ? 2 * n : t === 'sin' ? n * .6 : n * .8, plus = t === 'hyp' ? tx(456, 160, `${n} m`, 27, '#8ecbff', 'start') + tx(252, 142, '? m', 30, '#ffe3a0') : tx(252, 142, `${n} m`, 27, '#ffe3a0') + (t === 'sin' ? tx(456, 160, '? m', 30, '#8ecbff', 'start') : tx(280, 294, '? m', 30, '#8ecbff'));
+          const o = t === 'hyp' ? [`${n} ÷ sin(30°)`, `${n} × sin(30°)`, `${n} × cos(30°)`] : [`${n} × sin(${g}°)`, `${n} × cos(${g}°)`, `${n} × tan(${g}°)`], bon = t === 'cos' ? 1 : 0, ordre = [1, 0, 2], suite = h('div', { class: 'zone' });
+          const ch = tuiles(ordre.map(k => o[k]), k => { if (ordre[k] !== bon) { ch.vide(); return non(t === 'hyp' ? 'On connaît le côté opposé et on cherche l’hypoténuse : sin = opposé ÷ hypoténuse.' : 'On connaît l’hypoténuse. Le côté cherché est-il opposé ou adjacent à l’angle ?'); } ch.b.forEach(b => { b.disabled = true; }); bien('Bon calcul ! Termine-le.'); const c = nb('longueur', { unite: 'm' }); suite.append(h('p', { class: 'etapes' }, t === 'hyp' ? 'sin(30°) = 0,5' : t === 'sin' ? 'sin(37°) ≈ 0,6' : 'cos(37°) ≈ 0,8'), code(o[bon] + ' ≈', c)); valider(suite, [c], [r], 'Tirer le câble', () => suivant('Longueur exacte : l’étoile monte !'), () => non(t === 'hyp' ? 'Diviser par 0,5, c’est multiplier par 2.' : `${n} × 0,${t === 'sin' ? 6 : 8} : calcule ${n / 10} × ${t === 'sin' ? 6 : 8}.`)); c.i.focus({ preventScroll: true }); E.typo(suite); });
+          z.append(h('p', { class: 'demande' }, ['Quelle est la hauteur du mât ?', 'À quelle distance du mât fixer le câble ?', 'Quelle longueur de câble faut-il ?'][i]), div(svg('0 0 560 300', triangle(['', '', ''], `${g}°`, { droit: [430, 262], sommet: [130, 262], haut: [430, g === 37 ? 36 : 89] }, plus), `Triangle rectangle, angle de ${g} degrés`), 'figure'), ch.el, suite);
+        }, 'L’étoile est tout en haut du mât.');
+      },
+      rappel: `<p>cos = ${frac('adjacent', 'hypoténuse')} &nbsp; sin = ${frac('opposé', 'hypoténuse')} &nbsp; tan = ${frac('opposé', 'adjacent')}</p><p>Côté opposé = hypoténuse × sin(angle). Côté adjacent = hypoténuse × cos(angle).</p>`,
+      pouce: d => `<p>1. Le mât est opposé à l’angle : sinus. 2. Le sol est adjacent à l’angle : cosinus. 3. Hypoténuse = opposé ÷ sinus.</p>`,
+      solution: d => `<p>${d.q.map(([t, n]) => t === 'hyp' ? `${n} ÷ 0,5 = <b>${2 * n} m</b>` : `${n} × 0,${t === 'sin' ? 6 : 8} = <b>${fr(n * (t === 'sin' ? 6 : 8) / 10)} m</b>`).join('<br>')}</p>`,
+      victoire: 'Céleste : « Une étoile de plus dans le ciel ! Et si on rallumait l’enseigne ? »', apres: 'L’étoile brille en haut du mât.'
+    },
+    {
+      id: 'toit2', ch: 5, titre: 'Les trois tubes de néon', partie: 'Calcul rapide avec la distributivité',
+      besoin: () => FAIT('toit1') ? null : 'Céleste : « Hisse d’abord mon étoile ! Sans elle, l’enseigne n’a pas de courant. »',
+      tirage: R => { const k = distincts(R, 3, 3, 9); return { q: [[k[0], 100, 1, 2], [k[1], 100, -1, 1], [k[2], 50, 1, 2]] }; },
+      consigne: 'Chaque tube s’allume avec un produit calculé de tête. Coupe le grand nombre en deux, puis distribue.',
+      rendu(ctx) {
+        const { d, non } = ctx, cs = ['#ff6fb4', '#5ff0e6', '#ffe08a'];
+        manches(ctx, 3, (i, z, suivant) => {
+          const [k, c, s, u] = d.q[i], n = c + s * u, c1 = nb('première partie', { large: 3 }), c2 = nb('seconde partie'), c3 = nb('résultat', { large: 3 });
+          z.append(div(svg('0 0 560 90', [0, 1, 2].map(j => `<rect x="${20 + j * 180}" y="30" width="160" height="26" rx="13" fill="${j < i ? cs[j] : '#3c3760'}" stroke="#120c1c" stroke-width="4" ${j < i ? `style="filter:drop-shadow(0 0 10px ${cs[j]})"` : ''}/>`).join(''), ''), 'figure'), h('div', { class: 'egalites' }, code(`${k} × ${n} = ${k} × (${c} ${s > 0 ? '+' : '−'} ${u})`), code(`= ${k} × ${c} ${s > 0 ? '+' : '−'} ${k} × ${u}`), code('=', c1, s > 0 ? '+' : '−', c2, '=', c3)));
+          valider(z, [c1, c2, c3], [k * c, k * u, k * n], 'Allumer le tube', () => suivant('Le tube grésille… et s’allume !'), r => non(!r[0] ? `${k} × ${c} : calcule ${k} × ${c / 10}, puis ajoute un zéro.` : !r[1] ? `La seconde partie est ${k} × ${u}.` : s > 0 ? 'Ajoute les deux parties.' : 'Attention au signe : on enlève la seconde partie.'));
+        }, 'Les trois tubes sont allumés !');
+      },
+      rappel: `<p>Exemple : 7 × 102 = 7 × (100 + 2) = 700 + 14 = 714.</p><p>Exemple : 7 × 99 = 7 × (100 − 1) = 700 − 7 = 693.</p>`,
+      pouce: d => `<p>Premier tube : ${d.q[0][0]} × 100 = ${d.q[0][0] * 100}, puis ${d.q[0][0]} × ${d.q[0][3]}.</p>`,
+      solution: d => `<p>${d.q.map(([k, c, s, u]) => `${k} × ${c + s * u} = ${k * c} ${s > 0 ? '+' : '−'} ${k * u} = <b>${k * (c + s * u)}</b>`).join('<br>')}</p>`,
+      victoire: 'Céleste : « On doit nous voir depuis la Lune ! »', apres: 'L’enseigne illumine toute la ville.'
+    },
+    /* ================= La chambre ================= */
+    {
+      id: 'maquette', ch: 8, titre: 'La maquette en désordre', partie: 'Placer des points dans l’espace',
+      tirage: (R, D) => ({ q: R.melange(PREMIERS).slice(0, 3).map(l => [l, D.plaque.p[l]]), dep: [0, 1, 2].map(() => [R.ent(0, 6), R.ent(0, 4), R.ent(0, 5)]) }),
+      consigne: 'Octave : « Voilà pourquoi mon hôtel tourne en rond : ma maquette est en désordre ! Remets chaque pièce à sa place. »',
+      rendu(ctx) {
+        const { d, non } = ctx;
+        manches(ctx, 3, (i, z, suivant) => {
+          const [l, but] = d.q[i], q = [...d.dep[i]]; if (memes(q, but)) q[0] = q[0] ? 0 : 6; const p3 = pave(LIM, { u: 60 }), fig = div('', 'pave3d'), vue = () => { fig.innerHTML = svg(`0 0 ${p3.W} ${p3.Ht}`, p3.g + d.q.slice(0, i).map(([m, c]) => point(p3, c, LETTRE[m], TEINTE[m], false)).join('') + point(p3, q, LETTRE[l], TEINTE[l]), 'Pavé droit gradué avec la pièce à déplacer'); }; vue();
+          const bouge = (k, v) => { const w = q[k] + v; if (w < 0 || w > LIM[k]) return E.dire('On sort de l’hôtel par là !'); q[k] = w; U.sound('pop'); vue(); };
+          const axe = (k, t, c) => h('div', { class: 'reglage axe-' + k }, h('span', { style: `color:${c}` }, t), h('button', { class: 'tuile', type: 'button', 'aria-label': t + ' moins 1', onclick: () => bouge(k, -1) }, '−'), h('button', { class: 'tuile', type: 'button', 'aria-label': t + ' plus 1', onclick: () => bouge(k, 1) }, '+'));
+          z.append(h('p', { class: 'demande' }, `${LIEUX[l]} : ${LETTRE[l]} ${co(but)}`), h('div', { class: 'deux large' }, fig, h('div', { class: 'zone' }, axe(0, 'vers la droite', AX.x), axe(1, 'vers le fond', AX.y), axe(2, 'vers le haut', AX.z), bouton('Poser la pièce', () => memes(q, but) ? suivant('Clac ! La pièce est à sa place.') : non(permute(q, but) ? 'Les bons nombres, mais dans le mauvais ordre : abscisse (droite), ordonnée (fond), altitude (haut).' : q[0] !== but[0] ? 'Vérifie l’abscisse : combien de cases vers la droite ?' : q[1] !== but[1] ? 'Vérifie l’ordonnée : combien de cases vers le fond ?' : 'Vérifie l’altitude : combien de cases vers le haut ?')))));
+        }, 'La maquette est juste. Tout l’hôtel vient de trembler !');
+      },
+      rappel: `<p>Trois coordonnées, toujours dans cet ordre : (<b>abscisse</b> ; <b>ordonnée</b> ; <b>altitude</b>).</p><p>On part de O : on avance le long de ${V('x')}, puis de ${V('y')}, puis on monte le long de ${V('z')}.</p>`,
+      pouce: d => `<p>${LIEUX[d.q[0][0]]} : ${d.q[0][1][0]} vers la droite, ${d.q[0][1][1]} vers le fond, ${d.q[0][1][2]} vers le haut, en partant de O.</p>`,
+      solution: d => `<p>${d.q.map(([l, p]) => `${LIEUX[l]} ${co(p)} : ${p[0]} vers la droite, ${p[1]} vers le fond, ${p[2]} vers le haut`).join('<br>')}</p>`,
+      gain: () => E.prendre('cle'), victoire: 'Octave : « Cinquante ans que je la cherche, cette erreur ! Tiens, la clé de la porte tambour. Je descends avec toi. »', apres: 'La maquette est parfaite. L’hôtel aussi, du coup.'
+    },
+    /* ================= La porte tambour ================= */
+    {
+      id: 'porte', ch: 0, titre: 'La porte tambour', partie: 'Tous ensemble',
+      tirage: R => ({ q: GROUPES.map(([, L]) => { const o = R.melange(L); return Array.from({ length: 6 }, (_, i) => { const [t, ...r] = QUESTIONS[o[i % o.length]](R); return { t, r, m: R.melange([0, 1, 2]) }; }); }) }),
+      consigne: 'Tout le monde pousse ! Chaque aile se débloque avec deux bonnes réponses.',
+      rendu({ d, zone, etat, ok, non, bien, garder }) {
+        etat.n = etat.n || [0, 0, 0, 0]; etat.i = etat.i || [0, 0, 0, 0]; const ailes = h('div', { class: 'ailes-p', 'aria-hidden': 'true' }), z = h('div', { class: 'zone' }); zone.append(ailes, z);
+        const aller = () => {
+          const g = etat.n.findIndex(n => n < 2); ailes.replaceChildren(...etat.n.map((n, i) => h('span', { class: n >= 2 ? 'ouverte' : i === g ? 'ici' : '' }, h('i', { class: n > 0 ? 'on' : '' }), h('i', { class: n > 1 ? 'on' : '' })))); if (g < 0) return ok('Les quatre ailes tournent. La sortie est ouverte !');
+          const q = d.q[g][etat.i[g] % 6], t = tuiles(q.m.map(k => q.r[k]), v => { if (fige) return; fige = true; etat.i[g]++; if (q.m[v] === 0) { etat.n[g]++; garder(); if (etat.n[g] === 2) { E.bruitage('tambour'); bien('Une aile se débloque !'); } else bien('Oui ! Encore une pour cette aile.'); setTimeout(aller, 350); } else { garder(); t.b[v].classList.add('faux'); t.b[q.m.indexOf(0)].classList.add('ok'); non('La bonne réponse est en vert.'); setTimeout(aller, 2200); } }); let fige = false;
+          z.replaceChildren(h('p', { class: 'etapes' }, GROUPES[g][0]), h('p', { class: 'demande q', html: q.t }), t.el); t.el.classList.add('reponses'); E.typo(z);
+        }; aller();
+      },
+      rappel: `<p>${V('k')}(${V('a')} + ${V('b')}) = ${V('ka')} + ${V('kb')}.</p><p>cos = ${frac('adjacent', 'hypoténuse')} &nbsp; sin = ${frac('opposé', 'hypoténuse')} &nbsp; tan = ${frac('opposé', 'adjacent')}</p><p>Médiane : au milieu de la série rangée. Étendue : plus grande − plus petite.</p><p>Coordonnées : (abscisse ; ordonnée ; altitude).</p>`,
+      pouce: () => '<p>Prends ton temps : il n’y a pas de chrono sur chaque question. Élimine d’abord la réponse impossible.</p>',
+      solution: d => d.q.map((L, g) => `<p><b>${GROUPES[g][0]}</b><br>${L.map(q => `${q.t} ${q.r[0]}`).join('<br>')}</p>`).join(''),
+      victoire: 'La porte tourne… et cette fois, elle mène dehors !', apres: 'La porte est ouverte. Le soleil se lève.', suite: () => E.gagner()
+    }
   ];
 
-  /* ---------- La piste : où est Nox, où est la meute ---------- */
-  const reel = l => ORDRE.indexOf(l), REST = l => E.RESTE[l] || [];
-  const placeNox = S => { const r = REST(S.lieu); return reel(S.lieu) + (r.length ? r.filter(e => S.faits[e]).length / (r.length + 1) : .4); };
-  const placeMeute = S => -2.5 + (1 - S.reste / 1800) * 11.5;
-  const prevenu = {};
-  const piste = (el, S) => {
-    const n = placeNox(S), m = Math.min(placeMeute(S), n - .12), fin = ORDRE.length, pc = v => Math.max(0, Math.min(100, (v + 1) / (fin + 1) * 100)) + '%', proche = Math.max(0, Math.min(1, 1 - (n - m) / 3));
-    if (!el.querySelector('.rail')) { el.className = 'pieces piste'; el.setAttribute('role', 'img'); el.replaceChildren(h('div', { class: 'rail' }, h('i')), ...ORDRE.map((l, i) => h('span', { class: 'etape', title: NOMS[l], style: `left:${pc(i)}` })), h('img', { class: 'p-meute', src: E.IMG.chien, alt: '' }), h('img', { class: 'p-nox', src: E.IMG['nox-course'], alt: '', style: 'transform:translate(-50%,-50%) scaleX(-1)' })); }
-    el.querySelector('.rail i').style.width = pc(n); el.querySelector('.p-nox').style.left = pc(n); el.querySelector('.p-meute').style.left = pc(m); el.querySelectorAll('.etape').forEach((e, i) => e.classList.toggle('faite', i <= n));
-    el.setAttribute('aria-label', `Lieu ${reel(S.lieu) + 1} sur ${fin}. La meute est ${proche > .8 ? 'à la porte' : proche > .5 ? 'proche' : 'encore loin'}.`);
-    document.body.style.setProperty('--proche', proche.toFixed(2)); document.body.style.setProperty('--retard', Math.round(-420 + proche * 330));
-    if (proche > .8 && !prevenu[S.lieu] && REST(S.lieu).length && S.joue > 5) { prevenu[S.lieu] = 1; E.dire('Je les entends gratter à la porte. Dépêche-toi !'); }
-  };
+  /* ---------- Médailles et indices ---------- */
+  const medailleDe = i => E.donnees('plaque').m[i], nbM = () => CLIENTS.filter(fini).length + (FAIT('intro') ? 1 : 0);
+  const gravure = v => div(`<svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><defs><linearGradient id="g-or2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeab0"/><stop offset=".5" stop-color="#dfa441"/><stop offset="1" stop-color="#855417"/></linearGradient></defs><path d="M34 0h22l10 30H48zM86 0H64L54 30h18z" fill="#c8334e"/><circle cx="60" cy="74" r="42" fill="url(#g-or2)" stroke="#3a2106" stroke-width="4"/><circle cx="60" cy="74" r="33" fill="none" stroke="#7d4e15" stroke-width="2.5"/><text x="60" y="90" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="46" fill="#3a2106">${v}</text></svg>`, 'gravure');
+  const MERCI = { voyages: 'Ma médaille est à toi. Et si tu croises Octave, dis-lui qu’il me doit une partie d’échecs !', toit: 'De là-haut, j’ai compté les fenêtres de l’hôtel. Il y en a une de trop… Sa chambre existe !' };
+  CLIENTS.forEach((l, i) => { const e = ENIGMES.find(q => q.id === DERNIERE[l]); e.suite = () => {
+    const ind = INDICE[l]; E.bruitage('medaille'); if (ind) E.noter('i-' + l, `Indice de ${E.NOMSP[l === 'cuisine' ? 'chef' : { jardin: 'paon', bibliotheque: 'koala', bal: 'flamant' }[l]]}`, `<p>${ind}</p>`);
+    const v = l === 'bibliotheque' || l === 'bal' ? 'toit' : 'voyages', nouveau = ind && connue(v) && !E.vu(v), tout = CLIENTS.every(fini);
+    E.fenetre('Une médaille et un indice', `${nbM()} médaille${nbM() > 1 ? 's' : ''} sur 7`, h('div', { class: 'corps merci' }, gravure(medailleDe(i + 1)), h('div', { class: 'zone' }, h('p', { class: 'consigne' }, ind ? `« ${ind} »` : `« ${MERCI[l]} »`), nouveau ? h('p', { class: 'etapes' }, `Tu as les deux indices : ${LIEUX[v].toLowerCase()} est apparu sur le plan de l’ascenseur.`) : tout ? h('p', { class: 'etapes' }, 'Tu as les sept médailles ! La plaque de bronze du hall t’attend.') : null, bouton('Merci !', () => { E.fermer(); E.dire(tout ? 'Sept médailles ! Direction le hall : la plaque de bronze brille.' : 'Encore une sonnette qui se tait. L’ascenseur est prêt !'); }))));
+  }; });
 
-  /* ---------- Une course : sept questions, trois réponses, quinze secondes chacune ---------- */
-  const SUIVANT = l => ORDRE[reel(l) + 1];
-  let horloge = 0;
-  const course = id => {
-    clearInterval(horloge); document.querySelectorAll('.course').forEach(c => c.remove());
-    const Q = E.donnees(id), box = h('div', { class: 'course' }), pan = h('div', { class: 'panneau', role: 'group', 'aria-label': 'Course' }), S = E.etat(), scene = document.querySelector('.scene'); let i = 0, justes = 0; if (!scene) return;
-    box.append(pan); scene.after(box); scene.classList.add('arrete'); const vivant = () => box.isConnected && E.etat() === S;
-    const MOT = { course1: 'Deux étages à grimper, et la meute dans l’escalier !', course2: 'De toit en toit, sous le projecteur de l’hélicoptère !', course3: 'Brutus a pris un bateau. Sème-le avant la pleine mer !' }[id];
-    pan.append(h('p', { class: 'q' }, MOT), h('p', { class: 'suite' }, 'Sept questions, trois réponses, 15 secondes chacune. Une bonne réponse fait gagner 10 s, une erreur en coûte 10.'), bouton('Courir !', () => { scene.classList.remove('arrete'); E.bruitage('depart' + id.slice(-1)); allure = 'course'; E.changerFamille(id); E.ambiance(); poser(); }));
-    E.typo(pan); allure = ''; E.ambiance(); if (!window.PAQUET) ['', '-fort'].forEach(v => fetch(`../../sons/cavale/${id}${v}.mp3`).catch(() => {})); // la musique de la course est prête au départ
-    const saut = ok => { const g = document.querySelector('.scene .saut'); if (g && !matchMedia('(prefers-reduced-motion: reduce)').matches) g.animate(ok ? [{ transform: 'none' }, { transform: 'translate(40px,-150px) rotate(-8deg)', offset: .45 }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translate(-90px,10px) rotate(16deg)', offset: .3 }, { transform: 'translate(-60px,0) rotate(-6deg)', offset: .6 }, { transform: 'none' }], { duration: ok ? 750 : 950, easing: 'ease-in-out' }); };
-    const poser = () => {
-      const q = Q[i], t0 = Date.now(), barre = h('i'), b = q.L.map(o => h('button', { class: 'tuile', type: 'button', html: o, onclick: () => rep(o) })); let clos = false;
-      pan.replaceChildren(h('div', { class: 'temps' }, barre), h('p', { class: 'suite' }, `Question ${i + 1} sur ${Q.length}`), h('div', { class: 'q', html: q.q.replace(/^(.*)$/, '<span>$1</span>') }), h('div', { class: 'choix' }, ...b)); E.typo(pan); let passe = 0; if (i >= 4) { allure = 'fort'; E.ambiance(); }
-      const rep = o => {
-        if (clos) return; clos = true; clearInterval(horloge); if (passe >= 10000) E.silence(); const ok = o === q.bon; if (i < 4) { allure = ok ? 'course' : 'fort'; E.ambiance(); } b.forEach((e, j) => { e.disabled = true; if (q.L[j] === q.bon) e.classList.add('bon'); else if (q.L[j] === o) e.classList.add('mauvais'); });
-        saut(ok); if (ok) { justes++; U.sound('good'); E.regagner(10); } else { S.erreurs[id] = (S.erreurs[id] || 0) + 1; U.sound('bad'); E.perdre(10); }
-        E.dire(ok ? ['Oui !', 'Bien joué !', 'Exact, continue !', 'Parfait !'][i % 4] : o == null ? 'Trop tard ! La bonne réponse est en vert.' : 'Aïe ! La bonne réponse est en vert.');
-        setTimeout(() => { if (!vivant()) return; i++; if (i < Q.length) return poser(); fin(); }, ok ? 900 : 2300);
-      };
-      clearInterval(horloge); horloge = setInterval(() => { if (!vivant()) return clearInterval(horloge); if (document.hidden) return; passe += 100; barre.style.transform = `scaleX(${Math.max(0, 1 - passe / 15000)})`; if (passe === 10000) E.bruitage('urgence'); if (passe >= 15000) rep(null); }, 100);
+  /* ---------- L’ascenseur : on tape les coordonnées, la cabine glisse le long des trois axes ---------- */
+  let cible = null;
+  const ouvrirAscenseur = () => {
+    if (E.occupe()) return; if (!FAIT('intro')) { E.dire('Pip : « Attends ! Essaie d’abord la porte tambour, au milieu du hall. »'); U.sound('bad'); return; }
+    const ici = E.etat().lieu, D = P(), p3 = pave(LIM, { u: 62 }), fig = div('', 'pave3d'), cs = ['abscisse', 'ordonnée', 'altitude'].map(t => nb(t, { large: 1 })), msg = h('p', { class: 'message', role: 'status' }), droite = h('div', { class: 'zone commandes' });
+    const dispo = Object.keys(LIEUX).filter(connue), neuves = dispo.filter(l => l !== ici && !E.vu(l)); if (!neuves.includes(cible)) cible = neuves[0] || null; let part = false;
+    const vue = () => { fig.innerHTML = svg(`0 0 ${p3.W} ${p3.Ht}`, p3.g + dispo.filter(l => l !== cible && E.vu(l)).map(l => point(p3, D[l], LETTRE[l], TEINTE[l], false)).join('') + (PREMIERS.includes(cible) ? point(p3, D[cible], LETTRE[cible], TEINTE[cible]) : '') + `<g class="cab" transform="translate(${p3.X(...D[ici]).map(Math.round)})"><rect x="-17" y="-22" width="34" height="42" rx="6" fill="#fff3c4" stroke="#f0bf5a" stroke-width="6"/><path d="M0-22V20" stroke="#7d4e15" stroke-width="3"/></g>`, 'Plan de l’hôtel : un pavé droit gradué. x vers la droite, y vers le fond, z vers le haut'); };
+    const partir = (l, q) => { if (part) return; part = true; droite.querySelectorAll('button,input').forEach(b => { b.disabled = true; }); E.bruitage('ascenseur'); const a = D[ici], et = [a, [q[0], a[1], a[2]], [q[0], q[1], a[2]], q].map(c => p3.X(...c)), g = fig.querySelector('.cab'); fig.querySelector('svg').append(g); const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; if (!calme) g.animate(et.map(([X, Y]) => ({ transform: `translate(${X}px,${Y}px)` })), { duration: 1700, easing: 'ease-in-out', fill: 'forwards' });
+      setTimeout(() => { if (!fig.isConnected) return; if (l) { cible = null; E.fermer(); E.aller(l); } else { part = false; droite.querySelectorAll('button,input').forEach(b => { b.disabled = false; }); cs.forEach(c => { c.i.readOnly = false; }); vue(); } }, calme ? 400 : 1900); };
+    const aller = () => {
+      if (cs.some(c => !c.v.trim())) { msg.className = 'message'; msg.textContent = 'Il faut trois nombres : abscisse, ordonnée, altitude.'; return; }
+      const q = cs.map(c => E.lire(c.v)); if (q.some((v, i) => v == null || v % 1 || v < 0 || v > LIM[i])) { msg.className = 'message non'; msg.textContent = `L’ascenseur ne va pas si loin : ${V('x').replace(/<[^>]*>/g, '')} de 0 à 6, y de 0 à 4, z de 0 à 5.`; return; }
+      const l = Object.keys(LIEUX).find(k => memes(D[k], q) && (k !== 'chambre' || FAIT('plaque'))); if (l === ici) { msg.className = 'message'; msg.textContent = 'Tu y es déjà !'; return; }
+      if (l) { msg.className = 'message bien'; msg.textContent = `${LIEUX[l]} ! En route.`; cs.forEach(c => c.marque(true)); return partir(l, q); }
+      U.sound('bad'); msg.className = 'message non'; const b = cible && D[cible]; if (b) cs.forEach((c, i) => c.i.classList.toggle('faux', q[i] !== b[i]));
+      msg.textContent = b && permute(q, b) ? 'Un couloir vide… Tu as les bons nombres, mais pas dans le bon ordre : abscisse, ordonnée, altitude.' : `${co(q)} : un couloir vide. ${PREMIERS.includes(cible) ? 'Pars de O et suis les pointillés : x, puis y, puis z.' : 'Relis les indices.'}`; partir(null, q);
     };
-    const fin = () => { E.marquer(id); allure = 'fini'; E.ambiance(); E.bruitage(justes >= 4 ? 'seme' : 'talons'); scene.classList.add('arrete'); pan.replaceChildren(h('p', { class: 'q' }, `${justes} bonne${s_(justes)} réponse${s_(justes)} sur ${Q.length} !`), h('p', { class: 'suite' }, justes >= 6 ? 'Quelle course ! La meute est loin derrière.' : justes >= 4 ? 'On garde un peu d’avance.' : 'C’était juste, mais on est encore devant.'), bouton('Continuer', () => { box.remove(); if (id === 'course3') return E.cine({ id: 'arrivee' }).then(E.gagner); passer(id); })); E.typo(pan); pan.querySelector('.btn').focus(); };
+    const choixN = neuves.length ? h('div', { class: 'ligne neuves' }, ...neuves.map(l => h('button', { class: 'tuile dest', type: 'button', 'aria-pressed': String(l === cible), style: `--c:${TEINTE[l]}`, onclick: e => { cible = l; U.sound('pop'); choixN.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); cs.forEach(c => { c.i.value = ''; c.i.classList.remove('faux'); }); msg.textContent = ''; vue(); texte(); } }, h('b', {}, LETTRE[l]), LIEUX[l]))) : null, aide = h('p', { class: 'etapes' });
+    const texte = () => { aide.innerHTML = !cible ? 'Tu connais toutes les pièces ouvertes.' : PREMIERS.includes(cible) ? `Lis les coordonnées de ${LETTRE[cible]} sur le plan, en suivant les pointillés depuis O.` : cible === 'chambre' ? 'La plaque de bronze t’a donné son adresse (elle est dans le carnet).' : cible === 'voyages' ? `${INDICE.jardin} ${INDICE.cuisine}` : `${INDICE.bibliotheque} ${INDICE.bal}`; };
+    const vues = dispo.filter(l => l !== ici && E.vu(l));
+    texte(); droite.append(...[neuves.length ? h('p', { class: 'titre-c' }, 'Nouvelle pièce') : null, choixN, aide, neuves.length ? h('div', { class: 'ligne adresse-t' }, h('span', { class: 'triplet' }, '(', cs[0].el, ' ; ', cs[1].el, ' ; ', cs[2].el, ')'), bouton('Partir', aller)) : null, msg, vues.length ? h('p', { class: 'titre-c' }, 'Y retourner') : null, vues.length ? h('div', { class: 'ligne' }, ...vues.map(l => h('button', { class: 'tuile dest' + (attend(l) ? ' attend' : ''), type: 'button', style: `--c:${TEINTE[l]}`, onclick: () => partir(l, D[l]) }, h('b', {}, LETTRE[l]), LIEUX[l]))) : null].filter(Boolean)); E.entree(droite, aller); vue();
+    E.fenetre('L’ascenseur', 'Il va à droite, au fond et en haut', h('div', { class: 'corps deux-asc' }, fig, droite), 'e-ascenseur');
   };
-  ['course1', 'course2', 'course3'].forEach(id => { const d = E.DECORS[id]; E.DECORS[id] = () => { setTimeout(() => { if (E.etat().lieu === id && !document.querySelector('.course') && document.body.classList.contains('jeu')) course(id); }, 0); return d(); }; });
-  const passer = l => { E.finMusique(); allure = ''; const s = SUIVANT(l); E.aller(s, true); E.changerFamille(); E.ambiance(); E.bruitage({ course2: 'helico', course3: 'moteur' }[s] || 'porte'); E.dire(LIEUX[s][1]()); };
-  const sortir = l => async () => {
-    const r = REST(l).filter(e => !FAIT(e)); if (r.length) { U.sound('bad'); return E.dire(`Pas encore : ${r.map(e => A_FAIRE[e]).join(' et ')}.`); }
-    E.finMusique(); await E.cine({ id: 'sortie-' + l }); passer(l);
-  };
-  const A_FAIRE = { camera: 'la caméra nous filme', grille: 'la grille est fermée', baie: 'les serveurs alimentent les lasers', lasers: 'les lasers barrent le passage', gardes: 'les gardes font leur ronde', cable: 'la cabine de l’ascenseur bloque la cage', vent: 'on ne sait pas si le vent est régulier', tyrolienne: 'le treuil n’est pas réglé', charge: 'le monte-charge est à l’arrêt', grue: 'la flèche de la grue est mal inclinée', drone: 'le drone n’a pas trouvé le passage', portique: 'un conteneur bouche l’allée', moteur: 'le moteur est coupé' };
+  /* Une pièce « attend » si l’on peut y faire quelque chose maintenant */
+  const attend = l => l === 'hall' ? suiteHall() !== 'ascenseur' : l === 'chambre' ? !FAIT('maquette') : !fini(l) && (!FAIT(PREMIERE[l]) || !VEUT[l] || FAIT('objet-' + l) || E.a(VEUT[l]));
+  const PREMIERE = { jardin: 'jardin1', cuisine: 'cuisine1', bibliotheque: 'biblio1', bal: 'bal1', voyages: 'voyages1', toit: 'toit1' };
+  const suiteHall = () => !FAIT('intro') || (FAIT('maquette') && !FAIT('porte')) ? 'porte' : CLIENTS.every(fini) && !FAIT('plaque') ? 'plaque' : 'ascenseur';
+  /* Contour lumineux : l’endroit où la suite se trouve */
+  E.lueurs = () => { const S = E.etat(); if (!S) return null; const l = S.lieu; if (l === 'hall') return suiteHall(); if (l === 'chambre') return FAIT('maquette') ? 'ascenseur' : 'maquette'; return fini(l) || !attend(l) ? 'ascenseur' : FAIT(PREMIERE[l]) ? DERNIERE[l] : null; };
 
-  /* ---------- Le piano à queue : il joue vraiment (Beethoven, 1801) ---------- */
-  const piano = () => {
-    if (U.muted) return E.dire('Le son est coupé : remets-le avec le bouton du haut-parleur pour écouter le piano.');
-    E.silence(); E.dire(E.musique('piano', 'cavale/clair-de-lune.mp3') ? 'Beethoven, « Sonate au clair de lune », 1801. Touche encore le piano pour l’arrêter.' : 'Le silence revient. Enfin, à part l’alarme.');
+  /* ---------- Les clients : qui attend quoi ---------- */
+  const QUI = { jardin: 'paon', cuisine: 'chef', bibliotheque: 'koala', bal: 'flamant', voyages: 'morse', toit: 'girafe' };
+  const clients = () => {
+    const c = h('div', { class: 'corps clients' }, ...CLIENTS.map((l, i) => { const k = connue(l), v = E.vu(l), f = fini(l); return h('div', { class: 'client' + (f ? ' ok' : ''), style: `--c:${TEINTE[l]}` }, k ? h('img', { src: E.IMG[QUI[l]], alt: '' }) : h('span', { class: 'inconnu' }, '?'), h('div', {}, h('b', {}, k ? E.NOMSP[QUI[l]] : 'Sonnette muette'), h('p', {}, !k ? 'Il manque des indices pour trouver cette pièce.' : f ? `Rassuré. ${INDICE[l] || 'Médaille reçue.'}` : !v ? `Sa sonnette s’affole. ${LIEUX[l]}, ${LETTRE[l]} sur le plan.` : VEUT[l] && !FAIT('objet-' + l) ? (E.a(VEUT[l]) ? `Il te reste à lui donner ${OBJETS[VEUT[l]][0]} : c’est dans ton sac !` : `Demande : ${OBJETS[VEUT[l]][0]}.`) : 'A encore besoin d’aide.')), f ? h('span', { class: 'medaille mini', title: 'Sa médaille' }, String(medailleDe(i + 1))) : null); }));
+    E.fenetre('Les sonnettes', `${nbM()} médaille${nbM() > 1 ? 's' : ''} sur 7`, c, 'e-clients');
   };
 
-  /* ---------- Fiches : savants, œuvres, inventions et bâtiments ---------- */
+  /* ---------- Curiosités : savants, inventions, bâtiments, œuvres ---------- */
   const FICHES = {
-    descartes: ['René Descartes', '1596 – 1650 · philosophe et mathématicien français', 'descartes', 'En 1637, il explique comment repérer un point par des nombres et décrire une courbe par une équation. C’est de lui que vient le mot « cartésien ». Il répand aussi l’habitude de noter l’inconnue _x_ et d’écrire les puissances en exposant.', 'Repérage dans l’espace et calcul littéral'],
-    regiomontanus: ['Regiomontanus', '1436 – 1476 · astronome et mathématicien allemand', 'regiomontanus', 'De son vrai nom Johannes Müller. Vers 1464, il écrit un grand traité sur les triangles, qui fait de la trigonométrie une matière à part entière en Europe. Ses tables de sinus servent ensuite aux astronomes et aux navigateurs.', 'Trigonométrie'],
-    nightingale: ['Florence Nightingale', '1820 – 1910 · infirmière et statisticienne britannique', 'nightingale', 'Pendant la guerre de Crimée, elle compte les morts et leurs causes. Ses diagrammes montrent que les maladies tuent bien plus que les combats, et ils font changer les règles d’hygiène des hôpitaux. Elle est la première femme admise à la société de statistique de Londres.', 'Statistiques'],
-    boole: ['George Boole', '1815 – 1864 · mathématicien britannique', 'boole', 'En 1854, il fait du calcul avec des idées « vraies » ou « fausses » écrites avec des lettres. La distributivité, _x_(_y_ + _z_) = _x__y_ + _x__z_, est l’une de ses règles de base. Tous les ordinateurs utilisent aujourd’hui cette algèbre.', 'Distributivité et calcul littéral'],
-    ada: ['Ada Lovelace', '1815 – 1852 · mathématicienne britannique', 'ada', 'En 1843, elle décrit étape par étape comment une machine à calculer, imaginée par Charles Babbage, pourrait calculer une suite de nombres. On y voit souvent le premier programme informatique de l’histoire, un siècle avant les ordinateurs.', 'Algorithmique'],
-    nuit: ['La Nuit étoilée', 'Vincent van Gogh, 1889', 'nuit-etoilee', 'Van Gogh peint cette vue de mémoire, d’après la fenêtre de sa chambre à Saint-Rémy-de-Provence. Des scientifiques ont étudié ses tourbillons : ils les ont comparés aux lois mathématiques de la turbulence, celles de l’air et de l’eau agités.', 'Art et sciences'],
-    joconde: ['La Joconde', 'Léonard de Vinci, vers 1503 – 1519', 'joconde', 'Léonard de Vinci était aussi ingénieur et passionné de géométrie : il a dessiné les solides d’un livre de mathématiques de son ami Luca Pacioli. Le vrai tableau est au musée du Louvre, à Paris. Celui-ci est donc une copie, ou un vol de plus !', 'Art et géométrie'],
-    perle: ['La Jeune Fille à la perle', 'Johannes Vermeer, vers 1665', 'perle', 'Vermeer est un maître de la lumière et de la perspective. Beaucoup d’historiens pensent qu’il s’aidait d’une chambre noire, une boîte percée d’un trou où l’image se forme à l’envers : une histoire de rayons et de triangles semblables.', 'Art et géométrie'],
-    ascenseur: ['Le frein d’ascenseur', 'Invention d’Elisha Otis, 1853', ['ascenseur', '905 130 380 590'], 'À New York, Otis monte sur une plateforme et fait couper la corde devant le public : son frein automatique bloque la chute. Grâce à lui, on ose prendre l’ascenseur, et les villes peuvent construire des gratte-ciel.', 'Une invention'],
-    anemometre: ['L’anémomètre à coupelles', 'Invention de Thomas Robinson, 1846', ['toit', '850 250 230 330'], 'Cet instrument mesure la vitesse du vent : plus il souffle, plus les coupelles tournent vite. Les météorologues relèvent ces mesures jour après jour, puis en tirent des moyennes et des records : ce sont des séries statistiques.', 'Une invention et les statistiques'],
-    grue: ['La grue', 'Grèce antique, VIᵉ siècle avant J.-C.', ['chantier', '1230 0 370 420'], 'Les bâtisseurs grecs soulèvent déjà les blocs de leurs temples avec des grues à treuil et à poulies. Aujourd’hui encore, le grutier doit connaître l’angle de la flèche : plus elle est inclinée vers le haut, moins elle porte loin.', 'Une invention et la trigonométrie'],
-    conteneur: ['Le conteneur', 'Invention de Malcom McLean, 1956', ['port', '980 330 620 320'], 'Avant lui, il fallait des jours pour charger un navire, sac par sac. Avec des boîtes toutes de mêmes dimensions, une grue les empile en quelques heures. Dans un port, chaque conteneur est repéré par trois nombres : la rangée, la file et le niveau.', 'Une invention et le repérage dans l’espace'],
-    phare: ['Le phare', 'D’Alexandrie à Augustin Fresnel', ['quai', '1180 120 420 380'], 'Le phare d’Alexandrie, haut d’une centaine de mètres, était l’une des sept merveilles du monde antique. En 1822, le Français Augustin Fresnel invente une lentille en anneaux qui envoie la lumière bien plus loin. Un marin qui connaît la hauteur d’un phare et l’angle sous lequel il le voit peut calculer sa distance.', 'Un bâtiment et la trigonométrie']
+    descartes: ['René Descartes', '1596 – 1650 · philosophe et mathématicien français', 'descartes', 'En 1637, il explique comment repérer un point par des nombres. C’est de lui que vient le mot « cartésien ». Sans cette idée, impossible de commander cet ascenseur !', 'Repérage dans l’espace'],
+    tambour: ['La porte tambour', 'Invention de Theophilus Van Kannel, 1888', ['hall', '590 20 420 660'], 'Cet inventeur américain la conçoit pour garder la chaleur : elle est toujours ouverte et toujours fermée à la fois. Avec quatre ailes, l’angle entre deux vitres voisines est de 90°.', 'Une invention et les angles'],
+    nympheas: ['Le Bassin aux nymphéas', 'Claude Monet, 1899', 'nympheas', 'Monet a fait creuser ce bassin dans son jardin de Giverny, puis il a peint ses nénuphars environ 250 fois. Le pont japonais et son reflet jouent avec la symétrie.', 'Art et géométrie'],
+    serre: ['Le Crystal Palace', 'Joseph Paxton, Londres, 1851', ['jardin', '500 0 620 420'], 'Ce palais de verre de plus de 500 m de long a été monté en quelques mois. Son secret : des pièces toutes pareilles, répétées des milliers de fois. Calculer pour une travée suffisait, il restait à multiplier.', 'Un bâtiment et la distributivité'],
+    papin: ['La marmite de Denis Papin', 'Invention de 1679', ['cuisine', '470 290 280 170'], 'Ce savant français, né à Blois, enferme la vapeur dans une marmite : l’eau bout à plus de 100 °C et tout cuit plus vite. Il y ajoute la première soupape de sécurité. C’est l’ancêtre de la cocotte-minute.', 'Une invention'],
+    laitiere: ['La Laitière', 'Johannes Vermeer, vers 1658', 'laitiere', 'Sur le vrai tableau, on a trouvé un minuscule trou d’épingle près de la main : Vermeer y accrochait sans doute un fil enduit de craie pour tracer ses lignes de perspective.', 'Art et géométrie'],
+    nightingale: ['Florence Nightingale', '1820 – 1910 · infirmière et statisticienne britannique', 'nightingale', 'Pendant la guerre de Crimée, elle compte les morts et leurs causes. Ses diagrammes montrent que les maladies tuent plus que les combats, et ils font changer l’hygiène des hôpitaux.', 'Statistiques'],
+    regiomontanus: ['Regiomontanus', '1436 – 1476 · astronome et mathématicien allemand', 'regiomontanus', 'De son vrai nom Johannes Müller. Vers 1464, il écrit un grand traité sur les triangles. La trigonométrie devient une matière à part entière, et ses tables de sinus guident les navigateurs.', 'Trigonométrie'],
+    boulier: ['Le boulier', 'Utilisé depuis des siècles', 'boulier', 'Chaque tige porte un rang : unités, dizaines, centaines. Pour multiplier 102 par 7, on fait 100 × 7 puis 2 × 7 : c’est la distributivité, avec les doigts.', 'Une invention et la distributivité'],
+    danse: ['La Classe de danse', 'Edgar Degas, XIXᵉ siècle', 'danse', 'Degas a peint et dessiné des centaines de danseuses. Il décale souvent ses personnages sur un côté et laisse un grand vide : l’œil suit les diagonales du parquet.', 'Art et géométrie'],
+    mappemonde: ['La mappemonde', 'Le monde en deux disques', 'mappemonde', 'Impossible d’aplatir une sphère sans la déformer : Carl Friedrich Gauss l’a démontré en 1827. Chaque carte du monde doit donc choisir ce qu’elle abîme, les distances, les angles ou les surfaces.', 'Repérage sur la sphère'],
+    eiffel: ['La tour Eiffel', 'Gustave Eiffel et ses ingénieurs, 1889', ['voyages', '960 60 210 360'], 'Sur la tour sont gravés en lettres d’or 72 noms de savants français. Pour la mesurer sans y monter, il suffit d’une distance, d’un angle et d’une tangente.', 'Un bâtiment et la trigonométrie'],
+    boussole: ['La boussole', 'Chine, puis le monde entier', ['voyages', '1000 530 152 152'], 'Les marins chinois s’en servent vers l’an 1100. Elle donne le nord, donc la direction. Pour la longitude, il a fallu attendre les horloges de précision de John Harrison, au XVIIIᵉ siècle.', 'Une invention et le repérage'],
+    telescope: ['Le télescope', 'Isaac Newton, 1668', ['toit', '230 500 260 280'], 'Les premières lunettes grossissaient grâce à des lentilles. Newton les remplace par un miroir courbe. Aujourd’hui, le miroir du télescope spatial James-Webb mesure 6,5 m de diamètre.', 'Une invention'],
+    lune: ['La distance de la Lune', 'Hipparque, IIᵉ siècle avant J.-C.', ['toit', '120 30 260 250'], 'Cet astronome grec estime la distance de la Lune avec des angles et des triangles. Il construit pour cela l’une des premières tables de trigonométrie connues.', 'Trigonométrie'],
+    boole: ['George Boole', '1815 – 1864 · mathématicien britannique', 'boole', 'En 1854, il calcule avec des idées « vraies » ou « fausses » écrites avec des lettres. La distributivité, _x_(_y_ + _z_) = _x__y_ + _x__z_, est l’une de ses règles de base.', 'Distributivité'],
+    penrose: ['Le triangle impossible', 'Dessiné par Oscar Reutersvärd en 1934', ['chambre', '370 280 210 230'], 'On peut le dessiner, mais pas le construire. Le mathématicien Roger Penrose et son père l’ont rendu célèbre en 1958, et il a inspiré l’artiste Escher. Nos yeux croient voir trois dimensions là où il n’y en a que deux.', 'Repérage dans l’espace']
   };
-  const italique = t => t.replace(/_([a-z])_/g, (_, l) => V(l));
+  const TF = Object.keys(FICHES).length, nbF = () => E.etat().objets.filter(o => /^f-/.test(o)).length, italique = t => t.replace(/_([a-z])_/g, '<i class="var">$1</i>');
   const fiche = id => () => {
-    const [nom, sur, im, t, lien] = FICHES[id]; U.sound('pop'); if (E.etat().objets.indexOf('f-' + id) < 0) E.etat().objets.push('f-' + id);
-    const vue = typeof im === 'string' ? `<img src="${E.IMG[im]}" alt="${nom}">` : E.DECORS[im[0]]().replace('viewBox="0 0 1600 900" role="group"', `viewBox="${im[1]}" preserveAspectRatio="xMidYMid slice" role="img"`).replace(/ (data-z|tabindex)="[^"]*"| role="button"/g, '');
-    E.fenetre(nom, sur, h('div', { class: 'corps fiche-savoir' }, h('div', { html: vue }), h('div', {}, h('p', { class: 'consigne', html: italique(t) }), h('p', { class: 'lien' }, lien), h('div', {}, bouton('Continuer', E.fermer)))), 'e-fiche'); E.dire(`Fiche notée : ${nom}. ${nbFiches()} sur ${Object.keys(FICHES).length}.`);
+    const [nom, sur, im, t, lien] = FICHES[id]; U.sound('pop'); if (!E.a('f-' + id)) E.etat().objets.push('f-' + id); E.garderPartie();
+    const vue = typeof im === 'string' ? `<img src="${E.IMG[im]}" alt="${nom}">` : E.DECORS[im[0]]().replace(/viewBox="0 0 1600 900" role="group"/, `viewBox="${im[1]}" role="img"`).replace('xMidYMid meet', 'xMidYMid slice').replace(/<rect class="lueur"[^>]*>/g, '').replace(/ (data-z|tabindex)="[^"]*"| role="button"/g, '');
+    E.fenetre(nom, sur, h('div', { class: 'corps fiche-savoir' }, h('div', { html: vue }), h('div', {}, h('p', { class: 'consigne', html: italique(t) }), h('p', { class: 'lien' }, lien), h('div', {}, bouton('Continuer', E.fermer)))), 'e-fiche'); E.dire(`Curiosité notée : ${nom}. ${nbF()} sur ${TF}.`);
   };
-  const nbFiches = () => E.etat().objets.filter(o => /^f-/.test(o)).length;
+  E.garderPartie = () => E.noter('curieux', 'Curiosités', ''); // enregistre la partie
 
-  /* ---------- Les lieux ---------- */
-  const conseil = () => {
-    const l = E.etat().lieu, r = REST(l).filter(e => !FAIT(e)); if (!r.length) return 'Tout est prêt. Touche la flèche verte, et surtout ne te retourne pas !';
-    return { camera: 'La caméra nous filme, là-haut. Coupe-la avant de toucher au clavier.', grille: 'Le clavier à côté de la grille attend un code.', baie: 'La carte 3D, au milieu : elle montre quels serveurs alimentent les lasers.', lasers: 'Les lasers ont encore un pare-feu. Touche-les.', gardes: 'L’écran montre les rondes de Rex et Molosse. Regarde qui est le plus lent.', cable: 'Regarde dans la cage d’ascenseur : il faut tendre le câble.', vent: 'La station météo d’abord. Je ne saute pas avec un vent fou !', tyrolienne: 'Le treuil doit connaître la longueur de la descente.', charge: 'Le monte-charge mène à la cabine de la grue.', grue: 'Incline la flèche de la grue pour atteindre le port.', drone: 'Mon drone est posé là. Il connaît les coordonnées des bons conteneurs.', portique: 'Le portique peut soulever le dernier conteneur. C’est la grande grue bleue.', moteur: 'Je suis à bord ! Démarre le moteur.' }[r[0]];
+  /* ---------- Dialogues ---------- */
+  const dit = t => () => { U.sound('pop'); E.dire(typeof t === 'function' ? t() : t); };
+  const hote = l => () => { const o = VEUT[l]; if (fini(l)) return dit(l === 'bibliotheque' ? 'Monsieur Morphée ronfle. Surtout, ne le réveille pas.' : 'Encore merci ! On se retrouve dans le hall.')(); if (FAIT(PREMIERE[l]) && (!o || FAIT('objet-' + l) || E.a(o))) return E.ouvrir(DERNIERE[l]); dit(DIT[l][FAIT(PREMIERE[l]) ? 1 : 0])(); };
+  const DIT = {
+    jardin: ['Argus : « Mes vannes sont toutes mélangées, et mes pots ont soif ! Aide-moi, puis trouve-moi un projecteur pour ma reine de la nuit. »', 'Argus : « Il me faut un projecteur. Ophélie en a, dans la salle de bal. »'],
+    cuisine: ['Barnabé : « Cinq assiettes, et aucune pareille ! Un client va se plaindre. Et il me faut un citron pour ma tarte… »', 'Barnabé : « Un citron, vite ! Argus en fait pousser au jardin d’hiver. »'],
+    bibliotheque: ['Monsieur Morphée : « Trois nuits sans dormir… Tu vois la partition, tout en haut de l’échelle ? Moi, je rêve d’un chocolat chaud. »', 'Monsieur Morphée : « Un chocolat chaud… Barnabé en prépare, à la cuisine. »'],
+    bal: ['Ophélie : « Cette piste est capricieuse ! Allume-la, et je te donne un projecteur. Et si tu trouves ma partition… »', 'Ophélie : « Ma partition doit être à la bibliothèque. »'],
+    voyages: ['Le commandant Boréal : « Sonnette ? Quelle sonnette ? C’est une corne de brume ! Viens lire mes escales sur le globe. »', 'Le commandant : « Aux télégrammes ! »'],
+    toit: ['Céleste : « J’ai fait un vœu en regardant une étoile filante : hisser la mienne tout en haut du mât. »', 'Céleste : « L’enseigne, maintenant ! Le boîtier est derrière moi. »']
   };
-  const LIEUX = {
-    galerie: ['La galerie', () => Object.keys(E.etat().vus).length < 2 && !FAIT('camera') ? (E.bruitage('alarme'), 'Ici Octave, dans ton oreillette. Tu as la couronne, mais l’alarme a sonné ! Coupe la caméra, ouvre la grille, et ne reviens jamais en arrière.') : 'La galerie privée. La sortie est derrière la grille.'],
-    serveurs: ['La salle des serveurs', () => 'La grille est retombée derrière nous. Voici la salle des serveurs : au fond, un mur de lasers.'],
-    ascenseur: ['Le palier', () => 'Le palier de l’ascenseur. Deux gardes tournent dans le coin, et la cabine bloque la cage.'],
-    course1: ['Les escaliers', () => 'La meute monte ! Cours vers le toit.'],
-    toit: ['Le toit', () => 'Cent soixante mètres de vide, un hélicoptère… et un câble. Tu vois où je veux en venir ?'],
-    course2: ['Les toits', () => 'Atterrissage réussi ! Maintenant, de toit en toit.'],
-    chantier: ['Le chantier', () => 'Un chantier. La grue peut nous déposer au port, si on arrive à la commander.'],
-    port: ['Le port', () => 'Le port de Belval. Des conteneurs partout, un vrai labyrinthe : mon drone va nous aider.'],
-    quai: ['Le quai', () => 'Me voilà ! Le bateau du musée est là. Il ne manque que le code du moteur.'],
-    course3: ['Le large', () => 'Brutus nous suit en mer. Encore un effort !']
+  const PAROLE = {
+    hall: () => !FAIT('intro') ? 'Je suis Pip, la liftière. Tu voulais sortir ? Essaie la porte tambour. Tu vas rire.' : { porte: 'Tout le monde est là ! Octave a la clé. À la porte tambour !', plaque: 'Sept médailles ! Va voir la plaque de bronze, à côté de l’ascenseur.', ascenseur: FAIT('porte') ? 'Le soleil se lève.' : FAIT('plaque') ? 'On connaît l’adresse secrète. À l’ascenseur !' : 'Le hall. Chaque client rassuré descend ici. On repart ?' }[suiteHall()],
+    jardin: () => 'Le jardin d’hiver ! Ici, même la nuit, les plantes ont soif.', cuisine: () => 'La cuisine. Barnabé cuisine toujours pour cinquante, même quand ils sont six.', bibliotheque: () => 'La bibliothèque. Chut… Monsieur Morphée essaie de dormir.', bal: () => 'La salle de bal ! Dommage que la piste soit éteinte.',
+    voyages: () => 'Le salon des voyages : le commandant Boréal a tout vu, sauf la sortie.', toit: () => 'Le toit ! Attention au vent. L’enseigne est en panne depuis des années.', chambre: () => 'Mais… les meubles sont au plafond ! Et là, c’est Octave Vertigo en personne !'
   };
-  const O = id => () => E.ouvrir(id), dit = t => () => { U.sound('pop'); E.dire(typeof t === 'function' ? t() : t); };
-  const Z = (l, o) => ({ nox: dit(conseil), retour: dit(() => parseFloat(document.body.style.getPropertyValue('--proche')) > .6 ? 'Ils sont juste derrière ! Surtout, n’ouvre pas.' : 'Verrouillée. On ne revient jamais en arrière.'), sortie: sortir(l), ...o });
+  const intro = () => {
+    if (FAIT('porte')) return E.gagner(); if (FAIT('maquette')) return E.ouvrir('porte'); E.bruitage('tambour');
+    if (FAIT('intro')) return E.dire('Un tour… et te revoilà dans le hall. Il faut trouver Octave Vertigo, l’architecte.');
+    E.marquer('intro'); E.noter('intro', 'L’architecte disparu', '<p>Octave Vertigo a disparu il y a cinquante ans, dans son propre hôtel. Lui seul sait réparer la porte.</p>');
+    E.fenetre('Retour au hall', 'La porte tambour', h('div', { class: 'corps merci' }, gravure(medailleDe(0)), h('div', { class: 'zone' }, h('p', { class: 'consigne' }, 'Tu pousses la porte, tu fais un tour complet… et tu te retrouves dans le hall.'), h('p', {}, 'Pip : « Elle fait ça à tout le monde. Seul Octave Vertigo, l’architecte, pourrait la réparer. Il a disparu dans une chambre qui n’est sur aucun plan. Les vieux clients ont tous une médaille de lui. Voici la mienne. Rassure-les, ils te donneront la leur ! »'), bouton('Appeler l’ascenseur', () => { E.fermer(); E.dessiner(); E.dire('Quatre sonnettes s’affolent. Va où tu veux, dans l’ordre que tu veux !'); ouvrirAscenseur(); }))));
+    E.dessiner();
+  };
+  const O = id => () => E.ouvrir(id), morceau = (z, f, t) => () => { E.silence(); E.dire(E.musique(z, B(f)) ? t : 'Le silence revient.'); };
+  const Z = (l, o) => ({ ascenseur: ouvrirAscenseur, ...(CLIENTS.includes(l) ? { hote: hote(l) } : {}), ...o });
   const ch = (num, titre) => ({ num, titre, lien: `../../index.html#/3e/ch0${num}` });
 
   E.demarrer({
-    id: '3e-p2', titre: 'Cavale à la tour Obsidienne', sur: 'Escape game de maths · 3e, période 2', minutes: 30, depart: 'galerie', retour: '../../index.html#/3e',
-    mots: { equipe: 'Nom d’équipe', exemple: 'Les Ombres', numero: 'Numéro de mission', partie: 'Mission', commencer: 'Lancer la cavale', reprendre: 'Reprendre la cavale', nouvelle: 'Nouvelle mission', fin: 'réussie', jauge: 'Avance', reserve: 'Avance sur la meute', secours: 'Retard', apres: 'rattrapée de justesse', carnet: 'Carnet', but: 'Mission', bientot: 'Plus que 5 minutes d’avance ! Les rappels de cours sont gratuits.', vide: 'La meute nous a rattrapés ! Je brouille leurs radios : continue, mais vite.' },
-    histoire: ['La couronne de Valdoré a été volée au musée. Le coupable la cachait au 40e étage de la tour Obsidienne. Nox, la chatte la plus agile de la ville, vient de la reprendre… et l’alarme a sonné.', 'Mène Nox jusqu’au bateau du musée. Les portes se verrouillent derrière toi, et chaque erreur rapproche Brutus et sa meute.'],
-    fond: p => /course/.test(p.lieu) && ['course', 'fort'].includes(allure) ? p.lieu + (allure === 'fort' ? '-fort' : '')
-      : p.reste < 300 || (/course/.test(p.lieu) && allure !== 'fini') || (parseFloat(document.body.style.getPropertyValue('--proche')) > .85 && REST(p.lieu).some(e => !p.faits[e])) ? 'meute' : DEDANS.includes(p.lieu) || p.lieu === 'course1' ? 'casse' : MER.includes(p.lieu) ? 'docks' : 'hauteurs',
-    affiche: E.affiche, guide: { nom: 'Octave, dans l’oreillette', img: E.IMG.octave }, pieces: [], piste, enigmes: ENIGMES,
-    objectif: () => `Rejoindre le bateau du musée avec la couronne. Lieu : ${LIEUX[E.etat().lieu][0].toLowerCase()} (${reel(E.etat().lieu) + 1} sur ${ORDRE.length}). Fiches trouvées : ${nbFiches()} sur ${Object.keys(FICHES).length}.`,
-    lignes: () => [['Fiches trouvées', `${nbFiches()} sur ${Object.keys(FICHES).length}`]],
-    parcours: `<p>Parcours : ${ORDRE.map(l => LIEUX[l][0].toLowerCase()).join(' → ')}. Les tableaux, l’ascenseur, l’anémomètre, la grue, les conteneurs et le phare ouvrent ${Object.keys(FICHES).length} fiches facultatives (savants, œuvres, inventions, bâtiments).</p>`,
-    lieux: Object.fromEntries(ORDRE.map(l => [l, { nom: LIEUX[l][0], parole: LIEUX[l][1], decor: () => E.DECORS[l]() }])),
+    id: '3e-p2-vertigo', titre: 'La Chambre qui n’existe pas', sur: 'Escape game de maths · 3e, période 2', minutes: 30, depart: 'hall', retour: '../../index.html#/3e',
+    mots: { equipe: 'Nom d’équipe', exemple: 'Les Grooms', numero: 'Numéro de nuit', partie: 'Nuit', commencer: 'Entrer dans l’hôtel', reprendre: 'Reprendre la nuit', nouvelle: 'Nouvelle nuit', fin: 'terminée', jauge: 'Nuit', reserve: 'Temps avant l’aube', secours: 'Aube', apres: 'sortis après le lever du soleil', carnet: 'Carnet', but: 'But', bientot: 'Plus que 5 minutes avant l’aube ! Les rappels de cours sont gratuits.', vide: 'L’aube arrive, et l’hôtel s’étire ! Je bloque les ascenseurs : continue, mais vite.' },
+    histoire: ['Une panne, la pluie, un vieux palace aux lumières dorées… Tu entres une minute au Grand Hôtel Vertigo. Mais la porte tambour ramène toujours dans le hall.', 'Ici, chaque pièce est un point de l’espace, et l’ascenseur va dans toutes les directions. Va où tu veux, aide les clients, et trouve la chambre qui n’est sur aucun plan.'],
+    affiche: E.affiche, guide: { nom: 'Pip, la liftière', img: E.IMG.pip }, pieces: [], enigmes: ENIGMES,
+    sac: { citron: { nom: 'un citron', img: `<img src="${E.IMG.citron}" alt="">` }, chocolat: { nom: 'un chocolat chaud', img: `<img src="${E.IMG.chocolat}" alt="">` }, partition: { nom: 'une partition', img: `<svg viewBox="0 0 100 100">${E.OBJ.partition(50, 50, 96)}</svg>` }, projecteur: { nom: 'un projecteur', img: `<img src="${E.IMG.projecteur}" alt="">` }, cle: { nom: 'la clé de la porte tambour', img: `<img src="${E.IMG.cle}" alt="">` } },
+    utiliser: (l, z, o) => { if (o === 'cle') { if (z === 'porte') { E.ouvrir('porte'); return true; } return false; } if (OBJETS[o][1] !== l || ![DERNIERE[l], 'hote'].includes(z)) return false; E.ouvrir(DERNIERE[l]); return true; }, passages: z => z === 'ascenseur',
+    outils: [{ nom: 'Ascenseur', f: ouvrirAscenseur }, { nom: 'Sonnettes', f: clients }],
+    fond: p => p.reste < 300 && !p.faits.porte ? 'presse' : p.lieu,
+    objectif: () => FAIT('maquette') ? 'Ouvrir la porte tambour du hall avec Octave.' : FAIT('plaque') ? `Trouver Octave Vertigo dans sa chambre, en ${co(P().chambre)}.` : `Aider les six clients pour réunir les sept médailles (${nbM()} sur 7), puis lire la plaque de bronze du hall. Curiosités : ${nbF()} sur ${TF}.`,
+    lignes: () => [['Curiosités', `${nbF()} sur ${TF}`]],
+    parcours: '<p>Hall, puis quatre pièces dans n’importe quel ordre (jardin d’hiver, cuisine, bibliothèque, salle de bal). Dans chacune, la première épreuve donne un objet demandé par un autre client : citron → cuisine, chocolat → bibliothèque, partition → salle de bal, projecteur → jardin. Les indices du jardin et de la cuisine situent le salon des voyages ; ceux de la bibliothèque et de la salle de bal situent le toit. Avec les sept médailles, la plaque du hall donne l’adresse de la chambre secrète. Fin au hall, à la porte tambour.</p><p>Pour se déplacer, l’élève tape les coordonnées d’une nouvelle pièce ; une erreur ne coûte pas de temps. Les adresses sont dans la solution de la plaque.</p>',
+    lieux: Object.fromEntries(Object.keys(LIEUX).map(l => [l, { nom: LIEUX[l], parole: PAROLE[l], decor: () => { const s = E.lueurs() === 'ascenseur'; document.querySelectorAll('.hud .outil').forEach(b => { if (b.textContent === 'Ascenseur') b.classList.toggle('luit', s); }); return E.DECORS[l](); } }])),
     zones: {
-      galerie: Z('galerie', { camera: O('camera'), grille: () => { if (!FAIT('camera')) { U.sound('bad'); return E.dire('Pas devant la caméra : coupe-la d’abord !'); } E.ouvrir('grille'); }, piano, socle: dit('Le socle est vide : la couronne est sur la tête de Nox. Elle lui va très bien.'), retour: dit('La porte du coffre s’est refermée. La meute arrive par l’autre côté.'), 't-descartes': fiche('descartes'), 't-regiomontanus': fiche('regiomontanus'), 't-nightingale': fiche('nightingale'), 't-boole': fiche('boole') }),
-      serveurs: Z('serveurs', { baie: O('baie'), lasers: O('lasers'), 't-ada': fiche('ada') }),
-      ascenseur: Z('ascenseur', { gardes: O('gardes'), cable: O('cable'), 't-nuit': fiche('nuit'), 't-joconde': fiche('joconde'), 't-perle': fiche('perle'), 't-ascenseur': fiche('ascenseur') }),
-      course1: {}, course2: {}, course3: {},
-      toit: Z('toit', { vent: O('vent'), tyrolienne: O('tyrolienne'), 't-anemometre': fiche('anemometre') }),
-      chantier: Z('chantier', { charge: O('charge'), grue: O('grue'), casque: dit('Un casque. Trop grand pour Nox, et il cacherait la couronne.'), 't-grue': fiche('grue') }),
-      port: Z('port', { drone: O('drone'), portique: O('portique'), 't-conteneur': fiche('conteneur') }),
-      quai: Z('quai', { moteur: O('moteur'), 't-phare': fiche('phare') })
+      hall: Z('hall', { porte: intro, plaque: () => FAIT('plaque') ? E.dire(`La plaque donne l’adresse de la chambre : ${co(P().chambre)}.`) : E.ouvrir('plaque'), sonnettes: clients, sonnette: () => { E.bruitage('sonnette'); E.dire('Ding ! Personne au comptoir. Pip : « C’est moi, le comptoir aussi. »'); }, pip: dit(() => PAROLE.hall()), descartes: fiche('descartes') }),
+      jardin: Z('jardin', { jardin1: O('jardin1'), jardin2: O('jardin2'), nympheas: fiche('nympheas'), serre: fiche('serre') }),
+      cuisine: Z('cuisine', { cuisine1: O('cuisine1'), cuisine2: O('cuisine2'), marmite: fiche('papin'), laitiere: fiche('laitiere') }),
+      bibliotheque: Z('bibliotheque', { biblio1: O('biblio1'), biblio2: O('biblio2'), nightingale: fiche('nightingale'), regiomontanus: fiche('regiomontanus'), boulier: fiche('boulier') }),
+      bal: Z('bal', { bal1: O('bal1'), bal2: O('bal2'), danse: fiche('danse'), piano: morceau('piano', 'entertainer', 'Scott Joplin, « The Entertainer », 1902. Touche encore le piano pour l’arrêter.'), saxo: morceau('saxo', 'saints', '« When the Saints Go Marching In », air traditionnel de La Nouvelle-Orléans. Le saxophone, lui, a été inventé par le Belge Adolphe Sax vers 1840.') }),
+      voyages: Z('voyages', { voyages1: O('voyages1'), voyages2: O('voyages2'), mappemonde: fiche('mappemonde'), eiffel: fiche('eiffel'), boussole: fiche('boussole') }),
+      toit: Z('toit', { toit1: O('toit1'), toit2: O('toit2'), telescope: fiche('telescope'), lune: fiche('lune') }),
+      chambre: Z('chambre', { maquette: O('maquette'), hote: dit(() => FAIT('maquette') ? 'Octave : « File au hall, je te suis par mon tunnel ! »' : 'Octave : « Un visiteur ! Je suis descendu dormir une heure, il y a… quel jour est-on ? Regarde ma maquette : tout est de travers. »'), boole: fiche('boole'), penrose: fiche('penrose') })
     },
     chapitres: [ch(5, 'Distributivité'), ch(6, 'Trigonométrie'), ch(7, 'Statistiques'), ch(8, 'Repérage dans l’espace')],
     rangs: [
-      { si: b => b.reste > 480 && b.err <= 6 && !b.sol, nom: 'Fantôme de la nuit', mot: 'personne ne vous a vus passer.' },
-      { si: b => b.reste > 0 && b.sol <= 2, nom: 'As de la cavale', mot: 'la couronne est rentrée au musée.' },
-      { si: b => b.reste > 0, nom: 'Fugitifs agiles', mot: 'la couronne est sauvée, avec un peu d’aide.' },
-      { si: () => true, nom: 'Rescapés de justesse', mot: 'la meute vous a talonnés jusqu’au bout, mais la couronne est sauvée.' }
+      { si: b => b.reste > 420 && b.err <= 6 && !b.sol, nom: 'Directeurs du palace', mot: 'l’hôtel n’a plus aucun secret pour vous.' },
+      { si: b => b.reste > 0 && b.sol <= 2, nom: 'Grooms étoilés', mot: 'tous les clients vous réclament déjà.' },
+      { si: b => b.reste > 0, nom: 'Visiteurs malins', mot: 'dehors avant l’aube, avec un petit coup de pouce.' },
+      { si: () => true, nom: 'Lève-tôt', mot: 'le soleil était debout avant vous, mais la porte est réparée.' }
     ]
   });
 })(window.MJ);

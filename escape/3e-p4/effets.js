@@ -17,7 +17,7 @@
   } });
   /* Sur téléphone, on ne voit que le milieu du décor : textes courts (30 signes par ligne) et vue recentrée */
   const centre = () => { const s = document.querySelector('.scene'); if (s) s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2; };
-  const ligne = (k, t, d, ms) => vole(k, t.split('|').map((l, i, L) => T(800, 850 - (L.length - 1 - i) * 50, l, 40, '#fff', 'stroke="#0b1620" stroke-width="10" paint-order="stroke"')).join(''), [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .88 }, { opacity: 0 }], { duration: ms, delay: d });
+  const ligne = (k, t, d, ms) => vole(k, t.split('|').map((l, i, L) => T(800, 770 - (L.length - 1 - i) * 50, l, 40, '#fff', 'stroke="#0b1620" stroke-width="10" paint-order="stroke"')).join(''), [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .88 }, { opacity: 0 }], { duration: ms, delay: d });
   E.EFFETS = {
     /* Ouverture : l’objectif de la partie, en quatre images (musique : sons/geant/intro.mp3) */
     intro: { plein: true, vue: [0, 0, 1600, 900], ms: 20000, decor: () => E.quai(), jouer(k) { centre();
@@ -39,7 +39,7 @@
       for (let i = 0; i < 6; i++) eclats(k, 560 + i * 96, 560 - i % 3 * 150, 12, { d: 2400 + i * 330, r: 160, c: ['#ffb060', '#9fb6c0', '#fff'] });
       vole(k, im('eveil', 0, 0, 1600, 900), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 4700 }); voile(k, '#fff3d0', [[0, 0], [.95, .25], [0, 1]], 1900, 4500); ligne(k, 'Le géant se réveille !', 5900, 3000);
     } },
-    rendre: { plein: true, vue: [0, 0, 1600, 900], son: 'berceuse', ms: 7000, decor: () => E.DECORS.mer(), jouer(k) { centre(); vole(k, `<circle cx="428" cy="606" r="120" fill="url(#h-r)"/>${im('bebe', 348, 526, 160)}`, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', offset: .2 }, { transform: 'translate(300px,-130px) rotate(-8deg)', offset: .5 }, { transform: 'translate(620px,120px) rotate(6deg)', offset: .8 }, { transform: 'translate(690px,150px)' }], { duration: 5600, delay: 300 }); eclats(k, 1110, 750, 30, { d: 5400, r: 220, c: ['#7ff0e0', '#fff'], ms: 1400 }); ligne(k, 'Le petit glisse dans la main|du géant, puis rejoint sa mère.', 900, 5200); } },
+    rendre: { plein: true, vue: [0, 0, 1600, 900], son: 'berceuse', ms: 7000, decor: () => E.DECORS.mer(), jouer(k) { centre(); vole(k, `<circle cx="428" cy="606" r="120" fill="url(#h-r)"/>${im('bebe', 348, 526, 160)}`, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', offset: .2 }, { transform: 'translate(300px,-130px) rotate(-8deg)', offset: .5 }, { transform: 'translate(620px,120px) rotate(6deg)', offset: .8 }, { transform: 'translate(690px,150px)' }], { duration: 5600, delay: 300 }); eclats(k, 1110, 750, 30, { d: 5400, r: 220, c: ['#7ff0e0', '#fff'], ms: 1400 }); ligne(k, 'Le petit quitte le géant|et rejoint sa mère.', 900, 5200); } },
     aube: { plein: true, vue: [0, 0, 1600, 900], son: 'aube', ms: 30200, decor: () => E.affiche(true), jouer(k) { centre();
       voile(k, '#04121c', [[1, 0], [0, 1]], 3000); k.anime('svg > image', [{ transform: 'scale(1.16) translate(20px,20px)' }, { transform: 'none' }], { duration: 29000, easing: 'ease-out' });
       ligne(k, 'Sans son cœur,|le géant ne marchera plus.', 3000, 6500); ligne(k, 'Mais son œil, lui,|ne s’éteindra jamais.', 10000, 6500); ligne(k, 'Depuis cette nuit-là,|c’est lui qui guide les bateaux|de Port-Brume.', 17000, 11500);

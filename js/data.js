@@ -987,6 +987,13 @@
       {
         /* Progression de 4e : dossiers « Chapitre N - … » du Drive « Mes cours de collège / 4e » */
         id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: true,
+        escapes: [
+          {
+            titre: 'Deux lampes au centre de la Terre', periode: 'Période 1', url: 'escape/4e-p1/index.html', img: 'img/escape/4e-p1.jpg',
+            resume: 'Un éboulement sépare Zoé la gecko et Otto le tatou, chacun d’un côté d’un mur de roche. Passe la lampe de l’un à l’autre : ce que l’un découvre débloque l’autre. Galeries, géode, champignons géants, mer souterraine… descendez ensemble jusqu’au centre de la Terre, puis ressortez par un volcan !',
+            chapitres: { 1: 'signe d’un produit, multiplier, diviser, enchaîner les calculs', 2: 'nombres premiers, décomposition, diviseurs communs', 3: 'carrés parfaits, encadrer et calculer des racines carrées', 4: 'calculer une longueur, réciproque de Pythagore' }
+          }
+        ],
         chapitres: [
           ch(1, 'Nombres relatifs', {
             theme: 'abysses',
@@ -1425,9 +1432,9 @@
             chapitres: { 1: 'diviseurs communs, multiples, nombres premiers', 2: 'triangles emboîtés, configuration papillon', 3: 'image et antécédent, tableau et graphique', 4: 'exécuter, compléter et écrire un script Scratch' }
           },
           {
-            titre: 'Cavale à la tour Obsidienne', periode: 'Période 2', url: 'escape/3e-p2/index.html', img: 'img/escape/3e-p2.jpg',
-            resume: 'Au 40e étage de la tour Obsidienne, l’alarme sonne. Nox la chatte vient de reprendre la couronne volée au musée. Il faut fuir par le toit, la grue et le port, sans jamais revenir en arrière. Chaque erreur rapproche le vigile Brutus et sa meute, et trois courses de calcul mental permettent de les semer.',
-            chapitres: { 5: 'simple et double distributivité, calcul de tête', 6: 'vocabulaire, calcul d’une longueur et d’un angle', 7: 'moyenne, médiane et étendue', 8: 'coordonnées dans un pavé droit' }
+            titre: 'La Chambre qui n’existe pas', periode: 'Période 2', url: 'escape/3e-p2/index.html', img: 'img/escape/3e-p2.jpg',
+            resume: 'Une panne, la pluie, un vieux palace… et la porte tambour ramène toujours dans le hall. Au Grand Hôtel Vertigo, chaque pièce est un point de l’espace et l’ascenseur va dans toutes les directions. Choisis ton chemin grâce aux coordonnées, aide les clients, rends-leur leurs objets et trouve la chambre qui n’est sur aucun plan.',
+            chapitres: { 5: 'simple et double distributivité, calcul de tête', 6: 'vocabulaire, calcul d’une longueur et d’un angle', 7: 'moyenne, médiane, étendue et fréquence', 8: 'coordonnées dans un pavé droit, latitude et longitude' }
           },
           {
             titre: 'Paradoxe à l’Observatoire', periode: 'Période 3', url: 'escape/3e-p3/index.html', img: 'img/escape/3e-p3.jpg',

@@ -1,0 +1,80 @@
+/* Escape game « Deux lampes au centre de la Terre » : brun nuit, lueur de lampe, vert gecko (Zoé) et orange tatou (Otto), par-dessus escape.css */
+:root { --nuit: #0b070d; --fond: #1f1720; --carte: #2a2030; --bord: #65536c; --encre: #fbf4ea; --doux: #cfc0cb; --jaune: #ffce5c; --rouge: #ff8d73; --vert: #7be8b4; --bleu: #7cc8ff; --creux: #150e18; --bouton: #47374d; --zoe: #a6d84a; --otto: #ffb28a; }
+.btn.clair, .rond, .outil, .tuile { background: var(--bouton); } .tuile:hover:where(:not(:disabled)) { background: #5d4964; } .tuile.faux { background: #a8323a; color: #fff; } .tuile.ok, .tuile.ok[aria-pressed=true] { background: #1d7a55; color: #fff; }
+.accueil-carte { background: rgba(24, 16, 27, .95); } .reprise { background: #3a2c40; } .esc input[type=text], .zone input.champ, .jauge { background: var(--creux); } .jauge i { background: linear-gradient(90deg, #ff9a4a, var(--jaune)); }
+.scene { background: #070409; } .passer { background: rgba(24, 16, 27, .92); } .zone th { background: #4a3950; } .zone td { background: var(--creux); } .chapitres li { border-color: #47374d; }
+.corps { grid-auto-rows: max-content; } .corps.fiche-savoir, .corps.cours { grid-auto-rows: auto; }
+.var { font-family: "STIX Two Text", "Cambria Math", Cambria, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; }
+sup { font-size: .68em; line-height: 0; } .rac { white-space: nowrap; } .rac > span { border-top: 2px solid; padding: 0 2px 0 1px; }
+
+/* Bandeau : les deux explorateurs, puis la profondeur */
+.hud { gap: 8px 12px; } .pieces.duo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.qui { --q: var(--zoe); display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 3px 14px 3px 6px; border: 3px solid transparent; border-radius: 24px; background: var(--creux); color: var(--doux); font: 800 1.1rem/1 "Baloo 2" !important; } .qui.otto { --q: var(--otto); } .qui img { width: 34px; height: 34px; object-fit: contain; filter: brightness(.6); }
+.qui:hover { color: #fff; border-color: var(--bord); } .qui[aria-current=true] { border-color: var(--q); background: #3a2c40; color: #fff; } .qui[aria-current=true] img { filter: none; }
+.qui i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--jaune); color: #2b1a05; font: 800 .9rem/1 Nunito; }
+.profond { display: flex; align-items: center; gap: 8px; padding-left: 6px; color: var(--doux); font: 700 .9rem/1.1 Nunito; } .profond svg { width: 42px; height: 42px; display: block; } .profond span { display: grid; white-space: nowrap; } .profond b { color: #fff; font: 800 1.1rem/1.1 "Baloo 2"; }
+
+/* Décors */
+.fx > g > *, .respire, .flotte, .vole, .cabine { transform-box: fill-box; transform-origin: center; } .fx > g > * * { transform-box: view-box; transform-origin: 0 0; }
+.respire { transform-box: view-box; animation: respire 2.4s ease-in-out infinite alternate; } @keyframes respire { to { transform: scale(1.012, .982); } }
+.flotte { animation: flotte 2.6s ease-in-out infinite alternate; } @keyframes flotte { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
+.clignote { animation: clignote 1.2s steps(2, jump-none) infinite; } @keyframes clignote { from { opacity: 1; } to { opacity: .2; } }
+.brille { animation: brille 1.5s ease-in-out infinite alternate; } @keyframes brille { from { opacity: 1; } to { opacity: .45; } }
+.vole { animation: vole 5s ease-in-out infinite alternate; } .v1 { animation-duration: 6.5s; animation-delay: -2s; } .v2 { animation-duration: 7.5s; animation-delay: -4s; } .v3 { animation-duration: 4.2s; animation-delay: -1s; } @keyframes vole { 0% { transform: translate(-22px, 12px); opacity: .5; } 50% { transform: translate(10px, -20px); opacity: 1; } 100% { transform: translate(26px, 10px); opacity: .6; } }
+.brume { animation: brume 14s ease-in-out infinite alternate; } @keyframes brume { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+.goutte { animation: goutte 3s ease-in infinite; } @keyframes goutte { 0% { transform: none; opacity: 0; } 25% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(480px); opacity: 0; } }
+.houle { animation: houle 3.6s ease-in-out infinite alternate; } @keyframes houle { from { transform: translate(-7px, 5px) rotate(-.6deg); } to { transform: translate(7px, -6px) rotate(.6deg); } }
+.coeur-t { transform-origin: 800px 320px; animation: coeur-t 1.6s ease-in-out infinite; } @keyframes coeur-t { 0%, 55%, 100% { transform: none; } 20% { transform: scale(1.07); } 38% { transform: scale(1.02); } }
+.onde-t { transform-origin: 800px 320px; animation: onde-t 3.9s linear infinite; } @keyframes onde-t { from { transform: scale(.8); opacity: .55; } to { transform: scale(3.4); opacity: 0; } }
+.corde-s { transform-box: fill-box; transform-origin: 50% 0; } .joue .corde-s { animation: corde-s .5s ease-in-out infinite alternate; } @keyframes corde-s { from { transform: rotate(-2deg); filter: brightness(1); } to { transform: rotate(2deg); filter: brightness(1.5); } }
+.defile { animation: defile 1.05s linear infinite; } @keyframes defile { from { transform: translateY(450px); } to { transform: translateY(0); } } .trait-v { animation: trait-v .5s linear infinite; } @keyframes trait-v { to { transform: translateY(-1200px); } }
+.chute { animation: chute .9s ease-in-out infinite alternate; } .c2 { animation-delay: -.4s; } @keyframes chute { from { transform: translate(-18px, -12px); } to { transform: translate(20px, 16px); } }
+[data-z=passer]:hover > .cible { stroke: var(--jaune); } .derive { animation: none; }
+
+/* Fiches et carnet de cours */
+.console.e-fiche { width: min(840px, 100%); } .fiche-savoir { grid-template-columns: 270px minmax(0, 1fr); align-items: center; gap: 22px; } .fiche-savoir > div { display: grid; gap: 12px; } .fiche-savoir img, .fiche-savoir svg { width: 100%; max-height: 340px; object-fit: contain; border: 9px solid #a9742f; border-radius: 4px; background: #150e18; } .fiche-savoir .lien { color: var(--jaune); font-weight: 800; }
+.console.e-cours { width: min(900px, 100%); } .corps.cours { gap: 0; } .onglets { display: flex; gap: 6px; padding: 0 14px; flex-wrap: wrap; }
+.onglet { border: 0; border-radius: 12px 12px 0 0; padding: 12px 16px; font: 800 1.05rem/1 "Baloo 2"; color: #241a10 !important; background: var(--o); filter: brightness(.82); } .onglet[aria-selected=true] { filter: none; padding-bottom: 16px; margin-top: -4px; text-decoration: underline; text-underline-offset: 5px; }
+.o0 { --o: #ffc9a8; } .o1 { --o: #d9c4ff; } .o2 { --o: #b5e8c6; } .o3 { --o: #a9d8ff; }
+.cours .page { color: #241a10; border-top: 8px solid var(--o); border-radius: 0 0 14px 14px; padding: 18px 24px 22px 58px; display: grid; gap: 16px; font-size: 1.1rem; line-height: 1.55; background: linear-gradient(90deg, transparent 40px, #e58a8a 40px, #e58a8a 42px, transparent 42px), repeating-linear-gradient(#fffaf0 0 31px, #dfe6f2 31px 32px); }
+.cours .page h3 { font: 800 1.5rem/1.2 "Baloo 2"; margin: 0; } .cours .bloc > b { font: 800 1.15rem/1.3 "Baloo 2"; background: linear-gradient(transparent 55%, var(--o) 55%); } .cours .bloc p { margin: 4px 0 0; }
+
+/* Épreuves */
+.figure { width: 100%; } .figure svg { width: 100%; height: auto; max-height: 44dvh; } .deux.large { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .deux > * { min-width: 0; }
+.zone h3 { margin: 0; font: 800 1.2rem/1.1 "Baloo 2"; } .zone .etape + .etape { border-top: 2px dashed var(--bord); padding-top: 14px; } .etape { width: 100%; } .zone .etapes { text-align: center; font-size: 1.08rem; text-wrap: balance; } .petit { font-size: .95rem; color: var(--doux); text-align: center; }
+.ligne.grand { font: 800 1.35rem/1.35 "Baloo 2"; gap: 6px 10px; text-align: center; } .ligne.grand .champ-bloc { font-size: 1.25rem; }
+.signe-pm { width: 44px; height: 44px; flex: none; border: 0; border-radius: 10px; background: var(--bouton); font: 800 1.3rem/1 "Baloo 2" !important; } .signe-pm:hover { background: #5d4964; } .signe-pm:disabled { opacity: .5; }
+.barre-choix { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; } .c0 { color: #7cc8ff; } .c1 { color: #a6d84a; } .c2 { color: #ffce5c; }
+.voit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; } .cote { display: grid; gap: 6px; justify-items: center; align-content: start; text-align: center; padding: 10px 12px; border-radius: 14px; background: var(--creux); border-top: 6px solid var(--zoe); font-size: 1.1rem; } .cote.otto { border-color: var(--otto); } .cote > b:first-child { color: var(--zoe); } .cote.otto > b:first-child { color: var(--otto); } .cote .n, .cote .symb { font: 800 1.7rem/1.1 "Baloo 2"; } .symb { color: var(--jaune); }
+.produits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; } .produit { display: grid; gap: 10px; justify-items: center; align-content: space-between; background: var(--creux); border-radius: 14px; padding: 14px 10px; } .facteurs { font: 800 1.35rem/1.3 "Baloo 2"; text-align: center; } .tuile.sig { min-width: 66px; font-size: 1.7rem !important; }
+.pierres { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; padding: 14px; border-radius: 16px; background: radial-gradient(#1b1740, #07050f); } .colonne { display: grid; gap: 10px; } .pierre { border: 0; height: 64px; background: #5a5c86; font: 800 1.5rem/1 "Baloo 2" !important; clip-path: polygon(14% 0, 84% 4%, 100% 42%, 88% 92%, 30% 100%, 0 58%); color: #cfd2f0; } .pierre.ici { background: #8f95dc; color: #14112e; } .pierre.ici:hover { background: #b9beff; } .pierre.sur { background: #6fe6b0; color: #0d2a1e; opacity: 1; } .pierre.cassee { opacity: .25; text-decoration: line-through; }
+.colonne-div table { margin: auto; font: 800 1.35rem/1.2 "Baloo 2"; } .colonne-div td { text-align: right !important; } .colonne-div .reste { color: var(--jaune); } .gros-cristal svg { max-height: 36dvh; } .gros-cristal { width: 100%; } .coup img { width: 22px; height: 30px; vertical-align: -6px; transform: rotate(-20deg); }
+.brique { min-width: 50px; height: 50px; border: 0; border-radius: 10px; background: #2b78c4; font: 800 1.4rem/1 "Baloo 2" !important; } .brique.ro { background: #b93440; } .brique[aria-pressed=true] { background: var(--jaune); color: #2b1a05; outline: 3px solid #fff; } .brique.uni { background: #1d7a55; opacity: .75; }
+.dalles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; } .dalle-b { display: grid; gap: 8px; justify-items: center; } .dalle-b > div { width: 100%; } .dalle-b .fig { max-height: 24dvh; } .rn { font: 800 1.3rem/1 "Baloo 2"; }
+.luciole { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 26px; padding: 8px 18px 8px 10px; background: #1d4a44; font: 800 1.4rem/1 "Baloo 2" !important; } .luciole[hidden] { display: none; } .luciole img { width: 36px; height: 34px; } .luciole:hover { background: #2a665d; } .luciole[aria-pressed=true] { background: var(--jaune); color: #2b1a05; outline: 3px solid #fff; } .essaim { min-height: 58px; }
+.axe-l { display: flex; align-items: center; width: 100%; padding: 6px 0; } .axe-l > b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #e9f6df; color: #16302a; font: 800 1.05rem/1 "Baloo 2"; } .creneau { flex: 1 1 0; min-width: 0; height: 74px; margin: 0 2px; border: 2px dashed var(--bord); border-radius: 10px; background: var(--creux); padding: 2px; } .creneau:hover { border-color: #fff; } .creneau.plein { border: 0; background: #1d7a55; } .creneau img { display: block; width: 26px; height: 24px; margin: auto; } .creneau small { font: 800 1rem/1 "Baloo 2"; }
+.noeuds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; } .noeud { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: center; padding: 12px; border-radius: 14px; background: #3a2818; font: 800 1.3rem/1.2 "Baloo 2"; } .noeud small { flex: 1 0 100%; text-align: center; color: var(--jaune); font-size: 1rem; }
+.tri [data-cote] { cursor: pointer; outline: none; } .tri [data-cote]:hover path:first-child, .tri [data-cote]:focus-visible path:first-child { stroke: #fff; }
+.cadres3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; } .cadre3 { background: var(--creux); border-radius: 14px; padding: 12px 8px; display: grid; gap: 8px; justify-items: center; } .cadre3 small { color: var(--doux); } .cadre3 .ligne.grand { font-size: 1.15rem; }
+.calcul .op.fait { background: #1d7a55; } .calcul { font-size: 2.1rem; }
+.cibles { display: flex; gap: 12px; } .cibles > div { display: grid; text-align: center; padding: 6px 20px; border-radius: 12px; background: #5a2416; } .cibles b { font: 800 2rem/1.1 "Baloo 2"; color: var(--jaune); } .pas { display: flex; align-items: center; gap: 4px; } .pas .tuile { min-width: 44px; padding: 4px 8px; } .pas .val { min-width: 52px; text-align: center; font: 800 1.9rem/1 "Baloo 2"; }
+.cab { transition: transform 1s ease-in-out; } .remonte svg, .gaine svg { max-height: 50dvh; }
+.console.e-lots, .console.e-equerre { width: min(960px, 100%); }
+body.prof input[type=text] { background: #fff; color: #14232e; }
+
+@media (max-width: 760px) {
+  .deux.large, .fiche-savoir, .noeuds { grid-template-columns: minmax(0, 1fr); } .fiche-savoir img, .fiche-savoir svg { max-height: 230px; } .cours .page { padding: 14px 14px 18px 52px; } .figure svg { max-height: 34dvh; } .remonte svg, .gaine svg { max-height: 30dvh; }
+  .dalles { grid-template-columns: 1fr 1fr; } .dalle-b .fig { max-height: 15dvh; } .cadres3 { grid-template-columns: minmax(0, 1fr); } .produits { gap: 8px; } .facteurs { font-size: 1.1rem; } .tuile.sig { min-width: 50px; }
+  .pierres { gap: 4px; padding: 8px 4px; } .pierre { height: 56px; font-size: 1.2rem !important; } .axe-l > b { width: 20px; height: 26px; border-radius: 7px; font-size: .9rem; } .creneau { height: 64px; margin: 0 1px; } .creneau small { font-size: .78rem; } .creneau img { width: 18px; height: 17px; }
+  .profond span { font-size: 0; } .profond b { font-size: 1rem; } .profond svg { width: 32px; height: 32px; } .qui { min-height: 42px; padding-right: 10px; } .cote { padding: 8px 6px; font-size: 1rem; }
+}
+@media (max-width: 1340px) and (min-width: 761px) { .jauge { width: 64px; } .outil { padding-inline: 10px; } .hud { gap: 8px 8px; padding-inline: 10px; } }
+/* La suite du parcours brille : l’autre explorateur a besoin de la lampe, la porte à deux est prête, ou l’épreuve est finie */
+.etiq { opacity: .86; } @keyframes luit { to { filter: drop-shadow(0 0 14px #ffce5c); } } @keyframes luit-b { from { box-shadow: 0 0 0 0 #ffce5c00; } to { box-shadow: 0 0 0 3px #ffce5c, 0 0 20px 4px #ffce5caa; } }
+.appel .etiq { opacity: 1; stroke: var(--jaune); stroke-width: 6; animation: luit .8s ease-in-out infinite alternate; } .appel .qui[aria-current=false] { color: #fff; animation: luit-b .8s ease-in-out infinite alternate; }
+.prete :is([data-z=treuil], [data-z=lots], [data-z=racines], [data-z=equerre]) > .cible { stroke: var(--jaune); stroke-width: 6; animation: luit .8s ease-in-out infinite alternate; } .message.bien + .btn { animation: luit-b .8s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .appel .etiq, .prete .cible, .appel .qui, .message.bien + .btn { animation: none !important; } }
+@media (max-width: 760px) {
+  .axe-l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .axe-l > b { display: none; } .creneau { height: 74px; margin: 0; display: grid; align-content: center; justify-items: center; color: var(--doux); } .creneau::before { content: attr(data-n); font: 800 1rem/1.2 "Baloo 2"; } .creneau.plein::before { color: #fff; } .creneau small { font-size: 1rem; margin-top: 7px; } .creneau img { display: none; }
+  .brique { min-width: 42px; height: 46px; } .ligne.grand:has(.brique) { gap: 5px; flex-wrap: nowrap; } .barre-choix:has(.coup) { display: grid; grid-template-columns: 1fr 1fr; }
+}

@@ -1435,9 +1435,9 @@
             chapitres: { 9: 'image, antécédent, droite, fonctions linéaires et affines', 10: 'équations, produit nul et factorisation', 11: 'droites parallèles ou non, configuration papillon', 12: 'rapport positif ou négatif, longueurs et aires', 13: '« si… alors », « sinon », « et », « ou »' }
           },
           {
-            titre: 'La Nuit des trois vagues', periode: 'Période 4', url: 'escape/3e-p4/index.html', img: 'img/escape/3e-p4.jpg',
-            resume: 'Cette nuit, une crue va frapper le barrage de la Louve, et un village dort juste en dessous. Avec Bièvre le castor, répare les quatre lieux du barrage dans l’ordre que tu veux, puis prends le pupitre et ouvre les bonnes vannes en direct pour absorber trois vagues, chacune plus haute que la précédente.',
-            chapitres: { 14: 'carré d’une somme, différence de deux carrés', 15: 'calculer une probabilité, expérience à deux épreuves', 16: 'sections de solides, effet d’un agrandissement sur les aires et les volumes', 17: 'convertir un débit, calculer une durée' }
+            titre: 'Le Cœur du géant', periode: 'Période 4', url: 'escape/3e-p4/index.html', img: 'img/escape/3e-p4.jpg',
+            resume: 'Une créature immense nage vers Port-Brume, et le vieux géant de fer dort depuis cent ans. Il lui manque un œil, une main, une voix et un cœur. Avec Boulon le petit robot, fouille le port, l’atelier, la fonderie, la citerne et le phare dans l’ordre que tu veux, retrouve ses quatre pièces et réveille-le avant qu’elle arrive.',
+            chapitres: { 14: 'les trois identités remarquables, calcul mental', 15: 'calculer une probabilité, événement contraire, expérience à deux épreuves', 16: 'sections de solides, effet d’un agrandissement sur les aires et les volumes', 17: 'calculer une vitesse, une durée, un débit' }
           },
           {
             titre: 'De l’atome aux étoiles', periode: 'Période 5', url: 'escape/3e-p5/index.html', img: 'img/escape/3e-p5.jpg',

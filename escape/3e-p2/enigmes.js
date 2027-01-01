@@ -27,7 +27,7 @@
   /* Une suite de manches : manche(i, zone, suivant) dessine la manche i ; les manches gagnées restent gagnées */
   const manches = ({ zone, etat, garder, bien, ok }, n, manche, fin) => {
     etat.m = etat.m || 0; const pips = h('div', { class: 'pips', 'aria-hidden': 'true' }), z = h('div', { class: 'zone' }); zone.append(pips, z);
-    const aller = () => { pips.replaceChildren(...Array.from({ length: n }, (_, i) => h('i', { class: i < etat.m ? 'fait' : i === etat.m ? 'ici' : '' }))); z.replaceChildren(); manche(etat.m, z, t => { etat.m++; garder(); if (etat.m >= n) { pips.lastChild.className = 'fait'; etat.m = n - 1; return ok(fin); } bien(t); aller(); }); E.typo(z); };
+    const aller = () => { pips.replaceChildren(...Array.from({ length: n }, (_, i) => h('i', { class: i < etat.m ? 'fait' : i === etat.m ? 'ici' : '' }))); z.replaceChildren(); manche(etat.m, z, t => { etat.m++; garder(); if (etat.m >= n) { pips.lastChild.className = 'fait'; etat.m = n - 1; return ok(fin); } bien(t); aller(); z.firstChild.scrollIntoView({ block: 'nearest' }); }); E.typo(z); };
     aller();
   };
 
@@ -304,18 +304,33 @@
       id: 'voyages2', ch: 8, titre: 'Les télégrammes', partie: 'Trouver un lieu sur le globe',
       besoin: () => FAIT('voyages1') ? null : 'Le commandant : « D’abord mes escales, sur le grand globe. Les télégrammes ensuite ! »',
       tirage: R => ({ q: R.melange(Object.keys(MONDE)).slice(0, 12).filter((k, i, L) => L.findIndex(m => Math.sign(MONDE[m][0]) === Math.sign(MONDE[k][0]) && Math.sign(MONDE[m][1]) === Math.sign(MONDE[k][1])) === i).slice(0, 3) }),
-      consigne: 'Chaque télégramme donne seulement une position. Fais tourner le globe pour l’amener sous la croix.',
+      consigne: 'Chaque télégramme donne seulement une position. Fais glisser le globe avec le doigt ou la souris pour l’amener sous la croix, puis ajuste avec les boutons. À 3° près, c’est bon.',
       rendu(ctx) {
         const { d, non } = ctx;
         manches(ctx, 3, (i, z, suivant) => {
           const [a, b, nom] = MONDE[d.q[i]], e = { a: 0, b: 0 }, fig = div('', 'figure globe-fig'), dit = h('p', { class: 'position' });
           const vue = () => { fig.innerHTML = svg('-215 -215 430 430', E.globe(0, 0, 190, e.a, e.b, { pas: 30 }) + '<path d="M-26 0H-7M7 0H26M0-26V-7M0 7V26" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle r="15" fill="none" stroke="#ff3d6a" stroke-width="4"/>', 'Globe terrestre qui tourne, avec une croix au centre'); dit.textContent = `Sous la croix : ${Math.abs(e.a)}°${e.a ? e.a > 0 ? ' Nord' : ' Sud' : ''} et ${Math.abs(e.b)}°${e.b ? e.b > 0 ? ' Est' : ' Ouest' : ''}`; }; vue();
-          const reg = (k, t, m) => { const r = h('input', { type: 'range', min: -m, max: m, step: 1, value: 0, 'aria-label': t, oninput: () => { e[k] = +r.value; vue(); } }), pas = n => h('button', { class: 'tuile', type: 'button', 'aria-label': `${t} ${n > 0 ? '+' : '−'}${Math.abs(n)}`, onclick: () => { e[k] = Math.max(-m, Math.min(m, e[k] + n)); r.value = e[k]; U.sound('pop'); vue(); } }, n > 0 ? '▶' : '◀'); return h('div', { class: 'reglage' }, h('span', {}, t), pas(-1), r, pas(1)); };
-          z.append(h('p', { class: 'telegramme' }, `TÉLÉGRAMME ${i + 1} · ${Math.abs(a)}° ${a > 0 ? 'N' : 'S'} · ${Math.abs(b)}° ${b > 0 ? 'E' : 'O'} · STOP`), h('div', { class: 'deux' }, fig, h('div', { class: 'zone' }, dit, reg('a', 'Sud ↔ Nord', 90), reg('b', 'Ouest ↔ Est', 180), bouton('Atterrir', () => { if (Math.abs(e.a - a) <= 2 && Math.abs(e.b - b) <= 2) { E.noter('v-' + d.q[i], nom, `<p>${MONDE[d.q[i]][3]}</p>`); return suivant(`C’est ${nom} ! ${MONDE[d.q[i]][3]}`); } non(Math.abs(e.a + a) <= 2 && Math.abs(a) > 2 ? 'Bon angle, mais du mauvais côté de l’équateur.' : Math.abs(e.b + b) <= 2 ? 'Bon angle, mais du mauvais côté de Greenwich.' : Math.abs(e.a - a) > 2 ? 'La latitude (N ou S) ne correspond pas encore.' : 'La longitude (E ou O) ne correspond pas encore.'); }))));
+          // le globe se tourne au doigt ou à la souris ; les boutons avancent de 10° ou de 1°, et défilent si l’on reste appuyé
+          const curs = {}, pose = (k, v) => { const m = k === 'a' ? 90 : 180; e[k] = Math.max(-m, Math.min(m, Math.round(v))); curs[k].value = e[k]; };
+          const reg = (k, t, m) => {
+            const r = curs[k] = h('input', { type: 'range', min: -m, max: m, step: 1, value: 0, 'aria-label': t, oninput: () => { e[k] = +r.value; vue(); } });
+            const pas = n => {
+              let attente, file, long = false; const va = () => { pose(k, e[k] + n); vue(); }, fin = () => { clearTimeout(attente); clearInterval(file); };
+              const b = h('button', { class: 'tuile', type: 'button', 'aria-label': `${t} ${n > 0 ? '+' : '−'}${Math.abs(n)}°`, onclick: () => { if (long) { long = false; return; } U.sound('pop'); va(); } }, `${n > 0 ? '+' : '−'}${Math.abs(n)}°`);
+              b.addEventListener('pointerdown', () => { long = false; fin(); attente = setTimeout(() => { long = true; file = setInterval(() => b.isConnected ? va() : fin(), Math.abs(n) > 1 ? 160 : 60); }, 350); });
+              ['pointerup', 'pointerleave', 'pointercancel'].forEach(x => b.addEventListener(x, fin)); b.addEventListener('contextmenu', x => x.preventDefault()); return b;
+            };
+            return h('div', { class: 'reglage' }, h('span', {}, t), pas(-10), pas(-1), pas(1), pas(10), r);
+          };
+          let prise = null; fig.classList.add('tournant');
+          fig.addEventListener('pointerdown', x => { prise = { x: x.clientX, y: x.clientY, a: e.a, b: e.b, r: fig.querySelector('svg').getBoundingClientRect().height * 190 / 430 }; fig.setPointerCapture(x.pointerId); });
+          fig.addEventListener('pointermove', x => { if (!prise) return; const g = 57.3 / prise.r; pose('a', prise.a + (x.clientY - prise.y) * g); pose('b', prise.b - (x.clientX - prise.x) * g); vue(); });
+          ['pointerup', 'pointercancel'].forEach(x => fig.addEventListener(x, () => { prise = null; }));
+          z.append(h('p', { class: 'telegramme' }, `TÉLÉGRAMME ${i + 1} · ${Math.abs(a)}° ${a > 0 ? 'N' : 'S'} · ${Math.abs(b)}° ${b > 0 ? 'E' : 'O'} · STOP`), h('div', { class: 'deux large telegr' }, fig, h('div', { class: 'zone' }, dit, reg('a', 'Sud ↔ Nord', 90), reg('b', 'Ouest ↔ Est', 180), bouton('Atterrir', () => { if (Math.abs(e.a - a) <= 3 && Math.abs(e.b - b) <= 3) { E.noter('v-' + d.q[i], nom, `<p>${MONDE[d.q[i]][3]}</p>`); return suivant(`C’est ${nom} ! ${MONDE[d.q[i]][3]}`); } non(Math.abs(e.a + a) <= 3 && Math.abs(a) > 3 ? 'Bon angle, mais du mauvais côté de l’équateur.' : Math.abs(e.b + b) <= 3 ? 'Bon angle, mais du mauvais côté de Greenwich.' : Math.abs(e.a - a) > 3 ? 'La latitude (N ou S) ne correspond pas encore.' : 'La longitude (E ou O) ne correspond pas encore.'); }))));
         }, 'Les trois télégrammes sont partis.');
       },
       rappel: '<p>N ou S : la <b>latitude</b>, au nord ou au sud de l’équateur.</p><p>E ou O : la <b>longitude</b>, à l’est ou à l’ouest du méridien de Greenwich.</p>',
-      pouce: d => `<p>Premier télégramme : règle « Sud ↔ Nord » sur ${Math.abs(MONDE[d.q[0]][0])}° ${MONDE[d.q[0]][0] > 0 ? 'Nord' : 'Sud'}, puis l’autre curseur.</p>`,
+      pouce: d => `<p>Premier télégramme : fais tourner le globe jusqu’à ${Math.abs(MONDE[d.q[0]][0])}° ${MONDE[d.q[0]][0] > 0 ? 'Nord' : 'Sud'}, puis ${Math.abs(MONDE[d.q[0]][1])}° ${MONDE[d.q[0]][1] > 0 ? 'Est' : 'Ouest'}.</p>`,
       solution: d => `<p>${d.q.map(k => { const [a, b, n] = MONDE[k]; return `${Math.abs(a)}° ${a > 0 ? 'Nord' : 'Sud'} et ${Math.abs(b)}° ${b > 0 ? 'Est' : 'Ouest'} : <b>${n}</b>`; }).join('<br>')}</p>`,
       victoire: 'Le commandant : « Messages transmis ! Tu as le pied marin. »', apres: 'Les télégrammes sont partis.'
     },

@@ -116,3 +116,14 @@ body.esc { background: var(--nuit); color: var(--encre); font: 600 17px/1.45 Nun
 }
 @media (prefers-reduced-motion: reduce) { .esc *, .esc { animation: none !important; transition: none !important; } }
 .perte { pointer-events: none; }
+
+/* Ouverture et objectif (ouverture.js) */
+.ouvre .hud > * { visibility: hidden; }
+.but .brillant { justify-self: center; animation: luit-but 1s ease-in-out infinite alternate; } @keyframes luit-but { from { box-shadow: 0 0 0 2px #ffe08a, 0 0 6px 1px #ffcf5a; } to { box-shadow: 0 0 0 4px #fff3c4, 0 0 24px 8px #ffcf5a; } }
+.console-but { width: min(820px, 100%); animation: pose-but .5s cubic-bezier(.2, 1.3, .5, 1); } @keyframes pose-but { from { opacity: 0; transform: translateY(-60px) rotate(-2deg); } }
+.but { text-align: center; gap: 20px; } .but-titre { font: 800 clamp(1.45rem, 3.6vw, 2.1rem)/1.2 "Baloo 2", sans-serif; text-wrap: balance; }
+.but-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: but; }
+.but-etapes li { counter-increment: but; position: relative; display: grid; gap: 8px; align-content: start; justify-items: center; padding: 16px 10px 12px; border-radius: 16px; background: rgba(0, 0, 0, .28); line-height: 1.3; }
+.but-etapes li::before { content: counter(but); text-align: center; position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; background: var(--jaune); color: #2a1c00; font: 800 1.1rem/30px "Baloo 2", sans-serif; }
+.but-image { height: 96px; display: grid; place-items: center; } .but-image img, .but-image svg { height: 96px; width: 130px; object-fit: contain; display: block; }
+@media (max-width: 560px) { .but-etapes { grid-template-columns: minmax(0, 1fr); gap: 8px; } .but-etapes li { grid-template-columns: 84px 1fr; text-align: left; justify-items: start; align-items: center; align-content: center; padding: 8px 10px 8px 42px; } .but-image, .but-image img, .but-image svg { height: 56px; width: 76px; } }

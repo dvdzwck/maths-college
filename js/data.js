@@ -11,6 +11,13 @@
       {
         /* Progression de 6e : séquences du « Cahier de leçon 6e rentrée 2024 » (Drive « Mes cours de collège / 6eme ») */
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
+        escapes: [
+          {
+            titre: 'Le Trésor de la capitaine Corail', periode: 'Période 3', url: 'escape/6e-p3/index.html', img: 'img/escape/6e-p3.jpg',
+            resume: 'Une tempête t’a laissé sur une île inconnue avec Compas, un perroquet bavard. Dans une bouteille, une carte presque vide : mesure des angles pour la compléter, explore le comptoir, la jungle, le temple, l’épave et le phare, puis trace deux médiatrices pour trouver où creuser. Il reste 30 minutes avant la grande marée.',
+            chapitres: { 9: 'mesurer et construire un angle, bissectrice', 10: 'additionner, soustraire, multiplier, diviser par 10, 100, 1 000', 11: 'reconnaître et construire une médiatrice, équidistance', 12: 'encadrer, arrondir, estimer un ordre de grandeur' }
+          }
+        ],
         chapitres: [
           ch(1, 'Les nombres entiers', {
             theme: 'musee',

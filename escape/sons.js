@@ -34,11 +34,31 @@
       E.preparer(); if (!C) return;
       if (C.state === 'suspended') C.resume();
       const demande = Date.now(), b = await charger(nom); if (!b || Date.now() - demande > 600 || MJ.U.muted) return;
-      E.silence(); const s = C.createBufferSource(), g = C.createGain(); s.buffer = b; g.gain.value = .9; s.connect(g).connect(C.destination); s.start(); E.enCours = { s, g };
+      E.silence(); const s = C.createBufferSource(), g = C.createGain(); s.buffer = b; g.gain.value = .9; s.connect(g).connect(C.destination); s.start(); E.enCours = { s, g }; baisser(b.duration);
     } catch (e) { /* son indisponible : on ignore */ }
   };
   /* Coupe en douceur le bruitage en cours (bouton « Passer », son coupé) */
   E.silence = () => { if (!E.enCours) return; const { s, g } = E.enCours, t = C.currentTime; g.gain.setTargetAtTime(0, t, .06); s.stop(t + .4); E.enCours = null; };
+
+  /* ---------- Fond sonore (facultatif) ----------
+     E.fonds({ nom: ['dossier/fichier.mp3', durée de la boucle en s] }, voulu) : voulu() renvoie { noms: [...], force: 0 à 1 } ou null pour le silence.
+     Chaque fichier contient 0,5 s de la boucle en plus de chaque côté, donc aucun raccord ne s’entend. Le fond baisse tout seul pendant un bruitage. */
+  const FONDS = E.FONDS = {}, pistes = {}; let bus = null, calme = 0;
+  const baisser = d => { if (C) calme = Math.max(calme, C.currentTime + d * .8); };
+  const chargerFond = n => { const p = pistes[n] = { g: null, s: null }; lire(FONDS[n][0]).then(b => C.decodeAudioData(b)).then(b => { p.g = C.createGain(); p.g.gain.value = 0; p.g.connect(bus); p.s = C.createBufferSource(); p.s.buffer = b; p.s.loop = true; p.s.loopStart = .5; p.s.loopEnd = .5 + FONDS[n][1]; p.s.connect(p.g); p.s.start(0, .5); }).catch(() => {}); };
+  E.fonds = (L, voulu) => {
+    Object.entries(L).forEach(([n, [f, d]]) => { FONDS[n] = [f.startsWith('data:') ? f : S + f, d]; });
+    try { E.sansFond = localStorage.getItem('mj.escape.fond') === '0'; } catch { E.sansFond = false; }
+    setInterval(() => {
+      if (!C || C.state !== 'running') return; if (!bus) { bus = C.createGain(); bus.connect(C.destination); }
+      const v = MJ.U.muted || E.sansFond || document.hidden ? null : voulu(), t = C.currentTime; bus.gain.setTargetAtTime(v ? v.force * (t < calme ? .3 : 1) : 0, t, v ? .35 : .12);
+      if (v) v.noms.forEach(n => { if (!pistes[n]) chargerFond(n); });
+      // une piste inaudible depuis longtemps s’arrête, pour ne pas fatiguer un petit appareil
+      Object.entries(pistes).forEach(([n, p]) => { if (!p.g) return; const oui = v && v.noms.includes(n); if (oui) p.vu = t; if (v || MJ.U.muted) p.g.gain.setTargetAtTime(oui ? 1 : 0, t, .7); if (t - (p.vu || 0) > 20) { p.s.stop(); delete pistes[n]; } });
+    }, 250);
+    document.addEventListener('visibilitychange', () => { if (bus) bus.gain.setTargetAtTime(0, C.currentTime, .05); });
+  };
+  E.basculerFond = () => { E.sansFond = !E.sansFond; try { localStorage.setItem('mj.escape.fond', E.sansFond ? '0' : '1'); } catch { /* réglage non gardé */ } return !E.sansFond; };
 
   /* ---------- Clics, bonnes réponses et erreurs : un son tiré au hasard, jamais deux fois de suite le même ----------
      La famille reste la même pendant toute une épreuve ; elle change à l’ouverture de l’épreuve suivante.

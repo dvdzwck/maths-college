@@ -111,3 +111,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .scene svg *, .vortex { animation: none !important; } }
 .esc.prof input[type=text] { background: #fff; color: #1b2a38; }
+.hud .jauge { width: 110px; } .hud .outil { padding-inline: 11px; } .hud .outils { gap: 6px; }
+@media (max-width: 760px) { .hud .jauge { width: 80px; } .hud .outil { padding-inline: 8px; } .hud .outils { gap: 4px; } .hud .outil { padding-inline: 7px; font-size: .84rem !important; line-height: 1.15; } .hud .outil:first-child { min-width: 74px; } }

@@ -43,7 +43,7 @@
     { titre: 'Gymnopédie no 1 (1888)', auteur: 'Erik Satie', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Piano de 1889' },
     { titre: 'Canon en ré majeur (vers 1690)', auteur: 'Johann Pachelbel', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Guitare de 2027' },
     { titre: 'Prélude en do majeur, BWV 846 (1722)', auteur: 'Jean-Sébastien Bach', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Harpe de 2189' },
-    { titre: 'Carillon de minuit', auteur: 'Cloches jouées pour le jeu', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Grande horloge' },
+    { titre: 'Musiques de fond et moments forts', auteur: 'Composés pour le jeu', site: 'banque de sons FluidR3 GM, de Frank Wen', url: 'https://packages.debian.org/sid/fluid-soundfont-gm', licence: 'Banque de sons sous licence MIT', usage: 'Fond sonore des trois époques, tension, arrivées, minuit' },
     { titre: 'Bruitages des trois époques', auteur: 'Sons fabriqués pour le jeu', site: 'banque de sons FluidR3 GM, de Frank Wen', url: 'https://packages.debian.org/sid/fluid-soundfont-gm', licence: 'Banque de sons sous licence MIT', usage: 'Clics, réponses, portes et réussites' }
   ] };
 })(window.MJ);

@@ -5,9 +5,17 @@
 (function (MJ) {
   const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg } = E, FAIT = E.fait, frac = U.frac, C = E.COUL, { script, condition } = MJ.Scr;
   /* Tous les sons sont faits pour ce jeu (outil sons-paradoxe.py) : bruitages, et deux familles de clics et de réponses par époque */
-  E.bruits({ montre: 'paradoxe/remontoir.mp3', linteau: 'paradoxe/echafaudage.mp3', arbre: 'paradoxe/chene.mp3', coffre: 'paradoxe/coffre.mp3', forge: 'paradoxe/forge.mp3', lunette: 'paradoxe/lunette.mp3', ordi: 'paradoxe/ordinateur.mp3', charge: 'paradoxe/recharge.mp3', rayons: 'paradoxe/rayons.mp3', serre: 'paradoxe/serre.mp3', robot: 'paradoxe/robot.mp3', etoiles: 'paradoxe/etoiles.mp3', noyau: 'paradoxe/noyau.mp3', poser: 'paradoxe/piece.mp3', minuit: 'paradoxe/minuit.mp3', paradoxe: 'paradoxe/egare.mp3', saut: 'paradoxe/epoque.mp3', porte1: 'paradoxe/porte-1889.mp3', porte2: 'paradoxe/porte-2027.mp3', porte3: 'paradoxe/porte-2189.mp3' });
+  E.bruits({ montre: 'paradoxe/montre.mp3', linteau: 'paradoxe/echafaudage.mp3', arbre: 'paradoxe/chene.mp3', coffre: 'paradoxe/coffre.mp3', forge: 'paradoxe/forge.mp3', lunette: 'paradoxe/lunette.mp3', ordi: 'paradoxe/ordinateur.mp3', charge: 'paradoxe/recharge.mp3', rayons: 'paradoxe/rayons.mp3', serre: 'paradoxe/serre.mp3', robot: 'paradoxe/robot.mp3', etoiles: 'paradoxe/etoiles.mp3', noyau: 'paradoxe/noyau.mp3', poser: 'paradoxe/piece.mp3', minuit: 'paradoxe/minuit.mp3', paradoxe: 'paradoxe/egare.mp3', saut: 'paradoxe/epoque.mp3', porte1: 'paradoxe/porte-1889.mp3', porte2: 'paradoxe/porte-2027.mp3', porte3: 'paradoxe/porte-2189.mp3', arrivee1: 'paradoxe/arrivee-1889.mp3', arrivee3: 'paradoxe/arrivee-2189.mp3', alerte: 'paradoxe/alerte.mp3' });
   const FAM = { 1: ['horlogerie', 'atelier'], 2: ['clavier', 'pluie'], 3: ['verre', 'orbite'] };
   E.familles({ horlogerie: 'paradoxe/f-horlogerie.mp3', atelier: 'paradoxe/f-atelier.mp3', clavier: 'paradoxe/f-clavier.mp3', pluie: 'paradoxe/f-pluie.mp3', verre: 'paradoxe/f-verre.mp3', orbite: 'paradoxe/f-orbite.mp3' }, () => FAM[E.etat() ? E.etat().lieu.at(-1) : 2]);
+  /* Fond sonore : une musique par époque, une ambiance par lieu, et une musique de tension pendant les cinq dernières minutes (outil film-paradoxe.py) */
+  let resteAvant = null;
+  E.fonds({ m1: ['paradoxe/fond-1889.mp3', 48 * 60 / 92], m2: ['paradoxe/fond-2027.mp3', 32 * 60 / 63], m3: ['paradoxe/fond-2189.mp3', 32 * 60 / 54], tension: ['paradoxe/fond-tension.mp3', 64 * 60 / 126], nuit: ['paradoxe/lieu-nuit.mp3', 16], horloges: ['paradoxe/lieu-horloges.mp3', 16], pluie: ['paradoxe/lieu-pluie.mp3', 16], dedans: ['paradoxe/lieu-pluie-dedans.mp3', 16], vent: ['paradoxe/lieu-vent.mp3', 16], oiseaux: ['paradoxe/lieu-oiseaux.mp3', 16], machines: ['paradoxe/lieu-machines.mp3', 16] }, () => {
+    const S = E.etat(); if (!S || S.fini || !document.querySelector('.jeu .scene svg') || E.joue) return null;
+    const presse = S.reste <= 300 && S.reste > 0; if (presse && resteAvant > 300) E.bruitage('alerte'); resteAvant = S.reste;
+    const lieu = { parc1: 'nuit', atelier1: 'horloges', coupole1: 'nuit', parc2: 'pluie', atelier2: 'dedans', coupole2: 'pluie', parc3: FAIT('serre') ? 'oiseaux' : 'vent', atelier3: 'machines', coupole3: FAIT('serre') ? 'machines' : 'vent' }[S.lieu];
+    return { noms: [presse ? 'tension' : 'm' + ep(S.lieu), lieu], force: document.querySelector('.console') ? .55 : 1 };
+  });
   E.MORCEAUX = { piano: '../../sons/paradoxe/gymnopedie.mp3', guitare: '../../sons/paradoxe/canon.mp3', harpe: '../../sons/paradoxe/prelude.mp3' };
   const div = (html, cl = '') => h('div', { class: cl, html });
   const V = s => `<i class="var">${s}</i>`, x = V('x'), s_ = n => n > 1 ? 's' : '', fr = E.fr;
@@ -310,7 +318,7 @@
     const c = base(l) + n, f = ferme(c); if (f) { U.sound('bad'); return E.dire(f + ' Change d’époque depuis un autre endroit.'); }
     stop(); E.bruitage('saut'); const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, arr = n < ep(l);
     if (!calme) { const v = div(`<svg viewBox="-200 -200 400 400">${E.horloge(0, 0, 150, n, [12, 0])}</svg>`, 'vortex' + (arr ? ' arriere' : '')); document.querySelector('#escape').append(v); setTimeout(() => v.remove(), 1100); }
-    setTimeout(() => { if (ici() !== l) return; E.aller(c, true); E.changerFamille(); E.dire(LIEUX[c][1]()); }, calme ? 0 : 420);
+    setTimeout(() => { if (ici() !== l) return; E.aller(c, true); E.changerFamille(); if (n !== 2 && !FAIT('venu' + n)) { E.marquer('venu' + n); setTimeout(() => { if (ep(ici()) === n) E.bruitage('arrivee' + n); }, 1300); } E.dire(LIEUX[c][1]()); }, calme ? 0 : 420);
   };
 
   /* ---------- Les instruments : ils jouent vraiment ---------- */
@@ -401,7 +409,7 @@
     id: '3e-p3', titre: 'Paradoxe à l’Observatoire', sur: 'Escape game de maths · 3e, période 3', minutes: 30, depart: 'coupole2', retour: '../../index.html#/3e',
     mots: { equipe: 'Nom d’équipe', exemple: 'Les Aiguilles', numero: 'Numéro de paradoxe', partie: 'Paradoxe', commencer: 'Entrer dans l’observatoire', reprendre: 'Reprendre la partie', nouvelle: 'Nouveau paradoxe', fin: 'résolu', jauge: 'Minuit', reserve: 'Temps avant minuit', secours: 'Sursis', apres: 'minuit dépassé', carnet: 'Carnet', but: 'But', bientot: 'Plus que 5 minutes avant minuit ! Les rappels de cours sont gratuits.', vide: 'Minuit ! Je retiens les aiguilles de toutes mes forces. Continue, mais fais vite.' },
     histoire: ['Ce soir, la grande horloge de l’observatoire s’est arrêtée, et trois siècles se sont mélangés : 1889, 2027 et 2189.', 'Une montre te permet de passer de l’un à l’autre. Ce que tu répares dans le passé change le présent et le futur. Retrouve les trois pièces de l’horloge avant minuit !'],
-    affiche: E.affiche, guide: { nom: 'Philéas', img: E.IMG.phileas }, pieces: [], sac: SAC, piste: bandeau, enigmes: ENIGMES, outils: [{ nom: 'Cours', f: cours }],
+    affiche: E.affiche, guide: { nom: 'Philéas', img: E.IMG.phileas }, pieces: [], sac: SAC, piste: bandeau, enigmes: ENIGMES, outils: [{ nom: 'Cours', f: cours }, { nom: 'Musique', f: () => E.dire(U.muted ? 'Le son est coupé : remets-le d’abord avec le bouton du haut-parleur.' : E.basculerFond() ? 'Fond sonore allumé.' : 'Fond sonore coupé. Les bruitages restent.') }],
     passages: z => ['parc', 'atelier', 'coupole'].includes(z),
     utiliser: (l, z, o) => {
       if (l === 'parc3' && z === 'serre' && o === 'gland') { E.jeter('gland'); E.marquer('semis'); E.bruitage('arbre'); E.dessiner(); E.dire('Le gland est planté. Il ne reste plus qu’à programmer la serre : touche-la encore.'); return true; }

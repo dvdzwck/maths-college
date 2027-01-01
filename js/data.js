@@ -1432,9 +1432,9 @@
             chapitres: { 1: 'diviseurs communs, multiples, nombres premiers', 2: 'triangles emboîtés, configuration papillon', 3: 'image et antécédent, tableau et graphique', 4: 'exécuter, compléter et écrire un script Scratch' }
           },
           {
-            titre: 'Cavale à la tour Obsidienne', periode: 'Période 2', url: 'escape/3e-p2/index.html', img: 'img/escape/3e-p2.jpg',
-            resume: 'Au 40e étage de la tour Obsidienne, l’alarme sonne. Nox la chatte vient de reprendre la couronne volée au musée. Il faut fuir par le toit, la grue et le port, sans jamais revenir en arrière. Chaque erreur rapproche le vigile Brutus et sa meute, et trois courses de calcul mental permettent de les semer.',
-            chapitres: { 5: 'simple et double distributivité, calcul de tête', 6: 'vocabulaire, calcul d’une longueur et d’un angle', 7: 'moyenne, médiane et étendue', 8: 'coordonnées dans un pavé droit' }
+            titre: 'La Chambre qui n’existe pas', periode: 'Période 2', url: 'escape/3e-p2/index.html', img: 'img/escape/3e-p2.jpg',
+            resume: 'Une panne, la pluie, un vieux palace… et la porte tambour ramène toujours dans le hall. Au Grand Hôtel Vertigo, chaque pièce est un point de l’espace et l’ascenseur va dans toutes les directions. Choisis ton chemin grâce aux coordonnées, aide les clients, rends-leur leurs objets et trouve la chambre qui n’est sur aucun plan.',
+            chapitres: { 5: 'simple et double distributivité, calcul de tête', 6: 'vocabulaire, calcul d’une longueur et d’un angle', 7: 'moyenne, médiane, étendue et fréquence', 8: 'coordonnées dans un pavé droit, latitude et longitude' }
           },
           {
             titre: 'Paradoxe à l’Observatoire', periode: 'Période 3', url: 'escape/3e-p3/index.html', img: 'img/escape/3e-p3.jpg',
@@ -1443,8 +1443,8 @@
           },
           {
             titre: 'La Nuit des trois vagues', periode: 'Période 4', url: 'escape/3e-p4/index.html', img: 'img/escape/3e-p4.jpg',
-            resume: 'Orage sur la montagne : trois vagues de crue vont frapper le barrage de la Louve, chacune plus haute que la précédente, et un village dort juste en dessous. Avec Bièvre le castor, répare le barrage entre deux vagues, puis prends le pupitre et ouvre les bonnes vannes en direct pour que le lac ne déborde pas.',
-            chapitres: { 14: 'carré d’une somme, différence de deux carrés, factoriser pour résoudre', 15: 'calculer une probabilité, expérience à deux épreuves, simulation', 16: 'sections, volume d’une boule, effet sur les aires et les volumes', 17: 'vitesse, durée, débit, changements d’unités' }
+            resume: 'Cette nuit, une crue va frapper le barrage de la Louve, et un village dort juste en dessous. Avec Bièvre le castor, répare les quatre lieux du barrage dans l’ordre que tu veux, puis prends le pupitre et ouvre les bonnes vannes en direct pour absorber trois vagues, chacune plus haute que la précédente.',
+            chapitres: { 14: 'carré d’une somme, différence de deux carrés', 15: 'calculer une probabilité, expérience à deux épreuves', 16: 'sections de solides, effet d’un agrandissement sur les aires et les volumes', 17: 'convertir un débit, calculer une durée' }
           },
           {
             titre: 'De l’atome aux étoiles', periode: 'Période 5', url: 'escape/3e-p5/index.html', img: 'img/escape/3e-p5.jpg',

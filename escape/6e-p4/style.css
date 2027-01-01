@@ -56,3 +56,9 @@
 @media (min-width: 761px) and (max-width: 1500px) { .hud { gap: 8px 12px; } .hud .jauge { width: 84px; } .sac { flex-wrap: nowrap; gap: 4px; } .sac-nom { display: none; } .objet { width: 42px; height: 40px; border-width: 2px; } .outils { gap: 5px; } .outil { padding: 9px 10px; font-size: .95rem !important; } }
 @media (max-width: 760px) { .outils, .sac { flex-wrap: wrap; } .sac-nom { display: none; } .sac { gap: 4px; } .objet { width: 42px; height: 38px; } .outil { padding: 8px 9px; } }
 @media (max-width: 760px) { .e-graines .barre { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 1.35fr; gap: 5px; } .e-graines .tuile { min-width: 0; padding: 8px 2px; } .e-graines .choix-lignes small { font-size: .98rem; } .forme { width: 62px; height: 52px; } }
+.brillant { position: relative; box-shadow: 0 0 0 3px #ffe08a, 0 0 16px 4px #ffcf5a; animation: brillant 1s ease-in-out infinite alternate; } @keyframes brillant { from { box-shadow: 0 0 0 2px #ffe08a, 0 0 6px 1px #ffcf5a; } to { box-shadow: 0 0 0 4px #fff3c4, 0 0 24px 8px #ffcf5a; } }
+.vignette.brillant { box-shadow: none; animation: none; } .vignette.brillant > span { box-shadow: 0 0 0 4px #fff3c4, 0 0 20px 6px #ffcf5a; animation: brillant 1s ease-in-out infinite alternate; filter: none; } .vignette.piste small { color: var(--jaune); font-weight: 800; }
+.melanger { background: linear-gradient(90deg, #2f62d6, #3fae57 45%, #c9870a); color: #fff; font-weight: 800 !important; text-shadow: 0 1px 3px #000a; margin-left: -6px; } .hud { overflow: visible; }
+@media (max-width: 760px) { .melanger { margin-left: 0; } }
+.e-galerie .btn { justify-self: center; } .e-galerie .btn.brillant { margin: 6px 0 8px; }
+@media (max-width: 760px) { .hud { gap: 6px 8px; } .objet { width: 35px; height: 36px; border-width: 2px; } .melanger { padding: 8px 7px; } }

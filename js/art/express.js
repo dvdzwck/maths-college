@@ -65,6 +65,6 @@
     { titre: 'old elevator door', auteur: 'sinny', site: 'OpenGameArt', url: 'https://opengameart.org/content/old-elevator-door', licence: 'CC0 1.0 (domaine public)', usage: 'Portes des wagons' },
     { titre: 'Quick Drill Fix', auteur: 'qubodup', site: 'OpenGameArt', url: 'https://opengameart.org/content/quick-drill-fix', licence: 'CC0 1.0 (domaine public)', usage: 'Moteur du robot' },
     { titre: 'Lockpicking Sound', auteur: 'Tegurd', site: 'OpenGameArt', url: 'https://opengameart.org/content/lockpicking-sound', licence: 'CC0 1.0 (domaine public)', usage: 'Vitrine et mallette' },
-    { titre: 'MuseScore General (sons d’instruments)', auteur: 'S. Christian Collins, Frank Wen', site: 'MuseScore', url: 'https://musescore.org/en/handbook/3/soundfonts-and-sfz-files', licence: 'MIT', usage: 'Piano, violoncelle, violon et gramophone. Œuvres du domaine public : Beethoven, Bach, Scott Joplin, danse traditionnelle' }
+    { titre: 'MuseScore General (sons d’instruments)', auteur: 'S. Christian Collins, Frank Wen', site: 'MuseScore', url: 'https://musescore.org/en/handbook/3/soundfonts-and-sfz-files', licence: 'MIT', usage: 'Clics et réponses du jeu, piano, violoncelle, violon et gramophone. Œuvres du domaine public : Beethoven, Bach, Scott Joplin, danse traditionnelle' }
   ] };
 })(window.MJ);

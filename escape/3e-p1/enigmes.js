@@ -5,6 +5,7 @@
    Chaque énigme : tirage(R, d) donne ses nombres (d : ceux des énigmes d’avant), rendu(ctx) la dessine, solution(d) sert à l’aide et à la fiche du professeur. */
 (function (MJ) {
   const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg, T } = E, C = E.COUL, FAIT = E.fait, S = MJ.Scr, frac = U.frac;
+  E.familles({ piano: 'express/f-piano.mp3', cordes: 'express/f-cordes.mp3', gare: 'express/f-gare.mp3' });
   E.bruits(Object.fromEntries(['porte', 'depart', 'vitrine', 'billet', 'assiettes', 'pas', 'robot', 'cles', 'lampe', 'ombre', 'vapeur', 'frein', 'grue', 'tampon', 'accuse', 'poursuite', 'mallette', 'arrivee'].map(n => [n, `express/${n}.mp3`])));
   const div = (html, cl = '') => h('div', { class: cl, html });
   const s_ = n => n > 1 ? 's' : '', V = s => `<i class="var">${s}</i>`, pgcd = (a, b) => b ? pgcd(b, a % b) : a;

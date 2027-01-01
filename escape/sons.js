@@ -67,6 +67,9 @@
   };
   const U = MJ.U, duSite = U.sound, avant = {}; let dernier = -1, famille = null;
   Object.assign(BRUITS, FAMILLES);
+  /* Un jeu peut avoir ses propres familles, dans son thème : E.familles({ piano: 'express/f-piano.mp3', … }) remplace celles des mini-jeux.
+     Même découpage des fichiers ; outil : sons-train.py (dossier du projet). */
+  E.familles = L => { Object.keys(FAMILLES).forEach(n => { delete FAMILLES[n]; delete BRUITS[n]; }); Object.entries(L).forEach(([n, f]) => { FAMILLES[n] = S + f; }); Object.assign(BRUITS, FAMILLES); };
   /* Appelé par le moteur à l’ouverture d’une épreuve */
   let question = null; // rouvrir la même épreuve garde sa famille
   E.changerFamille = id => { if (id && id === question && famille) return; if (id) question = id; const L = Object.keys(FAMILLES).filter(f => decodes[f]), M = L.filter(f => f !== famille), P = M.length ? M : L; famille = P.length ? P[Math.floor(Math.random() * P.length)] : null; };

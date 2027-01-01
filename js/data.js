@@ -13,6 +13,11 @@
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
         escapes: [
           {
+            titre: 'Panique à la chocolaterie', periode: 'Période 2', url: 'escape/6e-p2/index.html', img: 'img/escape/6e-p2.jpg',
+            resume: 'Premier jour à la chocolaterie Tourneboule : choisis la forme, le parfum et le décor de ton chocolat. Mais l’orgue mécanique qui commande l’usine devient fou, et le chocolat déborde ! Répare les machines, atelier par atelier, pour voir ton chocolat prendre forme, et rends ses instruments à l’orchestre de l’usine.',
+            chapitres: { 5: 'lire l’heure, convertir et calculer des durées', 6: 'recettes, retour à l’unité, reconnaître la proportionnalité', 7: 'points à une distance donnée, rayon et diamètre, triangles', 8: 'fractions décimales, comparer, placer et encadrer' }
+          },
+          {
             titre: 'La Nuit des tableaux gris', periode: 'Période 4', url: 'escape/6e-p4/index.html', img: 'img/escape/6e-p4.jpg',
             resume: 'Minuit, au musée. Grisaille, le raton laveur, a lavé les tableaux les plus célèbres du monde, et toutes leurs couleurs sont parties. Tombe dans la Grande Vague de Hokusai, passe de tableau en tableau en mélangeant la bonne peinture, puis affronte Grisaille avant le lever du soleil. Il reste 30 minutes.',
             chapitres: { 13: 'choisir une unité, convertir, comparer', 14: 'reflets, axes de symétrie, propriétés', 15: 'comparer, additionner, fraction d’une quantité', 16: 'rectangle, carré, figure découpée' }
@@ -1398,6 +1403,11 @@
             titre: 'Cavale à la tour Obsidienne', periode: 'Période 2', url: 'escape/3e-p2/index.html', img: 'img/escape/3e-p2.jpg',
             resume: 'Au 40e étage de la tour Obsidienne, l’alarme sonne. Nox la chatte vient de reprendre la couronne volée au musée. Il faut fuir par le toit, la grue et le port, sans jamais revenir en arrière. Chaque erreur rapproche le vigile Brutus et sa meute, et trois courses de calcul mental permettent de les semer.',
             chapitres: { 5: 'simple et double distributivité, calcul de tête', 6: 'vocabulaire, calcul d’une longueur et d’un angle', 7: 'moyenne, médiane et étendue', 8: 'coordonnées dans un pavé droit' }
+          },
+          {
+            titre: 'Paradoxe à l’Observatoire', periode: 'Période 3', url: 'escape/3e-p3/index.html', img: 'img/escape/3e-p3.jpg',
+            resume: 'La grande horloge de l’observatoire s’est arrêtée, et trois siècles se sont mélangés. Avec la montre de Philéas la tortue, on visite le même lieu en 1889, en 2027 et en 2189. Ce que l’on répare dans le passé change le présent et le futur : il faut retrouver une pièce de l’horloge à chaque époque, avant minuit.',
+            chapitres: { 9: 'image, antécédent, droite, fonctions linéaires et affines', 10: 'équations, produit nul et factorisation', 11: 'droites parallèles ou non, configuration papillon', 12: 'rapport positif ou négatif, longueurs et aires', 13: '« si… alors », « sinon », « et », « ou »' }
           }
         ],
         chapitres: [

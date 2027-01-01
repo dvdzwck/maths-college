@@ -1435,6 +1435,11 @@
             chapitres: { 9: 'image, antécédent, droite, fonctions linéaires et affines', 10: 'équations, produit nul et factorisation', 11: 'droites parallèles ou non, configuration papillon', 12: 'rapport positif ou négatif, longueurs et aires', 13: '« si… alors », « sinon », « et », « ou »' }
           },
           {
+            titre: 'La Nuit des trois vagues', periode: 'Période 4', url: 'escape/3e-p4/index.html', img: 'img/escape/3e-p4.jpg',
+            resume: 'Orage sur la montagne : trois vagues de crue vont frapper le barrage de la Louve, chacune plus haute que la précédente, et un village dort juste en dessous. Avec Bièvre le castor, répare le barrage entre deux vagues, puis prends le pupitre et ouvre les bonnes vannes en direct pour que le lac ne déborde pas.',
+            chapitres: { 14: 'carré d’une somme, différence de deux carrés, factoriser pour résoudre', 15: 'calculer une probabilité, expérience à deux épreuves, simulation', 16: 'sections, volume d’une boule, effet sur les aires et les volumes', 17: 'vitesse, durée, débit, changements d’unités' }
+          },
+          {
             titre: 'De l’atome aux étoiles', periode: 'Période 5', url: 'escape/3e-p5/index.html', img: 'img/escape/3e-p5.jpg',
             resume: 'Dans le labo de la professeure Iota, un bouton rouge réduit l’élève à un millimètre. Avec Hector le tardigrade, il faut descendre de la mousse à la cellule, puis à l’ADN, pour retrouver les trois lentilles de la machine. Au retour, elle s’emballe : le voilà grand comme une galaxie. Il reste à redescendre jusqu’à un mètre, exactement.',
             chapitres: { 18: 'puissances de 10 et de 2, écriture scientifique, ordres de grandeur', 19: 'choisir l’outil : trigonométrie, Thalès, Pythagore, calcul littéral', 20: 'boucles, variables, programme de calcul, tableau de valeurs' }

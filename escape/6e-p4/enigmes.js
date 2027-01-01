@@ -35,17 +35,17 @@
   };
   /* Après l’animation, la couleur reste : on redessine, et Camaïeu commente */
   const gain = (id, ...objets) => () => { E.attente = id; objets.forEach(E.prendre); };
-  const suite = (id, t) => () => { E.attente = null; E.dessiner(); const l = E.etat().lieu; let m = t || ENIGMES.find(e => e.id === id).victoire; if (TAB[l] && E.fini(l)) { E.bruitage('rire'); m += E.nbFinis() === 7 ? ' Les sept tableaux sont sauvés ! Ouvre la galerie : une porte mène dans le musée.' : ` Tableau terminé ! Encore ${7 - E.nbFinis()} à sauver.`; } E.dire(m); };
+  const suite = (id, t) => () => { E.attente = null; E.dessiner(); const l = E.etat().lieu; let m = t || ENIGMES.find(e => e.id === id).victoire; if (TAB[l] && E.fini(l)) { E.bruitage('rire'); m += E.nbFinis() === 7 ? ' Les sept tableaux sont sauvés ! Ouvre la galerie, le bouton qui brille : la sortie vers le musée est là.' : ` Tableau terminé ! Encore ${7 - E.nbFinis()} à sauver.` + (quitter(l) ? ' ' + ailleurs(l) : ''); } E.dire(m); };
 
   /* ---------- Figures ---------- */
   const FORMES = { carré: [4, '<path d="M-46-46H46V46H-46Z"/>'], rectangle: [2, '<path d="M-58-34H58V34H-58Z"/>'], losange: [2, '<path d="M0-56L36 0 0 56-36 0Z"/>'], 'triangle équilatéral': [3, '<path d="M0-52L52 38H-52Z"/>'], 'triangle isocèle': [1, '<path d="M0-58L30 46H-30Z"/>'], parallélogramme: [0, '<path d="M-26-34H62L26 34H-62Z"/>'], cercle: ['infini', '<circle r="48"/>'], cœur: [1, '<path d="M0 50C-76-4-48-56-16-46-4-42 0-32 0-26 0-32 4-42 16-46 48-56 76-4 0 50Z"/>'] };
   const forme = n => svg('-70 -66 140 132', `<g fill="#ffcf2e" stroke="#fff" stroke-width="4" stroke-linejoin="round">${FORMES[n][1]}</g>`, n, 'forme');
 
   const MESURES = [ // ordres de grandeur : [début, valeur, options, bonne unité, type]
-    ['Le mont Fuji : altitude', '3 776', ['cm', 'm', 'km'], 'm', 'L'], ['Une barque : longueur', '12', ['cm', 'm', 'km'], 'm', 'L'], ['L’image que tu vois : largeur', '38', ['mm', 'cm', 'm'], 'cm', 'L'], ['Une goutte d’écume : largeur', '5', ['mm', 'm', 'km'], 'mm', 'L'],
+    ['Le mont Fuji : altitude', '3 776', ['cm', 'm', 'km'], 'm', 'L'], ['Une barque : longueur', '12', ['cm', 'm', 'km'], 'm', 'L'], ['Le pinceau de Hokusai : longueur', '20', ['mm', 'cm', 'm'], 'cm', 'L'], ['Une goutte d’écume : largeur', '5', ['mm', 'm', 'km'], 'mm', 'L'],
     ['Un rameur : masse', '65', ['g', 'kg', 't'], 'kg', 'M'], ['Un poisson pêché : masse', '800', ['mg', 'g', 'kg'], 'g', 'M'], ['La barque chargée : masse', '2', ['g', 'kg', 't'], 't', 'M'],
     ['Une tasse de thé : contenance', '20', ['mL', 'cL', 'L'], 'cL', 'C'], ['Un seau : contenance', '10', ['mL', 'cL', 'L'], 'L', 'C'], ['Une petite cuillère : contenance', '5', ['mL', 'cL', 'L'], 'mL', 'C']];
-  const kg = (v, u) => u === 'kg' ? `${fr(v)} kg` : u === 'g' ? `${U.dec(v * 1000)} g` : `${fr(v * 10)} hg`;
+  const kg = (v, u) => u === 'kg' ? `${fr(v)} kg` : `${U.dec(v * 1000)} g`;
   const RECT = [[6, 4], [8, 3], [5, 4], [6, 2], [6, 3], [5, 3], [7, 4], [9, 2], [6, 5], [8, 2]];
   const PAIRES = [ // bataille de fractions : [gauche, droite, pourquoi]
     [[3, 7], [5, 7], 'Même dénominateur : on compare 3 et 5.'], [[7, 9], [4, 9], 'Même dénominateur : on compare 7 et 4.'], [[5, 8], [7, 8], 'Même dénominateur : on compare 5 et 7.'],
@@ -73,8 +73,8 @@
     {
       id: 'barques', ch: 13, titre: 'Les trois barques', partie: 'Convertir des masses',
       besoin: () => FAIT('etiquettes') ? null : 'Les caisses ont des masses, mais les étiquettes sont effacées. Commence par celles du mont Fuji.',
-      tirage: R => { const P = R.melange([[4, 6], [7, 3], [2, 8], [9, 1], [5.5, 4.5], [7.5, 2.5]]).slice(0, 3), k = P.flatMap(([a, b], i) => i % 2 ? [[a, 'g'], [b, 'kg']] : [[a, 'kg'], [b, i ? 'hg' : 'g']]); return { k: R.melange(k), P }; },
-      consigne: 'Chaque barque doit porter exactement 10 kg, avec deux caisses. Touche une caisse, puis la barque où la poser.',
+      tirage: R => { const P = R.melange([[4, 6], [7, 3], [2, 8], [9, 1]]).slice(0, 3); return { k: R.melange(P.flatMap(([a, b], i) => i % 2 ? [[a, 'g'], [b, 'kg']] : [[a, 'kg'], [b, 'g']])), P }; },
+      consigne: 'Chaque barque doit porter exactement 10 kg, avec deux caisses. Touche une caisse, puis la barque où la poser. Pour t’aider : 1 kg = 1 000 g.',
       rendu({ d, zone, etat, ok, non, garder }) {
         etat.b = etat.b || d.k.map(() => -1); let main = null; const quai = h('div', { class: 'quai' }), bar = h('div', { class: 'barques' });
         const cs = (i, dans) => h('button', { class: 'tuile caisse', type: 'button', 'aria-pressed': String(main === i), onclick: e => { e.stopPropagation(); if (dans) { etat.b[i] = -1; main = null; } else main = main === i ? null : i; U.sound('pop'); garder(); peindre(); } }, kg(...d.k[i]));
@@ -82,7 +82,7 @@
         const peindre = (faux = []) => { quai.replaceChildren(...d.k.map((_, i) => i).filter(i => etat.b[i] < 0).map(i => cs(i)), etat.b.every(x => x >= 0) ? h('span', { class: 'etapes' }, 'Le quai est vide. Vérifie les barques !') : ''); bar.replaceChildren(...[0, 1, 2].map(j => h('div', { class: 'barque' + (faux.includes(j) ? ' faux' : '') }, h('div', { class: 'pont' }, ...d.k.map((_, i) => i).filter(i => etat.b[i] === j).map(i => cs(i, true))), h('button', { class: 'coque', type: 'button', onclick: () => poser(j) }, `Barque ${j + 1}`)))); E.typo(zone); };
         zone.append(quai, bar, bouton('Prendre la mer', () => { if (etat.b.some(x => x < 0)) return E.dire('Il reste des caisses sur le quai.'); const f = [0, 1, 2].filter(j => Math.abs(d.k.reduce((s, [v], i) => s + (etat.b[i] === j ? v : 0), 0) - 10) > 1e-9); if (!f.length) return ok('10 kg partout : les barques filent sous la vague !'); peindre(f); non(`${f.length} barque${s_(f.length)} mal chargée${s_(f.length)}. Écris toutes les masses en kg.`); })); peindre();
       },
-      rappel: '<p>1 kg = 1 000 g = 10 hg. Pour ajouter des masses, on les écrit d’abord <b>dans la même unité</b>.</p><p>Exemple : 2 500 g = 2,5 kg.</p>',
+      rappel: '<p>1 kg = 1 000 g. Pour ajouter des masses, on les écrit d’abord <b>dans la même unité</b>.</p><p>Exemple : 5 000 g = 5 kg.</p>',
       pouce: d => `<p>En kg, les caisses pèsent : ${d.k.map(([v]) => fr(v)).join(' ; ')}. Cherche les paires qui font 10.</p>`,
       solution: d => `<p>${d.P.map(([a, b]) => `${[a, b].map(v => kg(...d.k.find(k => k[0] === v))).join(' et ')} : ${fr(a)} + ${fr(b)} = <b>10 kg</b>`).join('<br>')}</p>`,
       gain: gain('barques', 'tube-bleu'), suite: suite('barques'), victoire: 'Hokusai te donne son tube de bleu ! Prends-le dans ta palette, puis touche la tache qui goutte en bleu, dans le ciel.', apres: 'Les barques sont bien chargées : elles passeront sous la vague.'
@@ -106,15 +106,15 @@
     },
     {
       id: 'cypres', ch: 13, titre: 'Du plus petit au plus grand', partie: 'Comparer des longueurs',
-      tirage: R => { const b = R.ent(6, 8), v = [b, b + .2, b + .5, b + .8].map((m, i) => [m, R.un([[0, 3], [1, 2], [2, 1], [1, 3]][i])]); return R.melange(v); },
-      consigne: 'Grisaille a repeint tous les cyprès à la même taille. Touche-les du plus petit au plus grand pour qu’ils reprennent leur vraie hauteur.',
+      tirage: R => { const b = R.ent(5, 8); return R.melange([[b, 0], [b + R.ent(1, 3) / 10, 2], [b + R.ent(5, 8) / 10, 1], [b + 1, 0]]); },
+      consigne: 'Grisaille a repeint tous les cyprès à la même taille. Touche-les du plus petit au plus grand pour qu’ils reprennent leur vraie hauteur. Pour t’aider : 1 m = 10 dm = 100 cm.',
       rendu({ d, zone, etat, ok, non, garder }) {
         etat.o = etat.o || []; const g = h('div', { class: 'cypres' }), rang = d.map((_, i) => i).sort((a, b) => d[a][0] - d[b][0]);
-        const peindre = () => { g.replaceChildren(...d.map((v, i) => { const p = etat.o.indexOf(i), H = p < 0 ? 120 : 88 + p * 34; return h('button', { class: 'cypres-un' + (p >= 0 ? ' pris' : ''), type: 'button', 'aria-label': `Cyprès de ${haut(v)}${p >= 0 ? ', place ' + (p + 1) : ''}`, onclick: () => { if (p >= 0) return; if (rang[etat.o.length] !== i) return non('Il y a un cyprès plus petit. Écris toutes les hauteurs en mètres.'); etat.o.push(i); U.sound('pop'); garder(); peindre(); if (etat.o.length === 4) ok('Dans l’ordre ! Les cyprès reprennent leur taille et leur vert profond.'); } }, div(svg(`0 0 90 200`, `<path d="M45 ${196 - H}C62 ${196 - H * .6} 74 ${196 - H * .3} 62 190H28C16 ${196 - H * .3} 28 ${196 - H * .6} 45 ${196 - H}Z" fill="${p < 0 ? '#7b817e' : '#1f5a35'}" stroke="${p < 0 ? '#c8ccca' : '#9be08a'}" stroke-width="3"/><path d="M45 ${210 - H}q-8 40 0 ${H - 40}M38 ${226 - H}q-8 40 2 ${H * .5}M54 ${226 - H}q8 40-2 ${H * .5}" stroke="${p < 0 ? '#5f6562' : '#3c8a4a'}" stroke-width="3" fill="none"/>`)), h('b', {}, haut(v))); })); E.typo(g); };
+        const peindre = () => { g.replaceChildren(...d.map((v, i) => { const p = etat.o.indexOf(i), H = p < 0 ? 120 : 88 + p * 34; return h('button', { class: 'cypres-un' + (p >= 0 ? ' pris' : ''), type: 'button', 'aria-label': `Cyprès de ${haut(v)}${p >= 0 ? ', place ' + (p + 1) : ''}`, onclick: () => { if (p >= 0) return; if (rang[etat.o.length] !== i) return non('Il y a un cyprès plus petit. Écris toutes les hauteurs en cm.'); etat.o.push(i); U.sound('pop'); garder(); peindre(); if (etat.o.length === 4) ok('Dans l’ordre ! Les cyprès reprennent leur taille et leur vert profond.'); } }, div(svg(`0 0 90 200`, `<path d="M45 ${196 - H}C62 ${196 - H * .6} 74 ${196 - H * .3} 62 190H28C16 ${196 - H * .3} 28 ${196 - H * .6} 45 ${196 - H}Z" fill="${p < 0 ? '#7b817e' : '#1f5a35'}" stroke="${p < 0 ? '#c8ccca' : '#9be08a'}" stroke-width="3"/><path d="M45 ${210 - H}q-8 40 0 ${H - 40}M38 ${226 - H}q-8 40 2 ${H * .5}M54 ${226 - H}q8 40-2 ${H * .5}" stroke="${p < 0 ? '#5f6562' : '#3c8a4a'}" stroke-width="3" fill="none"/>`)), h('b', {}, haut(v))); })); E.typo(g); };
         zone.append(g); peindre();
       },
       rappel: R1.unites + '<p>1 m = 10 dm = 100 cm = 1 000 mm. Pour comparer des longueurs, on les écrit <b>dans la même unité</b>.</p>',
-      pouce: d => `<p>En mètres : ${d.map(v => `${haut(v)} = ${fr(v[0])} m`).join(' ; ')}.</p>`,
+      pouce: d => `<p>En cm : ${d.map(v => `${haut(v)} = ${Math.round(v[0] * 100)} cm`).join(' ; ')}.</p>`,
       solution: d => `<p>${d.slice().sort((a, b) => a[0] - b[0]).map(haut).join(' &lt; ')}</p>`,
       gain: () => { E.attente = 'cypres'; if (FAIT('champ')) E.prendre('tube-jaune'); }, suite: () => suite('cypres', FAIT('champ') ? T_JAUNE : null)(), victoire: 'Les cyprès ont retrouvé leur taille. Il reste le champ de blé à mesurer.', apres: 'Les cyprès se balancent, chacun à sa taille.'
     },
@@ -151,7 +151,7 @@
     },
     {
       id: 'rose', ch: 15, titre: 'Mélange : le rose', partie: 'Multiplier une fraction par un entier',
-      tirage: R => { const [a, b, n] = R.un([[1, 4, 6], [3, 4, 2], [1, 2, 5], [3, 4, 6], [1, 4, 10], [3, 10, 5], [2, 5, 4], [1, 5, 8], [3, 2, 3]]); return { a, b, n }; },
+      tirage: R => { const [a, b, n] = R.un([[1, 2, 5], [1, 2, 3], [1, 2, 7], [1, 4, 6], [1, 4, 2], [3, 4, 2], [3, 2, 3]]); return { a, b, n }; },
       consigne: d => h('span', { html: `Pour peindre un tutu, il faut ${frac(d.a, d.b)} L de rose. La classe a <b>${d.n} danseuses</b>.` }),
       rendu({ d, zone, ok, non }) {
         const t = x => `<g transform="translate(${x} 20)"><path d="M0 40C-8 20-8 8 0 4 8 8 8 20 0 40Z" fill="#fff"/><path d="M0 34Q-46 52-40 74Q-20 66-12 76Q0 66 12 76Q22 66 40 74Q46 52 0 34Z" fill="#ffc3d4" stroke="#fff" stroke-width="3"/></g>`, f = champFrac('Quantité totale'), c = nb('Nombre décimal', { unite: 'L' });
@@ -184,18 +184,18 @@
     /* ================= La Femme à l’aiguière ================= */
     {
       id: 'aiguiere', ch: 13, titre: 'L’aiguière d’argent', partie: 'Convertir des contenances',
-      tirage: R => { const [s, x] = R.un([[[50, 75, 25], [40, 60, 15]], [[100, 30, 20], [80, 45, 65]], [[60, 50, 40], [75, 25, 35]], [[75, 50, 25], [90, 20, 45]], [[120, 20, 10], [50, 70, 45]], [[80, 50, 20], [60, 35, 95]]]); const u = [...R.melange([0, 1, 2]), ...R.melange([0, 1, 2])]; return { s, v: R.melange([...s, ...x].map((c, i) => [c, u[i]])) }; },
-      consigne: 'L’aiguière doit contenir exactement 1,5 L d’eau. Choisis les récipients à verser.',
+      tirage: R => { const [s, x] = R.un([[[50, 30, 20], [60, 90, 10]], [[60, 30, 10], [80, 50, 90]], [[40, 50, 10], [70, 80, 20]], [[70, 20, 10], [60, 50, 90]], [[20, 40, 40], [70, 90, 50]]]), u = R.melange([0, 1, 0]), w = R.melange([0, 1, 1]); return { s, v: R.melange([...s.map((c, i) => [c, u[i]]), ...x.map((c, i) => [c, w[i]])]) }; },
+      consigne: 'L’aiguière doit contenir exactement 1 L d’eau. Choisis les récipients à verser. Pour t’aider : 1 L = 100 cL = 1 000 mL.',
       rendu({ d, zone, etat, ok, non, garder }) {
         etat.p = etat.p || []; const fig = div('', 'figure moyenne'), g = h('div', { class: 'verres' });
-        const eau = n => { const H = Math.min(170, n / 150 * 140); fig.innerHTML = svg('0 0 300 236', `<path d="M92 40L70 26 104 24H200L196 200q-2 22-24 22H128q-22 0-24-22Z" fill="#ffffff12" stroke="#dfe6ec" stroke-width="5" stroke-linejoin="round"/><path d="M200 54q52 4 46 62t-48 52" fill="none" stroke="#dfe6ec" stroke-width="9" stroke-linecap="round"/>${H ? `<path d="M104 ${218 - H}H197L195 200q-2 19-23 19H128q-20 0-22-19Z" fill="#6fb9ee" opacity=".85"/>` : ''}${n > 150 ? '<path d="M70 26q-30 60-22 170" stroke="#6fb9ee" stroke-width="12" fill="none" stroke-linecap="round"/>' : ''}${seg([104, 78], [198, 78], '#ffcf2e', 4, 'stroke-dasharray="9 8"')}${tx(150, 68, '1,5 L', 24, '#ffcf2e')}`, 'Une aiguière avec un repère à 1,5 litre'); };
+        const eau = n => { const H = Math.min(170, n / 100 * 140); fig.innerHTML = svg('0 0 300 236', `<path d="M92 40L70 26 104 24H200L196 200q-2 22-24 22H128q-22 0-24-22Z" fill="#ffffff12" stroke="#dfe6ec" stroke-width="5" stroke-linejoin="round"/><path d="M200 54q52 4 46 62t-48 52" fill="none" stroke="#dfe6ec" stroke-width="9" stroke-linecap="round"/>${H ? `<path d="M104 ${218 - H}H197L195 200q-2 19-23 19H128q-20 0-22-19Z" fill="#6fb9ee" opacity=".85"/>` : ''}${n > 100 ? '<path d="M70 26q-30 60-22 170" stroke="#6fb9ee" stroke-width="12" fill="none" stroke-linecap="round"/>' : ''}${seg([104, 78], [198, 78], '#ffcf2e', 4, 'stroke-dasharray="9 8"')}${tx(150, 68, '1 L', 24, '#ffcf2e')}`, 'Une aiguière avec un repère à 1 litre'); };
         const peindre = () => g.replaceChildren(...d.v.map((v, i) => h('button', { class: 'tuile verre', type: 'button', 'aria-pressed': String(etat.p.includes(i)), onclick: () => { etat.p = etat.p.includes(i) ? etat.p.filter(x => x !== i) : [...etat.p, i]; eau(0); U.sound('pop'); garder(); peindre(); } }, cont(v, i)))), total = () => etat.p.reduce((s, i) => s + d.v[i][0], 0);
-        zone.append(h('div', { class: 'deux' }, fig, h('div', { class: 'zone' }, g, bouton('Verser', () => { if (!etat.p.length) return E.dire('Choisis au moins un récipient.'); const n = total(); eau(n); if (n === 150) return ok('Pile au repère ! Pas une goutte de trop.'); non(n > 150 ? 'Ça déborde ! Il y a trop d’eau.' : 'Il manque de l’eau pour arriver au repère.'); })))); peindre(); eau(0);
+        zone.append(h('div', { class: 'deux' }, fig, h('div', { class: 'zone' }, g, bouton('Verser', () => { if (!etat.p.length) return E.dire('Choisis au moins un récipient.'); const n = total(); eau(n); if (n === 100) return ok('Pile au repère ! Pas une goutte de trop.'); non(n > 100 ? 'Ça déborde ! Il y a trop d’eau.' : 'Il manque de l’eau pour arriver au repère.'); })))); peindre(); eau(0);
       },
       rappel: R1.unites + '<p class="c-big">1 L = 10 dL = 100 cL = 1 000 mL</p>',
-      pouce: d => `<p>1,5 L = 150 cL. En cL, les récipients contiennent : ${d.v.map(v => v[0]).join(' ; ')}.</p>`,
-      solution: d => `<p>Une solution : ${d.v.map((v, i) => [v, i]).filter(([v]) => d.s.includes(v[0]) && d.v.filter(w => w[0] === v[0])[0] === v).map(([v, i]) => `<b>${cont(v, i)}</b>`).join(' + ')}, soit ${d.s.join(' + ')} = 150 cL = 1,5 L.</p>`,
-      gain: gain('aiguiere', 'tube-blanc'), suite: suite('aiguiere'), victoire: 'Vermeer te donne son blanc. Blanc et rouge, ça ferait du rose, non ?', apres: 'L’aiguière est remplie, pile à 1,5 L.'
+      pouce: d => `<p>1 L = 100 cL. En cL, les récipients contiennent : ${d.v.map(v => v[0]).join(' ; ')}.</p>`,
+      solution: d => { const r = d.s.slice(), v = d.v.filter(([c]) => { const k = r.indexOf(c); if (k < 0) return false; r.splice(k, 1); return true; }); return `<p>Une solution : ${v.map(w => `<b>${cont(w)}</b>`).join(' + ')}, soit ${v.map(w => w[0]).join(' + ')} = 100 cL = 1 L.</p>`; },
+      gain: gain('aiguiere', 'tube-blanc'), suite: suite('aiguiere'), victoire: 'Vermeer te donne son blanc. Blanc et rouge, ça ferait du rose, non ?', apres: 'L’aiguière est remplie, pile à 1 L.'
     },
     /* ================= Les Joueurs de cartes ================= */
     {
@@ -306,15 +306,15 @@
         const arret = () => { clearInterval(t); lance = false; E.duel = false; E.ambiance(); };
         const go = bouton('Commencer le duel', () => { lance = true; go.remove(); poser(); t = setInterval(laver, 8000); E.duel = true; E.ambiance(); }); zone.append(mur, barre, enonce, rep, go); montrer();
       },
-      rappel: '<p>1 m = 100 cm ; 1 kg = 1 000 g ; 1 L = 100 cL. Le symétrique est à la même distance, de l’autre côté.</p><p>Aire du rectangle : longueur × largeur. Périmètre : le tour. Aire : 1 m² = 100 dm².</p>',
+      rappel: '<p>1 m = 100 cm ; 1 kg = 1 000 g ; 1 L = 100 cL. Le symétrique est à la même distance, de l’autre côté.</p><p>Aire du rectangle : longueur × largeur. Périmètre : le tour.</p>',
       pouce: () => '<p>Réponds tranquillement : une erreur coûte un morceau de toile, alors qu’une seconde de réflexion ne coûte rien.</p>',
       solution: () => '<p>Les questions changent à chaque fois. Il faut peindre 24 morceaux : deux par bonne réponse, un de moins par erreur et un de moins toutes les huit secondes. Dès 8 puis 16 morceaux, la peinture est sèche.</p>',
       gain: () => { E.attente = 'duel'; }, suite: () => { E.attente = null; E.dessiner(); fin(); }, victoire: 'Regarde Grisaille !', apres: ''
     }
   ];
-  const T_JAUNE = 'Van Gogh te donne son jaune ! Il y a une tache verte ici. Et si tu mélangeais deux couleurs ? Touche « Mélanger ».';
-  function haut([m, u]) { return [`${fr(m)} m`, `${fr(Math.round(m * 100) / 10)} dm`, `${U.dec(Math.round(m * 100))} cm`, `${fr(Math.round(m * 10) / 10000)} km`][u]; }
-  function cont([c, u]) { return u === 0 ? `${fr(c / 100)} L` : u === 1 ? `${U.dec(c * 10)} mL` : c % 10 ? `${c} cL` : `${c / 10} dL`; }
+  const T_JAUNE = 'Van Gogh te donne son jaune ! Il y a une tache verte ici. Et si tu mélangeais deux couleurs ? Touche « Mélanger », à côté de tes couleurs.';
+  function haut([m, u]) { return [`${fr(m)} m`, `${fr(Math.round(m * 100) / 10)} dm`, `${Math.round(m * 100)} cm`][u]; }
+  function cont([c, u]) { return u ? `${c * 10} mL` : `${c} cL`; }
   /* Questions du duel : { q, r, f } */
   function question(R) {
     const u = (v, x) => `${fr(v)} ${x}`, a = R.ent(2, 9), b = R.ent(2, 9), n = R.ent(2, 9);
@@ -322,7 +322,7 @@
       () => ({ q: `${a} m = … cm`, r: fr(a * 100), f: [fr(a * 10), fr(a * 1000)] }), () => ({ q: `${a * 1000} g = … kg`, r: fr(a), f: [fr(a * 10), fr(a * 100)] }), () => ({ q: `${a} L = … cL`, r: fr(a * 100), f: [fr(a * 10), fr(a * 1000)] }), () => ({ q: `${a * 10} mm = … cm`, r: fr(a), f: [fr(a * 100), fr(a / 10)] }), () => ({ q: `Un verre contient environ 20 …`, r: 'cL', f: ['mL', 'L'] }), () => ({ q: `Une porte mesure environ 2 …`, r: 'm', f: ['cm', 'km'] }),
       () => ({ q: `A est à ${a} cm de l’axe. AA′ = … cm`, r: fr(2 * a), f: [fr(a), fr(2 * a + 2)] }), () => ({ q: `Un segment de ${n} cm. Son symétrique : … cm`, r: fr(n), f: [fr(2 * n), fr(n + 1)] }), () => ({ q: 'Axes de symétrie d’un carré : …', r: '4', f: ['2', '1'] }), () => ({ q: 'Axes de symétrie d’un rectangle : …', r: '2', f: ['4', '1'] }),
       () => { const d = R.un([2, 3, 4, 5]); return { q: `${frac(1, d)} de ${d * n} = …`, r: fr(n), f: [fr(n + d), fr(n * d - d === n ? n + 1 : n * d - d)] }; }, () => { const d = R.ent(5, 9), x = R.ent(1, 2), y = R.ent(1, 2); return { q: `${frac(x, d)} + ${frac(y, d)} = …`, r: frac(x + y, d), f: [frac(x + y, 2 * d), frac(x + y + 1, d)] }; }, () => R.un([{ q: `${frac(1, 2)} = …`, r: '0,5', f: ['1,2', '0,2'] }, { q: `${frac(3, 4)} = …`, r: '0,75', f: ['3,4', '0,34'] }, { q: `${frac(1, 4)} = …`, r: '0,25', f: ['1,4', '0,4'] }]),
-      () => ({ q: `Rectangle ${a + 1} m sur ${b} m. Aire : … m²`, r: fr((a + 1) * b), f: [fr(2 * (a + 1 + b)), fr((a + 1) * b + 2)] }), () => ({ q: `Carré de côté ${a} cm. Périmètre : … cm`, r: fr(4 * a), f: [fr(a * a === 4 * a ? 2 * a : a * a), fr(4 * a + 2)] }), () => ({ q: `${a} m² = … dm²`, r: fr(a * 100), f: [fr(a * 10), fr(a * 1000)] })];
+      () => ({ q: `Rectangle ${a + 1} m sur ${b} m. Aire : … m²`, r: fr((a + 1) * b), f: [fr(2 * (a + 1 + b)), fr((a + 1) * b + 2)] }), () => ({ q: `Carré de côté ${a} cm. Périmètre : … cm`, r: fr(4 * a), f: [fr(a * a === 4 * a ? 2 * a : a * a), fr(4 * a + 2)] })];
     let x; do { x = R.un(K)(); } while (x.f.includes(x.r) || x.f[0] === x.f[1] || x.q === question.avant); question.avant = x.q; return x;
   }
   /* Une corde pincée, accordée sur la longueur choisie (la corde vibre sur cette fraction) */
@@ -338,14 +338,14 @@
 
   /* ---------- Fiches à découvrir : tableaux, savants, inventions ---------- */
   const FICHES = {
-    hokusai: ['La Grande Vague de Kanagawa', 'Katsushika Hokusai, Japon, vers 1831', ['vague', '300 60 1000 760'], 'Tout au fond, ce petit triangle, c’est le mont Fuji : 3 776 m ! Il paraît minuscule car il est très loin. Hokusai utilise une couleur toute neuve, le bleu de Prusse, inventé par hasard à Berlin au début des années 1700 : on voulait fabriquer du rouge ! L’image mesure seulement 26 cm sur 38 cm.', 'Un tableau, une invention et les longueurs'],
+    hokusai: ['La Grande Vague de Kanagawa', 'Katsushika Hokusai, Japon, vers 1831', ['vague', '300 60 1000 760'], 'Tout au fond, ce petit triangle, c’est le mont Fuji : 3 776 m ! Il paraît minuscule car il est très loin. Hokusai utilise une couleur toute neuve, le bleu de Prusse, inventé par hasard à Berlin au début des années 1700 : on voulait fabriquer du rouge ! La vraie estampe, sur papier, mesure seulement 26 cm sur 38 cm.', 'Un tableau, une invention et les longueurs'],
     vangogh: ['Champ de blé avec cyprès', 'Vincent van Gogh, 1889', ['ble', '500 0 1100 800'], 'Van Gogh peint ce champ en Provence, en plein vent. Regarde les nuages : ils tournent comme de l’eau dans un évier. Des physiciens ont comparé les tourbillons de ses ciels aux vrais mouvements de l’air.', 'Un tableau et la science du vent'],
     tubes: ['Le tube de peinture', 'Invention de John Goffe Rand, 1841', ['ble', '0 300 800 600'], 'Avant, les peintres gardaient leurs couleurs dans des vessies de porc, qui séchaient ou éclataient. En 1841, l’Américain John Goffe Rand invente le tube en étain, avec un bouchon. On peut enfin peindre dehors toute la journée, comme Monet et Van Gogh.', 'Une invention et les contenances'],
     monet: ['Le Pont japonais', 'Claude Monet, 1899', ['nympheas', '200 0 1100 850'], 'Monet n’a pas seulement peint ce jardin : il l’a fait creuser chez lui, à Giverny, avec son étang, son pont et ses nénuphars. Il a peint ses reflets des centaines de fois. Quand l’eau est calme, le bord de l’étang est un axe de symétrie.', 'Un jardin et la symétrie axiale'],
     vermeer: ['La Jeune Femme à l’aiguière', 'Johannes Vermeer, vers 1662', ['aiguiere', '300 0 1000 800'], 'On connaît moins de quarante tableaux de Vermeer. Son bleu vient d’une pierre précieuse, le lapis-lazuli, broyée en poudre. Elle venait d’Afghanistan et coûtait très cher. Une aiguière est un pichet à eau, posé dans son bassin.', 'Un tableau et les contenances'],
     mappe: ['Mesurer un pays avec des triangles', 'Willebrord Snell, Pays-Bas, vers 1615', ['aiguiere', '1000 0 600 330'], 'Comment mesurer la distance entre deux villes sans dérouler un ruban de 100 km ? Snell, un mathématicien des Pays-Bas, a relié les clochers par des triangles. Il mesurait une petite distance, puis des angles, et calculait tout le reste. Grâce à cette idée, les cartes sont devenues précises.', 'Un mathématicien et les longueurs'],
     cezanne: ['Les Joueurs de cartes', 'Paul Cézanne, vers 1891', ['cartes', '300 100 1000 780'], 'Ces joueurs sont des paysans de la région d’Aix-en-Provence. Cézanne conseillait de peindre la nature avec des formes simples : le cylindre, la sphère et le cône. Cherche-les dans les chapeaux et les manches !', 'Un tableau et les solides'],
-    degas: ['La Classe de danse', 'Edgar Degas, vers 1870', ['danse', '350 50 1000 750'], 'Ce tableau est minuscule : environ 20 cm sur 27 cm, moins qu’une feuille de ton classeur. Dans les salles de danse, un grand miroir permet de vérifier que chaque geste est bien symétrique.', 'Un tableau et la symétrie axiale'],
+    degas: ['La Classe de danse', 'Edgar Degas, vers 1870', ['danse', '350 50 1000 750'], 'Le vrai tableau est minuscule : environ 20 cm sur 27 cm, moins qu’une feuille de ton classeur. Dans les salles de danse, un grand miroir permet de vérifier que chaque geste est bien symétrique.', 'Un tableau et la symétrie axiale'],
     affiche: ['Les fractions qui chantent', 'L’école de Pythagore, il y a 2 500 ans', ['danse', '120 330 460 420'], `Si une corde vibre sur la moitié de sa longueur, on entend la même note, plus aiguë. Sur ${frac(2, 3)} ou ${frac(3, 4)} de la corde, les notes sonnent bien ensemble. On raconte que Pythagore et ses élèves ont découvert ainsi que la musique est faite de fractions.`, 'Des mathématiciens et les fractions'],
     rousseau: ['Le Repas du lion', 'Henri Rousseau, vers 1907', ['lion', '400 200 1000 690'], 'Rousseau n’a jamais vu la jungle : il n’a jamais quitté la France ! Il dessinait les plantes et les animaux au Jardin des plantes, à Paris. Ses fleurs sont plus grandes que son lion. Dans le vrai tableau, le lion dévore un jaguar. Ici, les hautes herbes cachent son repas.', 'Un tableau et les proportions'],
     lavoisier: ['Marie-Anne et Antoine Lavoisier', 'Peints par Jacques-Louis David, 1788', 'lavoisier', 'Antoine Lavoisier pesait tout, avant et après chaque expérience : c’est l’un des pères de la chimie. Il a participé à la création du système métrique. On a choisi le kilogramme pour qu’un litre d’eau pèse 1 kg. Marie-Anne dessinait les appareils et traduisait les livres savants.', 'Des scientifiques, les masses et les contenances'],
@@ -365,7 +365,7 @@
     [14, 'Symétrie', 'Symétrie axiale', `<p>Deux figures sont symétriques par rapport à une droite si elles se <b>superposent</b> quand on plie le long de cette droite.</p>${R1.sym}<p>La symétrie axiale conserve les longueurs, les angles, les aires et les périmètres.</p><p><b>Axes</b> : triangle isocèle 1, rectangle 2, losange 2, triangle équilatéral 3, carré 4, cercle une infinité.</p>`],
     [15, 'Fractions', 'Nombres en écriture fractionnaire', `<p>Dans ${frac(3, 8)}, on partage en 8 parts égales (<b>dénominateur</b>) et on en prend 3 (<b>numérateur</b>).</p><p><b>Égales</b> : ${frac(3, 5)} = ${frac(6, 10)}, on multiplie en haut et en bas par le même nombre.</p><p><b>Comparer, ajouter</b> : avec le même dénominateur. ${frac(1, 2)} + ${frac(1, 4)} = ${frac(2, 4)} + ${frac(1, 4)} = ${frac(3, 4)}.</p><p><b>Fraction d’une quantité</b> : ${frac(2, 3)} de 12, c’est 12 ÷ 3 × 2 = 8.</p><p><b>Par un entier</b> : 3 × ${frac(2, 7)} = ${frac(6, 7)}.</p>`],
     [16, 'Aires', 'Aires et périmètres', `${R1.aire}<p>Carré de côté c : périmètre 4 × c, aire c × c.</p><p>1 m² = 100 dm² ; 1 dm² = 100 cm².</p><p>Figure compliquée : on la découpe en rectangles et on ajoute les aires.</p>`]];
-  const cours = () => { U.sound('pop'); const page = h('div', { class: 'cours-page' }), tabs = h('div', { class: 'cours-onglets', role: 'tablist' }, ...COURS.map(([n, c], i) => h('button', { type: 'button', role: 'tab', onclick: () => voir(i) }, h('b', {}, String(n)), ' ' + c))); const voir = i => { [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', String(i === j))); page.innerHTML = `<h3>${COURS[i][2]}</h3>${COURS[i][3]}`; E.typo(page); }; voir(0); E.fenetre('Carnet de cours', 'Gratuit, à ouvrir quand tu veux', h('div', { class: 'corps cours' }, tabs, page), 'e-cours'); };
+  const cours = () => { U.sound('pop'); const page = h('div', { class: 'cours-page' }), tabs = h('div', { class: 'cours-onglets', role: 'tablist' }, ...COURS.map(([n, c], i) => h('button', { type: 'button', role: 'tab', onclick: () => voir(i) }, h('b', {}, String(n)), ' ' + c))); const voir = i => { [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', String(i === j))); page.innerHTML = `<h3>${COURS[i][2]}</h3>${COURS[i][3]}`; E.typo(page); }; voir(0); E.fenetre('Carnet de cours', '', h('div', { class: 'corps cours' }, tabs, page), 'e-cours'); };
 
   /* ---------- Voyages, palette et mélanges ---------- */
   const voyager = async vers => { E.fermer(); E.vers = vers; if (TAB[vers]) await E.cine({ id: 'traversee' }); else E.bruitage('traversee'); E.aller(vers, true); E.dire(LIEUX[vers].parole()); };
@@ -383,10 +383,20 @@
     const go = bouton('Mélanger', () => { if (pris.length < 2) { msg.textContent = 'Choisis deux couleurs.'; return; } const k = pris.slice().sort().join('+'), m = MELANGES[k]; if (!m) { U.sound('bad'); msg.textContent = AUTRES[k] ? `Cela donne ${AUTRES[k]}. C’est joli, mais aucune tache n’en a besoin.` : 'Cela donne une sorte de marron. Essaie deux autres couleurs.'; return; } if (FAIT(m)) { msg.textContent = `Tu as déjà du ${m}.`; return; } E.ouvrir(m); });
     E.fenetre('La palette', 'Choisis deux couleurs à mélanger', h('div', { class: 'corps' }, h('div', { class: 'zone' }, g, go), msg), 'e-palette'); peindre();
   };
+  /* Passage vers le tableau v : où il se trouve, s’il reste à ouvrir */
+  const source = v => Object.keys(PASS).find(l => PASS[l][v]), aOuvrir = () => Object.keys(TAB).filter(v => !E.vu(v) && E.vu(source(v)));
+  const melangePret = () => Object.entries(MELANGES).some(([k, m]) => !FAIT(m) && k.split('+').every(c => E.a('tube-' + c)));
+  const quitter = l => l !== 'salle' && E.fini(l) && !Object.keys(PASS[l] || {}).some(v => !E.vu(v));
+  const ailleurs = l => { const v = aOuvrir().find(v => source(v) !== l); if (v) return `Ouvre la galerie : une tache aux gouttes ${FEM[PASS[source(v)][v][2]]} t’attend dans « ${TAB[source(v)].nom} ».`; const g = Object.keys(TAB).find(x => E.vu(x) && !E.fini(x)); return g ? `Ouvre la galerie : « ${TAB[g].nom} » est encore gris.` : 'Ouvre la galerie pour aller voir les autres.'; };
   const galerie = () => {
-    U.sound('pop'); const S = E.etat(), g = h('div', { class: 'galerie' }, ...Object.keys(TAB).map(l => { const vu = E.vu(l), fin = E.fini(l); return h('button', { class: `vignette${fin ? ' fini' : ''}${vu ? '' : ' inconnu'}`, type: 'button', disabled: !vu, 'aria-current': S.lieu === l ? 'true' : null, onclick: () => S.lieu === l ? E.fermer() : voyager(l) }, vu ? h('img', { src: E.IMG[l], alt: '' }) : h('span', {}, '?'), h('b', {}, vu ? TAB[l].nom : 'À découvrir'), h('small', {}, S.lieu === l ? 'Tu es ici' : fin ? 'Sauvé' : vu ? 'Encore gris' : 'Trouve un passage')); }));
-    const sortie = E.nbFinis() === 7 && S.lieu !== 'salle' ? bouton('Sortir dans la salle du musée', () => voyager('salle')) : null;
-    E.fenetre('La galerie', `${E.nbFinis()} tableau${E.nbFinis() > 1 ? 'x' : ''} sur 7 ${E.nbFinis() > 1 ? 'sauvés' : 'sauvé'}`, h('div', { class: 'corps' }, g, sortie ? h('p', { class: 'etapes' }, 'Les sept tableaux sont sauvés : le cadre de la sortie s’est ouvert !') : h('p', { class: 'etapes' }, S.lieu === 'salle' ? 'Tu peux retourner voir les tableaux, puis revenir ici.' : 'Sauve les sept tableaux pour ouvrir la sortie.'), sortie || (E.vu('salle') && S.lieu !== 'salle' ? bouton('Retour dans la salle', () => voyager('salle')) : '')), 'e-galerie');
+    U.sound('pop'); const S = E.etat(), ouvrables = aOuvrir();
+    const g = h('div', { class: 'galerie' }, ...Object.keys(TAB).map(l => {
+      const vu = E.vu(l), fin = E.fini(l), ici = S.lieu === l, src = ouvrables.includes(l) ? source(l) : null, goutte = src && FEM[PASS[src][l][2]];
+      return h('button', { class: `vignette${fin ? ' fini' : ''}${vu ? '' : src ? ' piste' : ' inconnu'}${src && src !== S.lieu && E.fini(src) ? ' brillant' : ''}`, type: 'button', disabled: !vu && !src, 'aria-current': ici ? 'true' : null, onclick: () => ici ? E.fermer() : vu ? voyager(l) : src === S.lieu ? (E.fermer(), passer(src, l)()) : voyager(src) },
+        vu ? h('img', { src: E.IMG[l], alt: '' }) : h('span', {}, '?'), h('b', {}, vu ? TAB[l].nom : 'À découvrir'), h('small', {}, ici ? 'Tu es ici' : fin ? 'Sauvé' : vu ? 'Encore gris' : src ? `Passage : gouttes ${goutte}, dans ${src === S.lieu ? 'ce tableau' : `« ${TAB[src].nom} »`}` : 'Trouve un passage'));
+    }));
+    const sortie = E.nbFinis() === 7 && S.lieu !== 'salle' ? h('button', { class: 'btn brillant', type: 'button', onclick: () => voyager('salle') }, 'Sortir dans la salle du musée') : null;
+    E.fenetre('La galerie', `${E.nbFinis()} tableau${E.nbFinis() > 1 ? 'x' : ''} sur 7 ${E.nbFinis() > 1 ? 'sauvés' : 'sauvé'}`, h('div', { class: 'corps' }, sortie, g, sortie ? '' : h('p', { class: 'etapes' }, S.lieu === 'salle' ? 'Tu peux retourner voir les tableaux, puis revenir ici.' : 'Sauve les sept tableaux pour ouvrir la sortie.'), (!sortie && E.vu('salle') && S.lieu !== 'salle' ? bouton('Retour dans la salle', () => voyager('salle')) : '')), 'e-galerie');
   };
 
   /* ---------- Camaïeu, et les lieux ---------- */
@@ -394,8 +404,8 @@
     const l = E.etat().lieu, reste = TAB[l] ? Object.keys(TAB[l].ep).filter(i => !FAIT(i)) : [];
     if (reste[0]) return { etiquettes: 'Les étiquettes près du mont Fuji ont perdu leurs unités. Commence par là.', barques: 'Les caisses de poisson sont mal rangées dans la barque du bas.', champ: 'Van Gogh a planté des piquets dans le champ : il faut le mesurer.', cypres: 'La règle, à côté du grand cyprès, a perdu la tête.', etang: 'Les nénuphars n’ont plus de reflet.', aiguiere: 'Regarde les verres, à côté de l’aiguière.', bataille: 'Les cartes sont retournées sur la table. On joue ?', miroir: 'Le miroir est couvert de mousse.', violon: 'Le violoniste a l’air perdu.', graines: 'Les fleurs se sont refermées, à droite.', clairiere: 'Le lion a tracé une clairière avec des piquets.' }[reste[0]];
     if (l === 'salle') return FAIT('cadre') ? 'Touche la grande toile pour défier Grisaille.' : 'Ramasse les baguettes dorées : la grande toile a besoin d’un cadre.';
-    if (E.nbFinis() === 7) return 'Ouvre la galerie : la sortie est ouverte !';
-    const v = Object.keys(PASS[l] || {}).find(v => !E.vu(v)); return v ? `Ce tableau est sauvé. La tache aux gouttes ${FEM[PASS[l][v][2]]} doit mener ailleurs.` : 'Ce tableau est sauvé. Ouvre la galerie pour aller voir les autres.';
+    if (E.nbFinis() === 7) return 'Ouvre la galerie, le bouton qui brille : la sortie est ouverte !';
+    const v = Object.keys(PASS[l] || {}).find(v => !E.vu(v)); return v ? `Ce tableau est sauvé. La tache aux gouttes ${FEM[PASS[l][v][2]]} doit mener ailleurs.` : 'Ce tableau est sauvé. ' + ailleurs(l);
   };
   const P0 = {
     vague: () => E.etat().joue < 5 ? 'Je suis Camaïeu, le caméléon. Grisaille a lavé toutes les couleurs, même les miennes ! Commence par les étiquettes, près du mont Fuji.' : 'Te revoilà sous la Grande Vague.',
@@ -409,7 +419,9 @@
   };
   const LIEUX = Object.fromEntries(Object.keys(P0).map(l => [l, { decor: () => { queueMicrotask(maj); return E.DECORS[l](); }, parole: () => P0[l]() }]));
   /* Camaïeu reprend des couleurs à chaque tableau sauvé, et le bouton de la galerie compte les tableaux */
-  const maj = () => { if (!E.etat()) return; document.body.style.setProperty('--teinte', (E.nbFinis() / 7).toFixed(2)); document.body.dataset.lieu = E.etat().lieu; const b = [...document.querySelectorAll('.outil')].find(x => /^Galerie/.test(x.textContent)); if (b) b.textContent = `Galerie ${E.nbFinis()}/7`; };
+  const maj = () => { if (!E.etat()) return; document.body.style.setProperty('--teinte', (E.nbFinis() / 7).toFixed(2)); document.body.dataset.lieu = E.etat().lieu; const b = [...document.querySelectorAll('.outil')].find(x => /^Galerie/.test(x.textContent)); if (b) { b.textContent = `Galerie ${E.nbFinis()}/7`; b.classList.toggle('brillant', quitter(E.etat().lieu) && !E.attente); }
+    // « Mélanger » vit à côté des tubes, et brille quand un mélange utile est possible
+    const m = [...document.querySelectorAll('.outil')].find(x => x.textContent === 'Mélanger'), pal = document.querySelector('.hud .pieces'); if (m && pal) { if (m.previousElementSibling !== pal) { m.classList.add('melanger'); pal.after(m); } m.classList.toggle('brillant', melangePret()); } };
   const O = id => () => E.ouvrir(id), dit = t => () => { U.sound('pop'); E.dire(typeof t === 'function' ? t() : t); };
   const RIRES = ['« Encore un coup d’éponge, et ce sera parfait ! »', '« Des taches ! Il y a des taches partout sur ces tableaux ! »', '« Ne touche à rien, c’est propre ! »', '« Gris, c’est propre. Propre, c’est beau. »']; let ir = 0;
   const grisaille = () => { E.bruitage('rire'); E.dire('Grisaille ricane : ' + RIRES[ir++ % 4]); };

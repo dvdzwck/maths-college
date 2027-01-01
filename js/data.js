@@ -1441,8 +1441,8 @@
           },
           {
             titre: 'La Nuit des trois vagues', periode: 'Période 4', url: 'escape/3e-p4/index.html', img: 'img/escape/3e-p4.jpg',
-            resume: 'Orage sur la montagne : trois vagues de crue vont frapper le barrage de la Louve, chacune plus haute que la précédente, et un village dort juste en dessous. Avec Bièvre le castor, répare le barrage entre deux vagues, puis prends le pupitre et ouvre les bonnes vannes en direct pour que le lac ne déborde pas.',
-            chapitres: { 14: 'carré d’une somme, différence de deux carrés, factoriser pour résoudre', 15: 'calculer une probabilité, expérience à deux épreuves, simulation', 16: 'sections, volume d’une boule, effet sur les aires et les volumes', 17: 'vitesse, durée, débit, changements d’unités' }
+            resume: 'Cette nuit, une crue va frapper le barrage de la Louve, et un village dort juste en dessous. Avec Bièvre le castor, répare les quatre lieux du barrage dans l’ordre que tu veux, puis prends le pupitre et ouvre les bonnes vannes en direct pour absorber trois vagues, chacune plus haute que la précédente.',
+            chapitres: { 14: 'carré d’une somme, différence de deux carrés', 15: 'calculer une probabilité, expérience à deux épreuves', 16: 'sections de solides, effet d’un agrandissement sur les aires et les volumes', 17: 'convertir un débit, calculer une durée' }
           },
           {
             titre: 'De l’atome aux étoiles', periode: 'Période 5', url: 'escape/3e-p5/index.html', img: 'img/escape/3e-p5.jpg',

@@ -6,7 +6,7 @@
 .var { font-family: "STIX Two Text", "Cambria Math", Cambria, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; }
 sub { font-size: .7em; }
 
-/* Bandeau : les cinq lieux, puis le lac */
+/* Bandeau : les cinq lieux */
 .hud { gap: 8px 12px; } .pieces.postes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border-radius: 14px; background: var(--creux); }
 .poste { position: relative; min-height: 40px; padding: 4px 11px; border: 0; border-radius: 10px; background: transparent; color: var(--doux); font: 800 1.02rem/1 "Baloo 2" !important; }
 .poste:hover { background: #24404f; color: #fff; } .poste[aria-current=true] { background: var(--jaune); color: #241703; }
@@ -55,7 +55,7 @@ sub { font-size: .7em; }
 .nuits { display: grid; grid-template-columns: repeat(5, 30px); gap: 5px; } .nuits i { display: grid; place-items: center; height: 30px; border-radius: 6px; background: #1d6b50; color: #9fe6c6; font: 800 1rem/1 "Baloo 2"; } .nuits .nD { background: #ff6b57; color: #2b0a05; } .nuits .nV { background: #ffc247; color: #241703; }
 .console.e-nuits, .console.e-fusibles, .console.e-resonance { width: min(960px, 100%); }
 
-/* La vague */
+/* La crue */
 .console.e-vague { width: min(1060px, 100%); } .vague { gap: 10px; } .vague .figure svg { max-height: 46dvh; border-radius: 12px; display: block; } .vague .danger svg { box-shadow: 0 0 0 5px var(--rouge); }
 .debits { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 12px; align-items: stretch; text-align: center; } .debits > div { background: var(--creux); border-radius: 12px; padding: 8px 12px; display: grid; gap: 4px; align-content: center; } .debits span { color: var(--doux); font-size: .95rem; } .debits b { font: 800 1.9rem/1.1 "Baloo 2"; } .entre b { color: #8fd4ff; } .sort b { font-size: 1.35rem; }
 .barre-tenu { height: 14px; border-radius: 7px; background: #24404f; overflow: hidden; } .tenu { display: block; height: 100%; width: 0; background: var(--vert); } .paliers { display: flex; gap: 8px; justify-content: center; } .paliers i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--bord); } .paliers .ici { background: var(--jaune); border-color: #fff; } .paliers .ok { background: var(--vert); border-color: var(--vert); }
@@ -76,3 +76,16 @@ sub { font-size: .7em; }
 .vague .figure { display: grid; justify-items: center; } .vague .figure svg { width: auto; max-width: 100%; aspect-ratio: 960 / 430; height: min(39dvh, 430px); max-height: none; }
 @media (max-width: 760px) { .vague .figure svg { width: 100%; height: auto; } }
 body.prof input { background: #fff; color: #14232e; }
+
+/* Ce qu’il faut toucher maintenant : un contour qui luit (demande de David) */
+.brillant { box-shadow: 0 0 0 3px #ffe08a, 0 0 16px 4px #ffcf5a; animation: brillant 1s ease-in-out infinite alternate; } @keyframes brillant { from { box-shadow: 0 0 0 2px #ffe08a, 0 0 6px 1px #ffcf5a; } to { box-shadow: 0 0 0 4px #fff3c4, 0 0 24px 8px #ffcf5a; } }
+.scene .ici { fill: none; stroke: #ffe08a; stroke-width: 7; filter: drop-shadow(0 0 9px #ffcf5a); animation: ici 1s ease-in-out infinite alternate; } @keyframes ici { from { opacity: .45; } to { opacity: 1; } }
+.poste .fait { background: #1d7a55; color: #fff; } .poste.fini { color: #9fe6c6; } .poste.fini[aria-current=true] { color: #241703; }
+.acquis { margin: 0; text-align: center; font-weight: 800; color: var(--vert); } .question { text-align: center; font: 800 1.3rem/1.35 "Baloo 2"; text-wrap: balance; }
+.quelle { margin: 0; text-align: center; font: 800 1.25rem/1.2 "Baloo 2"; color: var(--jaune); }
+.choix-lieu { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; padding: 8px; } .choix-lieu button { display: grid; gap: 6px; padding: 16px 14px; border: 0; border-radius: 16px; background: #2b4a5e; cursor: pointer; text-align: center; } .choix-lieu button:hover { background: #3a6079; } .choix-lieu b { font: 800 1.5rem/1.1 "Baloo 2"; color: var(--jaune); } .choix-lieu img { height: 92px; justify-self: center; object-fit: contain; }
+.boites.deux-boites { grid-template-columns: repeat(2, minmax(0, 1fr)); } .taux { height: 20px; width: 100%; border-radius: 8px; background: #24404f; overflow: hidden; } .taux i { display: block; height: 100%; background: var(--vert); transition: width .9s; }
+@media (max-width: 760px) { .boites.deux-boites { grid-template-columns: minmax(0, 1fr); } .figure svg { max-height: 32dvh; } }
+@media (prefers-reduced-motion: reduce) { .brillant, .scene .ici { animation: none; } }
+.console .message + .btn { box-shadow: 0 0 0 3px #ffe08a; animation: brillant 1s ease-in-out infinite alternate; }
+.deux-boites .boite .fig { height: 150px; } .deux-boites .taux { width: 200px; max-width: 100%; } .vague .figure svg { height: min(36dvh, 430px); } @media (max-width: 760px) { .vague .figure svg { height: auto; } }

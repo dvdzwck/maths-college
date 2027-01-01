@@ -13,6 +13,11 @@
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
         escapes: [
           {
+            titre: 'Le Réveil de la cité d’Ys', periode: 'Période 1', url: 'escape/6e-p1/index.html', img: 'img/escape/6e-p1.jpg',
+            resume: 'Au fond de la mer, la cité d’Ys dort depuis mille ans. Aux commandes de ton sous-marin, explore ses quatre quartiers dans l’ordre que tu veux, réveille leurs cloches et brise les chaînes qui la retiennent. Il reste 30 minutes avant la grande marée !',
+            chapitres: { 1: 'écrire, décomposer et ranger les nombres entiers', 2: 'droite, demi-droite, segment, points alignés, milieu', 3: 'division euclidienne, critères de divisibilité, diviseurs communs', 4: 'droites parallèles et perpendiculaires, propriétés' }
+          },
+          {
             titre: 'Panique à la chocolaterie', periode: 'Période 2', url: 'escape/6e-p2/index.html', img: 'img/escape/6e-p2.jpg',
             resume: 'Premier jour à la chocolaterie Tourneboule : choisis la forme, le parfum et le décor de ton chocolat. Mais l’orgue mécanique qui commande l’usine devient fou, et le chocolat déborde ! Répare les machines, atelier par atelier, pour voir ton chocolat prendre forme, et rends ses instruments à l’orchestre de l’usine.',
             chapitres: { 5: 'lire l’heure, convertir et calculer des durées', 6: 'recettes, retour à l’unité, reconnaître la proportionnalité', 7: 'points à une distance donnée, rayon et diamètre, triangles', 8: 'fractions décimales, comparer, placer et encadrer' }

@@ -524,6 +524,11 @@
             titre: 'Le Secret de la pyramide', periode: 'Période 2', url: 'escape/5e-p2/index.html', img: 'img/escape/5e-p2.jpg',
             resume: 'Le sable s’ouvre sous tes pieds et te voilà au fond de la pyramide de la reine Néférou, avec Zélie, l’archéologue. La seule sortie est tout en haut et ta torche ne brûlera que 30 minutes. Choisis ton chemin, dessine ton plan, méfie-toi des pièges et trouve les passages secrets.',
             chapitres: { 5: 'symétrie axiale, symétrie centrale, axe et centre', 6: 'écrire, réduire et calculer une expression, tester une égalité', 7: 'placer une fraction, écritures égales, fraction d’une quantité', 8: 'périmètres, aires, conversions' }
+          },
+          {
+            titre: 'Le Cœur sous la glace', periode: 'Période 4', url: 'escape/5e-p4/index.html', img: 'img/escape/5e-p4.jpg',
+            resume: 'Panne de génératrice à la station Boréale : toutes les pièces gèlent, et un bruit sourd monte des profondeurs. Boum… boum… Avec Nouk, la chienne de traîneau, prends l’ascenseur, réchauffe la base étage par étage, retrouve le journal d’une exploratrice pris dans la glace et découvre ce qui bat à 50 mètres de fond.',
+            chapitres: { 13: 'droite graduée, opposés, comparer, se repérer dans le plan', 14: 'reconnaître un solide, perspective cavalière, patrons', 15: 'pavé, prisme, cylindre, unités de volume et de contenance' }
           }
         ],
         chapitres: [

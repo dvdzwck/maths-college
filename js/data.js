@@ -1423,6 +1423,11 @@
             titre: 'Paradoxe à l’Observatoire', periode: 'Période 3', url: 'escape/3e-p3/index.html', img: 'img/escape/3e-p3.jpg',
             resume: 'La grande horloge de l’observatoire s’est arrêtée, et trois siècles se sont mélangés. Avec la montre de Philéas la tortue, on visite le même lieu en 1889, en 2027 et en 2189. Ce que l’on répare dans le passé change le présent et le futur : il faut retrouver une pièce de l’horloge à chaque époque, avant minuit.',
             chapitres: { 9: 'image, antécédent, droite, fonctions linéaires et affines', 10: 'équations, produit nul et factorisation', 11: 'droites parallèles ou non, configuration papillon', 12: 'rapport positif ou négatif, longueurs et aires', 13: '« si… alors », « sinon », « et », « ou »' }
+          },
+          {
+            titre: 'De l’atome aux étoiles', periode: 'Période 5', url: 'escape/3e-p5/index.html', img: 'img/escape/3e-p5.jpg',
+            resume: 'Dans le labo de la professeure Iota, un bouton rouge réduit l’élève à un millimètre. Avec Hector le tardigrade, il faut descendre de la mousse à la cellule, puis à l’ADN, pour retrouver les trois lentilles de la machine. Au retour, elle s’emballe : le voilà grand comme une galaxie. Il reste à redescendre jusqu’à un mètre, exactement.',
+            chapitres: { 18: 'puissances de 10 et de 2, écriture scientifique, ordres de grandeur', 19: 'choisir l’outil : trigonométrie, Thalès, Pythagore, calcul littéral', 20: 'boucles, variables, programme de calcul, tableau de valeurs' }
           }
         ],
         chapitres: [

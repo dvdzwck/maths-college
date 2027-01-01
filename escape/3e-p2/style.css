@@ -1,0 +1,55 @@
+/* « Cavale à la tour Obsidienne » : nuit bleutée, or et rouge d’alarme par-dessus escape.css */
+:root { --nuit: #060912; --fond: #0f1626; --carte: #172136; --bord: #4a5d80; --encre: #f1f5fc; --doux: #b3c0d8; --jaune: #e9b44c; --rouge: #ff8276; --vert: #6be6a2; --bleu: #7cc6ff; --creux: #0a101d; --bouton: #2b3a58; }
+.btn.clair, .rond, .outil, .tuile { background: var(--bouton); } .tuile:hover:where(:not(:disabled)) { background: #3c4f76; }
+.accueil-carte { background: rgba(13, 19, 34, .94); } .reprise { background: #223150; } .esc input[type=text], .zone input.champ, .jauge { background: var(--creux); } .jauge i { background: linear-gradient(90deg, #b8202c, var(--jaune)); }
+.scene { background: #04060d; } .passer { background: rgba(13, 19, 34, .92); } .zone th { background: #2b3a58; } .zone td { background: #0f1829; } .chapitres li { border-color: #2b3a58; }
+.var { font-family: "STIX Two Text", "Cambria Math", Cambria, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; }
+
+/* Piste : Nox devant, la meute derrière */
+.pieces.piste { position: relative; flex: 1 1 260px; max-width: 520px; height: 40px; margin: 0 26px; align-items: center; gap: 0; }
+.piste .rail { position: absolute; left: 0; right: 0; top: 50%; height: 5px; margin-top: -2px; border-radius: 3px; background: #33425f; } .piste .rail i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; background: var(--jaune); }
+.piste .etape { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px; border-radius: 50%; background: #33425f; border: 2px solid var(--fond); } .piste .etape.faite { background: var(--jaune); }
+.piste img { position: absolute; top: 50%; transform: translate(-50%, -50%); transition: left 1s linear; height: 34px; padding: 3px 5px; border-radius: 10px; background: #cfe0ff; } .piste .p-meute { background: #ff6f66; height: 30px; transform: translate(-50%, -50%) scaleX(-1); }
+
+/* Décors */
+.lisere { filter: drop-shadow(0 0 1.5px #dbe9ff) drop-shadow(0 0 1px #dbe9ff); } .lisere-r { filter: drop-shadow(0 0 2px #ff5a5a); }
+.fx *, .respire, .herse, .monte, .crochet, .palan, .chariot, .cabine, .galop, .galop2, .saut, .notes text, .tangue { transform-box: fill-box; transform-origin: center; }
+.respire { transform-origin: 50% 100%; animation: respire 2.4s ease-in-out infinite alternate; } @keyframes respire { to { transform: scale(1.012, .985); } }
+.gyro { animation: gyro 1.3s ease-in-out infinite alternate; } @keyframes gyro { from { opacity: .25; } } .alerte-r { mix-blend-mode: screen; animation: gyro 1.3s ease-in-out infinite alternate; }
+.meute { opacity: calc(.08 + var(--proche, 0) * .92); transition: opacity 1.5s; }
+.camera { transform-box: fill-box; transform-origin: 90% 40%; animation: camera 3.4s ease-in-out infinite alternate; } @keyframes camera { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.fleche { transform-box: fill-box; animation: fleche .7s ease-in-out infinite alternate; } @keyframes fleche { to { transform: translateX(12px); } }
+.faisceaux { animation: cligne 1.3s ease-in-out infinite alternate; } .enseigne { animation: enseigne 5s linear infinite; } @keyframes enseigne { 0%, 91%, 95%, 100% { opacity: 1; } 93%, 97% { opacity: .35; } }
+.helico { animation: helico 9s ease-in-out infinite alternate; } @keyframes helico { from { transform: translate(-60px, 12px); } to { transform: translate(90px, -14px); } } .projo { animation: projo 4.5s ease-in-out infinite alternate; } @keyframes projo { from { transform: rotate(13deg); } to { transform: rotate(-15deg); } }
+.helice { transform-box: view-box !important; animation: tourne 1.2s linear infinite; } .anemo { transform-box: view-box; animation: tourne 2.6s linear infinite; }
+.vagues { animation: vagues 5s linear infinite; } @keyframes vagues { to { transform: translateX(180px); } } .tangue { animation: tangue 2.2s ease-in-out infinite alternate; } @keyframes tangue { from { transform: rotate(-1.2deg) translateY(4px); } to { transform: rotate(1.2deg) translateY(-5px); } }
+.phare { animation: phare 7s linear infinite; } @keyframes phare { 50% { transform: scaleX(-.05); } } .notes text { animation: flotte 1s ease-in-out infinite alternate; } .notes text:nth-child(2) { animation-delay: -.5s; }
+.feu-a { animation: feu-a 1.9s ease-out infinite; } @keyframes feu-a { from { transform: scale(.1); opacity: 1; } 70% { opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+
+/* Courses */
+.file { animation: file 7s linear infinite; } .file.rapide { animation-duration: 6s; } .file.vite { animation-duration: 3.4s; } @keyframes file { to { transform: translateX(-1600px); } }
+.galop { animation: galop .34s ease-in-out infinite alternate; } @keyframes galop { from { transform: rotate(-5deg) translateY(4px); } to { transform: rotate(5deg) translateY(-10px); } } .galop2 { animation: galop2 .3s ease-in-out infinite alternate; } @keyframes galop2 { from { transform: rotate(-1deg) translateY(4px); } to { transform: rotate(1deg) translateY(-8px); } }
+.poursuivants { transform: translateX(calc(var(--retard, 0) * 1px)); transition: transform .8s; } .arrete .file, .arrete .galop, .arrete .galop2 { animation-play-state: paused; }
+.course { position: absolute; left: 0; right: 0; top: 74px; z-index: 4; display: grid; justify-items: center; pointer-events: none; padding: 0 14px; }
+.course .panneau { pointer-events: auto; width: min(860px, 100%); background: rgba(10, 16, 29, .94); border: 2px solid var(--jaune); border-radius: 18px; padding: 14px 18px 16px; display: grid; gap: 12px; justify-items: center; text-align: center; }
+.course .q { font: 800 1.6rem/1.25 "Baloo 2"; min-height: 2.5em; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 0 .3em; } .course .q .frac, .course .tuile .frac { font-size: .8em; } .course .choix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; } .course .tuile { min-height: 62px; padding: 8px; } .course .tuile.bon { background: #1d7a4c; } .course .tuile.mauvais { background: #a62c2c; }
+.course .temps { width: 100%; height: 8px; border-radius: 4px; background: var(--creux); overflow: hidden; } .course .temps i { display: block; height: 100%; background: var(--jaune); transform-origin: 0 50%; } .course .suite { color: var(--doux); font-weight: 800; }
+
+/* Fiches : savants, tableaux, inventions, bâtiments */
+.console.e-fiche { width: min(820px, 100%); } .fiche-savoir { grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 22px; } .fiche-savoir > div { display: grid; gap: 12px; } .fiche-savoir img { width: 100%; max-height: 330px; object-fit: contain; border: 9px solid #c9963d; border-radius: 4px; background: #1a0f06; } .fiche-savoir svg { width: 100%; max-height: 300px; border: 9px solid #c9963d; border-radius: 4px; background: #0e1a38; } .fiche-savoir .lien { color: var(--jaune); font-weight: 800; }
+
+/* Énigmes */
+.duo { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .zone .champ-bloc input.champ { margin-inline: 4px; } .egalites { display: grid; gap: 14px; } .egalites .code { font-size: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.valeurs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .valeurs .tuile { min-width: 58px; padding: 8px 10px; } .valeurs .tuile.pris { opacity: .25; } .rangees { min-height: 60px; background: var(--creux); border-radius: 12px; padding: 8px; width: 100%; }
+.questions { display: grid; gap: 10px; font-size: 1.12rem; } .questions p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.aires { display: grid; grid-template-columns: 58px 1.6fr 1fr; grid-template-rows: 40px 84px 64px; gap: 6px; width: min(430px, 100%); font: 800 1.4rem/1 "Baloo 2"; } .aires > span { display: grid; place-items: center; color: var(--jaune); } .aires .logement { width: 100%; height: 100%; margin: 0 !important; } 
+.choix-lignes { display: grid; gap: 10px; width: 100%; } .choix-lignes > div { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2.6fr); gap: 10px; align-items: center; font-size: 1.1rem; font-weight: 800; } .choix-lignes .barre { display: flex; flex-wrap: wrap; gap: 8px; } .choix-lignes .tuile { font-size: 1.05rem !important; padding: 8px 14px; min-height: 44px; flex: 1 1 100px; } .tuile.faux { background: #a62c2c; color: #fff; }
+.series { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; width: 100%; } .serie { background: var(--creux); border-radius: 14px; padding: 12px; display: grid; gap: 8px; justify-items: center; text-align: center; } .serie b { font: 800 1.2rem/1.1 "Baloo 2"; color: var(--jaune); } .serie .nombres { font: 800 1.4rem/1.2 "Baloo 2"; letter-spacing: .02em; } .serie.element { border: 3px solid transparent; }
+.pave3d { width: min(620px, 100%); } .pave3d .fig { max-height: 46dvh; } .boite { cursor: pointer; outline: none; } .boite:hover circle, .boite:focus-visible circle { stroke: #fff; stroke-width: 6; } .boite.bonne circle { fill: #1d7a4c; } .triplet { display: inline-flex; align-items: center; gap: 2px; font: 800 1.3rem/1 "Baloo 2"; } .triplets { display: flex; flex-wrap: wrap; gap: 12px 22px; justify-content: center; }
+.fleche-grue { transform-box: view-box; transition: transform .25s; } .bras-ligne { width: min(520px, 100%); }
+
+@media (max-width: 760px) {
+  .pieces.piste { order: 5; flex-basis: 100%; max-width: none; margin: 0 22px; height: 34px; } .fiche-savoir { grid-template-columns: minmax(0, 1fr); } .fiche-savoir img, .fiche-savoir svg { max-height: 34dvh; } .choix-lignes > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .course { top: 118px; padding: 0 8px; } .course .panneau { padding: 10px; gap: 8px; } .course .q { font-size: 1.2rem; } .course .tuile { font-size: 1.02rem !important; min-height: 54px; } .egalites .code { font-size: 1.25rem; } .code { font-size: 1.4rem; } .outils { gap: 6px; } .outil { white-space: nowrap; }
+}
+.esc.prof input[type=text] { background: #fff; color: #1b2a38; }

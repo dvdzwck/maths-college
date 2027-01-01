@@ -71,7 +71,7 @@
       if (!nom) return; E.preparer(); if (!C) return; const [u, duree] = FONDS[nom];
       (morceaux[u] || (morceaux[u] = lire(S + u).then(b => C.decodeAudioData(b)))).then(b => {
         if (fondVoulu !== nom || fondActuel) return; const s = C.createBufferSource(), g = C.createGain(); s.buffer = b; s.loop = true; s.loopStart = .5; s.loopEnd = .5 + duree;
-        g.gain.value = 0; s.connect(g).connect(C.destination); s.start(0, .5); fondActuel = { s, g }; g.gain.setTargetAtTime(fondActuel.v = volumeFond(), C.currentTime, .6);
+        g.gain.value = 0; s.connect(g).connect(C.destination); s.start(0, .5 + C.currentTime % duree); /* calée sur l’horloge : deux boucles de même durée s’enchaînent sans reprise */ fondActuel = { s, g }; g.gain.setTargetAtTime(fondActuel.v = volumeFond(), C.currentTime, .6);
       }).catch(() => { delete morceaux[u]; });
     } else if (fondActuel) { const v = volumeFond(); if (v !== fondActuel.v) fondActuel.g.gain.setTargetAtTime(fondActuel.v = v, C.currentTime, .25); }
   };
@@ -90,10 +90,11 @@
   Object.assign(BRUITS, FAMILLES);
   /* Un jeu peut avoir ses propres familles, dans son thème : E.familles({ piano: 'express/f-piano.mp3', … }) remplace celles des mini-jeux.
      Même découpage des fichiers ; outil : sons-train.py (dossier du projet). */
-  E.familles = L => { Object.keys(FAMILLES).forEach(n => { delete FAMILLES[n]; delete BRUITS[n]; }); Object.entries(L).forEach(([n, f]) => { FAMILLES[n] = S + f; }); Object.assign(BRUITS, FAMILLES); };
+  let permises = null; // E.familles(L, () => ['noms permis ici']) : facultatif, des familles différentes selon le lieu
+  E.familles = (L, choisir) => { permises = choisir || null; Object.keys(FAMILLES).forEach(n => { delete FAMILLES[n]; delete BRUITS[n]; }); Object.entries(L).forEach(([n, f]) => { FAMILLES[n] = S + f; }); Object.assign(BRUITS, FAMILLES); };
   /* Appelé par le moteur à l’ouverture d’une épreuve */
   let question = null; // rouvrir la même épreuve garde sa famille
-  E.changerFamille = id => { if (id && id === question && famille) return; if (id) question = id; const L = Object.keys(FAMILLES).filter(f => decodes[f]), M = L.filter(f => f !== famille), P = M.length ? M : L; famille = P.length ? P[Math.floor(Math.random() * P.length)] : null; };
+  E.changerFamille = id => { if (id && id === question && famille) return; if (id) question = id; const L = Object.keys(FAMILLES).filter(f => decodes[f] && (!permises || permises().includes(f))), M = L.filter(f => f !== famille), P = M.length ? M : L; famille = P.length ? P[Math.floor(Math.random() * P.length)] : null; };
   const tirer = type => {
     dernier = performance.now(); if (U.muted) return;
     // pas encore chargés (tout premier clic) : le son du site prend le relais

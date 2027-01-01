@@ -11,6 +11,13 @@
       {
         /* Progression de 6e : séquences du « Cahier de leçon 6e rentrée 2024 » (Drive « Mes cours de collège / 6eme ») */
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
+        escapes: [
+          {
+            titre: 'La Nuit des tableaux gris', periode: 'Période 4', url: 'escape/6e-p4/index.html', img: 'img/escape/6e-p4.jpg',
+            resume: 'Minuit, au musée. Grisaille, le raton laveur, a lavé les tableaux les plus célèbres du monde, et toutes leurs couleurs sont parties. Tombe dans la Grande Vague de Hokusai, passe de tableau en tableau en mélangeant la bonne peinture, puis affronte Grisaille avant le lever du soleil. Il reste 30 minutes.',
+            chapitres: { 13: 'choisir une unité, convertir, comparer', 14: 'reflets, axes de symétrie, propriétés', 15: 'comparer, additionner, fraction d’une quantité', 16: 'rectangle, carré, figure découpée' }
+          }
+        ],
         chapitres: [
           ch(1, 'Les nombres entiers', {
             theme: 'musee',

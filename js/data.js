@@ -23,6 +23,11 @@
             chapitres: { 5: 'lire l’heure, convertir et calculer des durées', 6: 'recettes, retour à l’unité, reconnaître la proportionnalité', 7: 'points à une distance donnée, rayon et diamètre, triangles', 8: 'fractions décimales, comparer, placer et encadrer' }
           },
           {
+            titre: 'Le Trésor de la capitaine Corail', periode: 'Période 3', url: 'escape/6e-p3/index.html', img: 'img/escape/6e-p3.jpg',
+            resume: 'Une tempête t’a laissé sur une île inconnue avec Compas, un perroquet bavard. Dans une bouteille, une carte presque vide : mesure des angles pour la compléter, explore le comptoir, la jungle, le temple, l’épave et le phare, puis trace deux médiatrices pour trouver où creuser. Il reste 30 minutes avant la grande marée.',
+            chapitres: { 9: 'mesurer et construire un angle, bissectrice', 10: 'additionner, soustraire, multiplier, diviser par 10, 100, 1 000', 11: 'reconnaître et construire une médiatrice, équidistance', 12: 'encadrer, arrondir, estimer un ordre de grandeur' }
+          },
+          {
             titre: 'La Nuit des tableaux gris', periode: 'Période 4', url: 'escape/6e-p4/index.html', img: 'img/escape/6e-p4.jpg',
             resume: 'Minuit, au musée. Grisaille, le raton laveur, a lavé les tableaux les plus célèbres du monde, et toutes leurs couleurs sont parties. Tombe dans la Grande Vague de Hokusai, passe de tableau en tableau en mélangeant la bonne peinture, puis affronte Grisaille avant le lever du soleil. Il reste 30 minutes.',
             chapitres: { 13: 'choisir une unité, convertir, comparer', 14: 'reflets, axes de symétrie, propriétés', 15: 'comparer, additionner, fraction d’une quantité', 16: 'rectangle, carré, figure découpée' }

@@ -22,7 +22,7 @@
   /* « 57° », « 45 % », « 20 m² », « 12 h »… : l’unité est facultative */
   E.lire = s => { const n = U.lireNombre(String(s || '').replace(/(°c|°|%|km\/h|min|kg|s|[dc]?m²|[dc]?m2|m|bidons?|dalles?|batteries|capsules?|bars?|heures?|dattes|figues|galettes)\s*$/i, '')); return n ? n.n / n.d : null; };
   E.egal = (s, v) => { const n = E.lire(s); return n != null && Math.abs(n - v) < 1e-9; };
-  const typo = s => s.replace(/ ([:;!?»%€])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (m²|dm²|cm²|ha|cm|m|L|h|s|min|bars?)(?![a-zà-ÿ])/g, '$1 $2');
+  const typo = s => s.replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (m²|dm²|cm²|ha|cm|m|L|h|s|min|bars?)(?![a-zà-ÿ])/g, '$1\u00a0$2');
   E.typo = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode, n = typo(t.data); if (n !== t.data) t.data = n; } return el; };
   /* « _x_ » dans un message s’affiche en italique arrondi, comme dans le cours */
   const afficher = (el, t) => { el.textContent = typo(t); if (/_\w+_/.test(t)) el.innerHTML = el.innerHTML.replace(/_([a-z]+)_/g, '<i class="var">$1</i>'); };

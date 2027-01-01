@@ -524,6 +524,11 @@
             titre: 'Le Secret de la pyramide', periode: 'Période 2', url: 'escape/5e-p2/index.html', img: 'img/escape/5e-p2.jpg',
             resume: 'Le sable s’ouvre sous tes pieds et te voilà au fond de la pyramide de la reine Néférou, avec Zélie, l’archéologue. La seule sortie est tout en haut et ta torche ne brûlera que 30 minutes. Choisis ton chemin, dessine ton plan, méfie-toi des pièges et trouve les passages secrets.',
             chapitres: { 5: 'symétrie axiale, symétrie centrale, axe et centre', 6: 'écrire, réduire et calculer une expression, tester une égalité', 7: 'placer une fraction, écritures égales, fraction d’une quantité', 8: 'périmètres, aires, conversions' }
+          },
+          {
+            titre: 'Le Fantôme de l’opéra Bellombre', periode: 'Période 3', url: 'escape/5e-p3/index.html', img: 'img/escape/5e-p3.jpg',
+            resume: 'C’est le soir du grand gala, et un fantôme a déréglé tous les décors ! Avec Rosalie, la régisseuse, monte quatre tableaux dans l’ordre que tu veux : La Reine de la nuit, Carmen, Le Lac des cygnes et L’Antre du roi de la montagne. Puis joue-les en direct devant le public. Que cherche vraiment le fantôme ? Tu as 30 minutes.',
+            chapitres: { 9: 'complémentaires, supplémentaires, alternes-internes, droites parallèles', 10: 'additionner et soustraire des fractions', 11: 'échelle, quatrième proportionnelle, pourcentages', 12: 'diviseurs, critères, nombres premiers, décomposition' }
           }
         ],
         chapitres: [

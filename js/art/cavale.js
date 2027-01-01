@@ -1,6 +1,6 @@
 /* Escape game « Cavale à la tour Obsidienne » : crédits des images (img/cavale) et des sons (sons/cavale), affichés sur #/credits.
    Octave, la couronne, Brutus, le piano et les objets du chantier viennent des univers agents, detective, demenageurs, express et chantier.
-   Les autres bruitages viennent de sons/astro, sons/express et sons/pyramide. */
+   La musique est originale ; les bruitages sont des montages des sons cités plus bas avec l’orchestre. Outil : bande-son-cavale.py (dossier du projet). */
 (function (MJ) {
   MJ.ART = MJ.ART || {};
   MJ.ART.cavale = { nom: 'Escape game « Cavale à la tour Obsidienne » (3e)', credits: [
@@ -27,7 +27,21 @@
     { fichier: 'conteneur.jpg', titre: 'Scratched and rusted metal panel', auteur: 'Luke.RUSTLTD', site: 'OpenGameArt', url: 'https://opengameart.org/content/scrached-and-rusted-metal-panel', licence: 'CC0 1.0 (domaine public)', usage: 'Conteneurs' }
   ], sons: [
     { titre: 'Helicopter SFX', auteur: 'WuxiaScrub', site: 'OpenGameArt', url: 'https://opengameart.org/content/helicopter-sfx', licence: 'CC0 1.0 (domaine public)', usage: 'Hélicoptère' },
-    { titre: 'Short alarm', auteur: 'yd', site: 'OpenGameArt', url: 'https://opengameart.org/content/short-alarm', licence: 'CC0 1.0 (domaine public)', usage: 'Alarme de la tour' },
+    { titre: 'Dog sounds', auteur: 'pauliuw', site: 'OpenGameArt', url: 'https://opengameart.org/content/dog-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Aboiements de la meute' },
+    { titre: 'Dog snarl, grunt, grumble', auteur: 'qubodup', site: 'OpenGameArt', url: 'https://opengameart.org/content/dog-snarl-grunt-grumble', licence: 'CC0 1.0 (domaine public)', usage: 'Grognements de la meute' },
+    { titre: 'Metal footsteps on concrete', auteur: 'Thimras', site: 'OpenGameArt', url: 'https://opengameart.org/content/metal-footsteps-on-concrete', licence: 'CC0 1.0 (domaine public)', usage: 'Course de Nox' },
+    { titre: 'Heartbeat sounds', auteur: 'bart', site: 'OpenGameArt', url: 'https://opengameart.org/content/heartbeat-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Cœur qui bat' },
+    { titre: 'Helicopter sounds', auteur: 'aquinn', site: 'OpenGameArt', url: 'https://opengameart.org/content/helicopter-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Course sur les toits' },
+    { titre: 'Wind', auteur: 'Luke.RUSTLTD', site: 'OpenGameArt', url: 'https://opengameart.org/content/wind1', licence: 'CC0 1.0 (domaine public)', usage: 'Vent des hauteurs' },
+    { titre: 'Solo seagull sound effects', auteur: 'Rango Mango', site: 'OpenGameArt', url: 'https://opengameart.org/content/solo-seagull-sound-effects', licence: 'CC0 1.0 (domaine public)', usage: 'Mouettes du port' },
+    { titre: 'Steamboat Engine Sound', auteur: 'Spring Spring', site: 'OpenGameArt', url: 'https://opengameart.org/content/steamboat-engine-sound', licence: 'CC0 1.0 (domaine public)', usage: 'Moteur du bateau' },
+    { titre: 'Chain winch sounds', auteur: 'bart', site: 'OpenGameArt', url: 'https://opengameart.org/content/chain-winch-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Grille, grue et treuil' },
+    { titre: 'Metal impact sounds', auteur: 'BMacZero', site: 'OpenGameArt', url: 'https://opengameart.org/content/metal-impact-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Portes et conteneurs' },
+    { titre: 'Mechanical sounds', auteur: 'BMacZero', site: 'OpenGameArt', url: 'https://opengameart.org/content/mechanical-sounds', licence: 'CC0 1.0 (domaine public)', usage: 'Serrures et mécanismes' },
+    { titre: '60 CC0 Sci-Fi SFX', auteur: 'rubberduck', site: 'OpenGameArt', url: 'https://opengameart.org/content/60-cc0-sci-fi-sfx', licence: 'CC0 1.0 (domaine public)', usage: 'Caméra' },
+    { titre: '100 CC0 SFX 2', auteur: 'rubberduck', site: 'OpenGameArt', url: 'https://opengameart.org/content/100-cc0-sfx-2', licence: 'CC0 1.0 (domaine public)', usage: 'Clics et serrures' },
+    { titre: 'War on Water sndfx', auteur: 'yd', site: 'OpenGameArt', url: 'https://opengameart.org/content/war-on-water-sndfx', licence: 'CC0 1.0 (domaine public)', usage: 'Radio des gardes' },
+    { titre: 'Musiques et réponses de la cavale', auteur: 'composées pour le site', site: 'banque de sons MuseScore General, de S. Christian Collins', url: 'https://packages.debian.org/sid/musescore-general-soundfont-small', licence: 'Banque de sons sous licence MIT', usage: 'Ambiances, poursuites, bonnes réponses et erreurs' },
     { titre: 'Sonate au clair de lune, op. 27 no 2 (1801)', auteur: 'Ludwig van Beethoven', site: 'banque de sons FluidR3 GM, de Frank Wen', url: 'https://packages.debian.org/sid/fluid-soundfont-gm', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Piano de la galerie' }
   ] };
 })(window.MJ);

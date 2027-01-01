@@ -375,7 +375,7 @@
   /* ---------- Le cours : un carnet, un onglet par chapitre ---------- */
   const COURS = [['Repérage', 'Repérage sur une demi-droite graduée', ['phare', 'prise-voilerie', 'prise-citernes', 'prise-marche']], ['Proportionnalité', 'Proportionnalité et pourcentages', EPREUVES.marche], ['Quadrilatères', 'Quadrilatères', EPREUVES.voilerie], ['Volume', 'Pavé droit et volume', EPREUVES.citernes]];
   const cours = () => { let n = { marche: 1, voilerie: 2, citernes: 3 }[ici()] || 0; const page = h('div', { class: 'page' }), on = COURS.map(([t], i) => h('button', { type: 'button', role: 'tab', class: 'onglet o' + i, onclick: () => { n = i; U.sound('pop'); v(); } }, t)), v = () => { on.forEach((b, i) => b.setAttribute('aria-selected', String(i === n))); page.className = 'page o' + n; page.replaceChildren(h('h3', {}, COURS[n][1]), ...COURS[n][2].map(id => { const e = ENIGMES.find(q => q.id === id); return h('div', { class: 'bloc' }, h('b', {}, e.partie), h('div', { html: e.rappel })); })); E.typo(page); };
-    v(); E.fenetre('Carnet de cours', 'Gratuit, à relire quand tu veux', h('div', { class: 'corps cours' }, h('div', { class: 'onglets', role: 'tablist' }, ...on), page), 'e-cours'); };
+    v(); E.fenetre('Carnet de cours', '', h('div', { class: 'corps cours' }, h('div', { class: 'onglets', role: 'tablist' }, ...on), page), 'e-cours'); };
 
   /* ---------- Bandeau : l’altitude de l’île (elle perd 100 m par minute) et ses morceaux ---------- */
   let signe = '';

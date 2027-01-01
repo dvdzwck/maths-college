@@ -124,7 +124,7 @@
           h('h1', {}, c.univers),
           h('p', {}, c.accroche))),
       carnet,
-      ...videos,
+      ...(videos.length > 1 ? [h('section', { class: 'video-serie' }, h('h2', {}, 'Les vidéos du chapitre'), h('p', { class: 'sous' }, 'Touche une carte pour ouvrir la vidéo.'), h('div', { class: 'video-grille' }, videos))] : videos),
       ...bloc('S’entraîner sur le cours', 'Un exercice par grande partie du cours : complète avec les étiquettes ou tape ta réponse.', groupe('A')),
       ...bloc('Mini-jeux', n.ecole === 'primaire' ? 'Quatre jeux pour apprendre en s’amusant.' : 'Associer, ranger, viser, piloter : huit jeux pour réviser en s’amusant.', B, ' mini')
     );

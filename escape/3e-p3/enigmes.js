@@ -8,15 +8,10 @@
   E.bruits({ montre: 'paradoxe/montre.mp3', linteau: 'paradoxe/echafaudage.mp3', arbre: 'paradoxe/chene.mp3', coffre: 'paradoxe/coffre.mp3', forge: 'paradoxe/forge.mp3', lunette: 'paradoxe/lunette.mp3', ordi: 'paradoxe/ordinateur.mp3', charge: 'paradoxe/recharge.mp3', rayons: 'paradoxe/rayons.mp3', serre: 'paradoxe/serre.mp3', robot: 'paradoxe/robot.mp3', etoiles: 'paradoxe/etoiles.mp3', noyau: 'paradoxe/noyau.mp3', poser: 'paradoxe/piece.mp3', minuit: 'paradoxe/minuit.mp3', paradoxe: 'paradoxe/egare.mp3', saut: 'paradoxe/epoque.mp3', porte1: 'paradoxe/porte-1889.mp3', porte2: 'paradoxe/porte-2027.mp3', porte3: 'paradoxe/porte-2189.mp3', arrivee1: 'paradoxe/arrivee-1889.mp3', arrivee3: 'paradoxe/arrivee-2189.mp3', alerte: 'paradoxe/alerte.mp3' });
   const FAM = { 1: ['horlogerie', 'atelier'], 2: ['clavier', 'pluie'], 3: ['verre', 'orbite'] };
   E.familles({ horlogerie: 'paradoxe/f-horlogerie.mp3', atelier: 'paradoxe/f-atelier.mp3', clavier: 'paradoxe/f-clavier.mp3', pluie: 'paradoxe/f-pluie.mp3', verre: 'paradoxe/f-verre.mp3', orbite: 'paradoxe/f-orbite.mp3' }, () => FAM[E.etat() ? E.etat().lieu.at(-1) : 2]);
-  /* Fond sonore : une musique par époque, une ambiance par lieu, et une musique de tension pendant les cinq dernières minutes (outil film-paradoxe.py) */
-  let resteAvant = null;
-  E.fonds({ m1: ['paradoxe/fond-1889.mp3', 48 * 60 / 92], m2: ['paradoxe/fond-2027.mp3', 32 * 60 / 63], m3: ['paradoxe/fond-2189.mp3', 32 * 60 / 54], tension: ['paradoxe/fond-tension.mp3', 64 * 60 / 126], nuit: ['paradoxe/lieu-nuit.mp3', 16], horloges: ['paradoxe/lieu-horloges.mp3', 16], pluie: ['paradoxe/lieu-pluie.mp3', 16], dedans: ['paradoxe/lieu-pluie-dedans.mp3', 16], vent: ['paradoxe/lieu-vent.mp3', 16], oiseaux: ['paradoxe/lieu-oiseaux.mp3', 16], machines: ['paradoxe/lieu-machines.mp3', 16] }, () => {
-    const S = E.etat(); if (!S || S.fini || !document.querySelector('.jeu .scene svg') || E.joue) return null;
-    const presse = S.reste <= 300 && S.reste > 0; if (presse && resteAvant > 300) E.bruitage('alerte'); resteAvant = S.reste;
-    const lieu = { parc1: 'nuit', atelier1: 'horloges', coupole1: 'nuit', parc2: 'pluie', atelier2: 'dedans', coupole2: 'pluie', parc3: FAIT('serre') ? 'oiseaux' : 'vent', atelier3: 'machines', coupole3: FAIT('serre') ? 'machines' : 'vent' }[S.lieu];
-    return { noms: [presse ? 'tension' : 'm' + ep(S.lieu), lieu], force: document.querySelector('.console') ? .55 : 1 };
-  });
-  E.MORCEAUX = { piano: '../../sons/paradoxe/gymnopedie.mp3', guitare: '../../sons/paradoxe/canon.mp3', harpe: '../../sons/paradoxe/prelude.mp3' };
+  /* Fond sonore : la musique de l’époque mêlée à l’ambiance du lieu, et une musique de tension pendant les cinq dernières minutes (outil film-paradoxe.py) */
+  E.fonds({ nuit: ['paradoxe/fond-nuit.mp3', 48 * 60 / 92, 1], horloges: ['paradoxe/fond-horloges.mp3', 48 * 60 / 92, 1], pluie: ['paradoxe/fond-pluie.mp3', 32 * 60 / 63, 1], dedans: ['paradoxe/fond-dedans.mp3', 32 * 60 / 63, 1], vent: ['paradoxe/fond-vent.mp3', 32 * 60 / 54, 1], oiseaux: ['paradoxe/fond-oiseaux.mp3', 32 * 60 / 54, 1], machines: ['paradoxe/fond-machines.mp3', 32 * 60 / 54, 1], tension: ['paradoxe/fond-tension.mp3', 64 * 60 / 126, .9] });
+  const fond = S => S.reste <= 300 && S.reste > 0 ? 'tension' : { parc1: 'nuit', atelier1: 'horloges', coupole1: 'nuit', parc2: 'pluie', atelier2: 'dedans', coupole2: 'pluie', parc3: FAIT('serre') ? 'oiseaux' : 'vent', atelier3: 'machines', coupole3: FAIT('serre') ? 'machines' : 'vent' }[S.lieu];
+  const MORCEAUX = { piano: 'paradoxe/gymnopedie.mp3', guitare: 'paradoxe/canon.mp3', harpe: 'paradoxe/prelude.mp3' };
   const div = (html, cl = '') => h('div', { class: cl, html });
   const V = s => `<i class="var">${s}</i>`, x = V('x'), s_ = n => n > 1 ? 's' : '', fr = E.fr;
   const tx = (a, b, t, s = 26, c = '#fff', an = 'middle', plus = '') => `<text x="${a}" y="${b}" text-anchor="${an}" font-size="${s}" fill="${c}" ${plus}>${t}</text>`;
@@ -307,7 +302,9 @@
   const dispo = n => Object.entries(OU).filter(([id, [l, si]]) => !FAIT(id) && ep(l) === n && si()).map(([id]) => id);
   const ferme = l => l === 'atelier2' && !FAIT('echafaudage') ? 'En 2027, l’atelier est sous les gravats : le portique s’est effondré il y a longtemps. Et si on l’empêchait de tomber, en 1889 ?' : l === 'atelier3' && !FAIT('robot') ? 'L’atelier de 2189 est verrouillé. R‑01, le robot de la coupole, a la clé.' : null;
   const cadenas = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="9" width="14" height="9" rx="2" fill="currentColor"/></svg>';
+  let joue = null;
   const bandeau = el => {
+    if (joue !== E.joue) { joue = E.joue; if (!E.occupe()) return E.dessiner(); } // les notes disparaissent à la fin du morceau
     let b = document.querySelector('.epoques'); const n = ep(ici()), sig = n + [1, 2, 3].map(i => ouvert(i) + ':' + dispo(i).length).join(); if (b && b.dataset.sig === sig) return;
     const neuf = h('div', { class: 'epoques', role: 'group', 'aria-label': 'Changer d’époque', 'data-sig': sig }, ...[1, 2, 3].map(i => { const k = dispo(i).length, o = ouvert(i); return h('button', { type: 'button', class: 'ep e' + i, 'aria-pressed': String(i === n), 'aria-label': `${AN[i]}${o ? k ? `, ${k} énigme${s_(k)} à faire` : '' : ', époque verrouillée'}`, onclick: () => sauter(i) }, h('b', {}, String(AN[i])), o ? k ? h('i', {}, String(k)) : null : h('span', { html: cadenas })); }));
     if (b) b.replaceWith(neuf); else el.before(neuf);
@@ -316,21 +313,17 @@
     if (E.occupe()) return; const l = ici(); if (n === ep(l)) return E.dire(`Tu es déjà en ${AN[n]}.`);
     if (!ouvert(n)) { U.sound('bad'); return E.dire(n === 1 ? 'La montre est arrêtée, sous sa cloche de verre. Il faut d’abord la remonter.' : 'La montre n’a plus assez d’énergie pour aller en 2189. Il faut la recharger dans l’atelier de 2027.'); }
     const c = base(l) + n, f = ferme(c); if (f) { U.sound('bad'); return E.dire(f + ' Change d’époque depuis un autre endroit.'); }
-    stop(); E.bruitage('saut'); const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, arr = n < ep(l);
+    E.bruitage('saut'); const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, arr = n < ep(l);
     if (!calme) { const v = div(`<svg viewBox="-200 -200 400 400">${E.horloge(0, 0, 150, n, [12, 0])}</svg>`, 'vortex' + (arr ? ' arriere' : '')); document.querySelector('#escape').append(v); setTimeout(() => v.remove(), 1100); }
     setTimeout(() => { if (ici() !== l) return; E.aller(c, true); E.changerFamille(); if (n !== 2 && !FAIT('venu' + n)) { E.marquer('venu' + n); setTimeout(() => { if (ep(ici()) === n) E.bruitage('arrivee' + n); }, 1300); } E.dire(LIEUX[c][1]()); }, calme ? 0 : 420);
   };
 
   /* ---------- Les instruments : ils jouent vraiment ---------- */
-  let air = null;
   const MUS = { piano: 'Erik Satie, « Gymnopédie no 1 », 1888. Une musique toute neuve, en 1889 !', guitare: 'Johann Pachelbel, « Canon », vers 1690. Les mêmes huit notes de basse reviennent en boucle.', harpe: 'Jean-Sébastien Bach, « Prélude en do majeur », 1722. Encore joué en 2189 !' };
-  const stop = () => { if (air) { air.pause(); air = null; } E.joue = null; };
-  const jouer = (id, lieu) => () => {
-    if (E.joue === id) { stop(); E.dessiner(); return E.dire('Le silence revient.'); }
+  const jouer = id => () => {
     if (U.muted) return E.dire('Le son est coupé : remets-le avec le bouton du haut-parleur pour écouter.');
-    stop(); air = new Audio(E.MORCEAUX[id]); air.volume = .8; air.onended = () => { stop(); if (ici() === lieu && document.querySelector('.scene svg')) E.dessiner(); }; E.silence(); air.play().catch(() => {}); E.joue = id; E.dessiner(); E.dire(MUS[id] + ' Touche encore l’instrument pour l’arrêter.');
+    const oui = E.musique(id, MORCEAUX[id]); E.dessiner(); E.dire(oui ? MUS[id] + ' Touche encore l’instrument pour l’arrêter.' : 'Le silence revient.');
   };
-  document.addEventListener('click', e => { if (e.target.closest('[aria-label="Son"], [aria-label="Quitter"]') && E.joue) { stop(); if (document.querySelector('.jeu .scene svg')) E.dessiner(); } });
 
   /* ---------- Fiches : savants, œuvres, inventions et bâtiments ---------- */
   const br = '#5a2f16', PAGE = `<svg class="page-algebre" viewBox="0 0 260 270" role="img" aria-label="Un carré de côté x complété par deux rectangles de largeur 5 et un petit carré">${[[40, 40, 110, 110, '#d8a95a'], [150, 40, 62, 110, '#e7c98c'], [40, 150, 110, 62, '#e7c98c']].map(([a, b, w, k, c]) => `<rect x="${a}" y="${b}" width="${w}" height="${k}" fill="${c}" stroke="${br}" stroke-width="3"/>`).join('')}<rect x="150" y="150" width="62" height="62" fill="none" stroke="#b5432e" stroke-width="3" stroke-dasharray="7 5"/>${[[95, 103, 'x²'], [181, 103, '5x'], [95, 190, '5x'], [95, 30, 'x'], [181, 30, '5'], [24, 103, 'x'], [24, 190, '5']].map(([a, b, t]) => tx(a, b, t, 24, br, 'middle', 'font-family="Georgia,serif" font-style="italic"')).join('')}${tx(181, 189, '25', 24, '#b5432e', 'middle', 'font-family="Georgia,serif"')}${tx(130, 250, 'x² + 10x = 39', 25, br, 'middle', 'font-family="Georgia,serif" font-style="italic"')}</svg>`;
@@ -396,20 +389,20 @@
     coupole3: ['La coupole, 2189', () => FAIT('serre') ? 'La coupole de 2189. Tiens, R‑01 est réveillé.' : 'La coupole de 2189. Il fait sombre : plus d’énergie, et le robot dort.']
   };
   const O = id => () => E.ouvrir(id), dit = t => () => { U.sound('pop'); E.dire(typeof t === 'function' ? t() : t); };
-  const va = l => () => { const f = ferme(l); if (f) { U.sound('bad'); return E.dire(f); } stop(); E.aller(l, true); E.bruitage('porte' + ep(l)); E.dire(LIEUX[l][1]()); };
+  const va = l => () => { const f = ferme(l); if (f) { U.sound('bad'); return E.dire(f); } E.aller(l, true); E.bruitage('porte' + ep(l)); E.dire(LIEUX[l][1]()); };
   const Z = (n, o) => ({ phileas: dit(conseil), parc: va('parc' + n), atelier: va('atelier' + n), coupole: va('coupole' + n), ...o });
   const SAC = { gland: { nom: 'le gland' }, rouage: { nom: PIECES.rouage }, quartz: { nom: PIECES.quartz }, cristal: { nom: PIECES.cristal } }; Object.keys(SAC).forEach(k => { SAC[k].img = E.icone(k); });
   const poser = p => { E.jeter(p); E.marquer('mis-' + p); E.bruitage('poser'); E.dessiner(); const r = ['rouage', 'quartz', 'cristal'].filter(q => !FAIT('mis-' + q)); E.dire(r.length ? `En place ! Il manque encore ${r.map(q => PIECES[q]).join(' et ')}.` : 'Les trois pièces sont en place ! Touche la grande horloge.'); };
   const horloge = () => E.ouvrir('finale');
   const ch = (num, titre) => ({ num, titre, lien: `../../index.html#/3e/ch${String(num).padStart(2, '0')}` });
-  ENIGMES.find(e => e.id === 'finale').suite = () => { stop(); E.cine({ id: 'minuit' }).then(E.gagner); };
+  ENIGMES.find(e => e.id === 'finale').suite = () => { E.cine({ id: 'minuit' }).then(E.gagner); };
   ENIGMES.find(e => e.id === 'montre').suite = () => E.noter('montre', 'La montre', '<p>Elle change d’époque sans changer de lieu : 1889, 2027 ou 2189, en haut de l’écran. Un chiffre indique combien d’énigmes sont prêtes à cette époque.</p>');
 
   E.demarrer({
     id: '3e-p3', titre: 'Paradoxe à l’Observatoire', sur: 'Escape game de maths · 3e, période 3', minutes: 30, depart: 'coupole2', retour: '../../index.html#/3e',
     mots: { equipe: 'Nom d’équipe', exemple: 'Les Aiguilles', numero: 'Numéro de paradoxe', partie: 'Paradoxe', commencer: 'Entrer dans l’observatoire', reprendre: 'Reprendre la partie', nouvelle: 'Nouveau paradoxe', fin: 'résolu', jauge: 'Minuit', reserve: 'Temps avant minuit', secours: 'Sursis', apres: 'minuit dépassé', carnet: 'Carnet', but: 'But', bientot: 'Plus que 5 minutes avant minuit ! Les rappels de cours sont gratuits.', vide: 'Minuit ! Je retiens les aiguilles de toutes mes forces. Continue, mais fais vite.' },
     histoire: ['Ce soir, la grande horloge de l’observatoire s’est arrêtée, et trois siècles se sont mélangés : 1889, 2027 et 2189.', 'Une montre te permet de passer de l’un à l’autre. Ce que tu répares dans le passé change le présent et le futur. Retrouve les trois pièces de l’horloge avant minuit !'],
-    affiche: E.affiche, guide: { nom: 'Philéas', img: E.IMG.phileas }, pieces: [], sac: SAC, piste: bandeau, enigmes: ENIGMES, outils: [{ nom: 'Cours', f: cours }, { nom: 'Musique', f: () => E.dire(U.muted ? 'Le son est coupé : remets-le d’abord avec le bouton du haut-parleur.' : E.basculerFond() ? 'Fond sonore allumé.' : 'Fond sonore coupé. Les bruitages restent.') }],
+    affiche: E.affiche, guide: { nom: 'Philéas', img: E.IMG.phileas }, pieces: [], sac: SAC, piste: bandeau, enigmes: ENIGMES, outils: [{ nom: 'Cours', f: cours }], fond,
     passages: z => ['parc', 'atelier', 'coupole'].includes(z),
     utiliser: (l, z, o) => {
       if (l === 'parc3' && z === 'serre' && o === 'gland') { E.jeter('gland'); E.marquer('semis'); E.bruitage('arbre'); E.dessiner(); E.dire('Le gland est planté. Il ne reste plus qu’à programmer la serre : touche-la encore.'); return true; }
@@ -424,9 +417,9 @@
       parc1: Z(1, { echafaudage: O('echafaudage'), arbre: O('arbre'), 't-eiffel': fiche('eiffel'), 't-verriere': fiche('verriere'), 't-cadran': fiche('cadran'), 'a-telephone': egare('telephone') }),
       parc2: Z(2, { chene: () => { if (E.a('gland') || FAIT('semis')) return dit('Ce chêne a 138 ans. Il est magnifique.')(); E.prendre('gland'); E.dessiner(); E.dire('Un beau gland bien mûr ! Garde-le : en 2189, les graines vivantes ont disparu.'); }, 't-cadran': fiche('cadran') }),
       parc3: Z(3, { serre: O('serre'), 't-cadran': fiche('cadran'), 'a-grandbi': egare('grandbi') }),
-      atelier1: Z(1, { coffre: O('coffre'), pantographe: O('pantographe'), piano: jouer('piano', 'atelier1'), chevre: dit(() => !FAIT('coffre') ? 'Capucine : « J’ai rangé le plan du rouage dans le coffre, et j’ai oublié le code. Il reste mes équations… »' : !FAIT('pantographe') ? 'Capucine : « Le plan ! Agrandis-le au pantographe, et je taille le rouage. »' : 'Capucine : « Ce rouage tournera encore dans trois cents ans, parole d’horlogère. »'), 't-vapeur': fiche('vapeur'), 't-solide': fiche('solide'), 't-pantographe': fiche('pantographe'), 't-algebre': fiche('algebre') }),
-      atelier2: Z(2, { ordinateur: O('ordinateur'), batterie: O('batterie'), horloge, pieces: horloge, guitare: jouer('guitare', 'atelier2'), 't-noether': fiche('noether'), 't-hopper': fiche('hopper'), 't-enigma': fiche('enigma'), 'a-casque': egare('casque') }),
-      atelier3: Z(3, { noyau: O('noyau'), harpe: jouer('harpe', 'atelier3'), horloge3: dit('Ce n’est qu’un hologramme. La vraie horloge est dans l’atelier de 2027.'), 'a-machine': egare('machine') }),
+      atelier1: Z(1, { coffre: O('coffre'), pantographe: O('pantographe'), piano: jouer('piano'), chevre: dit(() => !FAIT('coffre') ? 'Capucine : « J’ai rangé le plan du rouage dans le coffre, et j’ai oublié le code. Il reste mes équations… »' : !FAIT('pantographe') ? 'Capucine : « Le plan ! Agrandis-le au pantographe, et je taille le rouage. »' : 'Capucine : « Ce rouage tournera encore dans trois cents ans, parole d’horlogère. »'), 't-vapeur': fiche('vapeur'), 't-solide': fiche('solide'), 't-pantographe': fiche('pantographe'), 't-algebre': fiche('algebre') }),
+      atelier2: Z(2, { ordinateur: O('ordinateur'), batterie: O('batterie'), horloge, pieces: horloge, guitare: jouer('guitare'), 't-noether': fiche('noether'), 't-hopper': fiche('hopper'), 't-enigma': fiche('enigma'), 'a-casque': egare('casque') }),
+      atelier3: Z(3, { noyau: O('noyau'), harpe: jouer('harpe'), horloge3: dit('Ce n’est qu’un hologramme. La vraie horloge est dans l’atelier de 2027.'), 'a-machine': egare('machine') }),
       coupole1: Z(1, { lunette: O('lunette'), 't-galilee': fiche('galilee'), 't-newton': fiche('newton'), 't-phonographe': fiche('phonographe'), 'a-drone': egare('drone') }),
       coupole2: Z(2, { montre: O('montre'), rayons: O('rayons'), blaireau: dit(() => !FAIT('lunette') ? 'Blaise, le gardien : « Il y avait une lunette prévue ici, paraît-il. On ne l’a jamais terminée, en 1889. Quel gâchis ! »' : 'Blaise, le gardien : « C’est drôle, j’ai l’impression que cette lunette a toujours été là… »'), 't-vague': fiche('vague'), 'a-trice': egare('trice') }),
       coupole3: Z(3, { robot: O('robot'), etoiles: O('etoiles'), 't-hublot': fiche('hublot') })

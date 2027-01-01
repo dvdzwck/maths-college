@@ -1433,6 +1433,11 @@
             titre: 'Paradoxe à l’Observatoire', periode: 'Période 3', url: 'escape/3e-p3/index.html', img: 'img/escape/3e-p3.jpg',
             resume: 'La grande horloge de l’observatoire s’est arrêtée, et trois siècles se sont mélangés. Avec la montre de Philéas la tortue, on visite le même lieu en 1889, en 2027 et en 2189. Ce que l’on répare dans le passé change le présent et le futur : il faut retrouver une pièce de l’horloge à chaque époque, avant minuit.',
             chapitres: { 9: 'image, antécédent, droite, fonctions linéaires et affines', 10: 'équations, produit nul et factorisation', 11: 'droites parallèles ou non, configuration papillon', 12: 'rapport positif ou négatif, longueurs et aires', 13: '« si… alors », « sinon », « et », « ou »' }
+          },
+          {
+            titre: 'La Nuit des trois vagues', periode: 'Période 4', url: 'escape/3e-p4/index.html', img: 'img/escape/3e-p4.jpg',
+            resume: 'Orage sur la montagne : trois vagues de crue vont frapper le barrage de la Louve, chacune plus haute que la précédente, et un village dort juste en dessous. Avec Bièvre le castor, répare le barrage entre deux vagues, puis prends le pupitre et ouvre les bonnes vannes en direct pour que le lac ne déborde pas.',
+            chapitres: { 14: 'carré d’une somme, différence de deux carrés, factoriser pour résoudre', 15: 'calculer une probabilité, expérience à deux épreuves, simulation', 16: 'sections, volume d’une boule, effet sur les aires et les volumes', 17: 'vitesse, durée, débit, changements d’unités' }
           }
         ],
         chapitres: [

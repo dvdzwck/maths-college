@@ -1386,6 +1386,11 @@
             titre: 'Le Diamant de l’Express de nuit', periode: 'Période 1', url: 'escape/3e-p1/index.html', img: 'img/escape/3e-p1.jpg',
             resume: 'En pleine montagne, l’Étoile des Neiges, le diamant de la diva Hippolyta, disparaît à bord d’un train de nuit. Il reste 30 minutes avant l’arrivée en gare. Avec Basile, le contrôleur, interroge six voyageurs, trouve cinq preuves, innocente cinq personnes et rattrape le voleur sur le toit du train.',
             chapitres: { 1: 'diviseurs communs, multiples, nombres premiers', 2: 'triangles emboîtés, configuration papillon', 3: 'image et antécédent, tableau et graphique', 4: 'exécuter, compléter et écrire un script Scratch' }
+          },
+          {
+            titre: 'Cavale à la tour Obsidienne', periode: 'Période 2', url: 'escape/3e-p2/index.html', img: 'img/escape/3e-p2.jpg',
+            resume: 'Au 40e étage de la tour Obsidienne, l’alarme sonne. Nox la chatte vient de reprendre la couronne volée au musée. Il faut fuir par le toit, la grue et le port, sans jamais revenir en arrière. Chaque erreur rapproche le vigile Brutus et sa meute, et trois courses de calcul mental permettent de les semer.',
+            chapitres: { 5: 'simple et double distributivité, calcul de tête', 6: 'vocabulaire, calcul d’une longueur et d’un angle', 7: 'moyenne, médiane et étendue', 8: 'coordonnées dans un pavé droit' }
           }
         ],
         chapitres: [

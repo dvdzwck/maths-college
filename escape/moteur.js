@@ -20,7 +20,7 @@
   /* ---------- Nombres et textes ---------- */
   E.fr = x => U.dec(x).replace('-', '−');
   /* « 57° », « 45 % », « 20 m² », « 12 h »… : l’unité est facultative */
-  E.lire = s => { const n = U.lireNombre(String(s || '').replace(/(°c|°|%|[dc]?m²|[dc]?m2|m|bidons?|dalles?|batteries|capsules?|bars?|heures?|dattes|figues|galettes)\s*$/i, '')); return n ? n.n / n.d : null; };
+  E.lire = s => { const n = U.lireNombre(String(s || '').replace(/(°c|°|%|km\/h|min|kg|s|[dc]?m²|[dc]?m2|m|bidons?|dalles?|batteries|capsules?|bars?|heures?|dattes|figues|galettes)\s*$/i, '')); return n ? n.n / n.d : null; };
   E.egal = (s, v) => { const n = E.lire(s); return n != null && Math.abs(n - v) < 1e-9; };
   const typo = s => s.replace(/ ([:;!?»%€])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (m²|dm²|cm²|ha|cm|m|L|h|s|min|bars?)(?![a-zà-ÿ])/g, '$1 $2');
   E.typo = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = w.currentNode, n = typo(t.data); if (n !== t.data) t.data = n; } return el; };
@@ -137,12 +137,15 @@
     elJauge.style.width = p * 100 + '%';
     racine.querySelector('.o2').classList.toggle('bas', S.reste < 300);
     elScene.style.setProperty('--danger', Math.min(1, 1 - p).toFixed(2));
+    if (J.piste) J.piste(elPieces, S);
   }
   function perdre(s) {
     const avant = S.reste; S.reste -= s; if (avant > 0 && S.reste <= 0) { secours(); if (S.reste === 0) S.reste = -1; }
     afficherTemps(); garder();
     const f = h('span', { class: 'perte' }, `−${s < 60 ? s + ' s' : s / 60 + ' min'}`); racine.querySelector('.o2').append(f); setTimeout(() => f.remove(), 1500);
   }
+  /* Temps regagné (courses de 3e-p2) */
+  E.regagner = s => { S.reste = Math.min(J.minutes * 60, S.reste + s); afficherTemps(); garder(); const f = h('span', { class: 'perte gain' }, `+${s} s`); racine.querySelector('.o2').append(f); setTimeout(() => f.remove(), 1500); };
   function lampe(e) {
     const c = elScene.querySelector('#faisceau'); if (!c) return;
     const svg = elScene.querySelector('svg'), m = svg.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
@@ -152,6 +155,7 @@
     const l = J.lieux[S.lieu], x = elScene.scrollLeft;
     elScene.innerHTML = l.decor(); elScene.scrollLeft = x;
     if (J.sac) return sac();
+    if (J.piste) return J.piste(elPieces, S);
     elPieces.replaceChildren(...J.pieces.map(p => { const v = S.objets.includes(p.id); return h('span', { class: 'piece' + (v ? ' eue' : ''), title: v ? `${p.nom} : ${E.fr(p.valeur(D))}` : `${p.nom} : à trouver` }, h('b', { class: 'signe' }, p.signe), v ? E.fr(p.valeur(D)) : '?'); }));
   }
   E.dessiner = dessiner;

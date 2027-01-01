@@ -214,6 +214,14 @@ main > h2 { margin-top: 26px; }
 .video-card:focus-visible { outline: 4px solid var(--t-accent); outline-offset: 3px; }
 .video-card-txt { flex: 1; display: grid; gap: 2px; color: var(--ink-soft); font-weight: 600; }
 .video-card-txt b { font-family: var(--font-title); font-size: 1.4rem; line-height: 1.2; color: var(--t-title); }
+/* Plusieurs vidéos : des cartes plus petites, sur deux colonnes */
+.video-serie { margin-top: 26px; }
+.video-serie .sous { margin: -4px 0 14px; color: var(--ink-soft); font-weight: 600; }
+.video-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.video-grille .video-card { margin-top: 0; padding: 12px 16px; gap: 14px; flex-wrap: nowrap; }
+.video-grille .video-card img { width: 76px; }
+.video-grille .video-card-txt b { font-size: 1.25rem; }
+.video-grille .video-card .btn { display: none; }
 @media (max-width: 600px) { .video-card { flex-wrap: wrap; } .video-card-txt { flex: 1 1 55%; } .video-card .btn { width: 100%; } }
 .escape-bandeau { margin-top: 28px; }
 .escape-bandeau img { width: clamp(96px, 16vw, 150px); border-radius: 12px; }

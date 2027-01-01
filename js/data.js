@@ -1451,8 +1451,13 @@
             cours: {
               titre: 'Chapitre 1 · Arithmétique et nombres premiers',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1-yf_4szzX_Up6TS4WLnMfsSZRo13lYX0/view'
+              url: 'https://drive.google.com/file/d/1YUfRgnwD9u8mkmTzoZ_LJdnZPKIn2Zsc/view'
             },
+            videos: [
+              { titre: '1/3 : décomposer en facteurs premiers', resume: 'Deux méthodes : le tableau de divisions et l’arbre.', url: 'https://youtu.be/w1oVIpG3uyc' },
+              { titre: '2/3 : fraction irréductible', resume: 'Décomposer le haut et le bas, puis barrer les facteurs communs.', url: 'https://youtu.be/dWF51bb4-xw' },
+              { titre: '3/3 : problème de partage', resume: 'Combien de paniers identiques peut-on faire, sans reste ?', url: 'https://youtu.be/VjHWCDLhXKQ' }
+            ],
             games: [
               { id: 'partie1', type: 'exo', calculatrice: false, partie: 'p1', groupe: 'A', nom: 'Multiples, diviseurs et divisibilité', genre: 'Partie I', resume: 'Division euclidienne, multiple ou diviseur, liste des diviseurs, critères de divisibilité et chiffre manquant.' },
               { id: 'partie2', type: 'exo', calculatrice: false, partie: 'p2', groupe: 'A', nom: 'Les nombres premiers', genre: 'Partie II', resume: 'Définition, premier ou pas, nombres premiers entre deux nombres, la méthode des carrés et le code 77 = 7 × 11.' },
@@ -1476,8 +1481,14 @@
             cours: {
               titre: 'Chapitre 2 · Le théorème de Thalès',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1uikOuHoF9UFacnm5-EUevbo7QcDbHKC2/view'
+              url: 'https://drive.google.com/file/d/1kZkasLlCos8mRr-0DVS6Xiuh4gLjTPqE/view'
             },
+            videos: [
+              { titre: '1/4 : bien rédiger', resume: 'Les droites sécantes, les parallèles, puis les trois rapports égaux.', url: 'https://youtu.be/xI9N2ZNEQvk' },
+              { titre: '2/4 : calculer une longueur', resume: 'La méthode étape par étape, avec le produit en croix.', url: 'https://youtu.be/wTEuXsD7JNA' },
+              { titre: '3/4 : le papillon', resume: 'Quand les deux triangles sont de chaque côté du sommet commun.', url: 'https://youtu.be/RTHvIIZBwgw' },
+              { titre: '4/4 : exercice de brevet', resume: 'La rampe de skate : un problème rédigé jusqu’à la phrase réponse.', url: 'https://youtu.be/vHSSeBoyErQ' }
+            ],
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le théorème', genre: 'Partie II', resume: 'Écris l’égalité des trois rapports, puis calcule une longueur étape par étape. Gare au piège de MB !' },

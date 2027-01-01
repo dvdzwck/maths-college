@@ -11,6 +11,13 @@
       {
         /* Progression de 6e : séquences du « Cahier de leçon 6e rentrée 2024 » (Drive « Mes cours de collège / 6eme ») */
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
+        escapes: [
+          {
+            titre: 'Panique à la chocolaterie', periode: 'Période 2', url: 'escape/6e-p2/index.html', img: 'img/escape/6e-p2.jpg',
+            resume: 'Premier jour à la chocolaterie Tourneboule : choisis la forme, le parfum et le décor de ton chocolat. Mais l’orgue mécanique qui commande l’usine devient fou, et le chocolat déborde ! Répare les machines, atelier par atelier, pour voir ton chocolat prendre forme, et rends ses instruments à l’orchestre de l’usine.',
+            chapitres: { 5: 'lire l’heure, convertir et calculer des durées', 6: 'recettes, retour à l’unité, reconnaître la proportionnalité', 7: 'points à une distance donnée, rayon et diamètre, triangles', 8: 'fractions décimales, comparer, placer et encadrer' }
+          }
+        ],
         chapitres: [
           ch(1, 'Les nombres entiers', {
             theme: 'musee',

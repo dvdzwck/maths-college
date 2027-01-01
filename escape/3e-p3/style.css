@@ -55,6 +55,7 @@
 
 /* Figures larges et blocs côte à côte */
 .figure { width: 100%; } .figure .fig, .figure svg { width: 100%; height: auto; max-height: 38dvh; } .ciel svg { max-height: 54dvh !important; } sub { font-size: .7em; }
+.console.e-echafaudage { width: min(1060px, 100%); } .deux.thales { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; } .thales .figure svg { max-height: 54dvh; } .plaque.methode > div:first-child { max-width: none; } .methode p, .methode h3 { text-align: center; margin: 0; } .methode .ligne { font-size: 1.35rem; font-weight: 800; flex-wrap: nowrap; } .methode .ligne > span:first-child { white-space: nowrap; } .methode .gauche { color: #ffd166; } .methode .droit { color: #7cc6ff; } .methode .frac .champ-bloc { padding-top: 4px; }
 .console.e-serre { width: min(1100px, 100%); } .deux.blocs { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; } .blocs .prog { justify-self: start; } .e-serre .sb-script { font-size: .86rem; } .deux > * { min-width: 0; }
 .e-robot .deux { align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .e-robot .choix-lignes > div { grid-template-columns: 122px minmax(0, 1fr); } .e-robot .choix-lignes .barre { flex-wrap: nowrap; } .e-robot .choix-lignes .tuile { flex: 1 1 0; min-width: 0; padding: 8px 4px; }
 
@@ -105,7 +106,7 @@
 
 @media (max-width: 760px) {
   .epoques { order: 5; flex: 1 1 100%; } .ep { flex: 1; justify-content: center; padding: 4px 6px; } .objet { width: 40px; height: 40px; } .outils { gap: 6px; }
-  .fiche-savoir { grid-template-columns: minmax(0, 1fr); } .fiche-savoir img, .fiche-savoir svg { max-height: 34dvh; } .choix-lignes > div, .deux.large, .deux.blocs, .e-robot .deux, .plaques { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .fiche-savoir { grid-template-columns: minmax(0, 1fr); } .fiche-savoir img, .fiche-savoir svg { max-height: 34dvh; } .choix-lignes > div, .deux.large, .deux.thales, .deux.blocs, .e-robot .deux, .plaques { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .clavier { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .molettes { gap: 6px; } .molette-bloc .code { font-size: 1.02rem; } .tuyaux { gap: 34px; } .tuyaux .tuile { font-size: .98rem; padding: 6px; } .hexa { font-size: .76rem !important; padding: 6px 0; } .e-robot .tuile { font-size: .88rem !important; } .sb-script, .e-serre .sb-script { font-size: .78rem; } .e-serre .sb-script { font-size: .66rem; } .hexa .sb-h, .e-serre .prog .sb-h { padding-inline: .55em; gap: .15em; } .hexa .sb-o, .e-serre .prog .sb-o { min-width: 0; padding-inline: .35em; } .hexa .sb-h .sb-h, .e-serre .prog .sb-h .sb-h { padding-inline: .8em; }
   .cours .page { padding: 14px 14px 18px 30px; font-size: 1rem; background: repeating-linear-gradient(#fffaf0 0 31px, #dfe6f2 31px 32px); } .onglets { padding: 0; gap: 3px; } .onglet { padding: 9px 8px; font-size: .9rem; }
 }

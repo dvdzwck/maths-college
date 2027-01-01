@@ -53,3 +53,4 @@
   .course { top: 118px; padding: 0 8px; } .course .panneau { padding: 10px; gap: 8px; } .course .q { font-size: 1.2rem; } .course .tuile { font-size: 1.02rem !important; min-height: 54px; } .egalites .code { font-size: 1.25rem; } .code { font-size: 1.4rem; } .outils { gap: 6px; } .outil { white-space: nowrap; }
 }
 .esc.prof input[type=text] { background: #fff; color: #1b2a38; }
+.notes { opacity: 0; transition: opacity .4s; } .joue .notes { opacity: 1; }

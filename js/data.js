@@ -526,6 +526,11 @@
             chapitres: { 5: 'symétrie axiale, symétrie centrale, axe et centre', 6: 'écrire, réduire et calculer une expression, tester une égalité', 7: 'placer une fraction, écritures égales, fraction d’une quantité', 8: 'périmètres, aires, conversions' }
           },
           {
+            titre: 'Le Fantôme de l’opéra Bellombre', periode: 'Période 3', url: 'escape/5e-p3/index.html', img: 'img/escape/5e-p3.jpg',
+            resume: 'C’est le soir du grand gala, et un fantôme a déréglé tous les décors ! Avec Rosalie, la régisseuse, monte quatre tableaux dans l’ordre que tu veux : La Reine de la nuit, Carmen, Le Lac des cygnes et L’Antre du roi de la montagne. Puis joue-les en direct devant le public. Que cherche vraiment le fantôme ? Tu as 30 minutes.',
+            chapitres: { 9: 'complémentaires, supplémentaires, alternes-internes, droites parallèles', 10: 'additionner et soustraire des fractions', 11: 'échelle, quatrième proportionnelle, pourcentages', 12: 'diviseurs, critères, nombres premiers, décomposition' }
+          },
+          {
             titre: 'La Fête du Grand Truqueur', periode: 'Période 5', url: 'escape/5e-p5/index.html', img: 'img/escape/5e-p5.jpg',
             resume: 'Une fête foraine est apparue cette nuit, et l’entrée est gratuite. Mais à la roue du Grand Truqueur, on perd toujours, et les perdants finissent en animaux de manège ! Monte dans le petit train, libère les visiteurs changés en bois et bats le Truqueur à son propre jeu avant l’aube.',
             chapitres: { 16: 'additions, soustractions, sommes algébriques, distances', 17: 'quatrième sommet, propriétés, rectangle, losange, carré, aire', 18: 'échelle de 0 à 1, calcul d’une probabilité, contraire, fréquences' }

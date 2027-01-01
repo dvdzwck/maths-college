@@ -8,7 +8,7 @@
   MJ.ART.foraine = { nom: 'Escape game « La Fête du Grand Truqueur » (5e)', credits: [
     O('croc.png', 'crocodile (or alligator)', 'tzunghaor', 176425, 'Le Grand Truqueur (fond retiré)'),
     O('cheval.png', 'Merry-go-round Horse', 'j4p4n', 336935, 'Cavale et les chevaux du manège'),
-    O('cochon.png', 'Cartoon Pig', 'GDJ', 267841, 'Rosalie'),
+    O('cochon.png', 'Cartoon Pig', 'GDJ', 267841, 'Praline'),
     O('chien.png', 'Cartoon Dog', 'GDJ', 267845, 'Biscotte'),
     O('elephant.png', 'Cartoon elephant', 'Walnutty', 17810, 'Barnabé'),
     O('hibou.png', 'Owl with derby', 'bocian', 168872, 'Hublot'),

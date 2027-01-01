@@ -286,7 +286,7 @@
   }
 
   /* ---------- Musique de fond, clics et bruitages : tout est propre à l’île (outil sons-corail.py) ---------- */
-  const SON = 'corail/';
+  const SON = 'corail/'; // dossier '../../sons/corail/' (forme lue par l’outil qui fabrique l’aperçu)
   E.bruits(Object.fromEntries(['alerte', 'bouteille', 'pas', 'rames', 'longuevue', 'canot', 'bourse', 'pont', 'plouf', 'grogne', 'riviere', 'pierre', 'miroir', 'coffret', 'rouages', 'phare', 'compas', 'creuser', 'tresor', 'depart', 'tortue', 'lanterne', 'corde', 'carte'].map(n => [n, SON + n + '.mp3'])));
   E.familles({ bambou: SON + 'f-bambou.mp3', corde: SON + 'f-corde.mp3', pirate: SON + 'f-pirate.mp3' });
   E.fonds({ plage: [SON + 'fond-plage.mp3', 38.4, .5], comptoir: [SON + 'fond-comptoir.mp3', 32, .42], jungle: [SON + 'fond-jungle.mp3', 38.4, .5], mystere: [SON + 'fond-mystere.mp3', 48, .5], epave: [SON + 'fond-epave.mp3', 40, .5], phare: [SON + 'fond-phare.mp3', 40, .48], tension: [SON + 'fond-tension.mp3', 32, .5], grotte: [SON + 'fond-grotte.mp3', 55.385, .55] });

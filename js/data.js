@@ -1471,8 +1471,14 @@
             cours: {
               titre: 'Chapitre 2 · Le théorème de Thalès',
               /* PDF du cours. Le fichier doit être partagé « Tous les utilisateurs disposant du lien » pour que les élèves puissent l'ouvrir. */
-              url: 'https://drive.google.com/file/d/1uikOuHoF9UFacnm5-EUevbo7QcDbHKC2/view'
+              url: 'https://drive.google.com/file/d/1kZkasLlCos8mRr-0DVS6Xiuh4gLjTPqE/view'
             },
+            videos: [
+              { titre: '1/4 : bien rédiger', resume: 'Les droites sécantes, les parallèles, puis les trois rapports égaux.', url: 'https://youtu.be/xI9N2ZNEQvk' },
+              { titre: '2/4 : calculer une longueur', resume: 'La méthode étape par étape, avec le produit en croix.', url: 'https://youtu.be/wTEuXsD7JNA' },
+              { titre: '3/4 : le papillon', resume: 'Quand les deux triangles sont de chaque côté du sommet commun.', url: 'https://youtu.be/RTHvIIZBwgw' },
+              { titre: '4/4 : exercice de brevet', resume: 'La rampe de skate : un problème rédigé jusqu’à la phrase réponse.', url: 'https://youtu.be/vHSSeBoyErQ' }
+            ],
             games: [
               { id: 'partie1', type: 'exo', partie: 'p1', groupe: 'A', nom: 'Les configurations', genre: 'Partie I', resume: 'Sécantes et parallèles : reconnais une configuration emboîtée, papillon, ou pas de Thalès du tout.' },
               { id: 'partie2', type: 'exo', partie: 'p2', groupe: 'A', nom: 'Le théorème', genre: 'Partie II', resume: 'Écris l’égalité des trois rapports, puis calcule une longueur étape par étape. Gare au piège de MB !' },

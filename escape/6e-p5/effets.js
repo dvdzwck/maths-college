@@ -33,7 +33,32 @@
     const q = k.ajoute(`<g style="${T0}"><g transform="rotate(${a})">${P('M0-12L40 0 0 12Z', '#e6b64c', tr(4)) + L('M38 0q-4-30-34-34M38 0q-4 30-34 34', '#aab6d0', 9)}</g></g>`).firstChild; q.style.cssText = T0; k.anime(q, [{ transform: pose(800, 260) }, { transform: pose(x, y), offset: .27 }, { transform: pose(x, y) }], { duration: 3100, fill: 'forwards' });
     eclats(k, x, y, 16, { d: 820, r: 130 }); lueur(k, x, y, 220, { d: 820 }); flash(k, 'ACCROCHÉ !', x < 500 ? 420 : x > 1100 ? 1180 : 800, y > 600 ? 640 : y + 170, 76, C.or, 1000); } });
 
-  E.EFFETS = {
+  /* Le départ : l’île entière au soleil, la foudre qui la casse, puis l’objectif en trois missions.
+     Tout le texte tient entre x = 520 et x = 1080 : c’est ce que montre un téléphone tenu droit. */
+  const MISSIONS = [['Rallume le phare', 'ampoule'], ['Ramène les 3 morceaux', 'grappin'], ['Ranime le Cœur de vent', 'coeur']];
+  const SIGNE = { ampoule: ci(0, -4, 17, '#ffe08a', tr(4)) + R(-9, 12, 18, 12, 4, '#aab6d0', tr(4)), grappin: L('M0 24V-22M0-22q-24 2-24 24M0-22q24 2 24 24', C.trait, 11) + L('M0 24V-22M0-22q-24 2-24 24M0-22q24 2 24 24', '#ffc857', 5), coeur: P('M0-26L17-4 0 26-17-4Z', '#8fe0ff', tr(4)) };
+  const legende = (c, t) => `<g class="${c}" opacity="0">${R(520, 786, 560, 74, 24, 'rgba(27,26,58,.9)', 'stroke="#ffc857" stroke-width="4"')}${T(800, 835, t, 34, '#fff6df')}</g>`;
+  const depart = { plein: true, ms: 17000, son: 'depart', decor: () => {
+    E.toutFini = true; const jour = E.ciel(4, 820), pont = E.ponts(['marche', 'voilerie', 'citernes', 'coeur']), A = ['coeur', 'citernes', 'marche', 'voilerie'].map(m => [m, E.ou(m), E.poser(m)]), ph = E.poser('phare'), av = E.avantNuages(4, 900); E.toutFini = false;
+    return `<svg viewBox="0 0 1600 900" role="img" aria-label="La foudre casse l’île. Ton objectif : rallumer le phare, ramener et réparer les trois morceaux, puis ranimer le Cœur de vent avant l’orage.">${E.defs()}${jour}<g class="d-nuit" opacity="0">${E.ciel(0, 800)}</g><g class="d-ile"><g class="d-pont">${pont}</g>${A.map(([m, , s]) => `<g class="d-m d-${m}">${s}</g>`).join('')}<g class="d-phare">${ph}</g></g><g class="d-jour">${av}</g><g class="d-pluie" opacity="0">${E.avantNuages(0, 900)}${E.pluie(0)}</g>
+      <path class="d-foudre" d="M820-20L760 190 830 180 770 400 860 380 800 620" fill="none" stroke="#fffbe0" stroke-width="16" stroke-linejoin="bevel" opacity="0"/><rect class="d-eclair" width="1600" height="900" fill="#fff" opacity="0"/>${legende('d-l1', 'Ton île vole dans le ciel…')}${legende('d-l2', 'La foudre la casse !')}<rect class="d-ombre" width="1600" height="900" fill="#0f1136" opacity="0"/>
+      <g class="d-carte" opacity="0">${R(520, 170, 560, 560, 30, '#24286b', 'stroke="#ffc857" stroke-width="6"')}${T(800, 246, 'TON OBJECTIF', 54, '#ffc857')}${T(800, 294, 'Recoller ton île avant l’orage', 31, '#fff')}</g>
+      ${MISSIONS.map(([t, s], i) => `<g class="d-o d-o${i}" opacity="0">${R(544, 326 + i * 102, 512, 86, 20, '#434894')}${ci(594, 369 + i * 102, 33, '#1b1e52', 'stroke="#ffc857" stroke-width="4"')}${G(594, 369 + i * 102, .82, SIGNE[s])}${`<text x="644" y="${381 + i * 102}" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="33" fill="#fff">${t}</text>`}</g>`).join('')}<g class="d-fin" opacity="0">${T(800, 690, 'Tu as 30 minutes !', 44, '#ffc857')}</g></svg>`; },
+    jouer(k) {
+      const ms = 17000, f = 'forwards', a = (q, t0, d, e) => k.anime(q, e, { duration: d, delay: t0, fill: f, easing: 'ease-in-out' }), vu = [{ opacity: 0 }, { opacity: 1 }], non = [{ opacity: 1 }, { opacity: 0 }];
+      const cadre = k.tous('.d-ile')[0].ownerSVGElement.parentNode; cadre.scrollLeft = (cadre.scrollWidth - cadre.clientWidth) / 2;
+      a('.d-ile', 0, 4000, [{ transform: 'none' }, { transform: 'translateY(-14px)' }, { transform: 'none' }]); a('.d-l1', 300, 500, vu); a('.d-l1', 3600, 350, non);
+      k.anime('.d-foudre', [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: .2, offset: .3 }, { opacity: 1, offset: .45 }, { opacity: 0 }], { duration: 800, delay: 3950 }); k.anime('.d-eclair', [{ opacity: 0 }, { opacity: .85, offset: .08 }, { opacity: .1, offset: .3 }, { opacity: .5, offset: .42 }, { opacity: 0 }], { duration: 1100, delay: 3980 });
+      a('.d-nuit', 4000, 500, vu); a('.d-pluie', 4000, 600, vu); a('.d-jour', 4000, 500, non); a('.d-pont', 4050, 250, non); secousse(k, '.d-phare', 1200, 4050, 15); eclats(k, 800, 540, 26, { d: 4050, r: 380, c: ['#8d7a6a', '#6fbf57', '#c98a52', '#fff'], forme: 'M-9 5L-3-11 8-6 11 6 0 11Z', g: 200, ms: 1600 }); a('.d-l2', 4500, 400, vu); a('.d-l2', 7700, 400, non);
+      const pose0 = { marche: [300, 530, 1], voilerie: [1300, 530, 1], citernes: [800, 735, .9], coeur: [1040, 190, .78] };
+      Object.entries(pose0).forEach(([m, [x, y, s]], i) => { const [X, Y, z] = E.LOIN[m], r = z / s, q = k.tous('.d-' + m)[0], t = (p, e, w) => `translate(${x + (X - x) * p}px,${y + (Y - y) * p}px) rotate(${w}deg) scale(${1 + (r - 1) * e}) translate(${-x}px,${-y}px)`; q.style.cssText = T0;
+        k.anime(q, [{ transform: t(0, 0, 0), filter: 'none' }, { transform: t(.06, 0, i % 2 ? 7 : -7), offset: .15 }, { transform: t(.7, .7, i % 2 ? -5 : 5), offset: .7 }, { transform: t(1, 1, 0), filter: 'saturate(.45) brightness(.6)' }], { duration: 3500, delay: 4050, fill: f, easing: 'ease-in-out' }); });
+      a('.d-phare', 4000, 700, [{ filter: 'none' }, { filter: 'saturate(.5) brightness(.6)' }]);
+      a('.d-ombre', 7900, 500, [{ opacity: 0 }, { opacity: .55 }]); a('.d-carte', 8100, 500, [{ opacity: 0, transform: 'translateY(60px)' }, { opacity: 1, transform: 'none' }]);
+      [8800, 10200, 11600].forEach((d, i) => { a('.d-o' + i, d, 450, [{ opacity: 0, transform: 'translateX(-70px)' }, { opacity: 1, transform: 'none' }]); lueur(k, 594, 369 + i * 102, 90, { d: d + 150, ms: 900 }); }); a('.d-fin', 12900, 500, vu);
+    } };
+
+  E.EFFETS = { depart,
     phare: { vue: [560, 0, 760, 640], ms: 3000, son: 'phare', jouer(k) {
       [[940, 520], [940, 420], [940, 320]].forEach(([x, y], i) => lueur(k, x, y, 90, { d: i * 260, ms: 700, c: 'o' })); lueur(k, 940, 158, 340, { d: 850, ms: 2000 }); eclats(k, 940, 158, 22, { d: 900, r: 260, ms: 1200 });
       [-1, 1].forEach(s => vole(k, P(`M940 158L${940 + s * 900} -60V380Z`, '#fff3b0', 'opacity=".55"'), [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 2000, delay: 950 })); flash(k, 'LUMIÈRE !', 940, 420, 64, '#fff3b0', 1150); } },

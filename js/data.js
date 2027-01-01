@@ -531,6 +531,11 @@
             chapitres: { 9: 'complémentaires, supplémentaires, alternes-internes, droites parallèles', 10: 'additionner et soustraire des fractions', 11: 'échelle, quatrième proportionnelle, pourcentages', 12: 'diviseurs, critères, nombres premiers, décomposition' }
           },
           {
+            titre: 'Le Cœur sous la glace', periode: 'Période 4', url: 'escape/5e-p4/index.html', img: 'img/escape/5e-p4.jpg',
+            resume: 'Panne de génératrice à la station Boréale : toutes les pièces gèlent, et un bruit sourd monte des profondeurs. Boum… boum… Avec Nouk, la chienne de traîneau, prends l’ascenseur, réchauffe la base étage par étage, retrouve le journal d’une exploratrice pris dans la glace et découvre ce qui bat à 50 mètres de fond.',
+            chapitres: { 13: 'droite graduée, opposés, comparer, se repérer dans le plan', 14: 'reconnaître un solide, perspective cavalière, patrons', 15: 'pavé, prisme, cylindre, unités de volume et de contenance' }
+          },
+          {
             titre: 'La Fête du Grand Truqueur', periode: 'Période 5', url: 'escape/5e-p5/index.html', img: 'img/escape/5e-p5.jpg',
             resume: 'Une fête foraine est apparue cette nuit, et l’entrée est gratuite. Mais à la roue du Grand Truqueur, on perd toujours, et les perdants finissent en animaux de manège ! Monte dans le petit train, libère les visiteurs changés en bois et bats le Truqueur à son propre jeu avant l’aube.',
             chapitres: { 16: 'additions, soustractions, sommes algébriques, distances', 17: 'quatrième sommet, propriétés, rectangle, losange, carré, aire', 18: 'échelle de 0 à 1, calcul d’une probabilité, contraire, fréquences' }

@@ -524,6 +524,11 @@
             titre: 'Le Secret de la pyramide', periode: 'Période 2', url: 'escape/5e-p2/index.html', img: 'img/escape/5e-p2.jpg',
             resume: 'Le sable s’ouvre sous tes pieds et te voilà au fond de la pyramide de la reine Néférou, avec Zélie, l’archéologue. La seule sortie est tout en haut et ta torche ne brûlera que 30 minutes. Choisis ton chemin, dessine ton plan, méfie-toi des pièges et trouve les passages secrets.',
             chapitres: { 5: 'symétrie axiale, symétrie centrale, axe et centre', 6: 'écrire, réduire et calculer une expression, tester une égalité', 7: 'placer une fraction, écritures égales, fraction d’une quantité', 8: 'périmètres, aires, conversions' }
+          },
+          {
+            titre: 'La Fête du Grand Truqueur', periode: 'Période 5', url: 'escape/5e-p5/index.html', img: 'img/escape/5e-p5.jpg',
+            resume: 'Une fête foraine est apparue cette nuit, et l’entrée est gratuite. Mais à la roue du Grand Truqueur, on perd toujours, et les perdants finissent en animaux de manège ! Monte dans le petit train, libère les visiteurs changés en bois et bats le Truqueur à son propre jeu avant l’aube.',
+            chapitres: { 16: 'additions, soustractions, sommes algébriques, distances', 17: 'quatrième sommet, propriétés, rectangle, losange, carré, aire', 18: 'échelle de 0 à 1, calcul d’une probabilité, contraire, fréquences' }
           }
         ],
         chapitres: [

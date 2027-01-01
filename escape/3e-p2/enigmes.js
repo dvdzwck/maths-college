@@ -4,8 +4,13 @@
    Chaque énigme : tirage(R) donne ses nombres, rendu(ctx) la dessine, solution(d) sert à l’aide et à la fiche du professeur. */
 (function (MJ) {
   const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg } = E, FAIT = E.fait, frac = U.frac, ORDRE = E.ORDRE, NOMS = E.NOMS, C = E.COUL;
-  E.bruits({ porte: 'astro/porte.mp3', grille: 'pyramide/coffre.mp3', camera: 'astro/courant.mp3', baie: 'astro/sonar.mp3', lasers: 'astro/laser.mp3', gardes: 'astro/antenne.mp3', cable: 'express/grue.mp3', vent: 'astro/ventilateur.mp3', treuil: 'pyramide/corde.mp3', charge: 'astro/leviers.mp3', grue: 'express/grue.mp3', drone: 'astro/balayage.mp3', portique: 'express/grue.mp3', moteur: 'astro/reacteur.mp3', alarme: 'cavale/alarme.mp3', cours: 'cavale/cours.mp3', helico: 'cavale/helico.mp3', tyrolienne: 'cavale/tyrolienne.mp3', arrivee: 'cavale/arrivee.mp3' });
-  E.MUSIQUE = '../../sons/cavale/clair-de-lune.mp3';
+  E.bruits({ porte: 'cavale/porte.mp3', grille: 'cavale/grille.mp3', camera: 'cavale/camera.mp3', baie: 'cavale/baie.mp3', lasers: 'cavale/lasers.mp3', gardes: 'cavale/gardes.mp3', cable: 'cavale/cable.mp3', vent: 'cavale/vent.mp3', treuil: 'cavale/treuil.mp3', charge: 'cavale/charge.mp3', grue: 'cavale/grue.mp3', drone: 'cavale/drone.mp3', portique: 'cavale/portique.mp3', moteur: 'cavale/moteur.mp3', alarme: 'cavale/alarme.mp3', cours: 'cavale/cours.mp3', helico: 'cavale/helico.mp3', tyrolienne: 'cavale/tyrolienne.mp3', arrivee: 'cavale/arrivee.mp3', depart1: 'cavale/depart1.mp3', depart2: 'cavale/depart2.mp3', depart3: 'cavale/depart3.mp3', urgence: 'cavale/urgence.mp3', seme: 'cavale/seme.mp3', talons: 'cavale/talons.mp3', alerte: 'cavale/alerte.mp3' });
+  /* Bande-son de film (outil : bande-son-cavale.py) : une ambiance par quartier, et chaque course en deux versions calées l’une sur l’autre, la seconde avec les cuivres */
+  E.fonds({ casse: ['cavale/fond-casse.mp3', 35.55556, .34], hauteurs: ['cavale/fond-hauteurs.mp3', 31.30435, .36], docks: ['cavale/fond-docks.mp3', 30, .34], meute: ['cavale/fond-meute.mp3', 30.47619, .36],
+    course1: ['cavale/course1.mp3', 24, .5], 'course1-fort': ['cavale/course1-fort.mp3', 24, .55], course2: ['cavale/course2.mp3', 22.32558, .5], 'course2-fort': ['cavale/course2-fort.mp3', 22.32558, .55], course3: ['cavale/course3.mp3', 14.4, .5], 'course3-fort': ['cavale/course3-fort.mp3', 14.4, .55] });
+  let allure = ''; // '' hors course, sinon 'course' ou 'fort'
+  const DEDANS = ['galerie', 'serveurs', 'ascenseur'], MER = ['port', 'quai', 'course3'];
+  E.familles({ coffre: 'cavale/f-coffre.mp3', casse: 'cavale/f-casse.mp3', nuit: 'cavale/f-nuit.mp3', course: 'cavale/f-course.mp3' }, () => { const S = E.etat && E.etat(), l = S ? S.lieu : 'galerie'; return /course/.test(l) ? ['course'] : DEDANS.includes(l) ? ['coffre', 'casse'] : ['nuit', 'coffre']; });
   const div = (html, cl = '') => h('div', { class: cl, html });
   const V = s => `<i class="var">${s}</i>`, x = V('x'), s_ = n => n > 1 ? 's' : '', fr = E.fr;
   const tx = (a, b, t, s = 26, c = '#fff', an = 'middle', plus = '') => `<text x="${a}" y="${b}" text-anchor="${an}" font-size="${s}" fill="${c}" ${plus}>${t}</text>`;
@@ -308,39 +313,35 @@
     const Q = E.donnees(id), box = h('div', { class: 'course' }), pan = h('div', { class: 'panneau', role: 'group', 'aria-label': 'Course' }), S = E.etat(), scene = document.querySelector('.scene'); let i = 0, justes = 0; if (!scene) return;
     box.append(pan); scene.after(box); scene.classList.add('arrete'); const vivant = () => box.isConnected && E.etat() === S;
     const MOT = { course1: 'Deux étages à grimper, et la meute dans l’escalier !', course2: 'De toit en toit, sous le projecteur de l’hélicoptère !', course3: 'Brutus a pris un bateau. Sème-le avant la pleine mer !' }[id];
-    pan.append(h('p', { class: 'q' }, MOT), h('p', { class: 'suite' }, 'Sept questions, trois réponses, 15 secondes chacune. Une bonne réponse fait gagner 10 s, une erreur en coûte 10.'), bouton('Courir !', () => { scene.classList.remove('arrete'); E.bruitage('cours'); poser(); }));
-    E.typo(pan);
+    pan.append(h('p', { class: 'q' }, MOT), h('p', { class: 'suite' }, 'Sept questions, trois réponses, 15 secondes chacune. Une bonne réponse fait gagner 10 s, une erreur en coûte 10.'), bouton('Courir !', () => { scene.classList.remove('arrete'); E.bruitage('depart' + id.slice(-1)); allure = 'course'; E.changerFamille(id); E.ambiance(); poser(); }));
+    E.typo(pan); allure = ''; E.ambiance(); if (!window.PAQUET) ['', '-fort'].forEach(v => fetch(`../../sons/cavale/${id}${v}.mp3`).catch(() => {})); // la musique de la course est prête au départ
     const saut = ok => { const g = document.querySelector('.scene .saut'); if (g && !matchMedia('(prefers-reduced-motion: reduce)').matches) g.animate(ok ? [{ transform: 'none' }, { transform: 'translate(40px,-150px) rotate(-8deg)', offset: .45 }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translate(-90px,10px) rotate(16deg)', offset: .3 }, { transform: 'translate(-60px,0) rotate(-6deg)', offset: .6 }, { transform: 'none' }], { duration: ok ? 750 : 950, easing: 'ease-in-out' }); };
     const poser = () => {
       const q = Q[i], t0 = Date.now(), barre = h('i'), b = q.L.map(o => h('button', { class: 'tuile', type: 'button', html: o, onclick: () => rep(o) })); let clos = false;
-      pan.replaceChildren(h('div', { class: 'temps' }, barre), h('p', { class: 'suite' }, `Question ${i + 1} sur ${Q.length}`), h('div', { class: 'q', html: q.q.replace(/^(.*)$/, '<span>$1</span>') }), h('div', { class: 'choix' }, ...b)); E.typo(pan); let passe = 0;
+      pan.replaceChildren(h('div', { class: 'temps' }, barre), h('p', { class: 'suite' }, `Question ${i + 1} sur ${Q.length}`), h('div', { class: 'q', html: q.q.replace(/^(.*)$/, '<span>$1</span>') }), h('div', { class: 'choix' }, ...b)); E.typo(pan); let passe = 0; if (i >= 4) { allure = 'fort'; E.ambiance(); }
       const rep = o => {
-        if (clos) return; clos = true; clearInterval(horloge); const ok = o === q.bon; b.forEach((e, j) => { e.disabled = true; if (q.L[j] === q.bon) e.classList.add('bon'); else if (q.L[j] === o) e.classList.add('mauvais'); });
+        if (clos) return; clos = true; clearInterval(horloge); if (passe >= 10000) E.silence(); const ok = o === q.bon; if (i < 4) { allure = ok ? 'course' : 'fort'; E.ambiance(); } b.forEach((e, j) => { e.disabled = true; if (q.L[j] === q.bon) e.classList.add('bon'); else if (q.L[j] === o) e.classList.add('mauvais'); });
         saut(ok); if (ok) { justes++; U.sound('good'); E.regagner(10); } else { S.erreurs[id] = (S.erreurs[id] || 0) + 1; U.sound('bad'); E.perdre(10); }
         E.dire(ok ? ['Oui !', 'Bien joué !', 'Exact, continue !', 'Parfait !'][i % 4] : o == null ? 'Trop tard ! La bonne réponse est en vert.' : 'Aïe ! La bonne réponse est en vert.');
         setTimeout(() => { if (!vivant()) return; i++; if (i < Q.length) return poser(); fin(); }, ok ? 900 : 2300);
       };
-      clearInterval(horloge); horloge = setInterval(() => { if (!vivant()) return clearInterval(horloge); if (document.hidden) return; passe += 100; barre.style.transform = `scaleX(${Math.max(0, 1 - passe / 15000)})`; if (passe >= 15000) rep(null); }, 100);
+      clearInterval(horloge); horloge = setInterval(() => { if (!vivant()) return clearInterval(horloge); if (document.hidden) return; passe += 100; barre.style.transform = `scaleX(${Math.max(0, 1 - passe / 15000)})`; if (passe === 10000) E.bruitage('urgence'); if (passe >= 15000) rep(null); }, 100);
     };
-    const fin = () => { E.marquer(id); scene.classList.add('arrete'); pan.replaceChildren(h('p', { class: 'q' }, `${justes} bonne${s_(justes)} réponse${s_(justes)} sur ${Q.length} !`), h('p', { class: 'suite' }, justes >= 6 ? 'Quelle course ! La meute est loin derrière.' : justes >= 4 ? 'On garde un peu d’avance.' : 'C’était juste, mais on est encore devant.'), bouton('Continuer', () => { box.remove(); if (id === 'course3') return E.cine({ id: 'arrivee' }).then(E.gagner); passer(id); })); E.typo(pan); pan.querySelector('.btn').focus(); };
+    const fin = () => { E.marquer(id); allure = 'fini'; E.ambiance(); E.bruitage(justes >= 4 ? 'seme' : 'talons'); scene.classList.add('arrete'); pan.replaceChildren(h('p', { class: 'q' }, `${justes} bonne${s_(justes)} réponse${s_(justes)} sur ${Q.length} !`), h('p', { class: 'suite' }, justes >= 6 ? 'Quelle course ! La meute est loin derrière.' : justes >= 4 ? 'On garde un peu d’avance.' : 'C’était juste, mais on est encore devant.'), bouton('Continuer', () => { box.remove(); if (id === 'course3') return E.cine({ id: 'arrivee' }).then(E.gagner); passer(id); })); E.typo(pan); pan.querySelector('.btn').focus(); };
   };
   ['course1', 'course2', 'course3'].forEach(id => { const d = E.DECORS[id]; E.DECORS[id] = () => { setTimeout(() => { if (E.etat().lieu === id && !document.querySelector('.course') && document.body.classList.contains('jeu')) course(id); }, 0); return d(); }; });
-  const passer = l => { arreter(); const s = SUIVANT(l); E.aller(s, true); E.bruitage(/course/.test(s) ? 'helico' : 'porte'); E.dire(LIEUX[s][1]()); };
+  const passer = l => { E.finMusique(); allure = ''; const s = SUIVANT(l); E.aller(s, true); E.changerFamille(); E.ambiance(); E.bruitage({ course2: 'helico', course3: 'moteur' }[s] || 'porte'); E.dire(LIEUX[s][1]()); };
   const sortir = l => async () => {
     const r = REST(l).filter(e => !FAIT(e)); if (r.length) { U.sound('bad'); return E.dire(`Pas encore : ${r.map(e => A_FAIRE[e]).join(' et ')}.`); }
-    arreter(); await E.cine({ id: 'sortie-' + l }); passer(l);
+    E.finMusique(); await E.cine({ id: 'sortie-' + l }); passer(l);
   };
   const A_FAIRE = { camera: 'la caméra nous filme', grille: 'la grille est fermée', baie: 'les serveurs alimentent les lasers', lasers: 'les lasers barrent le passage', gardes: 'les gardes font leur ronde', cable: 'la cabine de l’ascenseur bloque la cage', vent: 'on ne sait pas si le vent est régulier', tyrolienne: 'le treuil n’est pas réglé', charge: 'le monte-charge est à l’arrêt', grue: 'la flèche de la grue est mal inclinée', drone: 'le drone n’a pas trouvé le passage', portique: 'un conteneur bouche l’allée', moteur: 'le moteur est coupé' };
 
   /* ---------- Le piano à queue : il joue vraiment (Beethoven, 1801) ---------- */
-  let air = null;
-  const arreter = () => { if (air) { air.pause(); air = null; } E.joue = false; };
   const piano = () => {
-    if (E.joue) { arreter(); E.dessiner(); return E.dire('Le silence revient. Enfin, à part l’alarme.'); }
     if (U.muted) return E.dire('Le son est coupé : remets-le avec le bouton du haut-parleur pour écouter le piano.');
-    air = new Audio(E.MUSIQUE); air.volume = .75; air.onended = () => { arreter(); if (E.etat().lieu === 'galerie' && document.querySelector('.scene [data-z="piano"]')) E.dessiner(); }; E.silence(); air.play().catch(() => {}); E.joue = true; E.dessiner(); E.dire('Beethoven, « Sonate au clair de lune », 1801. Touche encore le piano pour l’arrêter.');
+    E.silence(); E.dire(E.musique('piano', 'cavale/clair-de-lune.mp3') ? 'Beethoven, « Sonate au clair de lune », 1801. Touche encore le piano pour l’arrêter.' : 'Le silence revient. Enfin, à part l’alarme.');
   };
-  document.addEventListener('click', e => { if (e.target.closest('[aria-label="Son"], [aria-label="Quitter"]') && E.joue) { arreter(); if (document.querySelector('.scene [data-z="piano"]')) E.dessiner(); } });
 
   /* ---------- Fiches : savants, œuvres, inventions et bâtiments ---------- */
   const FICHES = {
@@ -391,6 +392,8 @@
     id: '3e-p2', titre: 'Cavale à la tour Obsidienne', sur: 'Escape game de maths · 3e, période 2', minutes: 30, depart: 'galerie', retour: '../../index.html#/3e',
     mots: { equipe: 'Nom d’équipe', exemple: 'Les Ombres', numero: 'Numéro de mission', partie: 'Mission', commencer: 'Lancer la cavale', reprendre: 'Reprendre la cavale', nouvelle: 'Nouvelle mission', fin: 'réussie', jauge: 'Avance', reserve: 'Avance sur la meute', secours: 'Retard', apres: 'rattrapée de justesse', carnet: 'Carnet', but: 'Mission', bientot: 'Plus que 5 minutes d’avance ! Les rappels de cours sont gratuits.', vide: 'La meute nous a rattrapés ! Je brouille leurs radios : continue, mais vite.' },
     histoire: ['La couronne de Valdoré a été volée au musée. Le coupable la cachait au 40e étage de la tour Obsidienne. Nox, la chatte la plus agile de la ville, vient de la reprendre… et l’alarme a sonné.', 'Mène Nox jusqu’au bateau du musée. Les portes se verrouillent derrière toi, et chaque erreur rapproche Brutus et sa meute.'],
+    fond: p => /course/.test(p.lieu) && ['course', 'fort'].includes(allure) ? p.lieu + (allure === 'fort' ? '-fort' : '')
+      : p.reste < 300 || (/course/.test(p.lieu) && allure !== 'fini') || (parseFloat(document.body.style.getPropertyValue('--proche')) > .85 && REST(p.lieu).some(e => !p.faits[e])) ? 'meute' : DEDANS.includes(p.lieu) || p.lieu === 'course1' ? 'casse' : MER.includes(p.lieu) ? 'docks' : 'hauteurs',
     affiche: E.affiche, guide: { nom: 'Octave, dans l’oreillette', img: E.IMG.octave }, pieces: [], piste, enigmes: ENIGMES,
     objectif: () => `Rejoindre le bateau du musée avec la couronne. Lieu : ${LIEUX[E.etat().lieu][0].toLowerCase()} (${reel(E.etat().lieu) + 1} sur ${ORDRE.length}). Fiches trouvées : ${nbFiches()} sur ${Object.keys(FICHES).length}.`,
     lignes: () => [['Fiches trouvées', `${nbFiches()} sur ${Object.keys(FICHES).length}`]],

@@ -992,6 +992,13 @@
       {
         /* Progression de 4e : dossiers « Chapitre N - … » du Drive « Mes cours de collège / 4e » */
         id: '4e', nom: '4e', couleur: 'linear-gradient(135deg,#7b5cff,#4b33c9)', ouvert: true,
+        escapes: [
+          {
+            titre: 'Deux lampes au centre de la Terre', periode: 'Période 1', url: 'escape/4e-p1/index.html', img: 'img/escape/4e-p1.jpg',
+            resume: 'Un éboulement sépare Zoé la gecko et Otto le tatou, chacun d’un côté d’un mur de roche. Passe la lampe de l’un à l’autre : ce que l’un découvre débloque l’autre. Galeries, géode, champignons géants, mer souterraine… descendez ensemble jusqu’au centre de la Terre, puis ressortez par un volcan !',
+            chapitres: { 1: 'signe d’un produit, multiplier, diviser, enchaîner les calculs', 2: 'nombres premiers, décomposition, diviseurs communs', 3: 'carrés parfaits, encadrer et calculer des racines carrées', 4: 'calculer une longueur, réciproque de Pythagore' }
+          }
+        ],
         chapitres: [
           ch(1, 'Nombres relatifs', {
             theme: 'abysses',

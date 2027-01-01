@@ -49,11 +49,14 @@
     bulles: S + 'reponses/bulles.mp3',
     vaisseau: S + 'reponses/vaisseau.mp3'
   };
+  /* Un jeu peut avoir ses propres familles : E.familles({ nom: 'dossier/fichier.mp3', … }, () => ['noms permis ici']) */
+  let permises = null;
+  E.familles = (L, choisir) => { Object.keys(FAMILLES).forEach(n => { delete FAMILLES[n]; delete BRUITS[n]; }); Object.entries(L).forEach(([n, f]) => { FAMILLES[n] = BRUITS[n] = S + f; }); permises = choisir || null; };
   const U = MJ.U, duSite = U.sound, avant = {}; let dernier = -1, famille = null;
   Object.assign(BRUITS, FAMILLES);
   /* Appelé par le moteur à l’ouverture d’une épreuve */
   let question = null; // rouvrir la même épreuve garde sa famille
-  E.changerFamille = id => { if (id && id === question && famille) return; if (id) question = id; const L = Object.keys(FAMILLES).filter(f => decodes[f]), M = L.filter(f => f !== famille), P = M.length ? M : L; famille = P.length ? P[Math.floor(Math.random() * P.length)] : null; };
+  E.changerFamille = id => { if (id && id === question && famille) return; if (id) question = id; const L = Object.keys(FAMILLES).filter(f => decodes[f] && (!permises || permises().includes(f))), M = L.filter(f => f !== famille), P = M.length ? M : L; famille = P.length ? P[Math.floor(Math.random() * P.length)] : null; };
   const tirer = type => {
     dernier = performance.now(); if (U.muted) return;
     // pas encore chargés (tout premier clic) : le son du site prend le relais

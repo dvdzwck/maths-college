@@ -1,6 +1,6 @@
 /* Escape game « Paradoxe à l’Observatoire » : crédits des images (img/paradoxe) et des sons (sons/paradoxe), affichés sur #/credits.
    Le robot, le gland, la montre, le tricératops, les textures et quelques objets viennent des univers robots, cabanes, temps, oeufs, musee, detective, inventeurs, globe, express, cavale, pyramide et astro6.
-   Les autres bruitages viennent de sons/astro, sons/express et sons/pyramide ; le remontoir est fabriqué pour le jeu. */
+   Les bruitages, les clics et les réponses sont fabriqués pour le jeu (synthèse, et instruments de la banque FluidR3 GM). */
 (function (MJ) {
   MJ.ART = MJ.ART || {};
   MJ.ART.paradoxe = { nom: 'Escape game « Paradoxe à l’Observatoire » (3e)', credits: [
@@ -43,6 +43,7 @@
     { titre: 'Gymnopédie no 1 (1888)', auteur: 'Erik Satie', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Piano de 1889' },
     { titre: 'Canon en ré majeur (vers 1690)', auteur: 'Johann Pachelbel', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Guitare de 2027' },
     { titre: 'Prélude en do majeur, BWV 846 (1722)', auteur: 'Jean-Sébastien Bach', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Harpe de 2189' },
-    { titre: 'Carillon de minuit', auteur: 'Cloches jouées pour le jeu', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Grande horloge' }
+    { titre: 'Carillon de minuit', auteur: 'Cloches jouées pour le jeu', site: 'banque de sons MuseScore General', url: 'https://packages.debian.org/sid/musescore-general-soundfont', licence: 'Œuvre du domaine public ; banque de sons sous licence MIT', usage: 'Grande horloge' },
+    { titre: 'Bruitages des trois époques', auteur: 'Sons fabriqués pour le jeu', site: 'banque de sons FluidR3 GM, de Frank Wen', url: 'https://packages.debian.org/sid/fluid-soundfont-gm', licence: 'Banque de sons sous licence MIT', usage: 'Clics, réponses, portes et réussites' }
   ] };
 })(window.MJ);

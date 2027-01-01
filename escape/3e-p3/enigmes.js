@@ -4,7 +4,10 @@
    Chaque énigme : tirage(R) donne ses nombres, rendu(ctx) la dessine, solution(d) sert à l’aide et à la fiche du professeur. */
 (function (MJ) {
   const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg } = E, FAIT = E.fait, frac = U.frac, C = E.COUL, { script, condition } = MJ.Scr;
-  E.bruits({ porte: 'express/porte.mp3', saut: 'astro/saut.mp3', montre: 'paradoxe/remontoir.mp3', linteau: 'express/grue.mp3', arbre: 'pyramide/papyrus.mp3', coffre: 'pyramide/coffre.mp3', forge: 'astro/soudure.mp3', lunette: 'pyramide/rayon.mp3', ordi: 'astro/courant.mp3', charge: 'astro/reacteur.mp3', rayons: 'astro/laser.mp3', serre: 'astro/oxygene.mp3', robot: 'express/robot.mp3', etoiles: 'pyramide/etoiles.mp3', noyau: 'astro/bouclier.mp3', poser: 'paradoxe/remontoir.mp3', minuit: 'paradoxe/minuit.mp3', paradoxe: 'astro/balayage.mp3' });
+  /* Tous les sons sont faits pour ce jeu (outil sons-paradoxe.py) : bruitages, et deux familles de clics et de réponses par époque */
+  E.bruits({ montre: 'paradoxe/remontoir.mp3', linteau: 'paradoxe/echafaudage.mp3', arbre: 'paradoxe/chene.mp3', coffre: 'paradoxe/coffre.mp3', forge: 'paradoxe/forge.mp3', lunette: 'paradoxe/lunette.mp3', ordi: 'paradoxe/ordinateur.mp3', charge: 'paradoxe/recharge.mp3', rayons: 'paradoxe/rayons.mp3', serre: 'paradoxe/serre.mp3', robot: 'paradoxe/robot.mp3', etoiles: 'paradoxe/etoiles.mp3', noyau: 'paradoxe/noyau.mp3', poser: 'paradoxe/piece.mp3', minuit: 'paradoxe/minuit.mp3', paradoxe: 'paradoxe/egare.mp3', saut: 'paradoxe/epoque.mp3', porte1: 'paradoxe/porte-1889.mp3', porte2: 'paradoxe/porte-2027.mp3', porte3: 'paradoxe/porte-2189.mp3' });
+  const FAM = { 1: ['horlogerie', 'atelier'], 2: ['clavier', 'pluie'], 3: ['verre', 'orbite'] };
+  E.familles({ horlogerie: 'paradoxe/f-horlogerie.mp3', atelier: 'paradoxe/f-atelier.mp3', clavier: 'paradoxe/f-clavier.mp3', pluie: 'paradoxe/f-pluie.mp3', verre: 'paradoxe/f-verre.mp3', orbite: 'paradoxe/f-orbite.mp3' }, () => FAM[E.etat() ? E.etat().lieu.at(-1) : 2]);
   E.MORCEAUX = { piano: '../../sons/paradoxe/gymnopedie.mp3', guitare: '../../sons/paradoxe/canon.mp3', harpe: '../../sons/paradoxe/prelude.mp3' };
   const div = (html, cl = '') => h('div', { class: cl, html });
   const V = s => `<i class="var">${s}</i>`, x = V('x'), s_ = n => n > 1 ? 's' : '', fr = E.fr;
@@ -307,7 +310,7 @@
     const c = base(l) + n, f = ferme(c); if (f) { U.sound('bad'); return E.dire(f + ' Change d’époque depuis un autre endroit.'); }
     stop(); E.bruitage('saut'); const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, arr = n < ep(l);
     if (!calme) { const v = div(`<svg viewBox="-200 -200 400 400">${E.horloge(0, 0, 150, n, [12, 0])}</svg>`, 'vortex' + (arr ? ' arriere' : '')); document.querySelector('#escape').append(v); setTimeout(() => v.remove(), 1100); }
-    setTimeout(() => { if (ici() !== l) return; E.aller(c, true); E.dire(LIEUX[c][1]()); }, calme ? 0 : 420);
+    setTimeout(() => { if (ici() !== l) return; E.aller(c, true); E.changerFamille(); E.dire(LIEUX[c][1]()); }, calme ? 0 : 420);
   };
 
   /* ---------- Les instruments : ils jouent vraiment ---------- */
@@ -385,7 +388,7 @@
     coupole3: ['La coupole, 2189', () => FAIT('serre') ? 'La coupole de 2189. Tiens, R‑01 est réveillé.' : 'La coupole de 2189. Il fait sombre : plus d’énergie, et le robot dort.']
   };
   const O = id => () => E.ouvrir(id), dit = t => () => { U.sound('pop'); E.dire(typeof t === 'function' ? t() : t); };
-  const va = l => () => { const f = ferme(l); if (f) { U.sound('bad'); return E.dire(f); } stop(); E.aller(l); };
+  const va = l => () => { const f = ferme(l); if (f) { U.sound('bad'); return E.dire(f); } stop(); E.aller(l, true); E.bruitage('porte' + ep(l)); E.dire(LIEUX[l][1]()); };
   const Z = (n, o) => ({ phileas: dit(conseil), parc: va('parc' + n), atelier: va('atelier' + n), coupole: va('coupole' + n), ...o });
   const SAC = { gland: { nom: 'le gland' }, rouage: { nom: PIECES.rouage }, quartz: { nom: PIECES.quartz }, cristal: { nom: PIECES.cristal } }; Object.keys(SAC).forEach(k => { SAC[k].img = E.icone(k); });
   const poser = p => { E.jeter(p); E.marquer('mis-' + p); E.bruitage('poser'); E.dessiner(); const r = ['rouage', 'quartz', 'cristal'].filter(q => !FAIT('mis-' + q)); E.dire(r.length ? `En place ! Il manque encore ${r.map(q => PIECES[q]).join(' et ')}.` : 'Les trois pièces sont en place ! Touche la grande horloge.'); };

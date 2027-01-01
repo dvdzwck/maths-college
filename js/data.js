@@ -11,6 +11,13 @@
       {
         /* Progression de 6e : séquences du « Cahier de leçon 6e rentrée 2024 » (Drive « Mes cours de collège / 6eme ») */
         id: '6e', nom: '6e', couleur: 'linear-gradient(135deg,#2fb3a6,#1d7f9e)', ouvert: true,
+        escapes: [
+          {
+            titre: 'Le Réveil de la cité d’Ys', periode: 'Période 1', url: 'escape/6e-p1/index.html', img: 'img/escape/6e-p1.jpg',
+            resume: 'Au fond de la mer, la cité d’Ys dort depuis mille ans. Aux commandes de ton sous-marin, explore ses quatre quartiers dans l’ordre que tu veux, réveille leurs cloches et brise les chaînes qui la retiennent. Il reste 30 minutes avant la grande marée !',
+            chapitres: { 1: 'écrire, décomposer et ranger les nombres entiers', 2: 'droite, demi-droite, segment, points alignés, milieu', 3: 'division euclidienne, critères de divisibilité, diviseurs communs', 4: 'droites parallèles et perpendiculaires, propriétés' }
+          }
+        ],
         chapitres: [
           ch(1, 'Les nombres entiers', {
             theme: 'musee',

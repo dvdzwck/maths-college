@@ -6,7 +6,8 @@
 (function (MJ) {
   const U = MJ.U, { h } = U, E = MJ.Escape, { champ, bouton, svg, T } = E, C = E.COUL, FAIT = E.fait, S = MJ.Scr, frac = U.frac;
   E.familles({ piano: 'express/f-piano.mp3', cordes: 'express/f-cordes.mp3', gare: 'express/f-gare.mp3' });
-  E.bruits(Object.fromEntries(['porte', 'depart', 'vitrine', 'billet', 'assiettes', 'pas', 'robot', 'cles', 'lampe', 'ombre', 'vapeur', 'frein', 'grue', 'tampon', 'accuse', 'poursuite', 'mallette', 'arrivee'].map(n => [n, `express/${n}.mp3`])));
+  E.bruits(Object.fromEntries(['porte', 'depart', 'vitrine', 'billet', 'assiettes', 'pas', 'robot', 'cles', 'lampe', 'ombre', 'vapeur', 'frein', 'grue', 'tampon', 'accuse', 'poursuite', 'mallette', 'arrivee'].map(n => [n, `express/${n}.mp3`]).concat(['indice', 'preuve', 'alerte'].map(n => [n, `express/e-${n}.mp3`]))));
+  E.fonds({ voyage: ['express/fond-voyage.mp3', 41.73913, .24], enquete: ['express/fond-enquete.mp3', 41.73913, .22], tension: ['express/fond-tension.mp3', 34.28571, .26], poursuite: ['express/fond-poursuite.mp3', 25.26316, .32] });
   const div = (html, cl = '') => h('div', { class: cl, html });
   const s_ = n => n > 1 ? 's' : '', V = s => `<i class="var">${s}</i>`, pgcd = (a, b) => b ? pgcd(b, a % b) : a;
   const tx = (x, y, t, s = 26, c = '#fff', a = 'middle', plus = '') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="${c}" ${plus}>${t}</text>`;
@@ -60,7 +61,7 @@
   const interroge = id => !!E.etat().faits['s-' + id], innocent = id => !!E.etat().faits['i-' + id], nbInno = () => IDS.filter(innocent).length;
   const TOUT = () => Object.fromEntries(ENIGMES.map(e => [e.id, E.donnees(e.id)]));
   const gainPreuve = id => () => E.noter('p-' + id, `Preuve : ${PREUVES[id].nom.toLowerCase()}`, PREUVES[id].texte(TOUT()));
-  const suitePreuve = id => () => E.dire(`Nouvelle preuve ! ${PREUVES[id].texte(TOUT())} Ouvre le tableau pour voir qui n’y correspond pas.`);
+  const suitePreuve = id => () => E.bruitage('preuve') && E.dire(`Nouvelle preuve ! ${PREUVES[id].texte(TOUT())} Ouvre le tableau pour voir qui n’y correspond pas.`);
 
   /* ---------- Figures de Thalès ---------- */
   const seg = (a, b, c = '#8ec9ff', w = 5, plus = '') => `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${plus}/>`;
@@ -340,7 +341,7 @@
   const passage = vers => () => entrer(vers);
   const fiche = id => { const q = affaire().q[id], v = interroge(id), f = (n, x) => `<div><dt>${n}</dt><dd>${v ? x : '?'}</dd></div>`; return `<dl>${f('Billet n°', q.billet)}${f('Taille', q.taille + ' cm')}${f('Pointure', q.pointure)}${f('Cabine', q.cabine)}${f('Vu à', heure(q.heure))}</dl>`; };
   const interroger = id => () => {
-    U.sound('pop'); const neuf = !interroge(id), q = QUI[id]; if (neuf) { E.marquer('s-' + id); E.dessiner(); }
+    const neuf = !interroge(id), q = QUI[id]; if (neuf) E.bruitage('indice'); else U.sound('pop'); if (neuf) { E.marquer('s-' + id); E.dessiner(); }
     const c = h('div', { class: 'corps temoin' }, h('div', { class: 'temoin-img', html: E.portrait(id) }), h('div', {}, h('p', { class: 'consigne' }, `« ${innocent(id) ? 'Je vous l’avais bien dit : je suis hors de cause ! ' : ''}${q.mot} »`), div(fiche(id), 'fiche'), h('p', { class: 'petit' }, neuf ? 'C’est noté sur le tableau d’enquête.' : 'Ces informations sont sur le tableau d’enquête.'), h('div', { class: 'ligne gauche' }, bouton('Continuer', E.fermer), bouton('Voir le tableau', () => tableau(), 'clair'))));
     E.fenetre(q.nom, 'Interrogatoire', c, 'e-temoin'); E.dire(neuf ? `${q.nom} a répondu à toutes tes questions.` : 'Rien de nouveau de ce côté.');
   };
@@ -419,6 +420,7 @@
     id: '3e-p1', titre: 'Le Diamant de l’Express de nuit', sur: 'Escape game de maths · 3e, période 1', minutes: 30, depart: 'train', retour: '../../index.html#/3e',
     mots: { equipe: 'Nom d’équipe', exemple: 'Les Fins Limiers', numero: 'Numéro de l’affaire', partie: 'Affaire', commencer: 'Monter dans le train', reprendre: 'Reprendre l’enquête', nouvelle: 'Nouvelle affaire', fin: 'résolue', jauge: 'Gare', reserve: 'Temps avant l’arrivée', secours: 'Retard', apres: 'train retenu en gare', carnet: 'Carnet', but: 'Mission', bientot: 'Le train arrive dans 5 minutes ! Les rappels de cours sont gratuits.', vide: 'Nous arrivons en gare ! Je garde les portes fermées encore un peu : dépêche-toi.' },
     histoire: ['21 h passées, en pleine montagne. L’Étoile des Neiges, le diamant de la diva Hippolyta, vient de disparaître. Dans 30 minutes, l’Express de nuit entre en gare et le voleur descendra avec.', 'Interroge les six voyageurs, trouve cinq preuves et innocente cinq personnes. Attention : le coupable change à chaque affaire !'],
+    fond: p => p.lieu === 'toit' ? (p.faits.poursuite ? 'voyage' : 'poursuite') : p.reste < 300 ? 'tension' : p.lieu === 'train' ? 'voyage' : 'enquete',
     affiche: E.affiche, guide: { nom: 'Basile, le contrôleur', img: E.IMG.basile }, pieces: [], enigmes: ENIGMES, outils: [{ nom: 'Train', f: hors(() => { if (E.etat().lieu !== 'train') entrer('train'); else E.dire('Choisis un wagon.'); }) }, { nom: 'Tableau', f: hors(() => { U.sound('pop'); tableau(); }) }],
     objectif: () => FAIT('accuse') ? 'Rattraper le voleur sur le toit et récupérer le diamant.' : `Trouver qui a volé le diamant avant l’arrivée du train. Voyageurs innocentés : ${nbInno()} sur 5.`,
     lignes: () => [['Coupable', QUI[E.coupable()].nom]],

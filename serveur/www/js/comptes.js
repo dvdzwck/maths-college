@@ -190,6 +190,9 @@
     const liste = MJ.DATA.niveaux.filter(n => n.ouvert && (n.id === niveau || joue(n.id)));
     const date = d => new Date(d + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
     const etoiles = n => h('span', { class: 'cpt-etoiles', role: 'img', 'aria-label': `${n} étoile${n > 1 ? 's' : ''} sur 3` }, '★'.repeat(n) + '☆'.repeat(3 - n));
+    /* Note sur 5 : moyenne des étoiles (1 à 3) des activités déjà faites, mini-jeux et application du cours à égalité */
+    const moyenne = l => { const e = l.map(s => s.e).filter(Boolean); return e.length ? Math.round(e.reduce((a, b) => a + b, 0) / e.length * 50 / 3) / 10 : null; };
+    const note = m => m === null ? h('span', { class: 'cpt-note' }) : h('span', { class: 'cpt-note' }, h('span', { class: 'cpt-note-etoiles', style: `--n:${m * 20}%`, 'aria-hidden': 'true' }, '★★★★★'), h('b', {}, m.toLocaleString('fr-FR', { minimumFractionDigits: 1 })), h('small', {}, h('span', { class: 'cpt-lu' }, ' sur 5'), h('span', { 'aria-hidden': 'true' }, '/5')));
     function montrer(n) {
       choix.replaceChildren(...(liste.length > 1 ? liste.map(x => h('button', { class: 'btn ghost small', 'aria-pressed': String(x === n), onclick: () => montrer(x) }, x.nom)) : []));
       const tous = Object.entries(scores).filter(([k]) => k.startsWith(n.id + '/') || k.startsWith(`escape/${n.id}-`));
@@ -199,12 +202,14 @@
       });
       const esc = (n.escapes || []).map(x => ({ x, s: scores['escape/' + x.url.split('/')[1]] })).filter(x => x.s);
       const detail = ch.filter(x => x.faits.length).map(x => h('details', { class: 'cpt-chap' },
-        h('summary', {}, h('span', { class: 'cpt-chap-nom' }, `${x.c.num}. ${x.c.titre}`), h('span', { class: 'cpt-jauge', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.round(100 * x.faits.length / x.jeux.length)}%` })), h('span', { class: 'cpt-compte' }, `${x.faits.length} / ${x.jeux.length} jeux`)),
-        h('div', { class: 'cpt-scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Jeu', 'Étoiles', 'Record', 'Parties', 'Dernière'].map(t => h('th', {}, t)))),
+        h('summary', {}, h('span', { class: 'cpt-chap-nom' }, `${x.c.num}. ${x.c.titre}`), note(moyenne(x.faits.map(x.s))), h('span', { class: 'cpt-jauge', 'aria-hidden': 'true' }, h('i', { style: `width:${Math.round(100 * x.faits.length / x.jeux.length)}%` })), h('span', { class: 'cpt-compte' }, `${x.faits.length} / ${x.jeux.length} activités`)),
+        h('div', { class: 'cpt-scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Activité', 'Étoiles', 'Record', 'Parties', 'Dernière'].map(t => h('th', {}, t)))),
           h('tbody', {}, x.faits.map(g => { const s = x.s(g); return h('tr', {}, h('td', {}, h('a', { href: `#/${n.id}/${x.c.id}/${g.id}` }, g.nom)), h('td', {}, s.e ? etoiles(s.e) : ''), h('td', {}, String(s.r)), h('td', {}, String(s.n)), h('td', {}, s.d ? date(s.d) : '')); }))))));
       const revoir = ch.flatMap(x => x.faits.filter(g => x.s(g).e === 1).map(g => h('li', {}, h('a', { href: `#/${n.id}/${x.c.id}/${g.id}` }, g.nom), ` (${x.c.titre})`)));
       const nb = tous.reduce((t, [, s]) => t + s.n, 0);
+      const faites = ch.flatMap(x => x.faits.map(x.s)), globale = moyenne(faites);
       box.replaceChildren(
+        ...(globale === null ? [] : [h('div', { class: 'cpt-globale' }, h('h3', {}, 'Note globale'), note(globale), h('p', {}, `Moyenne des mini-jeux et de l’application du cours, sur ${faites.length} activité${faites.length > 1 ? 's' : ''} déjà faite${faites.length > 1 ? 's' : ''}.`))]),
         h('dl', { class: 'cpt-chiffres' }, ...[['Parties jouées', nb], ['Étoiles gagnées', tous.reduce((t, [, s]) => t + (s.e || 0), 0)], ['Chapitres commencés', `${ch.filter(x => x.faits.length).length} / ${ch.length}`], ['Dernière partie', tous.length ? date(tous.map(([, s]) => s.d).sort().pop()) : 'Aucune']].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, String(b))))),
         ...(nb ? [] : [h('p', {}, 'Aucune partie pour le moment. Les scores s’afficheront ici.')]),
         ...(revoir.length ? [h('h3', {}, 'À retravailler'), h('ul', {}, revoir.slice(0, 5))] : []),

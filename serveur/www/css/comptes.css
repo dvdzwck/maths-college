@@ -29,7 +29,7 @@ main > div > .cpt-prog { border-radius: var(--radius); box-shadow: var(--shadow)
 .cpt-onglets:empty { display: none; }
 .cpt-onglets [aria-pressed="true"] { background: var(--t-accent); color: #fff; }
 .cpt-chap { border-top: 1px solid var(--line); }
-.cpt-chap summary { display: grid; grid-template-columns: 1fr 130px 90px; gap: 14px; align-items: center; padding: 12px 4px; cursor: pointer; font-weight: 700; }
+.cpt-chap summary { display: grid; grid-template-columns: 1fr 150px 110px 120px; gap: 14px; align-items: center; padding: 12px 4px; cursor: pointer; font-weight: 700; }
 .cpt-chap-nom::before { content: "▸ "; }
 .cpt-chap[open] .cpt-chap-nom::before { content: "▾ "; }
 .cpt-jauge { height: 12px; border-radius: 9px; background: #e6e2f4; overflow: hidden; }
@@ -41,6 +41,15 @@ main > div > .cpt-prog { border-radius: var(--radius); box-shadow: var(--shadow)
 .cpt-scroll td:first-child { white-space: normal; min-width: 150px; }
 .cpt-scroll th { color: var(--ink-soft); font-size: .9rem; }
 .cpt-etoiles { color: #9a6500; letter-spacing: 2px; }
+/* Note sur 5 : étoiles remplies au dixième près */
+.cpt-note { white-space: nowrap; }
+.cpt-note-etoiles { background: linear-gradient(90deg, #e39a00 var(--n), #d5cfe8 var(--n)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-right: 6px; }
+.cpt-note small { color: var(--ink-soft); }
+.cpt-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cpt-globale { text-align: center; margin-bottom: 20px; }
+.cpt-globale h3 { margin: 0; }
+.cpt-globale .cpt-note { font-size: 2.2rem; line-height: 1.3; }
+.cpt-globale p { margin: 0; color: var(--ink-soft); }
 .cpt-verrou { text-align: center; }
 .cpt-verrou .cpt-suite { justify-content: center; }
 .cpt-cadenas { font-size: 3.4rem; line-height: 1.2; }
@@ -48,4 +57,4 @@ main > div > .cpt-prog { border-radius: var(--radius); box-shadow: var(--shadow)
 .cpt-texte { line-height: 1.6; }
 .cpt-texte h2 { margin-top: 1.1em; font-size: 1.4rem; }
 .cpt-garder { font-weight: 800; }
-@media (max-width: 560px) { .cpt-chap summary { grid-template-columns: 1fr auto; } .cpt-jauge { display: none; } }
+@media (max-width: 560px) { .cpt-chap summary { grid-template-columns: 1fr auto; } .cpt-chap-nom { grid-column: 1 / -1; } .cpt-jauge { display: none; } }

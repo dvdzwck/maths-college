@@ -88,6 +88,7 @@ try {
   await ctx.setOffline(true); await p.evaluate(() => { MJ.Store.record('5e/ch02/bulles', 12); }); await p.waitForTimeout(1800); await ctx.setOffline(false); await p.waitForTimeout(700); verif('partie envoyée après une coupure', sql("SELECT record FROM scores WHERE jeu = '5e/ch02/bulles'") === '12');
   sql(`INSERT INTO scores (enfant_id, jeu, record, etoiles, parties, derniere) VALUES (${id1}, '5e/ch01/bulles', 70, 1, 4, '2026-12-28 10:00:00'), (${id1}, '5e/ch01/partie1', 90, 3, 2, '2026-12-29 10:00:00'), (${id1}, '5e/ch03/partie1', 60, 2, 3, '2026-12-30 10:00:00'), (${id1}, 'escape/5e-p1', 420, 2, 1, '2026-12-31 10:00:00')`);
   await p.goto(U + '#/progression'); await p.reload(); await p.waitForSelector('.cpt-chap'); await p.click('.cpt-chap summary'); await photo('6-ma-progression');
+  { const n = await p.$$eval('.cpt-note b', l => l.map(x => x.textContent).join(' ')); verif('notes sur 5 (globale, ch. 1, 2, 3)', n === '3,7 3,3 5,0 3,3', n); }
   await p.setViewportSize({ width: 390, height: 800 }); for (const r of ['#/progression', '#/inscription', '#/confidentialite', '#/5e']) { await p.goto(U + r); await p.waitForTimeout(250); const d = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); verif('téléphone sans débordement ' + r, d <= 0, d); } await p.goto(U + '#/progression'); await p.waitForSelector('.cpt-chap'); await photo('7-progression-telephone', false); await p.setViewportSize({ width: 1200, height: 850 });
 
   /* ---------- Essais répétés ---------- */

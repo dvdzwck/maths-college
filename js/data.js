@@ -31,6 +31,11 @@
             titre: 'La Nuit des tableaux gris', periode: 'Période 4', url: 'escape/6e-p4/index.html', img: 'img/escape/6e-p4.jpg',
             resume: 'Minuit, au musée. Grisaille, le raton laveur, a lavé les tableaux les plus célèbres du monde, et toutes leurs couleurs sont parties. Tombe dans la Grande Vague de Hokusai, passe de tableau en tableau en mélangeant la bonne peinture, puis affronte Grisaille avant le lever du soleil. Il reste 30 minutes.',
             chapitres: { 13: 'choisir une unité, convertir, comparer', 14: 'reflets, axes de symétrie, propriétés', 15: 'comparer, additionner, fraction d’une quantité', 16: 'rectangle, carré, figure découpée' }
+          },
+          {
+            titre: 'L’Archipel décroché', periode: 'Période 5', url: 'escape/6e-p5/index.html', img: 'img/escape/6e-p5.jpg',
+            resume: 'Tu habites sur une île qui flotte dans le ciel, et la foudre l’a cassée en morceaux. Rallume le phare, repêche le marché, la voilerie et les citernes au grappin, accroche-les où tu veux, puis ranime le Cœur de vent avant que l’île ne tombe dans l’orage. Il reste 30 minutes, et un mouton pour t’aider.',
+            chapitres: { 17: 'lire une abscisse, fractions, zoom, distances', 18: 'coefficient, échelle, pourcentages', 19: 'rectangle, losange, carré et leurs diagonales', 20: 'patron, cubes, volume, litres' }
           }
         ],
         chapitres: [

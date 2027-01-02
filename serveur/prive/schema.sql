@@ -1,0 +1,84 @@
+-- Base de données de Maths en jeux (MySQL 8 ou MariaDB 10.6). Toutes les dates sont en UTC.
+-- email : adresse chiffrée ; marque : empreinte à clé, pour retrouver un compte sans lire les adresses. La clé est dans config.php, jamais dans la base.
+CREATE TABLE IF NOT EXISTS parents (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  marque CHAR(64) CHARACTER SET ascii NOT NULL UNIQUE,
+  email VARCHAR(400) CHARACTER SET ascii NOT NULL,
+  mdp VARCHAR(255) NOT NULL,
+  cree_le DATETIME NOT NULL,
+  confirme_le DATETIME NULL,
+  vu_le DATETIME NOT NULL,
+  averti_le DATETIME NULL,
+  suspendu TINYINT NOT NULL DEFAULT 0,
+  acces VARCHAR(20) NOT NULL DEFAULT 'gratuit',
+  acces_fin DATE NULL,
+  accord_version VARCHAR(20) NOT NULL,
+  accord_le DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS enfants (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT UNSIGNED NOT NULL,
+  pseudo VARCHAR(20) NOT NULL UNIQUE,
+  niveau VARCHAR(8) NOT NULL,
+  code VARCHAR(255) NOT NULL,
+  cree_le DATETIME NOT NULL,
+  vu_le DATETIME NULL,
+  FOREIGN KEY (parent_id) REFERENCES parents(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS scores (
+  enfant_id INT UNSIGNED NOT NULL,
+  jeu VARCHAR(60) CHARACTER SET ascii NOT NULL,
+  record INT NOT NULL,
+  etoiles TINYINT NULL,
+  parties INT UNSIGNED NOT NULL DEFAULT 1,
+  derniere DATETIME NOT NULL,
+  PRIMARY KEY (enfant_id, jeu),
+  FOREIGN KEY (enfant_id) REFERENCES enfants(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- Statistiques sans aucun lien avec un enfant ni une famille
+CREATE TABLE IF NOT EXISTS stats (
+  jour DATE NOT NULL,
+  jeu VARCHAR(60) CHARACTER SET ascii NOT NULL,
+  parties INT UNSIGNED NOT NULL DEFAULT 0,
+  notees INT UNSIGNED NOT NULL DEFAULT 0,
+  difficiles INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (jour, jeu)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS sessions (
+  jeton CHAR(64) CHARACTER SET ascii PRIMARY KEY,
+  genre VARCHAR(10) NOT NULL,
+  qui INT UNSIGNED NOT NULL,
+  expire DATETIME NOT NULL,
+  INDEX (genre, qui)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS liens (
+  jeton CHAR(64) CHARACTER SET ascii PRIMARY KEY,
+  parent_id INT UNSIGNED NOT NULL,
+  genre VARCHAR(12) NOT NULL,
+  valeur VARCHAR(400) CHARACTER SET ascii NULL,
+  expire DATETIME NOT NULL,
+  FOREIGN KEY (parent_id) REFERENCES parents(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS essais (
+  cle CHAR(64) CHARACTER SET ascii PRIMARY KEY,
+  n INT UNSIGNED NOT NULL DEFAULT 0,
+  bloque DATETIME NULL,
+  maj DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS reglages (
+  cle VARCHAR(40) PRIMARY KEY,
+  valeur TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS admins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  marque CHAR(64) CHARACTER SET ascii NOT NULL UNIQUE,
+  mdp VARCHAR(255) NOT NULL,
+  totp VARCHAR(255) NOT NULL,
+  totp_pas INT UNSIGNED NOT NULL DEFAULT 0,
+  actif TINYINT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS journal (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  quand DATETIME NOT NULL,
+  quoi VARCHAR(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

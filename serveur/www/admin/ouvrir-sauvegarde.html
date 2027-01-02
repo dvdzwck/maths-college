@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ouvrir une sauvegarde · Maths en jeux</title>
+  <link rel="stylesheet" href="../css/polices.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header><a href="./#sauvegarde">Administration</a></header>
+  <main>
+    <h1>Tester ma clé ou ouvrir une sauvegarde</h1>
+    <section class="bloc">
+      <p>Tout se passe dans ton navigateur : ni la clé ni le fichier ne sont envoyés.</p>
+      <form>
+        <label class="champ">Fichier de sauvegarde<input type="file" name="fichier" required></label>
+        <label class="champ">Ta clé<input type="password" name="cle" required autocomplete="off"></label>
+        <button class="bouton">Ouvrir</button>
+      </form>
+      <div id="etat" role="status"></div>
+    </section>
+  </main>
+  <script src="ouvrir-sauvegarde.js"></script>
+</body>
+</html>

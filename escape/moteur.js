@@ -329,7 +329,13 @@
   E.carnet = carnet;
 
   /* ---------- Bilan ---------- */
-  E.gagner = function () { S.fini = true; garder(); clearInterval(tic); bilan(); };
+  E.gagner = function () {
+    S.fini = true; garder(); clearInterval(tic);
+    /* Comptes des familles : seulement sur le site hébergé (serveur/www/js/comptes-escape.js) */
+    const aides = Object.values(S.aides);
+    if (MJ.Comptes) MJ.Comptes.escapeFini({ id: location.pathname.split('/').slice(-2)[0], reste: S.reste, err: Object.values(S.erreurs).reduce((a, b) => a + b, 0), pou: aides.filter(n => n >= 2).length, sol: aides.filter(n => n >= 3).length });
+    bilan();
+  };
   function bilan() {
     clearInterval(tic); document.body.className = 'esc accueil'; if (E.finMusique) E.finMusique(); ambiance();
     const err = Object.values(S.erreurs).reduce((a, b) => a + b, 0), sol = Object.values(S.aides).filter(n => n >= 3).length, pou = Object.values(S.aides).filter(n => n >= 2).length;

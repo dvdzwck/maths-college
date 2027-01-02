@@ -35,7 +35,7 @@ function etat(): array {
   $q = qui();
   $r = ['libre' => libre(), 'complet' => acces_complet($q), 'annonce' => reglage('annonce', ''), 'qui' => null];
   if ($q && $q['genre'] === 'enfant') $r['qui'] = ['genre' => 'enfant', 'pseudo' => $q['enfant']['pseudo'], 'niveau' => $q['enfant']['niveau'], 'scores' => (object)scores((int)$q['enfant']['id'])];
-  if ($q && $q['genre'] === 'parent') $r['qui'] = ['genre' => 'parent', 'email' => $q['parent']['email']];
+  if ($q && $q['genre'] === 'parent') $r['qui'] = ['genre' => 'parent', 'email' => email_de($q['parent'])];
   return $r;
 }
 
@@ -47,19 +47,20 @@ $ACTIONS = [
     if (($e['accord'] ?? false) !== true || ($e['parent'] ?? false) !== true) throw new Refus('Coche les deux cases pour continuer.');
     if (!par_heure('inscription|' . adresse(), 20)) throw new Refus('Trop d’inscriptions depuis cette connexion. Réessaie dans une heure.', 429);
     /* Même réponse que l'adresse soit connue ou non : on ne révèle pas qui est inscrit */
-    q('INSERT INTO parents (email, mdp, cree_le, vu_le, accord_version, accord_le) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE mdp = IF(confirme_le IS NULL, VALUES(mdp), mdp)', [$m, $h, dans(0), dans(0), ACCORD_VERSION, dans(0)]);
-    $p = un('SELECT * FROM parents WHERE email = ?', [$m]);
-    if (!par_heure('mail|' . $m, 3)) return [];
-    if ($p['confirme_le']) envoyer($m, 'Vous avez déjà un compte Maths en jeux', "Bonjour,\n\nQuelqu'un vient de demander une inscription avec votre adresse, mais vous avez déjà un compte.\n\nMot de passe oublié ? Choisissez « Mot de passe oublié » sur la page de connexion :\n" . cfg('url') . '#/connexion');
-    else mail_confirmation($p);
+    q('INSERT INTO parents (marque, email, mdp, cree_le, vu_le, accord_version, accord_le) VALUES (?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE mdp = IF(confirme_le IS NULL, VALUES(mdp), mdp)', [marque($m), chiffrer($m), $h, dans(0), dans(0), ACCORD_VERSION, dans(0)]);
+    plus_tard(function () use ($m) {
+      if (!par_heure('mail|' . $m, 3)) return;
+      $p = un('SELECT * FROM parents WHERE marque = ?', [marque($m)]);
+      if (!$p['confirme_le']) mail_confirmation($p); else mail_deja($m);
+    });
     return [];
   },
   'confirmer' => function (array $e) {
     /* Le mot de passe est redemandé : personne ne peut préparer un compte avec l'adresse d'un autre et garder la main dessus */
     $p = un("SELECT p.* FROM liens l JOIN parents p ON p.id = l.parent_id WHERE l.jeton = ? AND l.genre = 'confirmer' AND l.expire > ?", [hash('sha256', texte($e, 'jeton')), dans(0)]) ?? throw new Refus('Ce lien n’est plus valable. Connecte-toi pour en recevoir un nouveau.');
-    essai('parent|' . $p['email'], 8);
+    essai('parent|' . $p['marque'], 8);
     if (!verifier(texte($e, 'mdp'), $p['mdp'])) throw new Refus('Mot de passe incorrect.', 401);
-    essai_reussi('parent|' . $p['email']);
+    essai_reussi('parent|' . $p['marque']);
     $id = prendre_lien(texte($e, 'jeton'), 'confirmer');
     ouvrir_session('parent', $id);
     q('UPDATE parents SET confirme_le = COALESCE(confirme_le, ?) WHERE id = ?', [dans(0), $id]);
@@ -68,10 +69,10 @@ $ACTIONS = [
   'connexion' => function (array $e) {
     $m = lire_email($e); $mdp = texte($e, 'mdp');
     if (!par_heure('connexion|' . adresse(), 200)) throw new Refus('Trop d’essais depuis cette connexion. Réessaie dans une heure.', 429);
-    essai('parent|' . $m, 8);
-    $p = un('SELECT * FROM parents WHERE email = ?', [$m]);
+    essai('parent|' . marque($m), 8);
+    $p = un('SELECT * FROM parents WHERE marque = ?', [marque($m)]);
     if (!verifier($mdp, $p['mdp'] ?? null)) throw new Refus('Adresse ou mot de passe incorrect.', 401);
-    essai_reussi('parent|' . $m);
+    essai_reussi('parent|' . marque($m));
     if ($p['suspendu']) throw new Refus('Ce compte est suspendu.', 403);
     if (!$p['confirme_le']) { if (par_heure('mail|' . $m, 3)) mail_confirmation($p); throw new Refus('Ouvre d’abord le lien reçu par e-mail. Nous venons de te le renvoyer.', 403); }
     ouvrir_session('parent', (int)$p['id']);
@@ -94,8 +95,10 @@ $ACTIONS = [
   'oubli' => function (array $e) {
     $m = lire_email($e);
     if (!par_heure('oubli|' . adresse(), 20)) throw new Refus('Trop de demandes. Réessaie dans une heure.', 429);
-    $p = un('SELECT * FROM parents WHERE email = ?', [$m]);
-    if ($p && par_heure('mail|' . $m, 3)) envoyer($m, 'Nouveau mot de passe pour Maths en jeux', "Bonjour,\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n\n" . lien((int)$p['id'], 'motdepasse', 3600) . "\n\nSi vous n'avez rien demandé, ignorez ce message.");
+    plus_tard(function () use ($m) {
+      $p = un('SELECT * FROM parents WHERE marque = ?', [marque($m)]);
+      if ($p && par_heure('mail|' . $m, 3)) envoyer($m, 'Nouveau mot de passe pour Maths en jeux', "Bonjour,\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n\n" . lien((int)$p['id'], 'motdepasse', 3600) . "\n\nSi vous n'avez rien demandé, ignorez ce message.");
+    });
     return [];
   },
   'motdepasse' => function (array $e) {
@@ -103,14 +106,14 @@ $ACTIONS = [
     $id = prendre_lien(texte($e, 'jeton'), 'motdepasse');
     q('UPDATE parents SET mdp = ?, confirme_le = COALESCE(confirme_le, ?) WHERE id = ?', [$h, dans(0), $id]);
     fermer_toutes('parent', $id);
-    essai_reussi('parent|' . un('SELECT email FROM parents WHERE id = ?', [$id])['email']);
+    essai_reussi('parent|' . un('SELECT marque FROM parents WHERE id = ?', [$id])['marque']);
     return [];
   },
 
   'famille' => function () {
     $p = parent_connecte(); $r = [];
     foreach (q('SELECT * FROM enfants WHERE parent_id = ? ORDER BY id', [$p['id']])->fetchAll() as $f) $r[] = ['id' => (int)$f['id'], 'pseudo' => $f['pseudo'], 'niveau' => $f['niveau'], 'scores' => (object)scores((int)$f['id'])];
-    return ['enfants' => $r, 'email' => $p['email'], 'acces' => $p['acces'], 'acces_fin' => $p['acces_fin']];
+    return ['enfants' => $r, 'email' => email_de($p), 'acces' => $p['acces'], 'acces_fin' => $p['acces_fin']];
   },
   'enfant_creer' => function (array $e) {
     $p = parent_connecte(); $pseudo = lire_pseudo($e); $niveau = lire_niveau($e); $code = code_neuf($e);
@@ -144,28 +147,61 @@ $ACTIONS = [
 
   'changer_mdp' => function (array $e) {
     $p = parent_connecte(); $h = lire_mdp($e, 'nouveau');
-    essai('parent|' . $p['email'], 8);
+    essai('parent|' . $p['marque'], 8);
     if (!verifier(texte($e, 'mdp'), $p['mdp'])) throw new Refus('Le mot de passe actuel est incorrect.', 401);
-    essai_reussi('parent|' . $p['email']);
+    essai_reussi('parent|' . $p['marque']);
     q('UPDATE parents SET mdp = ? WHERE id = ?', [$h, $p['id']]);
     fermer_toutes('parent', (int)$p['id']); ouvrir_session('parent', (int)$p['id']);
+    return [];
+  },
+  /* Nouvelle adresse : mot de passe demandé, puis lien envoyé à la nouvelle adresse. Rien ne change avant la confirmation. */
+  'changer_email' => function (array $e) {
+    $p = parent_connecte(); $m = lire_email($e);
+    essai('parent|' . $p['marque'], 8);
+    if (!verifier(texte($e, 'mdp'), $p['mdp'])) throw new Refus('Mot de passe incorrect.', 401);
+    essai_reussi('parent|' . $p['marque']);
+    if (marque($m) === $p['marque']) throw new Refus('C’est déjà ton adresse.');
+    if (!par_heure('changer|' . $p['id'], 5)) throw new Refus('Trop de demandes. Réessaie dans une heure.', 429);
+    plus_tard(function () use ($m, $p) {
+      if (!par_heure('mail|' . $m, 3)) return;
+      if (un('SELECT id FROM parents WHERE marque = ?', [marque($m)])) mail_deja($m);
+      else envoyer($m, 'Confirmez votre nouvelle adresse pour Maths en jeux', "Bonjour,\n\nPour utiliser cette adresse avec votre compte parent, ouvrez ce lien (valable 24 heures) :\n\n" . lien((int)$p['id'], 'email', JOUR, chiffrer($m)) . "\n\nVotre mot de passe sera redemandé. Si vous n'avez rien demandé, ignorez ce message.");
+    });
+    return [];
+  },
+  'confirmer_email' => function (array $e) {
+    $p = un("SELECT p.*, l.valeur FROM liens l JOIN parents p ON p.id = l.parent_id WHERE l.jeton = ? AND l.genre = 'email' AND l.expire > ?", [hash('sha256', texte($e, 'jeton')), dans(0)]) ?? throw new Refus('Ce lien n’est plus valable. Refais la demande depuis « Ma famille ».');
+    essai('parent|' . $p['marque'], 8);
+    if (!verifier(texte($e, 'mdp'), $p['mdp'])) throw new Refus('Mot de passe incorrect.', 401);
+    essai_reussi('parent|' . $p['marque']);
+    if ($p['suspendu']) throw new Refus('Ce compte est suspendu.', 403);
+    $id = prendre_lien(texte($e, 'jeton'), 'email');
+    try { q('UPDATE parents SET marque = ?, email = ? WHERE id = ?', [marque(dechiffrer($p['valeur'])), $p['valeur'], $id]); }
+    catch (PDOException $x) { if (($x->errorInfo[1] ?? 0) === 1062) throw new Refus('Cette adresse a déjà un compte.'); throw $x; }
+    q('DELETE FROM liens WHERE parent_id = ?', [$id]);   // un lien « mot de passe oublié » parti à l'ancienne adresse ne sert plus
+    fermer_toutes('parent', $id); ouvrir_session('parent', $id);
+    $vieille = email_de($p);
+    plus_tard(fn() => envoyer($vieille, 'Votre adresse a été changée sur Maths en jeux', "Bonjour,\n\nVotre compte parent utilise maintenant une autre adresse e-mail.\n\nSi ce n'est pas vous, écrivez-nous : l'adresse de contact est dans les mentions légales du site."));
     return [];
   },
   'mes_donnees' => function () {
     $p = parent_connecte(); $f = [];
     foreach (q('SELECT * FROM enfants WHERE parent_id = ?', [$p['id']])->fetchAll() as $x) $f[] = ['pseudo' => $x['pseudo'], 'classe' => $x['niveau'], 'cree_le' => $x['cree_le'], 'derniere_visite' => $x['vu_le'], 'scores' => q('SELECT jeu, record, etoiles, parties, derniere FROM scores WHERE enfant_id = ?', [$x['id']])->fetchAll()];
-    return ['donnees' => ['email' => $p['email'], 'cree_le' => $p['cree_le'], 'confirme_le' => $p['confirme_le'], 'derniere_visite' => $p['vu_le'], 'accord' => $p['accord_le'] . ' (version ' . $p['accord_version'] . ')', 'acces' => $p['acces'], 'acces_fin' => $p['acces_fin'], 'enfants' => $f]];
+    return ['donnees' => ['email' => email_de($p), 'cree_le' => $p['cree_le'], 'confirme_le' => $p['confirme_le'], 'derniere_visite' => $p['vu_le'], 'accord' => $p['accord_le'] . ' (version ' . $p['accord_version'] . ')', 'acces' => $p['acces'], 'acces_fin' => $p['acces_fin'], 'enfants' => $f]];
   },
   'supprimer_compte' => function (array $e) {
     $p = parent_connecte();
-    essai('parent|' . $p['email'], 8);
+    essai('parent|' . $p['marque'], 8);
     if (!verifier(texte($e, 'mdp'), $p['mdp'])) throw new Refus('Mot de passe incorrect.', 401);
-    essai_reussi('parent|' . $p['email']);
+    essai_reussi('parent|' . $p['marque']);
     effacer_parent((int)$p['id']);
     fermer_session();
     return [];
   },
 ];
+function mail_deja(string $m): void {
+  envoyer($m, 'Vous avez déjà un compte Maths en jeux', "Bonjour,\n\nQuelqu'un vient d'utiliser votre adresse sur le site, mais vous avez déjà un compte.\n\nMot de passe oublié ? Choisissez « Mot de passe oublié » sur la page de connexion :\n" . cfg('url') . '#/connexion');
+}
 function effacer_parent(int $id): void {
   foreach (q('SELECT id FROM enfants WHERE parent_id = ?', [$id])->fetchAll() as $f) fermer_toutes('enfant', (int)$f['id']);
   fermer_toutes('parent', $id);

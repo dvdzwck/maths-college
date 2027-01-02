@@ -11,10 +11,6 @@ function totp_code(string $b32, int $pas): string {
   $h = hash_hmac('sha1', pack('J', $pas), $cle, true); $o = ord($h[19]) & 15;
   return str_pad((string)((unpack('N', substr($h, $o, 4))[1] & 0x7fffffff) % 1000000), 6, '0', STR_PAD_LEFT);
 }
-/* Le secret est chiffré dans la base */
-function cle_coffre(): string { return hash_hmac('sha256', 'coffre', cfg('secret'), true); }
-function chiffrer(string $s): string { $n = random_bytes(12); $c = openssl_encrypt($s, 'aes-256-gcm', cle_coffre(), OPENSSL_RAW_DATA, $n, $t); return base64_encode($n . $t . $c); }
-function dechiffrer(string $s): string { $b = base64_decode($s); $r = openssl_decrypt(substr($b, 28), 'aes-256-gcm', cle_coffre(), OPENSSL_RAW_DATA, substr($b, 0, 12), substr($b, 12, 16)); if ($r === false) throw new RuntimeException('coffre illisible'); return $r; }
 /* Un code ne sert qu'une fois : on retient le dernier intervalle utilisé */
 function totp_valide(array $a, string $code): bool {
   $s = dechiffrer($a['totp']); $t = intdiv(time(), 30);
@@ -46,7 +42,7 @@ $ADMIN = [
     foreach (array_filter(array_map('trim', explode(';', preg_replace('/^--.*$/m', '', file_get_contents(__DIR__ . '/schema.sql'))))) as $s) db()->exec($s);
     $s = totp_nouveau();
     q('DELETE FROM admins WHERE actif = 0');
-    q('INSERT INTO admins (email, mdp, totp) VALUES (?, ?, ?)', [$m, $h, chiffrer($s)]);
+    q('INSERT INTO admins (marque, mdp, totp) VALUES (?, ?, ?)', [marque($m), $h, chiffrer($s)]);
     return ['secret' => $s, 'adresse' => 'otpauth://totp/' . rawurlencode('Maths en jeux:' . $m) . "?secret=$s&issuer=" . rawurlencode('Maths en jeux')];
   },
   'installer_fin' => function (array $e) {
@@ -59,7 +55,7 @@ $ADMIN = [
   'connexion' => function (array $e) {
     $m = lire_email($e);
     essai('admin|' . $m);
-    $a = un('SELECT * FROM admins WHERE email = ? AND actif = 1', [$m]);
+    $a = un('SELECT * FROM admins WHERE marque = ? AND actif = 1', [marque($m)]);
     /* Une seule réponse, quel que soit l'élément faux */
     if (!verifier(texte($e, 'mdp'), $a['mdp'] ?? null) || !totp_valide($a, texte($e, 'code', 6))) throw new Refus('Adresse, mot de passe ou code incorrect.', 401);
     essai_reussi('admin|' . $m);
@@ -86,11 +82,20 @@ $ADMIN = [
     ];
   },
   'comptes' => function (array $e) {
-    admin(); $c = addcslashes(trim(texte($e, 'cherche', 100)), '\\%_'); $page = max(0, entier($e, 'page'));
-    $ou = $c === '' ? '' : 'WHERE p.email LIKE ? OR EXISTS (SELECT 1 FROM enfants x WHERE x.parent_id = p.id AND x.pseudo LIKE ?)'; $v = $c === '' ? [] : ["%$c%", "%$c%"];
-    $l = q("SELECT p.id, p.email, p.cree_le, p.confirme_le, p.vu_le, p.suspendu, p.acces, p.acces_fin FROM parents p $ou ORDER BY p.id DESC LIMIT 25 OFFSET " . $page * 25, $v)->fetchAll();
+    admin(); $c = trim(texte($e, 'cherche', 100)); $page = max(0, entier($e, 'page'));
+    /* Les adresses sont chiffrées : la recherche les déchiffre une par une, sans rien garder */
+    $ids = null;
+    if ($c !== '') {
+      $ids = array_map('intval', q('SELECT DISTINCT parent_id FROM enfants WHERE pseudo LIKE ?', ['%' . addcslashes($c, '\\%_') . '%'])->fetchAll(PDO::FETCH_COLUMN));
+      $min = mb_strtolower($c);
+      foreach (q('SELECT id, email FROM parents') as $x) if (str_contains(email_de($x), $min)) $ids[] = (int)$x['id'];
+      $ids = array_values(array_unique($ids));
+    }
+    $ou = $ids === null ? '' : 'WHERE p.id IN (' . implode(',', $ids ?: [0]) . ')';
+    $l = q("SELECT p.id, p.email, p.cree_le, p.confirme_le, p.vu_le, p.suspendu, p.acces, p.acces_fin FROM parents p $ou ORDER BY p.id DESC LIMIT 25 OFFSET " . $page * 25)->fetchAll();
+    foreach ($l as &$p) $p['email'] = email_de($p);
     foreach ($l as &$p) $p['enfants'] = q('SELECT pseudo, niveau, vu_le FROM enfants WHERE parent_id = ?', [$p['id']])->fetchAll();
-    return ['comptes' => $l, 'total' => (int)un("SELECT COUNT(*) n FROM parents p $ou", $v)['n']];
+    return ['comptes' => $l, 'total' => (int)un("SELECT COUNT(*) n FROM parents p $ou")['n']];
   },
   'renvoyer' => function (array $e) { admin(); $p = parent_vise($e); if ($p['confirme_le']) throw new Refus('Ce compte est déjà confirmé.'); mail_confirmation($p); noter("E-mail renvoyé au compte n° {$p['id']}"); return []; },
   'suspendre' => function (array $e) { admin(); $p = parent_vise($e); $s = ($e['suspendu'] ?? null) === true ? 1 : 0; q('UPDATE parents SET suspendu = ? WHERE id = ?', [$s, $p['id']]); noter(($s ? 'Suspension' : 'Réactivation') . " du compte n° {$p['id']}"); return []; },
@@ -114,6 +119,6 @@ $ADMIN = [
     $a = admin(); essai('admin-mdp|' . $a['id']);
     if (!verifier(texte($e, 'mdp'), $a['mdp'])) throw new Refus('Mot de passe incorrect.', 401);
     essai_reussi('admin-mdp|' . $a['id']); noter('Sauvegarde téléchargée');
-    return ['nom' => 'maths-en-jeux-' . gmdate('Y-m-d') . '.sql.gz', 'fichier' => base64_encode(copie_base())];
+    return ['nom' => 'maths-en-jeux-' . gmdate('Y-m-d') . '.sauvegarde', 'fichier' => base64_encode(copie_chiffree())];
   },
 ];

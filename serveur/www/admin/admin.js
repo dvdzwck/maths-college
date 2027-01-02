@@ -82,8 +82,9 @@
       const r = await api('annonce'), ok = h('p', { class: 'ok', role: 'status' }), t = h('textarea', { name: 'annonce', rows: 3, maxlength: 300 }); t.value = r.annonce;
       return [h('section', { class: 'bloc' }, h('p', {}, 'Ce message s’affiche en haut du site pour tout le monde. Laisse vide pour ne rien afficher.'), form([h('label', { class: 'champ' }, 'Message (300 caractères au plus)', t)], 'Enregistrer', async d => { ok.textContent = ''; await api('annonce_regler', d); ok.textContent = d.annonce.trim() ? 'Annonce affichée sur le site' : 'Annonce retirée'; }), ok)];
     }],
-    sauvegarde: ['Sauvegarde', async () => [h('section', { class: 'bloc' }, h('p', {}, 'Télécharge une copie des comptes et des scores. Ce fichier contient des données personnelles : garde-le dans un endroit protégé et efface les anciennes copies.'),
-      form([champ('Ton mot de passe', mdp)], 'Télécharger la copie', async d => { const r = await api('sauvegarde', d), o = Uint8Array.from(atob(r.fichier), c => c.charCodeAt(0)), a = h('a', { href: URL.createObjectURL(new Blob([o], { type: 'application/gzip' })), download: r.nom }); a.click(); }))]]
+    sauvegarde: ['Sauvegarde', async () => [h('section', { class: 'bloc' }, h('p', {}, 'Télécharge une copie des comptes et des scores. Le fichier est chiffré : sans ta clé, personne ne peut le lire, toi non plus. Efface les anciennes copies.'),
+      h('p', {}, h('a', { href: 'ouvrir-sauvegarde.html' }, 'Tester ma clé ou ouvrir une sauvegarde')),
+      form([champ('Ton mot de passe', mdp)], 'Télécharger la copie', async d => { const r = await api('sauvegarde', d), o = Uint8Array.from(atob(r.fichier), c => c.charCodeAt(0)), a = h('a', { href: URL.createObjectURL(new Blob([o], { type: 'application/octet-stream' })), download: r.nom }); a.click(); }))]]
   };
   async function afficher() {
     const id = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'tableau';

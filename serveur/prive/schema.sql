@@ -1,7 +1,9 @@
 -- Base de données de Maths en jeux (MySQL 8 ou MariaDB 10.6). Toutes les dates sont en UTC.
+-- email : adresse chiffrée ; marque : empreinte à clé, pour retrouver un compte sans lire les adresses. La clé est dans config.php, jamais dans la base.
 CREATE TABLE IF NOT EXISTS parents (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  email VARCHAR(190) NOT NULL UNIQUE,
+  marque CHAR(64) CHARACTER SET ascii NOT NULL UNIQUE,
+  email VARCHAR(400) CHARACTER SET ascii NOT NULL,
   mdp VARCHAR(255) NOT NULL,
   cree_le DATETIME NOT NULL,
   confirme_le DATETIME NULL,
@@ -53,6 +55,7 @@ CREATE TABLE IF NOT EXISTS liens (
   jeton CHAR(64) CHARACTER SET ascii PRIMARY KEY,
   parent_id INT UNSIGNED NOT NULL,
   genre VARCHAR(12) NOT NULL,
+  valeur VARCHAR(400) CHARACTER SET ascii NULL,
   expire DATETIME NOT NULL,
   FOREIGN KEY (parent_id) REFERENCES parents(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -68,7 +71,7 @@ CREATE TABLE IF NOT EXISTS reglages (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS admins (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  email VARCHAR(190) NOT NULL UNIQUE,
+  marque CHAR(64) CHARACTER SET ascii NOT NULL UNIQUE,
   mdp VARCHAR(255) NOT NULL,
   totp VARCHAR(255) NOT NULL,
   totp_pas INT UNSIGNED NOT NULL DEFAULT 0,

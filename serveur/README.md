@@ -25,7 +25,12 @@ Les fichiers des jeux et des chapitres sont dans `prive/site`. Le serveur ne les
 6. Compléter les pages « Tes données » et « Mentions légales » (`[à compléter]` dans `www/js/comptes.js`).
 
 Mise à jour : refaire l'étape 1, puis renvoyer `www` et `prive` sans toucher à `config.php` ni à `sauvegardes/`.
-Restaurer une copie : décompresser le `.sql.gz` et l'importer dans phpMyAdmin. Le même `secret` de `config.php` est nécessaire, sinon aucun mot de passe ne fonctionne : en garder une copie en lieu sûr.
+
+## La clé à garder
+
+La ligne `secret` de `config.php` protège les mots de passe, les adresses des parents et les sauvegardes. Elle n'est jamais dans la base. En garder une copie ailleurs que chez l'hébergeur : sans elle, tout est illisible, et personne ne peut la refaire.
+
+Restaurer une copie : l'ouvrir avec `admin/ouvrir-sauvegarde.html` (fonctionne aussi depuis l'ordinateur, sans le site, avec `ouvrir-sauvegarde.js` à côté), importer le fichier `.sql.gz` obtenu dans phpMyAdmin, et remettre le même `secret` dans `config.php`. Une restauration ramène aussi les comptes supprimés depuis la copie : les supprimer de nouveau.
 
 ## Essais
 

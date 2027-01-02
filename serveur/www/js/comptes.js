@@ -3,7 +3,7 @@
    - demande au serveur qui est connecté, ce qui est en libre accès et les scores ;
    - remplace MJ.Store : les scores d'un enfant connecté partent sur le serveur, ceux d'un visiteur restent sur l'appareil ;
    - charge les fichiers d'un chapitre à son ouverture, ou affiche la page « réservé » ;
-   - pages #/connexion, #/inscription, #/famille, #/progression, #/confirmer/…, #/motdepasse/…, #/confidentialite, #/mentions.
+   - pages #/connexion, #/inscription, #/famille, #/progression, #/confirmer/…, #/motdepasse/…, #/email/…, #/confidentialite, #/mentions.
    js/app.js appelle avant(parties, app) et apres(parties, app) à chaque changement de page. */
 (function (MJ) {
   const { h, $ } = MJ.U, S = MJ.Store;
@@ -133,6 +133,7 @@
     },
     confirmer(app, jeton) { app.append(carte(h('h1', {}, 'Activer le compte'), h('p', {}, 'Tape le mot de passe choisi à l’inscription pour terminer.'), formulaire([champ('Mot de passe', ancienMdp)], 'Activer', async d => { await api('confirmer', { ...d, jeton }); await entrer('#/famille'); }), h('p', {}, h('a', { href: '#/oubli' }, 'Mot de passe oublié')))); },
     oubli(app) { const c = carte(h('h1', {}, 'Mot de passe oublié'), formulaire([champ('Adresse e-mail du parent', email)], 'Recevoir un lien', async d => { await api('oubli', d); c.replaceChildren(h('h1', {}, 'Vérifie tes e-mails'), h('p', {}, 'Si un compte existe avec cette adresse, un lien valable 1 heure vient de partir.')); })); app.append(c); },
+    email(app, jeton) { app.append(carte(h('h1', {}, 'Nouvelle adresse e-mail'), h('p', {}, 'Tape ton mot de passe pour confirmer le changement.'), formulaire([champ('Mot de passe', ancienMdp)], 'Confirmer', async d => { await api('confirmer_email', { ...d, jeton }); await entrer('#/famille'); }))); },
     motdepasse(app, jeton) { app.append(carte(h('h1', {}, 'Nouveau mot de passe'), formulaire([champ('Nouveau mot de passe', nouveauMdp(), 'Au moins 10 caractères.')], 'Enregistrer', async d => { await api('motdepasse', { ...d, jeton }); aller('#/connexion'); }))); },
 
     progression(app) {
@@ -159,6 +160,7 @@
         carte(h('h2', {}, 'Mon compte'), h('p', {}, d.email, ' · accès gratuit'.replace('gratuit', d.acces === 'abonne' ? 'abonné' : 'gratuit'), d.acces_fin ? ` jusqu’au ${new Date(d.acces_fin).toLocaleDateString('fr-FR')}` : ''),
           h('div', { class: 'cpt-actions' },
             h('button', { class: 'btn ghost small', onclick: () => demander('Changer le mot de passe', '', [champ('Mot de passe actuel', ancienMdp), champ('Nouveau mot de passe', nouveauMdp('nouveau'), 'Au moins 10 caractères.')], 'Enregistrer', x => api('changer_mdp', x)) }, 'Changer le mot de passe'),
+            h('button', { class: 'btn ghost small', onclick: () => demander('Changer l’adresse e-mail', 'Un lien partira à la nouvelle adresse. L’ancienne reste valable jusqu’à la confirmation.', [champ('Nouvelle adresse e-mail', email), champ('Mot de passe', ancienMdp)], 'Envoyer le lien', async x => { await api('changer_email', x); setTimeout(() => MJ.U.modal(h('div', {}, h('h2', {}, 'Vérifie tes e-mails'), h('p', {}, 'Un message vient de partir à ', h('b', {}, x.email), '. Ouvre le lien qu’il contient.'), h('button', { class: 'btn', onclick: MJ.U.closeModal }, 'Fermer')))); }) }, 'Changer l’adresse e-mail'),
             h('button', { class: 'btn ghost small', onclick: async () => { const x = await api('mes_donnees'); const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(x.donnees, null, 2)], { type: 'application/json' })), download: 'maths-en-jeux-mes-donnees.json' }); a.click(); } }, 'Télécharger mes données'),
             h('button', { class: 'btn ghost small', onclick: () => demander('Supprimer le compte ?', 'Le compte, les profils et tous les scores seront effacés pour toujours.', [champ('Mot de passe', ancienMdp)], 'Tout supprimer', async x => { await api('supprimer_compte', x); entrer('#/'); }) }, 'Supprimer le compte'),
             h('button', { class: 'btn ghost small', onclick: deconnecter }, 'Se déconnecter'))));
@@ -169,7 +171,7 @@
       const P = (...t) => h('p', {}, ...t);
       app.append(h('article', { class: 'cpt-carte cpt-texte' }, h('h1', {}, 'Tes données, en clair'),
         h('h2', {}, 'Pour les enfants'), P('Le site retient ton pseudo, ta classe et tes scores pour te montrer tes progrès. Seuls toi et ton parent les voyez dans vos pages. La personne qui s’occupe du site peut voir ton pseudo, jamais ton vrai nom. Tu peux demander à ton parent de tout effacer quand tu veux.'),
-        h('h2', {}, 'Ce qui est enregistré'), h('ul', {}, h('li', {}, 'Pour le parent : adresse e-mail, mot de passe chiffré, dates d’inscription et de dernière visite, accord donné.'), h('li', {}, 'Pour l’enfant : pseudo, classe, code secret chiffré, records, étoiles, nombre de parties et date de la dernière partie.')),
+        h('h2', {}, 'Ce qui est enregistré'), h('ul', {}, h('li', {}, 'Pour le parent : adresse e-mail (chiffrée), mot de passe chiffré, dates d’inscription et de dernière visite, accord donné.'), h('li', {}, 'Pour l’enfant : pseudo, classe, code secret chiffré, records, étoiles, nombre de parties et date de la dernière partie.')),
         P('Le site ne demande ni nom, ni date de naissance, ni photo, ni adresse e-mail d’enfant. Il n’y a ni publicité, ni traceur, ni revente de données.'),
         h('h2', {}, 'Pourquoi'), P('Pour faire fonctionner le compte et suivre la progression. L’enregistrement des scores repose sur l’accord du parent et de l’enfant, qu’ils peuvent retirer à tout moment en supprimant le profil ou le compte.'),
         h('h2', {}, 'Combien de temps'), P('Un compte jamais activé est effacé après 7 jours. Un compte inutilisé pendant 12 mois est effacé, après un e-mail envoyé un mois avant. Les copies de sauvegarde sont effacées après 14 jours environ.'),

@@ -8,7 +8,7 @@ if (PHP_SAPI !== 'cli' && isset($_SERVER['REQUEST_METHOD'])) { http_response_cod
 foreach (q('SELECT id FROM parents WHERE confirme_le IS NULL AND cree_le < ?', [dans(-7 * JOUR)])->fetchAll() as $p) effacer_parent((int)$p['id']);
 foreach (q('SELECT id FROM parents WHERE vu_le < ? AND averti_le < ?', [dans(-365 * JOUR), dans(-30 * JOUR)])->fetchAll() as $p) effacer_parent((int)$p['id']);
 foreach (q('SELECT id, email FROM parents WHERE vu_le < ? AND averti_le IS NULL', [dans(-335 * JOUR)])->fetchAll() as $p) {
-  envoyer($p['email'], 'Votre compte Maths en jeux sera bientôt effacé', "Bonjour,\n\nPersonne ne s'est connecté à votre compte depuis 11 mois. Sans connexion d'ici 30 jours, il sera effacé avec les profils et les scores.\n\nPour le garder, connectez-vous une fois :\n" . cfg('url') . '#/connexion');
+  envoyer(email_de($p), 'Votre compte Maths en jeux sera bientôt effacé', "Bonjour,\n\nPersonne ne s'est connecté à votre compte depuis 11 mois. Sans connexion d'ici 30 jours, il sera effacé avec les profils et les scores.\n\nPour le garder, connectez-vous une fois :\n" . cfg('url') . '#/connexion');
   q('UPDATE parents SET averti_le = ? WHERE id = ?', [dans(0), $p['id']]);
 }
 q('DELETE FROM sessions WHERE expire < ?', [dans(0)]);
@@ -16,8 +16,8 @@ q('DELETE FROM liens WHERE expire < ?', [dans(0)]);
 q('DELETE FROM essais WHERE maj < ?', [dans(-30 * JOUR)]);
 q('DELETE FROM journal WHERE quand < ?', [dans(-365 * JOUR)]);
 
-/* Sauvegarde : une par jour, les 14 dernières */
+/* Sauvegarde chiffrée : une par jour, les 14 dernières */
 $d = __DIR__ . '/sauvegardes'; if (!is_dir($d)) mkdir($d, 0700);
-file_put_contents("$d/base-" . gmdate('Y-m-d') . '.sql.gz', copie_base()); chmod("$d/base-" . gmdate('Y-m-d') . '.sql.gz', 0600);
-foreach (array_slice(array_reverse(glob("$d/base-*.sql.gz")), 14) as $f) unlink($f);
+$f = "$d/base-" . gmdate('Y-m-d') . '.sauvegarde'; file_put_contents($f, copie_chiffree()); chmod($f, 0600);
+foreach (array_slice(array_reverse(glob("$d/base-*.sauvegarde")), 14) as $f) unlink($f);
 echo "Terminé\n";

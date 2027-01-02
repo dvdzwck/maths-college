@@ -34,6 +34,12 @@ function empreinte(string $s): string { return hash_hmac('sha256', $s, cfg('secr
 function carte(): array { static $c = null; return $c ??= json_decode(file_get_contents(__DIR__ . '/carte.json'), true, 32, JSON_THROW_ON_ERROR); }
 
 /* ---------- Requêtes JSON ---------- */
+/* Travail qui ne doit pas changer la durée de la réponse : elle révélerait si une adresse est inscrite.
+   Il se fait après l'envoi de la réponse, ou, si le serveur ne le permet pas, dans un temps fixe. */
+function plus_tard(?callable $f = null): array { static $l = []; if ($f) { $l[] = $f; return []; } $r = $l; $l = []; return $r; }
+function faire_plus_tard(): void {
+  foreach (plus_tard() as $f) try { $f(); } catch (Throwable $x) { error_log('Maths en jeux : ' . $x::class . ' ' . $x->getMessage()); }
+}
 function entetes(): void {
   header('Cache-Control: no-store');
   header('X-Content-Type-Options: nosniff');
@@ -51,8 +57,11 @@ function servir(array $actions): never {
     $e = json_decode($brut, true);
     $a = is_array($e) ? ($e['action'] ?? '') : '';
     if (!is_string($a) || !isset($actions[$a])) throw new Refus('Action inconnue', 404);
-    $r = $actions[$a]($e);
+    $debut = microtime(true); $r = $actions[$a]($e);
+    $apres = function_exists('fastcgi_finish_request');
+    if (!$apres && ($l = plus_tard())) { foreach ($l as $f) plus_tard($f); faire_plus_tard(); usleep((int)max(0, 1e6 * (1 - microtime(true) + $debut))); }
     echo json_encode(['ok' => true] + ($r ?? []), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+    if ($apres) { ignore_user_abort(true); fastcgi_finish_request(); faire_plus_tard(); }
   } catch (Refus $x) {
     http_response_code($x->http);
     echo json_encode(['ok' => false, 'erreur' => $x->getMessage()] + $x->plus, JSON_UNESCAPED_UNICODE);
@@ -84,6 +93,22 @@ function hacher(string $m): string { return password_hash(base64_encode(hash_hma
 function verifier(string $m, ?string $h): bool {
   $ok = password_verify(base64_encode(hash_hmac('sha256', $m, cfg('secret'), true)), $h ?? '$2y$10$UE3ffMqDOCAxKplG9ZroC.M.adDc7UJJQh36LBi5JEznJ/SicJnw2');
   return $ok && $h !== null;
+}
+
+/* ---------- Chiffrement ---------- */
+/* Adresses et secret de l'administrateur sont chiffrés dans la base (AES-256-GCM). La clé vient de « secret », dans config.php. */
+function cle_coffre(): string { return hash_hmac('sha256', 'coffre', cfg('secret'), true); }
+function chiffrer(string $s): string { $n = random_bytes(12); $c = openssl_encrypt($s, 'aes-256-gcm', cle_coffre(), OPENSSL_RAW_DATA, $n, $t); return base64_encode($n . $t . $c); }
+function dechiffrer(string $s): string { $b = base64_decode($s); $r = openssl_decrypt(substr($b, 28), 'aes-256-gcm', cle_coffre(), OPENSSL_RAW_DATA, substr($b, 0, 12), substr($b, 12, 16)); if ($r === false) throw new RuntimeException('coffre illisible'); return $r; }
+/* Empreinte à clé d'une adresse : sert à retrouver le compte */
+function marque(string $m): string { return empreinte('email|' . $m); }
+function email_de(array $p): string { return dechiffrer($p['email']); }
+/* Sauvegarde chiffrée : « MJS1 », 12 octets aléatoires, puis données et contrôle. S'ouvre avec admin/ouvrir-sauvegarde.html. */
+function copie_chiffree(): string {
+  $n = random_bytes(12);
+  $c = openssl_encrypt(copie_base(), 'aes-256-gcm', hash_hmac('sha256', 'sauvegarde', cfg('secret'), true), OPENSSL_RAW_DATA, $n, $t);
+  if ($c === false) throw new RuntimeException('sauvegarde non chiffrée');
+  return 'MJS1' . $n . $c . $t;
 }
 
 /* ---------- Limites d'essais ---------- */
@@ -184,10 +209,10 @@ function envoyer(string $a, string $sujet, string $corps): void {
   $ok = mail($a, mb_encode_mimeheader($sujet, 'UTF-8', 'B', "\r\n"), chunk_split(base64_encode($corps)), ['From' => 'Maths en jeux <' . cfg('expediteur') . '>', 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64']);
   if (!$ok) error_log('Maths en jeux : e-mail non envoyé');
 }
-function lien(int $parent, string $genre, int $duree): string {
+function lien(int $parent, string $genre, int $duree, ?string $valeur = null): string {
   q('DELETE FROM liens WHERE parent_id = ? AND genre = ?', [$parent, $genre]);
   $j = bin2hex(random_bytes(32));
-  q('INSERT INTO liens (jeton, parent_id, genre, expire) VALUES (?, ?, ?, ?)', [hash('sha256', $j), $parent, $genre, dans($duree)]);
+  q('INSERT INTO liens (jeton, parent_id, genre, valeur, expire) VALUES (?, ?, ?, ?, ?)', [hash('sha256', $j), $parent, $genre, $valeur, dans($duree)]);
   return cfg('url') . "#/$genre/$j";   // après le #, le jeton n'est envoyé à aucun serveur
 }
 /* Le parent d'un lien encore valable ; le lien ne sert qu'une fois */
@@ -198,7 +223,7 @@ function prendre_lien(string $jeton, string $genre): int {
   return (int)$l['parent_id'];
 }
 function mail_confirmation(array $p): void {
-  envoyer($p['email'], 'Confirmez votre inscription à Maths en jeux', "Bonjour,\n\nPour activer votre compte parent, ouvrez ce lien (valable 7 jours) :\n\n" . lien((int)$p['id'], 'confirmer', 7 * JOUR) . "\n\nVous pourrez ensuite créer le profil de votre enfant. Si vous n'avez rien demandé, ignorez ce message : le compte sera effacé.");
+  envoyer(email_de($p), 'Confirmez votre inscription à Maths en jeux', "Bonjour,\n\nPour activer votre compte parent, ouvrez ce lien (valable 7 jours) :\n\n" . lien((int)$p['id'], 'confirmer', 7 * JOUR) . "\n\nVous pourrez ensuite créer le profil de votre enfant. Si vous n'avez rien demandé, ignorez ce message : le compte sera effacé.");
 }
 
 /* ---------- Scores d'un enfant ---------- */

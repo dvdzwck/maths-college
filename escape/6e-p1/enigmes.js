@@ -50,7 +50,9 @@
 
   /* ---------- Figures ---------- */
   /* Carte de lumière : (AB) et (CD) se coupent en I, E est sur (AB) après B */
-  const carte = d => { const m = p => d.m ? [620 - p[0], p[1]] : p, A = m([90, 282]), B = m([400, 127]), I = m([250, 202]), F = m([510, 72]), G = m([120, 70]), K = m([431, 386 - 40]); return { A, B, I, F, G, K }; };
+  /* Point d’intersection exact des droites (ab) et (cd) : toujours le calculer, ne jamais le placer à l’œil */
+  const inter = (a, b, c, d) => { const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - c[0], d[1] - c[1]], t = ((c[0] - a[0]) * v[1] - (c[1] - a[1]) * v[0]) / (u[0] * v[1] - u[1] * v[0]); return vers(a, b, t); };
+  const carte = d => { const m = p => d.m ? [620 - p[0], p[1]] : p, A = m([90, 282]), B = m([400, 127]), F = vers(A, B, 1.35), G = m([120, 70]), K = m([431, 346]), I = inter(A, B, G, K); return { A, B, I, F, G, K }; };
   const ciel = (n, W = 620, H = 350) => { const g = E.hasard(n * 31 + 7); return Array.from({ length: 34 }, (_, i) => `<circle cx="${g.ent(4, W - 4)}" cy="${g.ent(4, H - 4)}" r="${1 + i % 3 * .7}" fill="#9fd8f0" opacity=".3"/>`).join(''); };
   const angle = (p, u, v, c = '#ff8f7d', t = 24) => `<path d="M${p[0] + u[0] * t} ${p[1] + u[1] * t}l${v[0] * t} ${v[1] * t}l${-u[0] * t} ${-u[1] * t}" fill="none" stroke="${c}" stroke-width="4"/>`;
   /* Étoiles alignées : trois points alignés exactement parmi sept, les autres nettement à côté */
@@ -169,7 +171,7 @@
           surPoint(fig, i => { if (w.includes(i)) w.splice(w.indexOf(i), 1); else { if (w.length === 3) w.shift(); w.push(i); } U.sound('pop'); garder(); peindre(); });
           box.append(h('p', { class: 'etapes' }, `Miroir ${k + 1} sur 3 : touche les trois étoiles alignées.`), fig, bouton('Viser', () => { if (w.length < 3) return E.dire('Il faut choisir trois étoiles.'); if ([...w].sort().every((x, i) => x === C.bon[i])) return suite('Alignées ! Une même droite passe par ces trois étoiles.'); non('Une droite ne peut pas passer par ces trois étoiles-là. Cherche encore.'); }));
         };
-        const f = p => [d.m ? 620 - p[0] : p[0], d.v ? 350 - p[1] : p[1]], [A, B, C, D] = [[60, 300], [200, 250], [80, 60], [200, 87]].map(f), X = [[480, 150], [356, 194], [330, 116], [505, 226]].map(f);
+        const f = p => [d.m ? 620 - p[0] : p[0], d.v ? 350 - p[1] : p[1]], [A, B, C, D] = [[60, 300], [200, 250], [80, 60], [200, 87]].map(f), X = [inter([60, 300], [200, 250], [80, 60], [200, 87]), [356, 194], [330, 116], [505, 226]].map(f);
         etapes(ctx, [ronde(0), ronde(1), (box, suite) => {
           const fig = div('', 'figure'); const peindre = () => { fig.innerHTML = svg('0 0 620 350', ciel(9) + seg(A, B, '#ffcf6b', 5) + seg(C, D, '#7af5ee', 5) + [A, B, C, D].map((p, i) => croix(p, d.n[i], undefined, [0, d.v === (i < 2 ? 1 : 0) ? 42 : -18])).join('') + d.o.map((k, i) => touche(k, X[k], 'Étoile ' + (i + 1), astre(X[k], etat.w === k ? '#fff3b0' : '#ffa94d', 1.7), etat.w === k)).join(''), 'Deux segments à prolonger et quatre étoiles'); }; peindre();
           surPoint(fig, k => { etat.w = k; U.sound('pop'); garder(); peindre(); });

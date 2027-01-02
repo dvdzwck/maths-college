@@ -90,7 +90,7 @@
           h('label', {}, h('b', {}, M.equipe), nom, h('small', {}, 'Un nom inventé, pas ton vrai nom.')),
           h('label', {}, h('b', {}, M.numero), num, h('small', {}, 'Même numéro, mêmes codes.'))),
         err, E.bouton(ancienne && !ancienne.fini ? M.nouvelle : M.commencer, partir, ancienne && !ancienne.fini ? 'clair' : ''),
-        h('p', { class: 'petit' }, 'La partie est gardée sur cet appareil. Rien n’est envoyé sur Internet. ', h('a', { href: '../../index.html#/credits', target: '_blank', rel: 'noopener' }, 'Crédits des images et des sons'))))));
+        h('p', { class: 'petit' }, 'La partie est gardée sur cet appareil. Rien n’est envoyé sur Internet. ', h('a', { href: '../../index.html#/credits', target: '_blank', rel: 'noopener' }, 'Crédits des images et des sons'), h('br'), '© Maths en jeux, reproduction interdite sans autorisation (sauf images et sons cités dans les crédits).')))));
   }
 
   /* ---------- Écran de jeu ---------- */

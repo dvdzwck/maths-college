@@ -157,6 +157,7 @@
     app.append(
       h('h1', {}, 'Crédits'),
       h('p', {}, 'Les illustrations dessinées pour le site sont originales. Les autres images viennent de banques d’images libres de droits, sous licence CC0 (domaine public) : on peut les utiliser et les modifier librement, même sans citer l’auteur. Nous les citons quand même pour les remercier. Les images du CE1 et du CE2 viennent de Twemoji, sous licence Creative Commons BY 4.0 : il faut citer leur auteur. Les sons, les ambiances et la voix de synthèse sont cités avec elles.'),
+      h('p', {}, h('strong', {}, '© Maths en jeux, reproduction interdite sans autorisation.'), ' Cela concerne les textes, les exercices, les jeux, les dessins originaux et les cours. Les images, sons, données et polices cités sur cette page n’en font pas partie : ils restent sous la licence indiquée pour chacun.'),
       ...blocs,
       h('section', { class: 'credits-bloc' },
         h('h2', {}, 'Données géographiques'),

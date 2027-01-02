@@ -1,0 +1,16 @@
+/* Ouverture d’Astro-6 : l’éruption solaire frappe, les quatre cristaux s’éteignent, le vaisseau dérive vers les astéroïdes. */
+(function (MJ) {
+  const E = MJ.Escape, O = E.O, { g, im, T } = O, S = ['★', '◆', '●', '▲'], N = ['Radar', 'Machines', 'Coque', 'Survie'], cr = (s, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${E.dessinCristal(s, '?')}</g>`;
+  E.BUT = { sur: 'Ta mission', titre: 'Relance les moteurs avant la fin de l’oxygène, et sors de la ceinture d’astéroïdes.', bouton: 'Allumer ma lampe',
+    etapes: [['vega', 'Remets le courant, puis répare les quatre systèmes du vaisseau.'], [`<svg viewBox="-130 -130 260 260">${E.dessinCristal('★', '')}</svg>`, 'Chaque système réparé te donne un cristal.'], ['rocher', 'Entre le code des quatre cristaux et traverse les astéroïdes.']] };
+  E.ouverture({ ms: 10800, sons: [[0, 'moteurs'], [2500, 'courant'], [4700, 'antenne'], [6900, 'balayage']],
+    dire: [[0, 'Ici Véga, robot de bord. Tout va bien à bord d’Astro-6. Rentrons à la maison.'], [2300, 'Alerte ! Éruption solaire !'], [4300, 'Radar, machines, coque, survie : tout est en panne !'], [7000, 'Et nous dérivons droit vers les astéroïdes…']],
+    decor: () => `<g class="ciel-e">${O.plan(E.affiche().replace(/<g class="(derive|flotte)[\s\S]*<\/svg>$/, '</svg>'))}</g>` + g('soleil', '<circle cx="-60" cy="420" r="330" fill="#ffb02e"/><circle cx="-60" cy="420" r="420" fill="#ff7a2e" opacity=".4"/>', true)
+      + g('nef-o', E.vaisseau(560, 420, 1.35, true), true) + g('noire', `<g style="filter:brightness(.42) saturate(.5)">${E.vaisseau(560, 420, 1.35, false)}</g>`)
+      + g('onde', '<path d="M0-200Q260 420 0 1100H-900V-200z" fill="#ffb02e" opacity=".75"/><path d="M0-200Q260 420 0 1100" fill="none" stroke="#fff3cf" stroke-width="34"/>')
+      + S.map((s, i) => g('c' + i, cr(s, 300 + i * 200, 170, .42)) + g('n' + i, T(300 + i * 200, 275, N[i], 36, '#ff8a76'))).join('')
+      + [[1500, 190, 260], [1420, 520, 330], [1180, 720, 220], [1250, 60, 170]].map(([x, y, w], i) => g('roche', im('rocher', x, y, w))).join('') + g('rouge', '<rect width="1600" height="900" fill="#ff2a1a" opacity=".28"/>'),
+    film: [O.va('.nef-o', 0, 2400, 'translateX(-500px)', 'none'), ['.onde', 2200, 1500, [{ opacity: 1, transform: 'translateX(-500px)' }, { opacity: 1, transform: 'translateX(2800px)' }], { easing: 'ease-in' }], O.part('.nef-o', 2850, 120), O.vient('.noire', 2800, 120), O.tremble('.noire', 2900, 1200, 18), O.part('.soleil', 3000, 900),
+      ...S.flatMap((_, i) => [['.c' + i, 4000 + i * 380, 700, [{ opacity: 1, transform: `translate(${260 - i * 200}px,260px) scale(.2)` }, { opacity: 1, transform: 'scale(1.2)', offset: .7 }, { opacity: 1, transform: 'none' }]], O.vient('.n' + i, 4500 + i * 380, 250)]), ['.c0,.c1,.c2,.c3', 6300, 900, [{ opacity: 1, transform: 'none' }, { opacity: .25, transform: 'scale(.85)' }]],
+      ['.roche', 6700, 3600, [{ opacity: 1, transform: 'translateX(500px) rotate(0)' }, { opacity: 1, transform: 'translateX(-90px) rotate(-80deg)' }]], O.va('.noire', 6700, 3600, 'none', 'translate(120px,60px) rotate(9deg)'), ['.rouge', 6900, 3400, [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }]]], defs: false });
+})(window.MJ);

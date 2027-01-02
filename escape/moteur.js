@@ -129,10 +129,15 @@
     E.dire(debut ? J.lieux[S.lieu].parole() : `Content de te revoir. ${J.lieux[S.lieu].parole()}`);
     if (elScene.scrollWidth > elScene.clientWidth + 20) elParole.textContent += ' Fais glisser le décor pour voir toute la pièce.';
     clearInterval(tic); tic = setInterval(battre, 1000); afficherTemps();
-    if (S.fini) bilan();
+    if (S.fini) bilan(); else if (debut && E.EFFETS && E.EFFETS.ouverture) ouvrirHistoire();
+  }
+  /* Au début d’une partie : la scène d’ouverture, puis l’objectif (voir ouverture.js) */
+  async function ouvrirHistoire() {
+    document.body.classList.add('ouvre'); await E.cine({ id: 'ouverture' }); document.body.classList.remove('ouvre');
+    dessiner(); E.dire(J.lieux[S.lieu].parole()); await E.montrerBut(); E.dire(J.lieux[S.lieu].parole());
   }
   function battre() {
-    if (document.hidden || S.fini || cineEnCours) return;
+    if (document.hidden || S.fini || cineEnCours || E.enPause) return;
     S.reste--; S.joue++;
     if (S.reste === 0) secours();
     if (S.reste === 300) { E.dire(M.bientot); E.bruitage('alerte'); }
@@ -207,8 +212,10 @@
     const fx = E.EFFETS && E.EFFETS[e.id]; if (!fx || !racine.contains(elScene)) return;
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; E.bruitage(fx.son);
     if (fx.plein && calme) return;
-    cineEnCours = true; scenePleine = !!fx.plein; ambiance(); const anims = [], attendre = ms => new Promise(ok => { const t = setTimeout(ok, ms); passer.push(() => { clearTimeout(t); ok(); }); }), passer = [];
+    cineEnCours = true; scenePleine = !!fx.plein && !fx.fond; ambiance(); const anims = [], attendre = ms => new Promise(ok => { const t = setTimeout(ok, ms); passer.push(() => { clearTimeout(t); ok(); }); }), passer = [];
     if (fx.plein) elScene.innerHTML = fx.decor();
+    // sons et répliques qui arrivent en cours de scène
+    const minuteurs = [...(fx.sons || []).map(([t, n]) => setTimeout(E.bruitage, t, n)), ...(fx.dire || []).map(([t, d]) => setTimeout(E.dire, t, d))];
     const svg = elScene.querySelector('svg'), calque = document.createElementNS('http://www.w3.org/2000/svg', 'g'); calque.setAttribute('class', 'fx'); calque.setAttribute('pointer-events', 'none'); svg.append(calque);
     const k = {
       tous: q => [...svg.querySelectorAll(q)],
@@ -235,7 +242,7 @@
       const vu = elPieces.children[J.pieces.indexOf(p)]; if (vu && !calme) anims.push(vu.animate([{ transform: 'none' }, { transform: 'scale(1.5)' }, { transform: 'none' }], { duration: 600, delay: 2000 })); await attendre(2300);
     }
     if (zoom && !passe) { zoom.reverse(); await attendre(450); }
-    anims.forEach(a => a.cancel()); if (zoom) zoom.cancel(); svg.style.transformOrigin = ''; calque.remove(); saut.remove(); cineEnCours = scenePleine = false; ambiance();
+    minuteurs.forEach(clearTimeout); anims.forEach(a => a.cancel()); if (zoom) zoom.cancel(); svg.style.transformOrigin = ''; calque.remove(); saut.remove(); cineEnCours = scenePleine = false; ambiance();
   };
 
   function montrer() {
@@ -263,7 +270,7 @@
     ouverte = { f, avant }; ambiance(); racine.append(E.typo(f)); f.querySelector('header button').focus({ preventScroll: true });
     return f;
   }
-  function fermer() { if (!ouverte) return; const { f, avant } = ouverte; ouverte = null; f.remove(); ambiance(); if (avant && avant.isConnected) avant.focus({ preventScroll: true }); }
+  function fermer() { if (!ouverte) return; const { f, avant } = ouverte; ouverte = null; f.remove(); ambiance(); const q = E.quandFerme; if (q) { E.quandFerme = null; q(); } if (avant && avant.isConnected) avant.focus({ preventScroll: true }); }
   E.fermer = fermer;
   E.fenetre = fenetre;
   E.perdre = perdre;
@@ -314,7 +321,7 @@
 
   function carnet() {
     const c = h('div', { class: 'corps' });
-    c.append(h('div', { class: 'buts' }, h('b', {}, M.but), h('p', {}, J.objectif())));
+    c.append(h('div', { class: 'buts' }, h('b', {}, M.but), h('p', {}, J.objectif()), E.BUT && !(E.BUT.cache && E.BUT.cache()) ? E.bouton('Revoir l’objectif', () => E.montrerBut(), 'clair') : null));
     if (!S.notes.length) c.append(h('p', {}, 'Rien de noté pour l’instant. Les indices que tu trouves s’écrivent ici.'));
     S.notes.forEach(n => c.append(h('div', { class: 'note' }, h('b', {}, n.titre), h('div', { html: n.html }))));
     fenetre(M.carnet, `${M.partie} ${S.mission} · ${S.equipe}`, c);

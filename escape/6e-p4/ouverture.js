@@ -1,0 +1,13 @@
+/* Ouverture des tableaux gris : sept chefs-d’œuvre sur le mur, Grisaille passe avec son éponge, les couleurs coulent. */
+(function (MJ) {
+  const E = MJ.Escape, O = E.O, { g, im, T } = O, L = Object.keys(E.TABLEAUX), C = i => i < 4 ? [95 + i * 365, 90] : [275 + (i - 4) * 365, 400], W = 315, H = 230;
+  const toile = (n, i, s = '') => im(n, C(i)[0], C(i)[1], W, H, `preserveAspectRatio="xMidYMid slice" ${s}`);
+  E.BUT = { sur: 'Une nuit au musée', titre: 'Rends leurs couleurs aux sept tableaux et sors du musée avant le lever du soleil.', bouton: 'Plonger dans le tableau',
+    etapes: [['vague', 'Résous les énigmes de chaque tableau pour lui rendre ses couleurs.'], ['tube-bleu', 'Gagne des tubes de peinture et repeins les taches pour changer de tableau.'], ['grisaille', 'Retrouve Grisaille dans la grande salle, et sors.']] };
+  E.ouverture({ ms: 11000, sons: [[1300, 'rire'], [2300, 'eponge'], [3900, 'eponge'], [5400, 'eponge'], [8300, 'traversee']],
+    dire: [[0, 'Minuit, au musée. Sept chefs-d’œuvre dorment sur le mur.'], [1400, 'Grisaille : « Oh là là, que de taches ! Un bon coup d’éponge… »'], [6500, 'Plus une seule couleur ! Et le musée ouvre au lever du soleil.'], [8300, 'Tu touches la Grande Vague… et te voilà dedans !']],
+    decor: () => '<rect width="1600" height="900" fill="#3a2440"/><rect y="690" width="1600" height="210" fill="#4a2a1c"/><rect y="680" width="1600" height="18" fill="#c9963d"/><path d="M0 0H1600V60H0z" fill="#241530"/>' + L.map((n, i) => `<path d="M${C(i)[0] + W / 2} 40l-190 ${C(i)[1] + H}h380z" fill="#ffe9b0" opacity=".07"/><rect x="${C(i)[0] - 14}" y="${C(i)[1] - 14}" width="${W + 28}" height="${H + 28}" rx="4" fill="#c9963d" stroke="#1a1020" stroke-width="5"/>${toile(n, i)}${g('gr' + i, toile(n, i, 'style="filter:grayscale(1)"'))}`).join('')
+      + g('rat', E.raton(0, 560, 290, { gris: false, s: false, f: -1 }), true) + g('bulle-s', Array.from({ length: 16 }, (_, i) => `<circle cx="${20 + i * 97 % 300}" cy="${540 + i * i * 31 % 240}" r="${10 + i % 4 * 6}" fill="#fff" opacity=".75" stroke="#9ed8ff" stroke-width="3"/>`).join(''), true) + g('blanc', '<rect width="1600" height="900" fill="#f2f6fa"/>'),
+    film: [['.rat,.bulle-s', 0, 6800, [{ transform: 'translateX(-420px)' }, { transform: 'translateX(-60px) translateY(-14px)', offset: .22 }, { transform: 'translateX(560px)', offset: .5 }, { transform: 'translateX(1050px) translateY(-14px)', offset: .75 }, { transform: 'translateX(1750px)' }]],
+      ...L.map((_, i) => ['.gr' + i, [2000, 2900, 3900, 4900, 2500, 3500, 4500][i], 900, [{ opacity: 1, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }]]), O.cam(7600, 2700, [0, 0, 1600], [110, 115, 285]), O.vient('.blanc', 10300, 500)] });
+})(window.MJ);

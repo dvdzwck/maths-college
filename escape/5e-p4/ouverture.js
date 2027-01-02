@@ -1,0 +1,13 @@
+/* Ouverture de la station Boréale : les lumières s’éteignent, le thermomètre descend, et sous la glace quelque chose bat. */
+(function (MJ) {
+  const E = MJ.Escape, O = E.O, { g, im, T } = O;
+  E.BUT = { sur: 'Station Boréale', titre: 'Réchauffe la station, puis descends découvrir ce qui bat sous la glace.', bouton: 'Chercher la base',
+    etapes: [['radar', 'Retrouve la base perdue dans la tempête.'], ['poele', 'Rallume le chauffage et répare les salles gelées.'], ['mammouth', 'Descends à −50 m et libère le cœur sous la glace.'].map((v, i) => i ? v : '<svg viewBox="0 0 100 100"><path d="M50 88C-20 40 22 4 50 32 78 4 120 40 50 88Z" fill="#ff7a66" stroke="#fff" stroke-width="5"/></svg>')] };
+  const temps = ['15 °C', '5 °C', '−5 °C', '−15 °C'];
+  E.ouverture({ ms: 11600, sons: [[1300, 'radio'], [3000, 'noir'], [8300, 'echos']],
+    dire: [[0, 'Nouk : « La station Boréale, enfin ! Un bon feu, une bonne soupe… »'], [2800, 'Nouk : « Oh non, la génératrice ! Tout s’éteint ! »'], [5000, 'Nouk : « Sans chaleur, les pièces vont geler une par une. »'], [7600, 'Nouk : « Chut… Tu entends ? Boum, boum… Ça vient d’en dessous. »']],
+    decor: () => `<g class="base-v">${O.plan(E.affiche())}</g>` + g('eteint', '<path d="M225 462a140 140 0 0 1 274 0zM500 455h240v90H500z" fill="#071426" opacity=".8"/><rect width="1600" height="900" fill="#041026" opacity=".4"/>') + g('bloque', '<circle cx="440" cy="730" r="230" fill="url(#h-r)"/><circle cx="440" cy="730" r="120" fill="url(#h-o)"/>')
+      + temps.map((t, i) => g('deg' + i, T(500, 190, t, 120, ['#ffcf7a', '#e8f2ff', '#a8dcff', '#62b8ff'][i]))).join('') + [0, 1, 2].map(i => g('onde' + i, '<circle cx="440" cy="730" r="130" fill="none" stroke="#ff8a76" stroke-width="9"/>')).join('') + g('boum', T(630, 850, 'Boum… boum…', 52, '#ff9a84')) + g('givre', E.gel(1)),
+    film: [O.cam(0, 2600, [0, 0, 1600], [20, 60, 960]), ['.eteint', 3000, 900, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: .2, offset: .4 }, { opacity: 1, offset: .6 }, { opacity: .4, offset: .75 }, { opacity: 1 }]], ...temps.flatMap((_, i) => [O.surgit('.deg' + i, 2000 + i * 1250, 350), O.part('.deg' + i, i === 3 ? 7300 : 3150 + i * 1250, 100)]), O.vient('.givre', 4500, 2200), O.part('.givre', 7300, 400),
+      O.cam(7300, 1500, [20, 60, 960], [40, 450, 800]), ['.bloque', 8000, 3400, [0, 1, .15, 1, .15, 1, .15, 1, .2].map((o, i) => ({ opacity: o, transform: `scale(${i % 2 ? 1.1 : .9})` }))], ...[0, 1, 2].map(i => ['.onde' + i, 8300 + i * 900, 1300, [{ opacity: 1, transform: 'scale(.6)' }, { opacity: 0, transform: 'scale(2.3)' }]]), O.surgit('.boum', 8500)] });
+})(window.MJ);

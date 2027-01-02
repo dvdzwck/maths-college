@@ -25,7 +25,7 @@
       const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, class: 'pla-svg', tabindex: 0, 'aria-label': 'Dépôt avec la plaque tournante' });
       const fond = S('g'), aide = S('g'), table = S('g', { class: 'pla-table' });
       svg.append(fond, aide, table);
-      const tourner = dt => { if (!bloque) { theta = mod180(theta + dt); dessinerTable(); } };
+      const tourner = dt => { if (!bloque && C) { theta = mod180(theta + dt); dessinerTable(); } };
       const btnG = h('button', { class: 'btn ghost', 'aria-label': 'Tourner vers la gauche', onclick: () => tourner(-PAS) }, '⟲');
       const btnD = h('button', { class: 'btn ghost', 'aria-label': 'Tourner vers la droite', onclick: () => tourner(PAS) }, '⟳');
       const btnV = h('button', { class: 'btn', onclick: () => valider() }, '🚂 Départ !');

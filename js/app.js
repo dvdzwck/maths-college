@@ -219,12 +219,15 @@
     app.innerHTML = '';
     MJ.Calc.set();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    /* Comptes des familles : seulement sur le site hébergé (serveur/www/js/comptes.js) */
+    if (MJ.Comptes && MJ.Comptes.avant(parts, app)) { window.scrollTo(0, 0); return; }
     if (parts.length === 0) pageAccueil();
     else if (parts[0] === 'credits') pageCredits();
     else if (parts.length === 1) pageNiveau(parts[0]);
     else if (parts.length === 2 && parts[1] === 'escape') pageEscapes(parts[0]);
     else if (parts.length === 2) pageChapitre(parts[0], parts[1]);
     else pageJeu(parts[0], parts[1], parts[2]);
+    if (MJ.Comptes) MJ.Comptes.apres(parts, app);
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }

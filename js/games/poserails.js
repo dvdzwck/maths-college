@@ -46,7 +46,7 @@
           <text x="${A[0]}" y="${A[1] + 5}" text-anchor="middle" font-size="14" pointer-events="none">⟳</text>`;
         void I;
       }
-      function tourner(d) { if (fini) return; eq.a = (eq.a + d + 360) % 360; dessinerEquerre(); }
+      function tourner(d) { if (fini || !eq) return; eq.a = (eq.a + d + 360) % 360; dessinerEquerre(); }
 
       /* Glisser l'équerre (corps) ou la faire tourner (poignée jaune) */
       let drag = null;
@@ -75,6 +75,7 @@
 
       function tracer(cote) {
         if (fini) return;
+        if (!eq) return;
         const a = eq.a + (cote ? 90 : 0);
         essais++;
         traits.push({ x: eq.x, y: eq.y, a });

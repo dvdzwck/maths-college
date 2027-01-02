@@ -4,7 +4,22 @@
    Palette : bleu du matin, rouge et jaune des toiles, vert des prés. */
 (function (MJ) {
   const O = '#1f3354', R = '#d0342c', V = '#2f8f4e', J = '#ffc93c', B = '#1d6fb8';
-  const { ballon, COULEURS } = MJ.Montg;
+  /* ballon(x, y, échelle, [bord, milieu, centre], { img, classe, tx }) : (x, y) est le bas de la nacelle ; hauteur totale : 160 × échelle ; img : passager */
+  const COULEURS = [['#d0342c', '#ffc93c', '#fff4d6'], ['#1d6fb8', '#8fd3ff', '#ffffff'], ['#2f8f4e', '#ffe066', '#f4ffe8'], ['#7a3b9c', '#ff9ec4', '#fff0f7'], ['#e8772e', '#ffe3a3', '#ffffff']];
+  function ballon(x, y, e = 1, col = COULEURS[0], o = {}) {
+    const [a, b, c] = col;
+    return `<g class="mtg-ballon ${o.classe || ''}" transform="translate(${x} ${y}) scale(${e})" stroke="${O}" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M-13 -46 L-12 -24 M13 -46 L12 -24 M-4 -46 L-5 -24 M4 -46 L5 -24" fill="none" stroke-width="2.2"/>
+      ${o.img ? `<image href="${o.img}" x="-16" y="-45" width="32" height="32" preserveAspectRatio="xMidYMax meet"/>` : ''}
+      <path d="M-16 -23 H16 L13 0 H-13 Z" fill="#b9772f"/><path d="M-15 -15 H15 M-14 -8 H14" stroke-width="2" fill="none"/>
+      <path d="M0 -160 C34 -160 55 -136 55 -108 C55 -78 24 -62 15 -46 H-15 C-24 -62 -55 -78 -55 -108 C-55 -136 -34 -160 0 -160Z" fill="${a}"/>
+      <path d="M0 -160 C22 -160 34 -136 34 -108 C34 -78 14 -62 9 -46 H-9 C-14 -62 -34 -78 -34 -108 C-34 -136 -22 -160 0 -160Z" fill="${b}"/>
+      <path d="M0 -160 C8 -160 13 -136 13 -108 C13 -78 5 -62 3 -46 H-3 C-5 -62 -13 -78 -13 -108 C-13 -136 -8 -160 0 -160Z" fill="${c}"/>
+      <path d="M-15 -46 H15" stroke-width="6"/></g>`;
+  }
+  /* Une flamme de brûleur, sous l'enveloppe d'un ballon posé en (x, y) */
+  const flamme = (x, y, e = 1) => `<g class="mtg-flamme" transform="translate(${x} ${y - 28 * e}) scale(${e})"><path d="M0 -26 C10 -14 9 -4 0 0 C-9 -4 -10 -14 0 -26Z" fill="#ff8a1f" stroke="${O}" stroke-width="2"/><path d="M0 -16 C5 -9 4 -3 0 -1 C-4 -3 -5 -9 0 -16Z" fill="#ffe066"/></g>`;
+  MJ.MontgDessin = { ballon, flamme, COULEURS };
   const ART = {}, IMG = 'img/montgolfieres/';
   ART.img = Object.fromEntries(['mouton', 'canard', 'coq', 'ballon', 'ballons', 'nuage', 'jumelles', 'panier', 'gaz', 'carnet', 'manche'].map(n => [n, `${IMG}${n}.png`]));
   ART.img.guide = ART.img.ballon;       // image à droite de la carte du carnet

@@ -51,7 +51,7 @@
     const n = MJ.DATA.niveau(nid);
     if (!n) return notFound();
     document.body.dataset.theme = 'accueil';
-    setCrumbs([['Accueil', '#/'], [n.nom]]);
+    setCrumbs([['Accueil', '/'], [n.nom]]);
     const cards = n.chapitres.map(c => {
       const ok = !!c.games;
       const art = ok && MJ.ART[c.theme];
@@ -72,7 +72,7 @@
     const n = MJ.DATA.niveau(nid);
     if (!n || !(n.escapes || []).length) return notFound();
     document.body.dataset.theme = 'accueil';
-    setCrumbs([['Accueil', '#/'], [n.nom, `#/${nid}`], ['Escape games']]);
+    setCrumbs([['Accueil', '/'], [n.nom, `#/${nid}`], ['Escape games']]);
     app.append(h('h1', {}, `Escape games de ${n.nom}`), ...n.escapes.map(x => h('article', { class: 'escape-fiche' },
       h('a', { class: 'escape-img', href: x.url, tabindex: '-1', 'aria-hidden': 'true' }, h('img', { src: x.img, alt: '' })),
       h('div', {},
@@ -87,7 +87,7 @@
     if (!c || !c.games) return notFound();
     const art = MJ.ART[c.theme];
     document.body.dataset.theme = c.theme;
-    setCrumbs([['Accueil', '#/'], [n.nom, `#/${nid}`], [`Ch. ${c.num}`]]);
+    setCrumbs([['Accueil', '/'], [n.nom, `#/${nid}`], [`Ch. ${c.num}`]]);
     const carte = g => {
       const best = MJ.Store.best(`${nid}/${cid}/${g.id}`);
       const icone = g.type === 'exo' ? art.icon.exo(g.genre.replace('Partie ', '')) : art.icon[g.type](g);
@@ -133,7 +133,7 @@
   /* Page des crédits : source et licence de chaque image, regroupées par univers */
   function pageCredits() {
     document.body.dataset.theme = 'accueil';
-    setCrumbs([['Accueil', '#/'], ['Crédits']]);
+    setCrumbs([['Accueil', '/'], ['Crédits']]);
     const univers = MJ.DATA.niveaux.flatMap(n => n.chapitres.filter(c => c.theme).map(c => ({ c, n })));
     const blocs = Object.entries(MJ.ART).filter(([, a]) => a.credits && a.credits.length).map(([theme, a]) => {
       const ch = univers.find(u => u.c.theme === theme);
@@ -164,7 +164,7 @@
       h('section', { class: 'credits-bloc' },
         h('h2', {}, 'Polices de caractères'),
         h('p', {}, 'Andika, Baloo 2, Nunito et STIX Two Text (lettres des formules), via ', h('a', { href: 'https://fonts.google.com/', target: '_blank', rel: 'noopener' }, 'Google Fonts'), ', sous licence SIL Open Font License 1.1.')),
-      h('p', {}, h('a', { class: 'btn ghost', href: '#/' }, 'Retour à l’accueil')));
+      h('p', {}, h('a', { class: 'btn ghost', href: '/' }, 'Retour à l’accueil')));
   }
 
   function pageJeu(nid, cid, gid) {
@@ -172,7 +172,7 @@
     const g = c && c.games && c.games.find(x => x.id === gid);
     if (!g || !MJ.GAMES[g.type]) return notFound();
     document.body.dataset.theme = c.theme;
-    setCrumbs([['Accueil', '#/'], [n.nom, `#/${nid}`], [`Ch. ${c.num}`, `#/${nid}/${cid}`], [g.nom]]);
+    setCrumbs([['Accueil', '/'], [n.nom, `#/${nid}`], [`Ch. ${c.num}`, `#/${nid}/${cid}`], [g.nom]]);
     const zone = h('div');
     app.append(h('h1', {}, g.nom), zone);
     MJ.Calc.set({ actif: c.calculatrice, jeu: { zone, regle: g.calculatrice } });
@@ -191,8 +191,8 @@
 
   function notFound() {
     document.body.dataset.theme = 'accueil';
-    setCrumbs([['Accueil', '#/']]);
-    app.append(h('h1', {}, 'Oups, page introuvable'), h('p', {}, h('a', { class: 'btn', href: '#/' }, "Retour à l'accueil")));
+    setCrumbs([['Accueil', '/']]);
+    app.append(h('h1', {}, 'Oups, page introuvable'), h('p', {}, h('a', { class: 'btn', href: '/' }, "Retour à l'accueil")));
   }
 
   function heroArt() {
